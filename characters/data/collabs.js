@@ -3,10 +3,10 @@
 window.__COLLABS__ = {
  "meta": {
   "title": "8대 캐릭터 국내·일본 콜라보 최신 소식",
-  "as_of": "2026-11-26",
+  "as_of": "2026-11-29",
   "timezone": "Asia/Seoul",
-  "scope": "2026년 국내 콜라보 30건 + 일본에서만 발매·판매·개최되는 산리오 소식 8건(2026년 11월 말~12월 중심)",
-  "total_items": 38,
+  "scope": "2026년 국내 콜라보 33건 + 일본 한정 산리오 소식 11건 (2026-11-29 업데이트)",
+  "total_items": 44,
   "characters": 8,
   "verification_method": "web_fetch로 실제 페이지 확인 (검색 스니펫만으로 채운 값 없음)",
   "price_currency": "KRW(국내) + JPY(일본)",
@@ -21,11 +21,11 @@ window.__COLLABS__ = {
    "JP": "🇯🇵 일본 한정"
   },
   "region_counts": {
-   "JP": 8,
-   "KR": 30
+   "JP": 11,
+   "KR": 33
   },
   "japan_sources_note": "일본 항목은 sanrio.co.jp·puroland.jp·h-kuji.com·lawson.co.jp 공식 페이지만 web_fetch로 확인 (work/sanrio-japan-2026-11-26.json)",
-  "generated_from": "work/character-collabs-2026-11-26.json"
+  "generated_from": "work/character-collabs-2026-11-29.json"
  },
  "characters": [
   {
@@ -1037,6 +1037,326 @@ window.__COLLABS__ = {
      ],
      "verification_note": "기간 표기가 매체별로 달라 몰 연출(11/13)과 기프트숍(11/25)을 병기",
      "region": "KR"
+    },
+    {
+     "id": "sanrio-06",
+     "region": "KR",
+     "collab_name": "뮤이즈(mu) × 헬로키티 '블랙&핑크 퀼트 14종' (오늘 11/29 온라인 런칭)",
+     "brand": "뮤이즈(mu) × 산리오코리아",
+     "sales_channels": [
+      "올리브영 온라인몰 (11/29~)",
+      "올리브영 컬러그라운드 홍대점 단독 (11/20~)"
+     ],
+     "status": "판매 중 (11/29 온라인 오픈)",
+     "period": {
+      "start": "2026-11-20",
+      "end": "재고 소진 시",
+      "note": "오프라인은 홍대점 단독, 11/29부터 올리브영 온라인몰 판매 시작"
+     },
+     "official_urls": [
+      "https://www.instagram.com/sanrio_kr/",
+      "https://www.oliveyoung.co.kr/"
+     ],
+     "image_urls": [
+      "https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FbGO4RW%2FdJMcajqVn7C%2FAAAAAAAAAAAAAAAAAAAAAEAuDW-Odk-HPqdDiUa4WIpOv21s0fNKlmTcnpjNxEqF%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1796050799%26allow_ip%3D%26allow_referer%3D%26signature%3Dt3osCTj%252BYTiz%252F0QLGn08HDsJnLo%253D"
+     ],
+     "prices": [
+      {
+       "item": "7종 파우치·키링 × 블랙·핑크 2색 (14종)",
+       "krw": null,
+       "note": "공식 판매가 미공개 — 올리브영 브랜드관 상품 페이지 기준"
+      }
+     ],
+     "lineup": [
+      "퀼트 원형 파우치 키링 (블랙/핑크)",
+      "퀼트 반달 파우치 (블랙/핑크)",
+      "퀼트 베니티 파우치 (블랙/핑크)",
+      "퀼트 미니 사각 파우치 (블랙/핑크)",
+      "퀼트 하트 거울 키링 (블랙/핑크)",
+      "퀼트 포켓 사각 파우치 키링 (블랙/핑크)",
+      "퀼트 포켓 거울 키링 (블랙/핑크)"
+     ],
+     "features": [
+      "블랙(화이트 키티+골드 지퍼)과 핑크 2가지 컬러의 퀼팅 파우치·키링 컬렉션",
+      "오프라인은 올리브영 컬러그라운드 홍대점 단독 운영",
+      "11월 29일부터 올리브영 온라인몰에서도 구매 가능"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "올리브영 컬러그라운드 홍대점",
+      "address": "서울 마포구 홍익로 일대 (홍대점 단독)",
+      "period": "2026-11-20 ~ 재고 소진 시",
+      "hours": "매장 영업시간",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "방구석키티",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "오늘(11/29) 올리브영 온라인 풀린다…뮤이즈×헬로키티 블랙&핑크 퀼트 14종",
+      "body_points": [
+       "11/29 올리브영 온라인몰 런칭",
+       "홍대점 단독 오프라인 + 온라인 14종",
+       "화장품 파우치 4종 + 거울 키링 3종"
+      ]
+     },
+     "sources": [
+      "산리오코리아 공식 공지(11/19)",
+      "티스토리 정리 2026-11-28 (warmnanlo.tistory.com/20)"
+     ],
+     "verification_note": "일정·라인업·이미지 URL 확인 완료 (가격은 올리브영 상품 페이지 오픈 시 확정)"
+    },
+    {
+     "id": "sanrio-07",
+     "region": "KR",
+     "collab_name": "티머니 × 산리오캐릭터즈 '스테인드글라스' 교통카드 5종 (11/30 GS25)",
+     "brand": "티머니 × GS25",
+     "sales_channels": [
+      "전국 GS25 편의점"
+     ],
+     "status": "출시 예정 (2026-11-30)",
+     "period": {
+      "start": "2026-11-30",
+      "end": "재고 소진 시",
+      "note": "11월 30일부터 전국 GS25 순차 입고"
+     },
+     "official_urls": [
+      "https://www.newspim.com/news/view/20261118001157"
+     ],
+     "image_urls": [
+      "https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FW89fQ%2FdJMcails1mK%2FAAAAAAAAAAAAAAAAAAAAAH9lvBkJzfXhuTUVOHKP268L1e3nWjgm3RQAyUiJ-reR%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1796050799%26allow_ip%3D%26allow_referer%3D%26signature%3DPgFE5NdyOGiy%252BUVTko%252BzPteGUX4%253D"
+     ],
+     "prices": [
+      {
+       "item": "스테인드글라스 티머니카드 (장당)",
+       "krw": 5000,
+       "note": "권장 소비자가"
+      }
+     ],
+     "lineup": [
+      "헬로키티 (리본·장미 창문 디자인)",
+      "쿠로미 (보라·분홍 유리+해골 리본)",
+      "시나모롤 (파랑·크림색+하늘색 리본)",
+      "폼폼푸린 (노란 유리+클로버)",
+      "포차코 (초록 유리)"
+     ],
+     "features": [
+      "앤틱 창문 스테인드글라스 질감의 앞면 캐릭터·뒷면 실루엣 양면 완성형 디자인",
+      "장당 5,000원 부담 없는 가격으로 내일(11/30) 전국 GS25 출시"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "전국 GS25 편의점",
+      "address": "전국 점포별 재고 상이",
+      "period": "2026-11-30 ~ 재고 소진 시",
+      "hours": "24시간 (점포별 상이)",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "방구석키티",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "내일(11/30) GS25 5,000원 오픈런…티머니×산리오 스테인드글라스 5종",
+      "body_points": [
+       "11/30 전국 GS25 출시 · 장당 5,000원",
+       "키티·쿠로미·시나모롤·푸린·포차코 5종",
+       "앞면 캐릭터 · 뒷면 실루엣 양면 디자인"
+      ]
+     },
+     "sources": [
+      "티머니 보도자료(11/18)",
+      "티스토리 정리 2026-11-28 (warmnanlo.tistory.com/21)"
+     ],
+     "verification_note": "출시일·가격·5종 구성·이미지 URL 확인 완료"
+    },
+    {
+     "id": "sanrio-jp-09",
+     "region": "JP",
+     "collab_name": "키디랜드 21개점 선행 'Hello Kitty Winter Ribbon' (12/11 발매)",
+     "brand": "산리오 × 키디랜드",
+     "sales_channels": [
+      "일본 키디랜드 21개점 (하라주쿠·신주쿠·오사카 우메다·교토 가와라마치·후쿠오카 파르코 등)"
+     ],
+     "status": "출시 예정 (2026-12-11)",
+     "period": {
+      "start": "2026-12-11",
+      "end": "재고 소진 시",
+      "note": "2026-11-27 산리오 공식 발표 · 대상 포함 3,500엔 이상 시 한정 스티커 증정"
+     },
+     "official_urls": [
+      "https://www.sanrio.co.jp/news/goods/kt-kiddyland-20261127/"
+     ],
+     "image_urls": [
+      "https://www.sanrio.co.jp/wp-content/uploads/2026/11/kt-kiddyland-20261127-main-1120x630.jpg"
+     ],
+     "prices": [
+      {
+       "item": "스타일업 마스코트·퍼 파우치 등",
+       "jpy": null,
+       "note": "가격 미공개 (발매 시 매장 표기)"
+      }
+     ],
+     "lineup": [
+      "신작 스타일업 마스코트(R)",
+      "겨울 퍼 파우치 라인업",
+      "3,500엔 이상 구매 특전: 키디랜드 한정 키라키라 스티커 (1회계 최대 6매)"
+     ],
+     "features": [
+      "겨울 리본 모티프의 헬로키티 키디랜드 선행 시리즈",
+      "산리오 직영점이 아닌 키디랜드 21개점 한정 선행 판매"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "일본 키디랜드 21개점 (하라주쿠·우메다 등)",
+      "address": "일본 주요 21개 지점",
+      "period": "2026-12-11 ~ 재고 소진 시",
+      "hours": "지점별 상이",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "방구석키티",
+      "애플트립"
+     ],
+     "carousel": {
+      "cover_headline": "일본 키디랜드 21개점 선행…'Hello Kitty Winter Ribbon' 12/11 발매",
+      "body_points": [
+       "12/11(금) 키디랜드 21개점 선행 판매",
+       "겨울 리본 스타일업 마스코트 & 퍼 파우치",
+       "3,500엔 이상 한정 키라키라 스티커 증정"
+      ]
+     },
+     "sources": [
+      "산리오 공식 뉴스 2026-11-27 (kt-kiddyland-20261127)"
+     ],
+     "verification_note": "산리오 공식 뉴스 2026-11-27 페이지에서 발매일·21개점·이미지 URL 확인 완료"
+    },
+    {
+     "id": "sanrio-jp-10",
+     "region": "JP",
+     "collab_name": "이온(AEON) 한정 산리오 '빅 리본 시리즈' (11월 하순~)",
+     "brand": "T'S FACTORY × 이온(AEON) 한정",
+     "sales_channels": [
+      "일본 전국 이온(AEON)·이온스타일 문구 코너"
+     ],
+     "status": "판매 중 (11월 하순~)",
+     "period": {
+      "start": "2026-11-27",
+      "end": "재고 소진 시",
+      "note": "2026-11-27 산리오 공식 공지 · 도호쿠/간토/도카이/긴키 등 이온 순차 발매"
+     },
+     "official_urls": [
+      "https://www.sanrio.co.jp/news/goods/mx-tsfactory-20261127/"
+     ],
+     "image_urls": [
+      "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mx-tsfactory-20261127-main-1120x630.jpg"
+     ],
+     "prices": [
+      {
+       "item": "200~880엔 (문구·파우치·미니바스켓)",
+       "jpy": 880,
+       "note": "삼각 미니파우치 580엔, 도트 텀블러·스태킹 체스트·더스트박스 880엔"
+      }
+     ],
+     "lineup": [
+      "삼각 미니 파우치 (580엔)",
+      "클리어 스티커 세트 (680엔)",
+      "도트 텀블러·스태킹 체스트·쁘띠 더스트박스 (각 880엔)",
+      "리본 플랫 킨차쿠 (450엔)",
+      "미니 캐릭터 바스켓 (680엔)"
+     ],
+     "features": [
+      "큰 리본을 단 키티·쿠로미·시나모롤·푸린·마이멜로디 5종",
+      "200~880엔대 가성비 데일리 잡화로 일본 마트 쇼핑 시 담기 좋은 한정 라인"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "일본 이온(AEON)·이온스타일 문구 코너",
+      "address": "일본 주요 지역 이온 매장",
+      "period": "2026-11 하순 ~ 재고 소진 시",
+      "hours": "매장별 상이",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "캐릭터모음집",
+      "애플트립"
+     ],
+     "carousel": {
+      "cover_headline": "일본 이온 마트 한정…200~880엔 산리오 '빅 리본 시리즈'",
+      "body_points": [
+       "11월 하순~ 일본 이온·이온스타일 한정",
+       "키티·쿠로미·시나모롤 등 5캐릭터",
+       "파우치·체스트·텀블러 200~880엔 가성비"
+      ]
+     },
+     "sources": [
+      "산리오 공식 뉴스 2026-11-27 (mx-tsfactory-20261127)"
+     ],
+     "verification_note": "산리오 공식 뉴스 2026-11-27 페이지에서 가격·구성·이미지 URL 확인 완료"
+    },
+    {
+     "id": "sanrio-jp-11",
+     "region": "JP",
+     "collab_name": "BLACK LABEL CRESTBRIDGE × 헬로키티 콜라보 어패럴 (12/4 발매)",
+     "brand": "BLACK LABEL CRESTBRIDGE × 산리오",
+     "sales_channels": [
+      "이세탄 신주쿠점 선행 판매 중",
+      "공식 온라인스토어 (~12/2 선행예약)",
+      "일부 직영점 (12/4~)"
+     ],
+     "status": "선행 판매·예약 중 (일반 12/4)",
+     "period": {
+      "start": "2026-11-27",
+      "end": "재고 소진 시",
+      "note": "온라인 12/2 11:59까지 선행예약, 이세탄 신주쿠점 선행 출시"
+     },
+     "official_urls": [
+      "https://www.sanrio.co.jp/news/goods/kt-black-label-crestbridge-20261127/"
+     ],
+     "image_urls": [
+      "https://www.sanrio.co.jp/wp-content/uploads/2026/11/kt-black-label-crestbridge-20261127-main-1120x630.jpg"
+     ],
+     "prices": [
+      {
+       "item": "체크 실루엣 키티 머플러",
+       "jpy": 24200,
+       "note": "니트 39,600엔 / 스타장 79,200엔 / 이세탄 신주쿠 한정 다운 88,000엔"
+      }
+     ],
+     "lineup": [
+      "크레스트브릿지 체크 키티 와펜 스타장 (79,200엔)",
+      "크레스트브릿지 체크 머플러 키티 니트 (39,600엔)",
+      "크레스트브릿지 체크 실루엣 키티 머플러 (24,200엔)",
+      "[이세탄 신주쿠 한정] 크레스트브릿지 키티 타프타 다운 (88,000엔)"
+     ],
+     "features": [
+      "시그니처 체크 패턴에 헬로키티 실루엣·와펜을 넣은 하이엔드 겨울 어패럴",
+      "이세탄 신주쿠점에서만 파는 88,000엔 한정 다운 포함"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "이세탄 신주쿠점 & 일부 블랙라벨 매장",
+      "address": "도쿄도 신주쿠구 신주쿠 3-14-1 (이세탄 신주쿠점)",
+      "period": "선행 중 / 일반 12/4~",
+      "hours": "10:00~20:00",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "방구석키티"
+     ],
+     "carousel": {
+      "cover_headline": "이세탄 신주쿠 선행…BLACK LABEL CRESTBRIDGE × 헬로키티 겨울 컬렉션",
+      "body_points": [
+       "체크 머플러 24,200엔 · 니트 39,600엔",
+       "이세탄 신주쿠 한정 다운 88,000엔",
+       "12/4 일반 발매 · 온라인 ~12/2 예약"
+      ]
+     },
+     "sources": [
+      "산리오 공식 뉴스 2026-11-27 (kt-black-label-crestbridge-20261127)"
+     ],
+     "verification_note": "산리오 공식 뉴스 2026-11-27 페이지에서 가격·일정·이미지 URL 확인 완료"
     }
    ]
   },
@@ -2576,6 +2896,66 @@ window.__COLLABS__ = {
      ],
      "verification_note": "기획전 존재·테마 확인, 가격 미표기",
      "region": "KR"
+    },
+    {
+     "id": "rilakkuma-05",
+     "region": "KR",
+     "collab_name": "하이큐 × 리락쿠마 홍대 팝업스토어 (AK플라자 홍대 3층, 12/3~1/13)",
+     "brand": "SMG STORE × 리락쿠마 × 하이큐",
+     "sales_channels": [
+      "AK PLAZA 홍대 3층 SMG CAFE MD 존 (현장 한정)"
+     ],
+     "status": "오픈 예정 (11/30 예약 · 12/3 오픈)",
+     "period": {
+      "start": "2026-12-03",
+      "end": "2027-01-13",
+      "note": "11/30(월) 18:00 카페 네이버 사전예약 오픈 · 12/7부터 자율 입장"
+     },
+     "official_urls": [
+      "https://culture-infolab.tistory.com/43"
+     ],
+     "image_urls": [
+      "https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FbY786o%2FdJMcadqRj7W%2FAAAAAAAAAAAAAAAAAAAAABQ7YG5NWwXcOVBvxP0My-NcPhHRrBXGcw1fe_RdKg6e%2Fimg.jpg%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1796050799%26allow_ip%3D%26allow_referer%3D%26signature%3Dnb8UOADcQqE9z8HP6g8jQQKtngI%253D"
+     ],
+     "prices": [
+      {
+       "item": "특전 기준 MD 3만 원 이상 구매",
+       "krw": 30000,
+       "note": "리락쿠마 콜라보 MD 9종 현장 한정 (온라인 미판매)"
+      }
+     ],
+     "lineup": [
+      "리락쿠마 × 하이큐 콜라보 MD 9종 (홍대 현장 한정)",
+      "3만 원 이상 단일 결제 시 리락쿠마 포스트카드 13종 중 1장 + 하이큐 STAFF ID 포토카드 12종 중 1장 동시 증정"
+     ],
+     "features": [
+      "하이큐 간식시간 콜라보 카페와 동시에 AK플라자 홍대 3층에서 진행",
+      "리락쿠마 콜라보 MD 9종은 온라인 미판매로 홍대 현장에서만 구매 가능"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "AK PLAZA 홍대 3층 SMG CAFE MD 존",
+      "address": "서울 마포구 양화로 188 (홍대입구역 4·8번 출구)",
+      "period": "2026-12-03 ~ 2027-01-13",
+      "hours": "11:00~21:20 (회차 운영)",
+      "reservation": "12/3~12/6 카페 사전예약 (11/30 18:00 오픈)"
+     },
+     "recommended_accounts": [
+      "애플트립",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "12/3 홍대 AK플라자 오픈…하이큐 × 리락쿠마 현장 한정 9종 팝업",
+      "body_points": [
+       "12/3~1/13 AK플라자 홍대 3층 진행",
+       "리락쿠마 콜라보 9종 온라인 미판매 현장 한정",
+       "3만 원 이상 구매 시 리락쿠마 엽서+하이큐 특전 동시 증정"
+      ]
+     },
+     "sources": [
+      "SMG STORE 공식 안내 / 티스토리 정리 2026-11-27 (culture-infolab.tistory.com/43)"
+     ],
+     "verification_note": "기간·장소·예약 오픈일·특전 조건·이미지 URL 확인 완료"
     }
    ]
   },
@@ -2853,13 +3233,13 @@ window.__COLLABS__ = {
  ],
  "summary": {
   "counts_by_character": {
-   "산리오 (헬로키티 중심)": 13,
+   "산리오 (헬로키티 중심)": 18,
    "디즈니": 3,
    "포켓몬": 4,
    "미피 (Miffy)": 4,
    "짱구 (크레용신짱)": 3,
    "몬치치 (Monchhichi)": 4,
-   "리락쿠마 (Rilakkuma)": 4,
+   "리락쿠마 (Rilakkuma)": 5,
    "스누피 (피너츠 / Peanuts)": 3
   },
   "visitable_items": [
@@ -2875,6 +3255,11 @@ window.__COLLABS__ = {
    "sanrio-02",
    "sanrio-04",
    "sanrio-05",
+   "sanrio-06",
+   "sanrio-07",
+   "sanrio-jp-09",
+   "sanrio-jp-10",
+   "sanrio-jp-11",
    "disney-01",
    "disney-02",
    "disney-03",
@@ -2895,6 +3280,7 @@ window.__COLLABS__ = {
    "rilakkuma-02",
    "rilakkuma-03",
    "rilakkuma-04",
+   "rilakkuma-05",
    "snoopy-01",
    "snoopy-02",
    "snoopy-03"
@@ -2922,8 +3308,8 @@ window.__COLLABS__ = {
    }
   ],
   "image_url_coverage": {
-   "confirmed": 35,
-   "total": 38,
+   "confirmed": 41,
+   "total": 44,
    "missing": [
     "shinchan-03",
     "monchhichi-01",
@@ -2937,8 +3323,8 @@ window.__COLLABS__ = {
    "연합뉴스 등 '재판매 및 DB금지' 이미지는 카드 제작 시 브랜드 공식 이미지로 대체 권장"
   ],
   "counts_by_region": {
-   "JP": 8,
-   "KR": 30
+   "JP": 11,
+   "KR": 33
   }
  }
 };
