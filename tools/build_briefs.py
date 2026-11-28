@@ -575,6 +575,132 @@ def load_todos(src_dir, latest_date):
     }
 
 
+# 💰 월별 수입·정산 — work/income-ledger.json (없으면 탭 없이 그대로 빌드)
+INCOME_STATUSES = ["paid", "confirmed", "scheduled", "overdue"]
+INCOME_STATUS_LABELS = {
+    "paid": "입금 완료", "confirmed": "확정·지급중",
+    "scheduled": "예정·대기", "overdue": "미수·지연",
+}
+INCOME_FILENAME = "income-ledger.json"
+MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def income_item(raw, month):
+    """원본 항목 하나를 사이트가 그대로 그릴 수 있는 형태로 다듬는다."""
+    item_id = str(raw.get("id") or "").strip()
+    source = tidy(str(raw.get("source") or ""))
+    if not item_id or not source:
+        raise ValueError(f"항목에 id/source가 없습니다 ({month})")
+    status = str(raw.get("status") or "scheduled").strip()
+    if status not in INCOME_STATUSES:
+        raise ValueError(f"{item_id}: 알 수 없는 상태 {status!r}")
+    amount = raw.get("amount")
+    if not isinstance(amount, int) or amount < 0:
+        raise ValueError(f"{item_id}: 금액이 0 이상의 정수가 아닙니다 {amount!r}")
+    gross = raw.get("gross")
+    if gross is not None and (not isinstance(gross, int) or gross < 0):
+        raise ValueError(f"{item_id}: 세전 금액이 올바르지 않습니다 {gross!r}")
+    date = raw.get("date")
+    if date in ("", None):
+        date = None
+    if date is not None:
+        date = str(date).strip()
+        if not DATE_RE.match(date):
+            raise ValueError(f"{item_id}: 날짜 형식 오류 {date!r}")
+        if not date.startswith(month + "-"):
+            raise ValueError(f"{item_id}: 날짜({date})가 {month} 밖입니다")
+    return {
+        "id": item_id,
+        "source": source,
+        "detail": tidy(str(raw.get("detail") or "")),
+        "amount": amount,
+        "gross": gross,
+        "amountTbd": bool(raw.get("amountTbd")),
+        "status": status,
+        "statusLabel": INCOME_STATUS_LABELS[status],
+        "date": date,
+        "dateNote": tidy(str(raw.get("dateNote") or "")),
+        "note": tidy(str(raw.get("note") or "")),
+    }
+
+
+def income_month(raw):
+    month = str(raw.get("month") or "").strip()
+    if not MONTH_RE.match(month):
+        raise ValueError(f"월 형식 오류 {month!r}")
+    items = [income_item(it, month) for it in raw.get("items") or [] if isinstance(it, dict)]
+    seen = set()
+    for item in items:
+        if item["id"] in seen:
+            raise ValueError(f"{month}: 중복 id {item['id']}")
+        seen.add(item["id"])
+    # 입금일 순(날짜 없는 항목은 뒤로) — 화면은 이 순서를 그대로 쓴다
+    items.sort(key=lambda it: (it["date"] is None, it["date"] or ""))
+    totals = {f"{key}Total": 0 for key in INCOME_STATUSES}
+    for item in items:
+        totals[item["status"] + "Total"] += item["amount"]
+    totals["expectedTotal"] = totals["paidTotal"] + totals["confirmedTotal"] + totals["scheduledTotal"]
+    totals["count"] = len(items)
+    return {
+        "month": month,
+        "label": str(raw.get("label") or month).strip(),
+        "shortLabel": str(raw.get("shortLabel") or month[5:].lstrip("0") + "월").strip(),
+        "note": tidy(str(raw.get("note") or "")),
+        "totals": totals,
+        "items": items,
+    }
+
+
+def load_income(src_dir):
+    """월별 수입·정산 장부를 사이트 데이터로 만든다. 파일이 없으면 None(탭 숨김)."""
+    path = os.path.join(src_dir, INCOME_FILENAME)
+    if not os.path.isfile(path):
+        return None
+    try:
+        payload = json.load(open(path, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as err:
+        print(f"경고: 수입 장부를 읽지 못했습니다 {path} ({err})", file=sys.stderr)
+        return None
+    try:
+        months = [income_month(m) for m in payload.get("months") or [] if isinstance(m, dict)]
+    except ValueError as err:
+        print(f"경고: 수입 장부 형식 오류 {path} ({err})", file=sys.stderr)
+        return None
+    if not months:
+        print(f"경고: 수입 장부에 월이 없습니다 {path}", file=sys.stderr)
+        return None
+    months.sort(key=lambda m: m["month"])
+    fixed = []
+    for raw in payload.get("fixed") or []:
+        if not isinstance(raw, dict):
+            continue
+        status = str(raw.get("status") or "scheduled").strip()
+        if status not in INCOME_STATUSES:
+            status = "scheduled"
+        day = raw.get("day")
+        day = int(day) if isinstance(day, int) and 1 <= day <= 31 else None
+        amount = raw.get("amount") if isinstance(raw.get("amount"), int) else 0
+        fixed.append({
+            "id": str(raw.get("id") or f"fixed-{len(fixed) + 1}").strip(),
+            "source": tidy(str(raw.get("source") or "")),
+            "amount": max(0, amount),
+            "day": day,
+            "status": status,
+            "statusLabel": INCOME_STATUS_LABELS[status],
+            "note": tidy(str(raw.get("note") or "")),
+        })
+    return {
+        "asOf": str(payload.get("asOf") or "").strip(),
+        "source": str(payload.get("source") or "").strip(),
+        "note": tidy(str(payload.get("note") or "")),
+        "statusLabels": INCOME_STATUS_LABELS,
+        "months": months,
+        "fixed": fixed,
+        "counts": {"months": len(months), "items": sum(m["totals"]["count"] for m in months)},
+    }
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
@@ -618,6 +744,14 @@ def main():
         print("알림: 오늘 업무(morning-todos-*.json)가 없어 업무 패널 없이 빌드합니다")
         payload["counts"]["todos"] = 0
 
+    income = load_income(args.src_dir)
+    if income:
+        payload["income"] = income
+        payload["counts"]["income"] = income["counts"]["items"]
+    else:
+        print("알림: 수입 장부(income-ledger.json)가 없어 월별 수입 탭 없이 빌드합니다")
+        payload["counts"]["income"] = 0
+
     os.makedirs(args.out_dir, exist_ok=True)
     json_path = os.path.join(args.out_dir, "briefs.json")
     with open(json_path, "w", encoding="utf-8") as fh:
@@ -642,6 +776,15 @@ def main():
         print(f"🎀 키티·콜라보: {len(kitty['items'])}건 ({kitty['sourceFile']}, {kitty['asOf']} 기준)")
     if todos:
         print(f"✅ 오늘 업무: {len(todos['items'])}건 ({todos['sourceFile']}, {todos['date']} 기준)")
+    if income:
+        for month in income["months"]:
+            t = month["totals"]
+            print(f"💰 {month['label']}: {t['count']}건 · 예상 포함 {t['expectedTotal']:,}원"
+                  f" (입금 {t['paidTotal']:,} / 확정 {t['confirmedTotal']:,}"
+                  f" / 예정 {t['scheduledTotal']:,} / 미수 {t['overdueTotal']:,})")
+        fixed_sum = sum(f['amount'] for f in income['fixed'])
+        print(f"💰 월별 수입: {income['counts']['months']}개월 · {income['counts']['items']}건"
+              f" · 고정 수입 슬롯 {len(income['fixed'])}개(기본 {fixed_sum:,}원)")
     print(f"저장: {json_path}")
 
 

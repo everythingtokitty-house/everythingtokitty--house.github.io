@@ -6,8 +6,9 @@
   "items": 78,
   "extras": 73,
   "ideas": 29,
-  "kitty": 13,
-  "todos": 5
+  "kitty": 18,
+  "todos": 5,
+  "income": 16
  },
  "briefs": [
   {
@@ -3398,10 +3399,10 @@
   }
  ],
  "kittyCollabs": {
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-29",
   "title": "산리오(헬로키티) 국내·일본 콜라보 최신 소식",
   "characterName": "산리오 (헬로키티 중심)",
-  "sourceFile": "character-collabs-2026-11-26.json",
+  "sourceFile": "character-collabs-2026-11-29.json",
   "siteUrl": "https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/characters/",
   "siteTitle": "🎀 8대 캐릭터 콜라보 전체 사이트 보기 →",
   "items": [
@@ -3800,6 +3801,164 @@
     ]
    },
    {
+    "id": "sanrio-06",
+    "title": "뮤이즈(mu) × 헬로키티 '블랙&핑크 퀼트 14종' (오늘 11/29 온라인 런칭)",
+    "brand": "뮤이즈(mu) × 산리오코리아",
+    "status": "판매 중 (11/29 온라인 오픈)",
+    "region": "KR",
+    "regionLabel": "🇰🇷 국내",
+    "schedule": [
+     "2026-11-20 ~ 재고 소진 시"
+    ],
+    "priceLine": "미확인",
+    "priceNote": "공식 판매가 미공개 — 올리브영 브랜드관 상품 페이지 기준",
+    "headline": "오늘(11/29) 올리브영 온라인 풀린다…뮤이즈×헬로키티 블랙&핑크 퀼트 14종",
+    "points": [
+     "11/29 올리브영 온라인몰 런칭",
+     "홍대점 단독 오프라인 + 온라인 14종",
+     "화장품 파우치 4종 + 거울 키링 3종"
+    ],
+    "visit": {
+     "venue": "올리브영 컬러그라운드 홍대점",
+     "address": "서울 마포구 홍익로 일대 (홍대점 단독)",
+     "period": "2026-11-20 ~ 재고 소진 시",
+     "hours": "매장 영업시간"
+    },
+    "links": [
+     {
+      "label": ".instagram.com",
+      "url": "https://www.instagram.com/sanrio_kr/"
+     },
+     {
+      "label": ".oliveyoung.co.kr",
+      "url": "https://www.oliveyoung.co.kr/"
+     }
+    ]
+   },
+   {
+    "id": "sanrio-07",
+    "title": "티머니 × 산리오캐릭터즈 '스테인드글라스' 교통카드 5종 (11/30 GS25)",
+    "brand": "티머니 × GS25",
+    "status": "출시 예정 (2026-11-30)",
+    "region": "KR",
+    "regionLabel": "🇰🇷 국내",
+    "schedule": [
+     "2026-11-30 ~ 재고 소진 시"
+    ],
+    "priceLine": "5,000원",
+    "priceNote": "권장 소비자가",
+    "headline": "내일(11/30) GS25 5,000원 오픈런…티머니×산리오 스테인드글라스 5종",
+    "points": [
+     "11/30 전국 GS25 출시 · 장당 5,000원",
+     "키티·쿠로미·시나모롤·푸린·포차코 5종",
+     "앞면 캐릭터 · 뒷면 실루엣 양면 디자인"
+    ],
+    "visit": {
+     "venue": "전국 GS25 편의점",
+     "address": "전국 점포별 재고 상이",
+     "period": "2026-11-30 ~ 재고 소진 시",
+     "hours": "24시간 (점포별 상이)"
+    },
+    "links": [
+     {
+      "label": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261118001157"
+     }
+    ]
+   },
+   {
+    "id": "sanrio-jp-09",
+    "title": "키디랜드 21개점 선행 'Hello Kitty Winter Ribbon' (12/11 발매)",
+    "brand": "산리오 × 키디랜드",
+    "status": "출시 예정 (2026-12-11)",
+    "region": "JP",
+    "regionLabel": "🇯🇵 일본 한정",
+    "schedule": [
+     "2026-12-11 ~ 재고 소진 시"
+    ],
+    "priceLine": "미확인",
+    "priceNote": "가격 미공개 (발매 시 매장 표기)",
+    "headline": "일본 키디랜드 21개점 선행…'Hello Kitty Winter Ribbon' 12/11 발매",
+    "points": [
+     "12/11(금) 키디랜드 21개점 선행 판매",
+     "겨울 리본 스타일업 마스코트 & 퍼 파우치",
+     "3,500엔 이상 한정 키라키라 스티커 증정"
+    ],
+    "visit": {
+     "venue": "일본 키디랜드 21개점 (하라주쿠·우메다 등)",
+     "address": "일본 주요 21개 지점",
+     "period": "2026-12-11 ~ 재고 소진 시"
+    },
+    "links": [
+     {
+      "label": ".sanrio.co.jp",
+      "url": "https://www.sanrio.co.jp/news/goods/kt-kiddyland-20261127/"
+     }
+    ]
+   },
+   {
+    "id": "sanrio-jp-10",
+    "title": "이온(AEON) 한정 산리오 '빅 리본 시리즈' (11월 하순~)",
+    "brand": "T'S FACTORY × 이온(AEON) 한정",
+    "status": "판매 중 (11월 하순~)",
+    "region": "JP",
+    "regionLabel": "🇯🇵 일본 한정",
+    "schedule": [
+     "2026-11-27 ~ 재고 소진 시"
+    ],
+    "priceLine": "¥880",
+    "priceNote": "삼각 미니파우치 580엔, 도트 텀블러·스태킹 체스트·더스트박스 880엔",
+    "headline": "일본 이온 마트 한정…200~880엔 산리오 '빅 리본 시리즈'",
+    "points": [
+     "11월 하순~ 일본 이온·이온스타일 한정",
+     "키티·쿠로미·시나모롤 등 5캐릭터",
+     "파우치·체스트·텀블러 200~880엔 가성비"
+    ],
+    "visit": {
+     "venue": "일본 이온(AEON)·이온스타일 문구 코너",
+     "address": "일본 주요 지역 이온 매장",
+     "period": "2026-11 하순 ~ 재고 소진 시",
+     "hours": "매장별 상이"
+    },
+    "links": [
+     {
+      "label": ".sanrio.co.jp",
+      "url": "https://www.sanrio.co.jp/news/goods/mx-tsfactory-20261127/"
+     }
+    ]
+   },
+   {
+    "id": "sanrio-jp-11",
+    "title": "BLACK LABEL CRESTBRIDGE × 헬로키티 콜라보 어패럴 (12/4 발매)",
+    "brand": "BLACK LABEL CRESTBRIDGE × 산리오",
+    "status": "선행 판매·예약 중 (일반 12/4)",
+    "region": "JP",
+    "regionLabel": "🇯🇵 일본 한정",
+    "schedule": [
+     "2026-11-27 ~ 재고 소진 시"
+    ],
+    "priceLine": "¥24,200",
+    "priceNote": "니트 39,600엔 / 스타장 79,200엔 / 이세탄 신주쿠 한정 다운 88,000엔",
+    "headline": "이세탄 신주쿠 선행…BLACK LABEL CRESTBRIDGE × 헬로키티 겨울 컬렉션",
+    "points": [
+     "체크 머플러 24,200엔 · 니트 39,600엔",
+     "이세탄 신주쿠 한정 다운 88,000엔",
+     "12/4 일반 발매 · 온라인 ~12/2 예약"
+    ],
+    "visit": {
+     "venue": "이세탄 신주쿠점 & 일부 블랙라벨 매장",
+     "address": "도쿄도 신주쿠구 신주쿠 3-14-1 (이세탄 신주쿠점)",
+     "period": "선행 중 / 일반 12/4~",
+     "hours": "10:00~20:00"
+    },
+    "links": [
+     {
+      "label": ".sanrio.co.jp",
+      "url": "https://www.sanrio.co.jp/news/goods/kt-black-label-crestbridge-20261127/"
+     }
+    ]
+   },
+   {
     "id": "sanrio-03",
     "title": "CJ온스타일 × K리그 × 산리오캐릭터즈 '2026 태닝에디션' 온라인 팝업",
     "brand": "CJ온스타일",
@@ -3874,5 +4033,298 @@
     "detail": "BLUR 보유 시 월요일 15시 전 정리 · 노틈 실제 제품 컷 추가/3MB 압축 등 수정 요청"
    }
   ]
+ },
+ "income": {
+  "asOf": "2026-11-29",
+  "source": "memory/topics/creator-work-settlements/docs/settlement-ledger.md · personal-finance/TOPIC.md (2026-11-29 확인 기준)",
+  "note": "받은 돈은 장부에서 빼고, 미수·지연은 따로 표시합니다. 금액은 플랫폼 정산 리포트 원문의 실입금(세후) 기준이고 세전 금액은 gross에 남겼습니다.",
+  "statusLabels": {
+   "paid": "입금 완료",
+   "confirmed": "확정·지급중",
+   "scheduled": "예정·대기",
+   "overdue": "미수·지연"
+  },
+  "months": [
+   {
+    "month": "2026-11",
+    "label": "2026년 11월",
+    "shortLabel": "11월",
+    "note": "입금 완료 5건 · 미수 1건(츄파춥스)",
+    "totals": {
+     "paidTotal": 150093,
+     "confirmedTotal": 0,
+     "scheduledTotal": 0,
+     "overdueTotal": 483500,
+     "expectedTotal": 150093,
+     "count": 6
+    },
+    "items": [
+     {
+      "id": "musinsa-curator-2026-11",
+      "source": "무신사 큐레이터",
+      "detail": "9월 실적분",
+      "amount": 28956,
+      "gross": null,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-11-05",
+      "dateNote": "",
+      "note": "11/05 입금 확인 · 사업소득세 3.3% 공제 후"
+     },
+     {
+      "id": "rainbow-smartstore-2026-11",
+      "source": "비더레인보우 스마트스토어",
+      "detail": "11/09 26,801 + 11/12 33,360",
+      "amount": 60161,
+      "gross": 60161,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-11-12",
+      "dateNote": "",
+      "note": "카카오뱅크 입금 2건 합계(사업자 B.the rainbow 정산금)"
+     },
+     {
+      "id": "naver-adpost-2026-11",
+      "source": "네이버 애드포스트",
+      "detail": "11/12 포인트 전환",
+      "amount": 13100,
+      "gross": null,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-11-12",
+      "dateNote": "",
+      "note": "포인트 전환분"
+     },
+     {
+      "id": "chupachups-ampr-2026-11",
+      "source": "츄파춥스 (amPR)",
+      "detail": "협업 원고료",
+      "amount": 483500,
+      "gross": 500000,
+      "amountTbd": false,
+      "status": "overdue",
+      "statusLabel": "미수·지연",
+      "date": "2026-11-15",
+      "dateNote": "예정일 경과",
+      "note": "11/15 예정일 경과 · 11/25 인사이트 회신 후 김하은 매니저 내부 보고 답신 대기"
+     },
+     {
+      "id": "coupang-partners-2026-11",
+      "source": "쿠팡 파트너스",
+      "detail": "9월 실적분",
+      "amount": 40227,
+      "gross": 41587,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-11-16",
+      "dateNote": "",
+      "note": "11/16 지급 완료 · 원천세 1,360원"
+     },
+     {
+      "id": "naver-brandconnect-2026-11",
+      "source": "네이버 브랜드 커넥트",
+      "detail": "9월 실적분",
+      "amount": 7649,
+      "gross": 7910,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-11-16",
+      "dateNote": "",
+      "note": "11/16 지급 완료 · 토스뱅크 실입금은 은행 앱 확인 몫"
+     }
+    ]
+   },
+   {
+    "month": "2026-12",
+    "label": "2026년 12월",
+    "shortLabel": "12월",
+    "note": "확정·지급중 4건 · 예정 2건 · 회신·업로드 대기 2건 (+11월 미수 츄파춥스 이월)",
+    "totals": {
+     "paidTotal": 0,
+     "confirmedTotal": 670402,
+     "scheduledTotal": 804350,
+     "overdueTotal": 0,
+     "expectedTotal": 1474752,
+     "count": 8
+    },
+    "items": [
+     {
+      "id": "musinsa-curator-2026-12",
+      "source": "무신사 큐레이터",
+      "detail": "10월 실적분",
+      "amount": 30750,
+      "gross": null,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2026-12-07",
+      "dateNote": "",
+      "note": "12/07 예상 · 대시보드 미확인 추정치"
+     },
+     {
+      "id": "29cm-curator-2026-12",
+      "source": "29CM 큐레이터",
+      "detail": "10월 실적분",
+      "amount": 11561,
+      "gross": 11956,
+      "amountTbd": false,
+      "status": "confirmed",
+      "statusLabel": "확정·지급중",
+      "date": "2026-12-07",
+      "dateNote": "",
+      "note": "12/07 확정 · 익익월(M+2) 5영업일"
+     },
+     {
+      "id": "naver-brandconnect-2026-12",
+      "source": "네이버 브랜드 커넥트",
+      "detail": "10월 실적분",
+      "amount": 20752,
+      "gross": 21460,
+      "amountTbd": false,
+      "status": "confirmed",
+      "statusLabel": "확정·지급중",
+      "date": "2026-12-15",
+      "dateNote": "",
+      "note": "12/15 확정"
+     },
+     {
+      "id": "coupang-partners-2026-12",
+      "source": "쿠팡 파트너스",
+      "detail": "10월 실적분",
+      "amount": 202939,
+      "gross": 209849,
+      "amountTbd": false,
+      "status": "confirmed",
+      "statusLabel": "확정·지급중",
+      "date": "2026-12-15",
+      "dateNote": "",
+      "note": "12/15 지급 예정 · 원천세 6,910원 · 지급 진행 중"
+     },
+     {
+      "id": "adidas-alba-2026-12",
+      "source": "아디다스 주말 알바",
+      "detail": "11/14~15 · 15시간",
+      "amount": 0,
+      "gross": null,
+      "amountTbd": true,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2026-12-25",
+      "dateNote": "",
+      "note": "12/25 입금 예정 · 금액 미정 (행에서 직접 입력)"
+     },
+     {
+      "id": "cj-wellcare-2026-12",
+      "source": "CJ웰케어 냥냥클럽 팝업",
+      "detail": "원고료 40만 + 현장구매 지원금 5만",
+      "amount": 435150,
+      "gross": 450000,
+      "amountTbd": false,
+      "status": "confirmed",
+      "statusLabel": "확정·지급중",
+      "date": "2026-12-31",
+      "dateNote": "",
+      "note": "12/31 확정 · 업로드일 기준 익월 말일 · 지원금 비과세 시 436,800원 가능"
+     },
+     {
+      "id": "dalief-reels-2026-12",
+      "source": "달리프 릴스 협업",
+      "detail": "헬로키티 콜라보 릴스 1회",
+      "amount": 290100,
+      "gross": 300000,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": null,
+      "dateNote": "정산일 회신 대기",
+      "note": "11/20 업로드 완료 · 김준성 실장 회신 대기"
+     },
+     {
+      "id": "medicube-boosterpro-2026-12",
+      "source": "메디큐브 부스터프로X2",
+      "detail": "헬로키티 에디션 피드·릴스",
+      "amount": 483500,
+      "gross": 500000,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": null,
+      "dateNote": "12/8·9 업로드 후",
+      "note": "VAT 포함 50만 원 · 피드 12/8 · 릴스 12/9 업로드 후 정산"
+     }
+    ]
+   },
+   {
+    "month": "2027-01",
+    "label": "2027년 1월",
+    "shortLabel": "1월",
+    "note": "예정 2건 · 11월 실적분이 1/15에 들어옵니다",
+    "totals": {
+     "paidTotal": 0,
+     "confirmedTotal": 0,
+     "scheduledTotal": 223181,
+     "overdueTotal": 0,
+     "expectedTotal": 223181,
+     "count": 2
+    },
+    "items": [
+     {
+      "id": "naver-brandconnect-2027-01",
+      "source": "네이버 브랜드 커넥트",
+      "detail": "11월 실적분",
+      "amount": 199297,
+      "gross": 206098,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2027-01-15",
+      "dateNote": "",
+      "note": "01/15 예정 · 12/22 확정"
+     },
+     {
+      "id": "coupang-partners-2027-01",
+      "source": "쿠팡 파트너스",
+      "detail": "11월 실적분",
+      "amount": 23884,
+      "gross": 24699,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2027-01-15",
+      "dateNote": "",
+      "note": "01/15 예정 · 12/25 확정 후 원천세 약 3.3% 공제"
+     }
+    ]
+   }
+  ],
+  "fixed": [
+   {
+    "id": "fixed-allinone",
+    "source": "올인원이엔씨 월급",
+    "amount": 0,
+    "day": null,
+    "status": "scheduled",
+    "statusLabel": "예정·대기",
+    "note": "매월 고정 급여 · 금액과 급여일을 직접 입력하면 모든 달 합계에 반영됩니다"
+   },
+   {
+    "id": "fixed-noteum",
+    "source": "노틈 / 기타 고정 수입",
+    "amount": 0,
+    "day": null,
+    "status": "scheduled",
+    "statusLabel": "예정·대기",
+    "note": "고정으로 들어오는 다른 수입이 있으면 여기에 적어 두세요"
+   }
+  ],
+  "counts": {
+   "months": 3,
+   "items": 16
+  }
  }
 }

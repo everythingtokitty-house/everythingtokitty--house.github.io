@@ -54,6 +54,14 @@ DOM_STUB = r"""
     this.childNodes.push(child);
     return child;
   };
+  Node.prototype.removeChild = function (child) {
+    var i = this.childNodes.indexOf(child);
+    if (i >= 0) {
+      this.childNodes.splice(i, 1);
+      child.parentNode = null;
+    }
+    return child;
+  };
   Node.prototype._text = function () {
     var out = "";
     for (var i = 0; i < this.childNodes.length; i++) {
@@ -107,11 +115,16 @@ DOM_STUB = r"""
   Node.prototype.blur = function () {};
   Node.prototype.querySelector = function (sel) {
     var m = /^\[([\w-]+)="(.*)"\]$/.exec(sel);
+    var cls = sel.charAt(0) === "." ? sel.slice(1) : null;
+    function hasClass(node, name) {
+      return (" " + (node.getAttribute("class") || "") + " ").indexOf(" " + name + " ") >= 0;
+    }
     function walk(node) {
       for (var i = 0; i < node.childNodes.length; i++) {
         var c = node.childNodes[i];
         if (c.nodeType === 3) continue;
         if (m && c.getAttribute(m[1]) === m[2]) return c;
+        if (cls && hasClass(c, cls)) return c;
         var found = walk(c);
         if (found) return found;
       }
@@ -280,16 +293,44 @@ KITTY = DATA.get("kittyCollabs") or {"items": []}
 KITTY_ITEMS = KITTY.get("items") or []
 TODOS = DATA.get("todos")
 TODOS_ITEMS = (TODOS or {}).get("items") or []
+INCOME = DATA.get("income")
+INCOME_MONTHS = (INCOME or {}).get("months") or []
+
+
+def py_month_key():
+    import datetime
+    return datetime.date.today().strftime("%Y-%m")
+
+
+if INCOME_MONTHS:
+    DEFAULT_MONTH = next((m["month"] for m in INCOME_MONTHS if m["month"] == py_month_key()), None) \
+        or INCOME_MONTHS[-1]["month"]
+else:
+    DEFAULT_MONTH = ""
+
+
+def month_obj(key):
+    return next((m for m in INCOME_MONTHS if m["month"] == key), None)
+
+
+def income_row_count(key):
+    meta = month_obj(key)
+    return len(meta["items"]) if meta else 0
+
+
+INCOME_ROWS = income_row_count(DEFAULT_MONTH)
 
 
 def fmt_date(date):
     return date[5:].replace("-", ".")
 
 
-def tab_text(counts, kitty_count, todos_open):
+def tab_text(counts, kitty_count, todos_open, income_count):
     expected = ""
     if TODOS:
         expected += "✅ 오늘 업무%d|" % todos_open
+    if INCOME_MONTHS:
+        expected += "💰 월별 수입%d|" % income_count
     expected += "전체%d|🔥 국내 화제%d|📊 마케터 뉴스%d|🤖 AI 정보%d" % (
         counts["all"], counts["trend"], counts["marketing"], counts["ai"])
     if KITTY_ITEMS:
@@ -328,7 +369,7 @@ check("tab counts (선택 날짜 기준)", ctx.eval("__tabs().map(function(t){re
                 "trend": count_cat([LATEST], "trend"),
                 "marketing": count_cat([LATEST], "marketing"),
                 "ai": count_cat([LATEST], "ai")},
-               len(KITTY_ITEMS), len(TODOS_ITEMS)))
+               len(KITTY_ITEMS), len(TODOS_ITEMS), INCOME_ROWS))
 check("date chips", ctx.eval("__dateChips().length"), len(BRIEFS) + 1)
 check("first card title",
       ctx.eval("__text(__find(__cards()[0], function(n){return __hasClass(n,'card-title')})[0])"),
@@ -340,7 +381,8 @@ check("insight box present", ctx.eval("__byClass('insight').length"),
 check("why box present", ctx.eval("__byClass('why').length"),
       sum(1 for i in latest_items if i.get("whyHot")))
 check("clamped summary", ctx.eval("__byClass('is-clamped').length > 0"), True)
-check("kitty tab shown", ctx.eval("__tabs().length"), (6 if KITTY_ITEMS else 5) + (1 if TODOS_ITEMS else 0))
+check("kitty tab shown", ctx.eval("__tabs().length"),
+      (6 if KITTY_ITEMS else 5) + (1 if TODOS_ITEMS else 0) + (1 if INCOME_MONTHS else 0))
 
 print("[2] '전체 날짜' 클릭 · 카테고리 필터")
 ALL_ITEMS = sum(len(b["items"]) for b in BRIEFS)
@@ -351,7 +393,7 @@ check("tab counts (전체 날짜)", ctx.eval("__tabs().map(function(t){return __
                 "trend": count_cat(BRIEFS, "trend"),
                 "marketing": count_cat(BRIEFS, "marketing"),
                 "ai": count_cat(BRIEFS, "ai")},
-               len(KITTY_ITEMS), len(TODOS_ITEMS)))
+               len(KITTY_ITEMS), len(TODOS_ITEMS), INCOME_ROWS))
 check("all dates status", ctx.eval("__textOf('status')"),
       f"{len(BRIEFS)}일 전체 · 전체 카테고리 · 이슈 {ALL_ITEMS}건")
 check("day sections", ctx.eval("__byClass('day').length"), len(BRIEFS))
@@ -620,14 +662,172 @@ if TODOS_ITEMS:
     no_todos.pop("todos", None)
     no_todos["counts"].pop("todos", None)
     plain_ctx = new_context("ok", data_obj=no_todos)
-    check("no todos -> no tab", plain_ctx.eval("__tabs().length"), (6 if KITTY_ITEMS else 5))
-    check("no todos -> first tab 전체", plain_ctx.eval("__text(__tabs()[0]).indexOf('전체') >= 0"), True)
+    check("no todos -> no tab", plain_ctx.eval("__tabs().length"),
+          (6 if KITTY_ITEMS else 5) + (1 if INCOME_MONTHS else 0))
+    check("no todos -> 전체 tab present",
+          plain_ctx.eval("__tabs().some(function(t){return __text(t).indexOf('전체') === 0;})"), True)
     check("no todos -> no panel", plain_ctx.eval("__byClass('todos').length"), 0)
     check("no todos -> cards intact", plain_ctx.eval("__cards().length"), len(latest_items))
     check("no todos -> no storage write",
           plain_ctx.eval("localStorage.getItem(%s)" % json.dumps(TODOS_KEY)), None)
 else:
     print("  - todos 데이터가 없어 건너뜀")
+
+print("[9] 💰 월별 수입·정산 — 입금일 타임라인·월 전환·직접 입력")
+INCOME_KEY = "morningBrief.income.v1"
+if INCOME_MONTHS:
+    meta = month_obj(DEFAULT_MONTH)
+    ictx = new_context("ok")
+    check("income tab after todos", tab_i(ictx, "월별 수입"), 1 if TODOS_ITEMS else 0)
+    check("income tab label", ictx.eval("__text(__tabs()[%d])" % tab_i(ictx, "월별 수입")),
+          "💰 월별 수입%d" % INCOME_ROWS)
+    ictx.eval("__tabs()[%d].dispatch('click')" % tab_i(ictx, "월별 수입"))
+    check("income hides dates", ictx.eval("document.getElementById('dates').hidden"), True)
+    check("income no briefing cards", ictx.eval("__cards().length"), 0)
+    check("income status", ictx.eval("__textOf('status')"),
+          "💰 월별 수입 · %s · %d건 · 입금일 순" % (meta["label"], INCOME_ROWS))
+    check("income rows", ictx.eval("__byClass('income-row').length"), INCOME_ROWS)
+    check("income title", ictx.eval("__text(__byClass('income-title')[0])"),
+          meta["label"] + " 들어오는 돈")
+    check("income main total", ictx.eval("__text(__byClass('income-main-value')[0])"),
+          "%s원" % format(meta["totals"]["expectedTotal"], ","))
+    check("income tiles", ictx.eval("__byClass('income-tile').length"), 4)
+    check("income tile paid", ictx.eval("__text(__byClass('income-tile--paid')[0])"),
+          "입금 완료%s원" % format(meta["totals"]["paidTotal"], ","))
+    check("income tile overdue", ictx.eval("__text(__byClass('income-tile--overdue')[0])"),
+          "미수·지연%s원" % format(meta["totals"]["overdueTotal"], ","))
+    check("income bars", ictx.eval("__byClass('income-bar').length"), len(INCOME_MONTHS))
+    check("income bar active", ictx.eval("__byClass('income-bar').filter(function(b){return __hasClass(b,'is-active')}).length"), 1)
+    check("income month chips pressed",
+          ictx.eval("__byClass('income-month-chip').filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length"), 1)
+    check("income date badges", ictx.eval("__byClass('income-date').length"), INCOME_ROWS)
+    # 입금일 순 정렬 (날짜 없는 항목은 맨 뒤)
+    check("income sorted by pay date",
+          ictx.eval("__byClass('income-date-md').map(function(n){return __text(n)}).join('|')"),
+          "|".join(it["date"][5:7] + "/" + it["date"][8:10] if it["date"] else "날짜"
+                   for it in meta["items"]))
+    check("income first date weekday", ictx.eval("__text(__byClass('income-date-week')[0])"),
+          ["월", "화", "수", "목", "금", "토", "일"][__import__("datetime").date(
+              int(meta["items"][0]["date"][:4]), int(meta["items"][0]["date"][5:7]),
+              int(meta["items"][0]["date"][8:10])).weekday()])
+    check("income badges per status",
+          ictx.eval("__byClass('income-badge--paid').length"),
+          sum(1 for it in meta["items"] if it["status"] == "paid"))
+    check("income amounts", ictx.eval("__byClass('income-amount-value').length"),
+          sum(1 for it in meta["items"] if not it.get("amountTbd")))
+    check("income tbd badge", ictx.eval("__byClass('income-amount-tbd').length"),
+          sum(1 for it in meta["items"] if it.get("amountTbd")))
+    check("income check buttons", ictx.eval("__byClass('income-check').length"),
+          sum(1 for it in meta["items"] if it["status"] != "paid"))
+    check("income fixed slots", ictx.eval("__byClass('income-fixed-row').length"), len(INCOME.get("fixed") or []))
+    check("income fixed salary placeholder", ictx.eval("__byClass('income-fixed-source')[0].value"),
+          (INCOME.get("fixed") or [{}])[0].get("source", ""))
+    check("income no storage write yet", ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)), None)
+
+    # 월 전환
+    dec = INCOME_MONTHS[1]["month"]
+    ictx.eval("__byClass('income-month-chip')[1].dispatch('click')")
+    check("month switch rows", ictx.eval("__byClass('income-row').length"), income_row_count(dec))
+    check("month switch total", ictx.eval("__text(__byClass('income-main-value')[0])"),
+          "%s원" % format(INCOME_MONTHS[1]["totals"]["expectedTotal"], ","))
+    check("month switch status", ictx.eval("__textOf('status')"),
+          "💰 월별 수입 · %s · %d건 · 입금일 순" % (INCOME_MONTHS[1]["label"], income_row_count(dec)))
+    check("month switch undated last",
+          ictx.eval("__text(__byClass('income-date-md')[__byClass('income-date-md').length-1])"),
+          "날짜" if any(not it["date"] for it in INCOME_MONTHS[1]["items"]) else
+          INCOME_MONTHS[1]["items"][-1]["date"][5:7] + "/" + INCOME_MONTHS[1]["items"][-1]["date"][8:10])
+    check("month switch saved", json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY))).get("month"), dec)
+
+    # 고정 수입(월급) 입력 → 합계 즉시 반영
+    ictx.eval("var a=__byClass('income-fixed-amount')[0]; a.value='2000000'; a.dispatch('input');")
+    check("salary input updates total", ictx.eval("__text(__byClass('income-main-value')[0])"),
+          "%s원" % format(INCOME_MONTHS[1]["totals"]["expectedTotal"] + 2000000, ","))
+    check("salary input keeps focus value", ictx.eval("__byClass('income-fixed-amount')[0].value"), "2000000")
+    ictx.eval("var a=__byClass('income-fixed-amount')[0]; a.value='2000000'; a.dispatch('change');")
+    check("salary change adds timeline row", ictx.eval("__byClass('income-row').length"), income_row_count(dec) + 1)
+    check("salary row tagged", ictx.eval("__byClass('income-tag').length > 0"), True)
+    ictx.eval("var d=__byClass('income-fixed-day')[0]; d.value='25'; d.dispatch('change');")
+    check("salary day saved",
+          json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)))["fixedOverrides"]["fixed-allinone"]["day"], 25)
+    check("salary row has date",
+          ictx.eval("__byClass('income-row--fixed').length > 0 && __text(__byClass('income-date-md')[0]).indexOf('/') === 2"), True)
+
+    # 직접 항목 추가 (이름·금액·입금일·상태)
+    before_total = INCOME_MONTHS[1]["totals"]["expectedTotal"] + 2000000
+    ictx.eval("var n=__byClass('income-add-name')[0]; n.value='아디다스 알바비';"
+              "var a=__byClass('income-add-amount')[0]; a.value='150000';"
+              "var d=__byClass('income-add-date')[0]; d.value='2026-12-20';"
+              "var s=__byClass('income-add-status')[0]; s.value='scheduled';"
+              "__byClass('income-add')[0].dispatch('submit', {preventDefault:function(){}});")
+    check("custom row added", ictx.eval("__byClass('income-row').length"), income_row_count(dec) + 2)
+    rows_text = ictx.eval("__byClass('income-rows')[0].textContent")
+    check("custom row text", "아디다스 알바비" in rows_text and "150,000" in rows_text, True)
+    check("custom total updated", ictx.eval("__text(__byClass('income-main-value')[0])"),
+          "%s원" % format(before_total + 150000, ","))
+    saved = json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)))
+    check("custom saved month", [c["source"] for c in saved["custom"][dec]], ["아디다스 알바비"])
+    check("custom saved date", saved["custom"][dec][0]["date"], "2026-12-20")
+    check("custom sorted by date",
+          ictx.eval("__byClass('income-date-md').map(function(n){return __text(n)}).indexOf('12/20')") > 0, True)
+
+    # 입금 확인 체크 → 상태 배지 변경
+    paid_before = INCOME_MONTHS[1]["totals"]["paidTotal"]
+    ictx.eval("__byClass('income-check')[0].dispatch('click')")
+    check("check sets paid", ictx.eval("__byClass('income-badge--paid').length") >= 1, True)
+    check("check adds paid total",
+          ictx.eval("__text(__byClass('income-tile--paid')[0]).indexOf('원') > 0"), True)
+    saved = json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)))
+    check("check saved override", bool([k for k, v in saved["itemOverrides"].items() if v.get("status") == "paid"]), True)
+
+    # 행 편집기 — 금액·입금일 수정
+    ictx.eval("__byClass('income-edit')[0].dispatch('click')")
+    check("editor opens", ictx.eval("__byClass('income-editor').length"), 1)
+    check("editor fields", ictx.eval("__byClass('income-editor-amount').length + __byClass('income-editor-date').length + __byClass('income-editor-status').length"), 3)
+    ictx.eval("var a=__byClass('income-editor-amount')[0]; a.value='111111';"
+              "var d=__byClass('income-editor-date')[0]; d.value='2026-12-09';"
+              "__byClass('income-editor-form')[0].dispatch('submit', {preventDefault:function(){}});")
+    check("editor saved amount", ictx.eval("__byClass('income-rows')[0].textContent.indexOf('111,111') >= 0"), True)
+    check("editor closed after save", ictx.eval("__byClass('income-editor').length"), 0)
+
+    # 새로 열어도 저장값 유지
+    reloaded = new_context("ok", storage={INCOME_KEY: saved})
+    reloaded.eval("__tabs()[%d].dispatch('click')" % tab_i(reloaded, "월별 수입"))
+    check("reload keeps month", reloaded.eval("__textOf('status')").find(INCOME_MONTHS[1]["label"]) >= 0, True)
+    check("reload keeps salary", reloaded.eval("__byClass('income-fixed-amount')[0].value"), "2000000")
+    check("reload keeps custom row", "아디다스 알바비" in reloaded.eval("__byClass('income-rows')[0].textContent"), True)
+
+    # XSS — 직접 추가한 이름도 텍스트로만
+    xss = "<img src=x onerror=alert(1)><script>window.__pwned=1</script>"
+    ictx.eval("var n=__byClass('income-add-name')[0]; n.value=%s;"
+              "var a=__byClass('income-add-amount')[0]; a.value='1000';"
+              "__byClass('income-add')[0].dispatch('submit', {preventDefault:function(){}});" % json.dumps(xss))
+    check("income xss no img", ictx.eval("__find(document.getElementById('results'), function(n){return n.tagName==='IMG'}).length"), 0)
+    check("income xss no script", ictx.eval("__find(document.getElementById('results'), function(n){return n.tagName==='SCRIPT'}).length"), 0)
+    check("income xss as text", ictx.eval("__textOf('results').indexOf('onerror=alert(1)') >= 0"), True)
+    check("income xss no pwn", ictx.eval("typeof window.__pwned"), "undefined")
+
+    # 빈 이름은 추가하지 않는다
+    count_before = ictx.eval("__byClass('income-row').length")
+    ictx.eval("var n=__byClass('income-add-name')[0]; n.value='   ';"
+              "__byClass('income-add')[0].dispatch('submit', {preventDefault:function(){}});")
+    check("blank add ignored", ictx.eval("__byClass('income-row').length"), count_before)
+
+    # 탭을 떠나면 기존 브리핑 화면 그대로
+    ictx.eval("__tabs()[%d].dispatch('click')" % tab_i(ictx, "전체"))
+    check("leave income -> cards back", ictx.eval("__cards().length"), len(latest_items))
+    check("leave income -> dates visible", ictx.eval("document.getElementById('dates').hidden"), False)
+
+    # 수입 데이터가 없으면 탭도 패널도 없다
+    no_income = json.loads(json.dumps(DATA))
+    no_income.pop("income", None)
+    no_income["counts"].pop("income", None)
+    ni = new_context("ok", data_obj=no_income)
+    check("no income -> tab count", ni.eval("__tabs().length"),
+          (6 if KITTY_ITEMS else 5) + (1 if TODOS_ITEMS else 0))
+    check("no income -> no tab", ni.eval("__tabs().some(function(t){return __text(t).indexOf('월별 수입') >= 0;})"), False)
+    check("no income -> cards intact", ni.eval("__cards().length"), len(latest_items))
+else:
+    print("  - income 데이터가 없어 건너뜀")
 
 print()
 if all(results):

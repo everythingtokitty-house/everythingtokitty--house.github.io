@@ -7,6 +7,7 @@
 
   var CATS = [
     { key: "todos", label: "오늘 업무", emoji: "✅" },
+    { key: "income", label: "월별 수입", emoji: "💰" },
     { key: "all", label: "전체", emoji: "" },
     { key: "trend", label: "국내 화제", emoji: "🔥" },
     { key: "marketing", label: "마케터 뉴스", emoji: "📊" },
@@ -26,16 +27,18 @@
   var WEEKDAYS = { 월: "월요일", 화: "화요일", 수: "수요일", 목: "목요일", 금: "금요일", 토: "토요일", 일: "일요일" };
   var THEME_KEY = "morning-brief-theme";
   var TODOS_KEY = "morningBrief.todos.v1";
+  var INCOME_KEY = "morningBrief.income.v1";
   var CLAMP_LENGTH = 480;
 
   var els = {};
   var data = null;
-  var state = { date: "all", cat: "all", q: "" };
+  var state = { date: "all", cat: "all", q: "", month: "" };
   var expandedIds = Object.create(null);
   var todoState = {};
   var todoDate = "";
   var todoUi = { section: null, list: null, progressText: null, fill: null, track: null };
   var todoTabCount = null;
+  var incomeTabCount = null;
 
   /* ---------- helpers ---------- */
   function $(sel) { return document.querySelector(sel); }
@@ -861,15 +864,760 @@
     return section;
   }
 
+  /* ---------- 💰 월별 수입·정산 ---------- */
+  var INCOME_STATUS = ["paid", "confirmed", "scheduled", "overdue"];
+  var INCOME_STATUS_LABEL = {
+    paid: "입금 완료", confirmed: "확정·지급중",
+    scheduled: "예정·대기", overdue: "미수·지연"
+  };
+  var WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  var incomeStore = null;
+  var incomeUi = { main: null, sub: null, alert: null, tiles: {}, bars: {} };
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+  function won(n) {
+    n = Math.round(Number(n) || 0);
+    var neg = n < 0;
+    var s = String(Math.abs(n));
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s.charAt(i);
+    }
+    return (neg ? "-" : "") + out;
+  }
+
+  function parseAmount(value) {
+    var n = parseInt(String(value == null ? "" : value).replace(/[^0-9]/g, ""), 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  function parseDay(value) {
+    var n = parseInt(String(value == null ? "" : value).replace(/[^0-9]/g, ""), 10);
+    return isNaN(n) || n < 1 || n > 31 ? null : n;
+  }
+
+  function dateInfo(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    var wd = new Date(y, mo - 1, d).getDay();
+    return { y: y, m: mo, d: d, slash: pad2(mo) + "/" + pad2(d), week: WEEKDAY_KO[wd] };
+  }
+
+  function incomeData() {
+    return (data && data.income && data.income.months && data.income.months.length) ? data.income : null;
+  }
+
+  function incomeMonths() { var inc = incomeData(); return inc ? inc.months : []; }
+
+  function monthMeta(month) {
+    var list = incomeMonths();
+    for (var i = 0; i < list.length; i++) if (list[i].month === month) return list[i];
+    return null;
+  }
+
+  function thisMonthKey() {
+    var now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1);
+  }
+
+  function defaultIncomeMonth() {
+    var list = incomeMonths();
+    if (!list.length) return "";
+    var key = thisMonthKey();
+    for (var i = 0; i < list.length; i++) if (list[i].month === key) return key;
+    return list[list.length - 1].month;
+  }
+
+  function ensureIncomeMonth() {
+    var list = incomeMonths();
+    if (!list.length) { state.month = ""; return; }
+    for (var i = 0; i < list.length; i++) if (list[i].month === state.month) return;
+    state.month = defaultIncomeMonth();
+  }
+
+  function defaultIncomeStore() {
+    return { fixedCustom: [], fixedOverrides: {}, itemOverrides: {}, custom: {}, month: null };
+  }
+
+  function loadIncomeStore() {
+    incomeStore = defaultIncomeStore();
+    try {
+      var raw = localStorage.getItem(INCOME_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
+      if (Array.isArray(parsed.fixedCustom)) {
+        incomeStore.fixedCustom = parsed.fixedCustom.filter(function (f) {
+          return f && typeof f === "object" && typeof f.id === "string" && String(f.source || "").trim();
+        }).map(function (f) {
+          return {
+            id: f.id,
+            source: String(f.source).slice(0, 40),
+            amount: typeof f.amount === "number" && f.amount >= 0 ? f.amount : 0,
+            day: typeof f.day === "number" && f.day >= 1 && f.day <= 31 ? f.day : null,
+            status: INCOME_STATUS.indexOf(f.status) >= 0 ? f.status : "scheduled"
+          };
+        });
+      }
+      if (parsed.fixedOverrides && typeof parsed.fixedOverrides === "object" && !Array.isArray(parsed.fixedOverrides)) {
+        incomeStore.fixedOverrides = parsed.fixedOverrides;
+      }
+      if (parsed.itemOverrides && typeof parsed.itemOverrides === "object" && !Array.isArray(parsed.itemOverrides)) {
+        incomeStore.itemOverrides = parsed.itemOverrides;
+      }
+      if (parsed.custom && typeof parsed.custom === "object" && !Array.isArray(parsed.custom)) {
+        incomeStore.custom = parsed.custom;
+      }
+      if (typeof parsed.month === "string") incomeStore.month = parsed.month;
+    } catch (e) { incomeStore = defaultIncomeStore(); }
+  }
+
+  function saveIncomeStore() {
+    try { localStorage.setItem(INCOME_KEY, JSON.stringify(incomeStore)); } catch (e) { /* 저장 불가(사생활 보호 모드 등) */ }
+  }
+
+  function fixedSlots() {
+    var inc = incomeData();
+    var out = [];
+    (inc ? inc.fixed : []).forEach(function (f) {
+      var o = incomeStore.fixedOverrides[f.id] || {};
+      out.push({
+        id: f.id, key: "fixed:" + f.id, custom: false,
+        source: typeof o.source === "string" && o.source ? o.source : f.source,
+        amount: typeof o.amount === "number" && o.amount >= 0 ? o.amount : f.amount,
+        day: typeof o.day === "number" ? o.day : f.day,
+        status: INCOME_STATUS.indexOf(o.status) >= 0 ? o.status : f.status,
+        note: f.note || ""
+      });
+    });
+    incomeStore.fixedCustom.forEach(function (f) {
+      out.push({
+        id: f.id, key: "fixed:" + f.id, custom: true,
+        source: f.source, amount: f.amount, day: f.day, status: f.status, note: ""
+      });
+    });
+    return out;
+  }
+
+  function incomeRows(month) {
+    var meta = monthMeta(month);
+    var rows = [];
+    var ord = 0;
+    if (meta) {
+      meta.items.forEach(function (it) {
+        var o = incomeStore.itemOverrides[month + ":" + it.id] || {};
+        var amount = typeof o.amount === "number" && o.amount >= 0 ? o.amount : it.amount;
+        rows.push({
+          ord: ord++, key: month + ":" + it.id, id: it.id,
+          fixed: false, custom: false,
+          source: it.source, detail: it.detail || "",
+          amount: amount, gross: it.gross,
+          amountTbd: Boolean(it.amountTbd) && !amount,
+          status: INCOME_STATUS.indexOf(o.status) >= 0 ? o.status : it.status,
+          date: o.date !== undefined ? o.date : it.date,
+          dateNote: it.dateNote || "",
+          note: it.note || ""
+        });
+      });
+    }
+    (incomeStore.custom[month] || []).forEach(function (it) {
+      rows.push({
+        ord: ord++, key: month + ":" + it.id, id: it.id,
+        fixed: false, custom: true,
+        source: String(it.source || "직접 추가"), detail: it.detail || "",
+        amount: typeof it.amount === "number" && it.amount >= 0 ? it.amount : 0, gross: null,
+        amountTbd: false,
+        status: INCOME_STATUS.indexOf(it.status) >= 0 ? it.status : "scheduled",
+        date: it.date || null, dateNote: "", note: it.note || ""
+      });
+    });
+    var parts = /^(\d{4})-(\d{2})$/.exec(month || "");
+    var y = parts ? parseInt(parts[1], 10) : 0;
+    var mo = parts ? parseInt(parts[2], 10) : 0;
+    var dim = parts ? new Date(y, mo, 0).getDate() : 30;
+    fixedSlots().forEach(function (f) {
+      if (!(f.amount > 0)) return;
+      var date = null;
+      var dateNote = "급여일 미입력";
+      if (f.day) {
+        date = month + "-" + pad2(Math.min(f.day, dim));
+        dateNote = "매월 " + f.day + "일";
+      }
+      rows.push({
+        ord: ord++, key: f.key, id: f.id,
+        fixed: true, custom: f.custom,
+        source: f.source, detail: "",
+        amount: f.amount, gross: null, amountTbd: false,
+        status: f.status, date: date, dateNote: dateNote, note: f.note || ""
+      });
+    });
+    rows.sort(function (a, b) {
+      if (!a.date && !b.date) return a.ord - b.ord;
+      if (!a.date) return 1;
+      if (!b.date) return -1;
+      if (a.date === b.date) return a.ord - b.ord;
+      return a.date < b.date ? -1 : 1;
+    });
+    return rows;
+  }
+
+  function incomeTotals(rows) {
+    var t = { paid: 0, confirmed: 0, scheduled: 0, overdue: 0, expected: 0, fixed: 0, count: rows.length };
+    rows.forEach(function (r) {
+      if (INCOME_STATUS.indexOf(r.status) >= 0) t[r.status] += r.amount;
+      if (r.fixed) t.fixed += r.amount;
+    });
+    t.expected = t.paid + t.confirmed + t.scheduled;
+    return t;
+  }
+
+  function incomeBadge(status) {
+    return el("span", "income-badge income-badge--" + status,
+      INCOME_STATUS_LABEL[status] || status);
+  }
+
+  function barHeight(value, max) {
+    if (!(max > 0) || !(value > 0)) return 6;
+    return Math.max(6, Math.round((value / max) * 86));
+  }
+
+  function selectIncomeMonth(month) {
+    if (state.month === month) return;
+    state.month = month;
+    incomeStore.month = month;
+    saveIncomeStore();
+    render();
+    scrollToResults();
+  }
+
+  function incomeField(labelText, control, extraClass) {
+    var wrap = el("label", "income-field" + (extraClass ? " " + extraClass : ""));
+    wrap.appendChild(el("span", "income-field-label", labelText));
+    wrap.appendChild(control);
+    return wrap;
+  }
+
+  function incomeStatusSelect(current, cls) {
+    var sel = document.createElement("select");
+    sel.className = cls;
+    INCOME_STATUS.forEach(function (s) {
+      var opt = document.createElement("option");
+      opt.value = s;
+      opt.textContent = INCOME_STATUS_LABEL[s];
+      if (s === current) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.value = INCOME_STATUS.indexOf(current) >= 0 ? current : "scheduled";
+    return sel;
+  }
+
+  function setIncomeStatus(row, status) {
+    if (INCOME_STATUS.indexOf(status) < 0) return;
+    if (row.fixed) {
+      var slot = null;
+      fixedSlots().forEach(function (f) { if (f.id === row.id) slot = f; });
+      if (!slot) return;
+      writeFixed(slot, { status: status }, true);
+      return;
+    }
+    if (row.custom) {
+      (incomeStore.custom[state.month] || []).forEach(function (it) {
+        if (it.id === row.id) it.status = status;
+      });
+    } else {
+      var key = state.month + ":" + row.id;
+      var ov = incomeStore.itemOverrides[key] || {};
+      ov.status = status;
+      incomeStore.itemOverrides[key] = ov;
+    }
+    saveIncomeStore();
+    render();
+  }
+
+  function writeFixed(slot, patch, rerender) {
+    if (slot.custom) {
+      incomeStore.fixedCustom.forEach(function (f) {
+        if (f.id !== slot.id) return;
+        if (patch.source !== undefined) {
+          var src = String(patch.source || "").trim().slice(0, 40);
+          if (src) f.source = src;
+        }
+        if (patch.amount !== undefined) f.amount = patch.amount;
+        if (patch.day !== undefined) f.day = patch.day;
+        if (patch.status !== undefined) f.status = patch.status;
+      });
+    } else {
+      var o = incomeStore.fixedOverrides[slot.id] || {};
+      if (patch.source !== undefined) {
+        var src2 = String(patch.source || "").trim().slice(0, 40);
+        if (src2) o.source = src2;
+      }
+      if (patch.amount !== undefined) o.amount = patch.amount;
+      if (patch.day !== undefined) o.day = patch.day;
+      if (patch.status !== undefined) o.status = patch.status;
+      incomeStore.fixedOverrides[slot.id] = o;
+    }
+    saveIncomeStore();
+    if (rerender) render();
+    else refreshIncomeSummary();
+  }
+
+  function applyIncomeEdit(row, amountValue, dateValue, statusValue) {
+    var amount = parseAmount(amountValue);
+    var date = String(dateValue || "").trim();
+    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) date = "";
+    var status = INCOME_STATUS.indexOf(statusValue) >= 0 ? statusValue : row.status;
+    if (row.fixed) {
+      var slot = null;
+      fixedSlots().forEach(function (f) { if (f.id === row.id) slot = f; });
+      if (slot) writeFixed(slot, { amount: amount, status: status, day: date ? parseDay(date.slice(8, 10)) : slot.day }, true);
+      return;
+    }
+    if (row.custom) {
+      (incomeStore.custom[state.month] || []).forEach(function (it) {
+        if (it.id !== row.id) return;
+        it.amount = amount;
+        it.date = date || null;
+        it.status = status;
+      });
+    } else {
+      var key = state.month + ":" + row.id;
+      incomeStore.itemOverrides[key] = { amount: amount, date: date || null, status: status };
+    }
+    saveIncomeStore();
+    render();
+  }
+
+  function removeIncomeRow(row) {
+    if (!row.custom) return;
+    var list = incomeStore.custom[state.month] || [];
+    incomeStore.custom[state.month] = list.filter(function (it) { return it.id !== row.id; });
+    saveIncomeStore();
+    render();
+  }
+
+  function closeIncomeEditor(box) {
+    if (box && box.parentNode && box.parentNode.removeChild) box.parentNode.removeChild(box);
+  }
+
+  function openIncomeEditor(li, row) {
+    if (li.querySelector(".income-editor")) return;
+    var box = el("div", "income-editor");
+    var form = el("form", "income-editor-form");
+
+    var amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "income-editor-amount";
+    amount.min = "0";
+    amount.step = "1";
+    amount.inputMode = "numeric";
+    amount.value = String(row.amount || 0);
+    amount.setAttribute("aria-label", "금액(원)");
+
+    var date = document.createElement("input");
+    date.type = "date";
+    date.className = "income-editor-date";
+    date.value = row.date || "";
+    date.setAttribute("aria-label", "입금일");
+
+    var status = incomeStatusSelect(row.status, "income-editor-status");
+    status.setAttribute("aria-label", "상태");
+
+    form.appendChild(incomeField("금액(원)", amount, "income-field--amount"));
+    form.appendChild(incomeField("입금일", date, "income-field--date"));
+    form.appendChild(incomeField("상태", status, "income-field--status"));
+
+    var acts = el("div", "income-editor-acts");
+    var save = el("button", "income-editor-save", "저장");
+    save.type = "submit";
+    var cancel = el("button", "income-editor-cancel", "취소");
+    cancel.type = "button";
+    cancel.addEventListener("click", function () { closeIncomeEditor(box); });
+    acts.appendChild(save);
+    acts.appendChild(cancel);
+    if (row.custom && !row.fixed) {
+      var del = el("button", "income-editor-del", "삭제");
+      del.type = "button";
+      del.setAttribute("aria-label", row.source + " 삭제");
+      del.addEventListener("click", function () { removeIncomeRow(row); });
+      acts.appendChild(del);
+    }
+    form.appendChild(acts);
+    form.addEventListener("submit", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      applyIncomeEdit(row, amount.value, date.value, status.value);
+    });
+    box.appendChild(form);
+    li.appendChild(box);
+    if (amount.focus) amount.focus();
+  }
+
+  function incomeRowItem(row) {
+    var li = el("li", "income-row income-row--" + row.status +
+      (row.fixed ? " income-row--fixed" : "") + (row.custom ? " income-row--custom" : ""));
+    li.setAttribute("data-key", row.key);
+
+    var di = row.date ? dateInfo(row.date) : null;
+    var dateBox = el("div", "income-date" + (di ? "" : " is-tbd"));
+    dateBox.appendChild(el("span", "income-date-md", di ? di.slash : "날짜"));
+    dateBox.appendChild(el("span", "income-date-week", di ? di.week : "미정"));
+    li.appendChild(dateBox);
+
+    var body = el("div", "income-body");
+    var head = el("div", "income-head");
+    head.appendChild(el("span", "income-source", row.source));
+    if (row.fixed) head.appendChild(el("span", "income-tag", "고정"));
+    if (row.custom) head.appendChild(el("span", "income-tag", "직접 추가"));
+    head.appendChild(incomeBadge(row.status));
+    body.appendChild(head);
+
+    var subParts = [];
+    if (row.detail) subParts.push(row.detail);
+    if (row.gross) subParts.push("세전 " + won(row.gross) + "원");
+    if (row.fixed) subParts.push(row.day ? "매월 " + row.day + "일" : "급여일 미입력");
+    if (row.dateNote) subParts.push(row.dateNote);
+    if (subParts.length) body.appendChild(el("p", "income-sub", subParts.join(" · ")));
+    if (row.note) body.appendChild(el("p", "income-note", row.note));
+
+    var acts = el("div", "income-acts");
+    if (row.status !== "paid") {
+      var check = el("button", "income-check", "입금 확인 ✓");
+      check.type = "button";
+      check.setAttribute("aria-label", row.source + " 입금 완료로 표시");
+      check.addEventListener("click", function () { setIncomeStatus(row, "paid"); });
+      acts.appendChild(check);
+    }
+    var edit = el("button", "income-edit", "✎ 금액·입금일 수정");
+    edit.type = "button";
+    edit.setAttribute("aria-label", row.source + " 금액·입금일 수정");
+    edit.addEventListener("click", function () { openIncomeEditor(li, row); });
+    acts.appendChild(edit);
+    body.appendChild(acts);
+    li.appendChild(body);
+
+    var amountBox = el("div", "income-amount");
+    if (row.amountTbd) {
+      amountBox.appendChild(el("span", "income-amount-tbd", "금액 미정"));
+    } else {
+      amountBox.appendChild(el("span", "income-amount-value", won(row.amount)));
+      amountBox.appendChild(el("span", "income-amount-unit", "원"));
+    }
+    li.appendChild(amountBox);
+    return li;
+  }
+
+  function incomeFixedSection(month) {
+    var sec = el("section", "income-fixed");
+    var head = el("div", "income-sec-head");
+    head.appendChild(el("h3", "income-sec-title", "고정 수입 (매월 반복)"));
+    head.appendChild(el("span", "income-sec-note", "합계에 자동 반영"));
+    sec.appendChild(head);
+    sec.appendChild(el("p", "income-fixed-desc",
+      "월급·알바처럼 매달 들어오는 돈을 금액과 급여일까지 적어 두면 모든 달 합계와 타임라인에 함께 잡힙니다. 입력값은 이 브라우저에만 저장됩니다."));
+
+    var list = el("ul", "income-fixed-list");
+    fixedSlots().forEach(function (slot) {
+      var li = el("li", "income-fixed-row" + (slot.custom ? " is-custom" : ""));
+      li.setAttribute("data-key", slot.key);
+
+      var src = document.createElement("input");
+      src.type = "text";
+      src.className = "income-fixed-source";
+      src.maxLength = 40;
+      src.value = slot.source;
+      src.setAttribute("aria-label", "고정 수입 이름");
+      src.addEventListener("change", function () { writeFixed(slot, { source: src.value }, true); });
+      li.appendChild(src);
+
+      var fields = el("div", "income-fixed-fields");
+      var amount = document.createElement("input");
+      amount.type = "number";
+      amount.className = "income-fixed-amount";
+      amount.min = "0";
+      amount.step = "1";
+      amount.inputMode = "numeric";
+      amount.value = String(slot.amount || 0);
+      amount.setAttribute("aria-label", "고정 수입 금액(원)");
+      amount.addEventListener("input", function () { writeFixed(slot, { amount: parseAmount(amount.value) }, false); });
+      amount.addEventListener("change", function () { writeFixed(slot, { amount: parseAmount(amount.value) }, true); });
+      fields.appendChild(incomeField("금액(원)", amount, "income-field--amount"));
+
+      var day = document.createElement("input");
+      day.type = "number";
+      day.className = "income-fixed-day";
+      day.min = "1";
+      day.max = "31";
+      day.step = "1";
+      day.inputMode = "numeric";
+      day.value = slot.day ? String(slot.day) : "";
+      day.setAttribute("placeholder", "예: 25");
+      day.setAttribute("aria-label", "급여일(일)");
+      day.addEventListener("change", function () { writeFixed(slot, { day: parseDay(day.value) }, true); });
+      fields.appendChild(incomeField("급여일", day, "income-field--day"));
+
+      var st = incomeStatusSelect(slot.status, "income-fixed-status");
+      st.setAttribute("aria-label", "고정 수입 상태");
+      st.addEventListener("change", function () { writeFixed(slot, { status: st.value }, true); });
+      fields.appendChild(incomeField("상태", st, "income-field--status"));
+
+      if (slot.custom) {
+        var del = el("button", "income-fixed-del", "✕");
+        del.type = "button";
+        del.setAttribute("aria-label", slot.source + " 고정 수입 삭제");
+        del.addEventListener("click", function () {
+          incomeStore.fixedCustom = incomeStore.fixedCustom.filter(function (f) { return f.id !== slot.id; });
+          saveIncomeStore();
+          render();
+        });
+        fields.appendChild(del);
+      }
+      li.appendChild(fields);
+      list.appendChild(li);
+    });
+    sec.appendChild(list);
+
+    var addBtn = el("button", "income-fixed-add", "＋ 고정 수입 슬롯 추가");
+    addBtn.type = "button";
+    addBtn.addEventListener("click", function () {
+      incomeStore.fixedCustom.push({
+        id: "f-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+        source: "새 고정 수입",
+        amount: 0,
+        day: null,
+        status: "scheduled"
+      });
+      saveIncomeStore();
+      render();
+    });
+    sec.appendChild(addBtn);
+    return sec;
+  }
+
+  function incomeAddSection(month) {
+    var sec = el("section", "income-add-wrap");
+    var head = el("div", "income-sec-head");
+    head.appendChild(el("h3", "income-sec-title", "이 달 수입 직접 추가"));
+    head.appendChild(el("span", "income-sec-note", month));
+    sec.appendChild(head);
+    sec.appendChild(el("p", "income-add-desc",
+      "장부에 없는 수입(알바비·추가 정산 등)을 입금일과 함께 적으면 타임라인과 합계에 바로 들어갑니다."));
+
+    var form = el("form", "income-add");
+    var name = document.createElement("input");
+    name.type = "text";
+    name.className = "income-add-name";
+    name.maxLength = 40;
+    name.setAttribute("placeholder", "이름 — 예: 아디다스 알바비");
+    name.setAttribute("aria-label", "추가할 수입 이름");
+    form.appendChild(name);
+
+    var amount = document.createElement("input");
+    amount.type = "number";
+    amount.className = "income-add-amount";
+    amount.min = "0";
+    amount.step = "1";
+    amount.inputMode = "numeric";
+    amount.setAttribute("placeholder", "금액(원)");
+    amount.setAttribute("aria-label", "추가할 수입 금액(원)");
+    form.appendChild(amount);
+
+    var date = document.createElement("input");
+    date.type = "date";
+    date.className = "income-add-date";
+    date.value = "";
+    date.setAttribute("aria-label", "추가할 수입 입금일");
+    form.appendChild(date);
+
+    var status = incomeStatusSelect("scheduled", "income-add-status");
+    status.setAttribute("aria-label", "추가할 수입 상태");
+    form.appendChild(status);
+
+    var btn = el("button", "income-add-btn", "추가");
+    btn.type = "submit";
+    form.appendChild(btn);
+
+    form.addEventListener("submit", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var source = String(name.value || "").trim();
+      if (!source) { if (name.focus) name.focus(); return; }
+      var d = String(date.value || "").trim();
+      if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) d = "";
+      if (!incomeStore.custom[month]) incomeStore.custom[month] = [];
+      incomeStore.custom[month].push({
+        id: "c-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+        source: source.slice(0, 40),
+        amount: parseAmount(amount.value),
+        date: d || null,
+        status: INCOME_STATUS.indexOf(status.value) >= 0 ? status.value : "scheduled"
+      });
+      saveIncomeStore();
+      render();
+    });
+    sec.appendChild(form);
+    return sec;
+  }
+
+  function refreshIncomeSummary() {
+    if (!incomeUi || !incomeUi.main) return;
+    var rows = incomeRows(state.month);
+    var t = incomeTotals(rows);
+    incomeUi.main.textContent = won(t.expected) + "원";
+    if (incomeUi.sub) {
+      incomeUi.sub.textContent = "입금 완료 " + won(t.paid) + "원 · 고정 수입 " + won(t.fixed) + "원 포함";
+    }
+    INCOME_STATUS.forEach(function (s) {
+      if (incomeUi.tiles[s]) incomeUi.tiles[s].textContent = won(t[s]) + "원";
+    });
+    if (incomeUi.alert) {
+      incomeUi.alert.textContent = t.overdue ? "⚠️ 미수·지연 " + won(t.overdue) + "원은 합계에서 빠져 있습니다" : "";
+      incomeUi.alert.hidden = !t.overdue;
+    }
+    var list = incomeMonths();
+    var values = [];
+    var maxValue = 1;
+    list.forEach(function (m) {
+      var v = incomeTotals(incomeRows(m.month)).expected;
+      values.push(v);
+      if (v > maxValue) maxValue = v;
+    });
+    list.forEach(function (m, idx) {
+      if (incomeUi.bars[m.month]) {
+        incomeUi.bars[m.month].setAttribute("style", "height:" + barHeight(values[idx], maxValue) + "px");
+      }
+    });
+    if (incomeTabCount) incomeTabCount.textContent = String(t.count);
+  }
+
+  function incomeView() {
+    ensureIncomeMonth();
+    var month = state.month;
+    var inc = incomeData();
+    var meta = monthMeta(month);
+    var rows = incomeRows(month);
+    var t = incomeTotals(rows);
+    incomeUi = { main: null, sub: null, alert: null, tiles: {}, bars: {} };
+
+    var view = el("div", "income-view");
+
+    var hero = el("section", "income-hero");
+    hero.appendChild(el("p", "income-kicker", "💰 월별 수입·정산"));
+    hero.appendChild(el("h2", "income-title", (meta ? meta.label : "월별 수입") + " 들어오는 돈"));
+    hero.appendChild(el("p", "income-asof",
+      (inc && inc.asOf ? inc.asOf + " 기준 · " : "") + "플랫폼 정산 리포트 원문의 실입금(세후) 기준"));
+
+    var mainCard = el("div", "income-main-card");
+    mainCard.appendChild(el("p", "income-main-label", "이번 달 수입 합계 (예상 포함)"));
+    var mainValue = el("p", "income-main-value", won(t.expected) + "원");
+    mainCard.appendChild(mainValue);
+    incomeUi.main = mainValue;
+    var sub = el("p", "income-main-sub",
+      "입금 완료 " + won(t.paid) + "원 · 고정 수입 " + won(t.fixed) + "원 포함");
+    mainCard.appendChild(sub);
+    incomeUi.sub = sub;
+    var alert = el("p", "income-main-alert",
+      t.overdue ? "⚠️ 미수·지연 " + won(t.overdue) + "원은 합계에서 빠져 있습니다" : "");
+    alert.hidden = !t.overdue;
+    mainCard.appendChild(alert);
+    incomeUi.alert = alert;
+    hero.appendChild(mainCard);
+
+    var tiles = el("div", "income-tiles");
+    INCOME_STATUS.forEach(function (s) {
+      var tile = el("div", "income-tile income-tile--" + s);
+      tile.appendChild(el("span", "income-tile-label", INCOME_STATUS_LABEL[s]));
+      var value = el("span", "income-tile-value", won(t[s]) + "원");
+      tile.appendChild(value);
+      incomeUi.tiles[s] = value;
+      tiles.appendChild(tile);
+    });
+    hero.appendChild(tiles);
+    if (meta && meta.note) hero.appendChild(el("p", "income-hero-note", meta.note));
+    view.appendChild(hero);
+
+    var chart = el("section", "income-chart");
+    var chHead = el("div", "income-sec-head");
+    chHead.appendChild(el("h3", "income-sec-title", "월별 흐름"));
+    chHead.appendChild(el("span", "income-sec-note", "막대를 눌러 달 이동"));
+    chart.appendChild(chHead);
+
+    var chips = el("div", "income-months");
+    var months = incomeMonths();
+    months.forEach(function (m) {
+      var chip = el("button", "income-month-chip");
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", String(m.month === month));
+      chip.setAttribute("data-month", m.month);
+      chip.appendChild(el("span", null, m.shortLabel));
+      chip.appendChild(el("span", "income-month-year", m.month.slice(0, 4)));
+      chip.addEventListener("click", function () { selectIncomeMonth(m.month); });
+      chips.appendChild(chip);
+    });
+    chart.appendChild(chips);
+
+    var bars = el("div", "income-bars");
+    var values = [];
+    var maxValue = 1;
+    months.forEach(function (m) {
+      var v = incomeTotals(incomeRows(m.month)).expected;
+      values.push(v);
+      if (v > maxValue) maxValue = v;
+    });
+    months.forEach(function (m, idx) {
+      var v = values[idx];
+      var col = el("button", "income-bar" + (m.month === month ? " is-active" : ""));
+      col.type = "button";
+      col.setAttribute("data-month", m.month);
+      col.setAttribute("aria-pressed", String(m.month === month));
+      col.setAttribute("aria-label", m.label + " 수입 " + won(v) + "원");
+      col.appendChild(el("span", "income-bar-value", won(v)));
+      var track = el("div", "income-bar-track");
+      var fill = el("span", "income-bar-fill");
+      fill.setAttribute("style", "height:" + barHeight(v, maxValue) + "px");
+      track.appendChild(fill);
+      col.appendChild(track);
+      col.appendChild(el("span", "income-bar-label", m.shortLabel));
+      col.addEventListener("click", function () { selectIncomeMonth(m.month); });
+      incomeUi.bars[m.month] = fill;
+      bars.appendChild(col);
+    });
+    chart.appendChild(bars);
+    view.appendChild(chart);
+
+    var timeline = el("section", "income-timeline");
+    var tlHead = el("div", "income-sec-head");
+    tlHead.appendChild(el("h3", "income-sec-title", "입금일 타임라인"));
+    tlHead.appendChild(el("span", "income-sec-note", "입금일 빠른 순"));
+    timeline.appendChild(tlHead);
+    if (!rows.length) {
+      timeline.appendChild(el("p", "income-empty",
+        "이 달에 기록된 수입이 없습니다. 아래에서 직접 추가하거나 달을 바꿔 보세요."));
+    } else {
+      var ul = el("ul", "income-rows");
+      rows.forEach(function (row) { ul.appendChild(incomeRowItem(row)); });
+      timeline.appendChild(ul);
+    }
+    view.appendChild(timeline);
+
+    view.appendChild(incomeFixedSection(month));
+    view.appendChild(incomeAddSection(month));
+    return view;
+  }
+
   /* ---------- chrome (tabs / dates / status) ---------- */
   function renderTabs(counts) {
     els.tabs.textContent = "";
     todoTabCount = null;
+    incomeTabCount = null;
     var hasKitty = Boolean(data && data.kittyCollabs && (data.kittyCollabs.items || []).length);
     var hasTodos = todoItems().length > 0;
+    var hasIncome = Boolean(incomeData());
     CATS.forEach(function (cat) {
       if (cat.key === "kitty" && !hasKitty) return;
       if (cat.key === "todos" && !hasTodos) return;
+      if (cat.key === "income" && !hasIncome) return;
       var btn = el("button", "tab");
       btn.type = "button";
       btn.setAttribute("aria-pressed", String(state.cat === cat.key));
@@ -881,6 +1629,7 @@
       else countNode = el("span", "count", String(counts[cat.key] || 0));
       btn.appendChild(countNode);
       if (cat.key === "todos") todoTabCount = countNode;
+      if (cat.key === "income") incomeTabCount = countNode;
       btn.addEventListener("click", function () {
         if (state.cat === cat.key) return;
         state.cat = cat.key;
@@ -1014,6 +1763,7 @@
   /* ---------- render ---------- */
   function render() {
     if (!data) return;
+    ensureIncomeMonth();
     var terms = getTerms();
     var expandedNote = false;
     var days = data.briefs;
@@ -1041,6 +1791,7 @@
       if (matchKitty(item, terms)) counts.kitty += 1;
     });
     counts.todos = todoItems().length ? todoCounts().open : 0;
+    counts.income = incomeData() ? incomeRows(state.month).length : 0;
 
     renderTabs(counts);
     if (state.cat === "todos" && todoItems().length) {
@@ -1051,6 +1802,17 @@
       return;
     }
     if (state.cat === "todos") state.cat = "all";
+    if (state.cat === "income" && incomeData()) {
+      ensureIncomeMonth();
+      els.dates.hidden = true;
+      els.results.textContent = "";
+      var incomeMeta = monthMeta(state.month);
+      els.status.textContent = "💰 월별 수입 · " + (incomeMeta ? incomeMeta.label : state.month) +
+        " · " + incomeRows(state.month).length + "건 · 입금일 순";
+      els.results.appendChild(incomeView());
+      return;
+    }
+    if (state.cat === "income") state.cat = "all";
     if (state.cat === "rainbow") {
       els.dates.hidden = true;
       els.results.textContent = "";
@@ -1128,11 +1890,15 @@
       data.briefs.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
       todoDate = (data.todos && data.todos.date) || "";
       loadTodoState();
+      loadIncomeStore();
+      state.month = incomeStore.month || "";
+      ensureIncomeMonth();
       state.date = data.latestDate || (data.briefs[0] && data.briefs[0].date) || "all";
       els.results.textContent = "";
       els.footerMeta.textContent = data.counts.days + "일치 · 이슈 " + data.counts.items +
         "건 · 짧은 소식 " + data.counts.extras + "건 · 기획 아이디어 " + data.counts.ideas +
         "개" + (data.counts.kitty ? " · 🎀 콜라보 " + data.counts.kitty + "건" : "") +
+        (data.counts.income ? " · 💰 수입 " + data.counts.income + "건" : "") +
         " — " + data.updatedAt;
       render();
     }).catch(function (err) {
@@ -1151,7 +1917,7 @@
       timer = window.setTimeout(function () {
         state.q = value;
         // 🌈 비더레인보우·✅ 오늘 업무 탭에서 검색을 시작하면 브리핑 탭으로 돌려준다
-        if (value && (state.cat === "rainbow" || state.cat === "todos")) state.cat = "all";
+        if (value && (state.cat === "rainbow" || state.cat === "todos" || state.cat === "income")) state.cat = "all";
         render();
       }, 130);
     });

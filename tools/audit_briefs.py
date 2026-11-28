@@ -246,6 +246,145 @@ else:
         fail(f"todos 없음 — 원본({os.path.basename(todays[0])})은 있는데 업무 패널 데이터가 없습니다")
 
 # URL 형식
+INCOME_STATUSES = ["paid", "confirmed", "scheduled", "overdue"]
+INCOME_STATUS_LABELS = {
+    "paid": "입금 완료", "confirmed": "확정·지급중",
+    "scheduled": "예정·대기", "overdue": "미수·지연",
+}
+INCOME_SOURCES = glob.glob(os.path.join(ROOT, "work", "income-ledger.json"))
+income = data.get("income")
+
+
+def check_income(income):
+    for key in ("asOf", "months", "fixed", "statusLabels", "counts"):
+        if key not in income:
+            fail(f"income: 키 누락 {key}")
+    if income.get("statusLabels") != INCOME_STATUS_LABELS:
+        fail(f"income: 상태 라벨이 다름 {income.get('statusLabels')!r}")
+    months = income.get("months") or []
+    if not months:
+        fail("income: 월이 없음")
+    keys = [m.get("month") for m in months]
+    if keys != sorted(keys):
+        fail(f"income: 월 정렬이 오래된 순이 아님 {keys}")
+    if len(set(keys)) != len(keys):
+        fail(f"income: 중복 월 {keys}")
+    total_items = 0
+    for month in months:
+        mon = month.get("month", "")
+        if not re.match(r"^\d{4}-\d{2}$", mon):
+            fail(f"income: 월 형식 오류 {mon!r}")
+        for key in ("month", "label", "shortLabel", "totals", "items"):
+            if not month.get(key):
+                fail(f"income {mon}: 필드 없음/비었음 ({key})")
+        items = month.get("items") or []
+        if not items:
+            fail(f"income {mon}: 항목 0건")
+        dated = [it.get("date") for it in items if it.get("date")]
+        if dated != sorted(dated):
+            fail(f"income {mon}: 입금일 순으로 정렬되지 않음 {dated}")
+        if any(it.get("date") is None for it in items[:len(dated)]) and len(dated) != len(items):
+            fail(f"income {mon}: 날짜 없는 항목이 뒤에 오지 않음")
+        seen = set()
+        sums = {key: 0 for key in INCOME_STATUSES}
+        for item in items:
+            iid = item.get("id", "?")
+            total_items += 1
+            for key in ("id", "source", "amount", "status", "statusLabel", "date"):
+                if key not in item:
+                    fail(f"income {mon} {iid}: 키 누락 {key}")
+            if not str(item.get("source") or "").strip():
+                fail(f"income {mon} {iid}: 항목명 없음")
+            if iid in seen:
+                fail(f"income {mon}: 중복 id {iid}")
+            seen.add(iid)
+            status = item.get("status")
+            if status not in INCOME_STATUSES:
+                fail(f"income {mon} {iid}: 잘못된 상태 {status!r}")
+                continue
+            if item.get("statusLabel") != INCOME_STATUS_LABELS[status]:
+                fail(f"income {mon} {iid}: 상태 라벨 불일치")
+            amount = item.get("amount")
+            if not isinstance(amount, int) or amount < 0:
+                fail(f"income {mon} {iid}: 금액 형식 오류 {amount!r}")
+                amount = 0
+            if item.get("gross") is not None and item["gross"] < amount:
+                fail(f"income {mon} {iid}: 세전 금액이 실입금보다 작음")
+            sums[status] += amount
+            date = item.get("date")
+            if date is not None:
+                if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(date)):
+                    fail(f"income {mon} {iid}: 날짜 형식 오류 {date!r}")
+                elif not str(date).startswith(mon + "-"):
+                    fail(f"income {mon} {iid}: 날짜가 월 밖 {date}")
+        totals = month.get("totals") or {}
+        for key in INCOME_STATUSES:
+            if totals.get(key + "Total") != sums[key]:
+                fail(f"income {mon}: {key} 합계 {totals.get(key + 'Total')} != 실제 {sums[key]}")
+        expected = sums["paid"] + sums["confirmed"] + sums["scheduled"]
+        if totals.get("expectedTotal") != expected:
+            fail(f"income {mon}: 예상 포함 합계 {totals.get('expectedTotal')} != 실제 {expected}")
+        if totals.get("count") != len(items):
+            fail(f"income {mon}: count {totals.get('count')} != 실제 {len(items)}")
+
+    for fixed in income.get("fixed") or []:
+        for key in ("id", "source", "amount", "status"):
+            if key not in fixed:
+                fail(f"income fixed {fixed.get('id', '?')}: 키 누락 {key}")
+        if not str(fixed.get("source") or "").strip():
+            fail(f"income fixed {fixed.get('id', '?')}: 항목명 없음")
+        if fixed.get("status") not in INCOME_STATUSES:
+            fail(f"income fixed {fixed.get('id', '?')}: 잘못된 상태 {fixed.get('status')!r}")
+        if not isinstance(fixed.get("amount"), int) or fixed.get("amount") < 0:
+            fail(f"income fixed {fixed.get('id', '?')}: 금액 형식 오류")
+        if fixed.get("day") is not None and not (1 <= fixed["day"] <= 31):
+            fail(f"income fixed {fixed.get('id', '?')}: 급여일 범위 오류 {fixed['day']}")
+
+    counts = income.get("counts") or {}
+    if counts.get("months") != len(months):
+        fail(f"income: counts.months({counts.get('months')}) != 실제({len(months)})")
+    if counts.get("items") != total_items:
+        fail(f"income: counts.items({counts.get('items')}) != 실제({total_items})")
+    if data["counts"].get("income", 0) != total_items:
+        fail(f"counts.income({data['counts'].get('income')}) != 실제({total_items})")
+
+    # 원본 work/income-ledger.json 과 항목 대조 (id·금액·상태·입금일)
+    if not INCOME_SOURCES:
+        fail("income: 대조할 work/income-ledger.json 이 없음")
+        return
+    src = json.load(open(INCOME_SOURCES[0], encoding="utf-8"))
+    src_items = {}
+    for month in src.get("months") or []:
+        for item in month.get("items") or []:
+            src_items[item.get("id")] = (month.get("month"), item)
+    built_items = {}
+    for month in months:
+        for item in month["items"]:
+            built_items[item["id"]] = (month["month"], item)
+    if set(src_items) != set(built_items):
+        fail(f"income: 원본과 항목 id가 다름 (원본 {len(src_items)} / 빌드 {len(built_items)})"
+             f" 누락 {sorted(set(src_items) - set(built_items))} 추가 {sorted(set(built_items) - set(src_items))}")
+    for iid, (mon, source) in src_items.items():
+        built = built_items.get(iid)
+        if not built:
+            continue
+        item = built[1]
+        if item["amount"] != source.get("amount"):
+            fail(f"income {iid}: 금액 불일치 {item['amount']} != {source.get('amount')}")
+        if item["status"] != source.get("status"):
+            fail(f"income {iid}: 상태 불일치 {item['status']} != {source.get('status')}")
+        if (item["date"] or None) != (source.get("date") or None):
+            fail(f"income {iid}: 입금일 불일치 {item['date']} != {source.get('date')}")
+    print(f"💰 월별 수입 {len(months)}개월 · {total_items}건 · 원본 income-ledger.json 대조 완료")
+
+
+if income:
+    check_income(income)
+else:
+    if INCOME_SOURCES:
+        fail("income 없음 — work/income-ledger.json 은 있는데 월별 수입 데이터가 없습니다")
+
+# URL 형식
 for url in sorted(all_urls | kitty_urls):
     p = urlparse(url)
     if p.scheme not in ("http", "https") or not p.netloc:

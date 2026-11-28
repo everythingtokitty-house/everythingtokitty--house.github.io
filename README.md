@@ -5,6 +5,8 @@
 
 2026-11-27부터는 맨 위에 **`✅ 오늘의 핵심 업무 TOP 5`** 패널이 붙어, 은빈 님이 매일 아침 제안된 업무 5건을
 체크하며 진행률을 보고, 필요한 일을 직접 덧붙일 수 있는 '전용 업무 페이지'로도 쓰입니다.
+2026-11-29에는 **`💰 월별 수입·정산`** 탭이 붙어, 매달 어느 날 얼마가 들어오는지를 입금일 타임라인과
+월별 막대 비교로 보고, 월급·알바비 같은 고정 수입을 직접 입력해 합계를 바로 맞춰 볼 수 있습니다.
 
 - 대상 기기: iPhone(375~430px) 우선, PC에서는 760~820px 폭의 단일 칼럼으로 읽힙니다.
 - 다크 모드: 시스템 설정을 따르고, 오른쪽 위 🌙 버튼으로 직접 바꿀 수 있습니다(선택은 브라우저에 저장).
@@ -27,9 +29,9 @@ site/morning-brief/
 │   ├── briefs.json            ← 원본 데이터(사이트가 fetch하는 파일)
 │   └── briefs.js              같은 내용의 오프라인 사본(file:// 로 열 때 대체용)
 └── tools/
-    ├── build_briefs.py        work/trend-brief-*.md + work/character-collabs-*.json + work/morning-todos-*.json → data/briefs.json + briefs.js
-    ├── audit_briefs.py        JSON 스키마·URL·수치 보존 검사 (키티·콜라보·오늘 업무는 원본 JSON과 대조)
-    └── dom_smoke_test.py      QuickJS 최소 DOM으로 app.js 동작 검사(업무 체크·진행률·직접 추가 포함)
+    ├── build_briefs.py        work/trend-brief-*.md + work/character-collabs-*.json + work/morning-todos-*.json + work/income-ledger.json → data/briefs.json + briefs.js
+    ├── audit_briefs.py        JSON 스키마·URL·수치 보존 검사 (키티·콜라보·오늘 업무·월별 수입은 원본 JSON과 대조)
+    └── dom_smoke_test.py      QuickJS 최소 DOM으로 app.js 동작 검사(업무 체크·진행률·직접 추가, 월별 수입 탭 포함)
 ```
 
 ## 데이터 갱신 (새 브리핑이 생겼을 때)
@@ -140,8 +142,53 @@ python3 site/morning-brief/tools/dom_smoke_test.py     # pip install quickjs 필
   (`{ "2026-11-27": { "done": ["id"], "custom": [{ "id", "badge", "title", "detail" }] } }`).
   서버로는 저장되지 않습니다.
 
+### 💰 월별 수입·정산 (`income`)
+
+`work/income-ledger.json` 을 `build_briefs.py`가 읽어 `income`으로 담습니다. 파일이 없으면 탭 없이 기존 화면 그대로 빌드됩니다.
+항목은 빌드 때 **입금일 순(날짜 없는 항목은 맨 뒤)** 으로 정렬되고, 상태별 합계가 함께 계산됩니다.
+
+```jsonc
+"income": {
+  "asOf": "2026-11-29",
+  "note": "받은 돈은 장부에서 빼고, 미수·지연은 따로 표시합니다…",
+  "statusLabels": { "paid": "입금 완료", "confirmed": "확정·지급중", "scheduled": "예정·대기", "overdue": "미수·지연" },
+  "months": [
+    {
+      "month": "2026-11", "label": "2026년 11월", "shortLabel": "11월", "note": "입금 완료 5건 · 미수 1건",
+      "totals": { "paidTotal": 150093, "confirmedTotal": 0, "scheduledTotal": 0, "overdueTotal": 483500,
+                  "expectedTotal": 150093, "count": 6 },
+      "items": [
+        { "id": "musinsa-curator-2026-11", "source": "무신사 큐레이터", "detail": "9월 실적분",
+          "amount": 28956, "gross": null, "amountTbd": false, "status": "paid", "statusLabel": "입금 완료",
+          "date": "2026-11-05", "dateNote": "", "note": "11/05 입금 확인 · 3.3% 공제 후" }
+      ]
+    }
+  ],
+  "fixed": [
+    { "id": "fixed-allinone", "source": "올인원이엔씨 월급", "amount": 0, "day": null,
+      "status": "scheduled", "note": "매월 고정 급여 · 금액과 급여일을 직접 입력" }
+  ],
+  "counts": { "months": 3, "items": 16 }
+}
+```
+
+- `status`는 `paid`(초록) · `confirmed`(파랑) · `scheduled`(노랑) · `overdue`(빨강) 넷이고, `amount`는 **실입금(세후)**, `gross`는 세전 금액입니다.
+- `date`가 `null`이면 '날짜 미정'으로 표시되고 타임라인 맨 뒤에 붙습니다(`dateNote`에 '정산일 회신 대기' 같은 이유를 적음).
+- `amountTbd: true`는 금액이 아직 정해지지 않은 건(아디다스 알바비 등)으로, 화면에서 직접 입력할 수 있습니다.
+- 브라우저에서 바꾼 값은 `localStorage`의 **`morningBrief.income.v1`** 에만 저장됩니다:
+  `{ "month": "2026-12", "fixedOverrides": { "fixed-allinone": { "amount": 2000000, "day": 25 } },
+     "itemOverrides": { "2026-12:dalief-reels-2026-12": { "amount": 290100, "date": "2026-12-30", "status": "paid" } },
+     "custom": { "2026-12": [{ "id": "c-…", "source": "아디다스 알바비", "amount": 150000, "date": "2026-12-20", "status": "scheduled" }] },
+     "fixedCustom": [] }`
+  (원본 장부 파일은 건드리지 않습니다.)
+
 ## 화면 기능
 
+- **💰 월별 수입 탭**: 탭 맨 앞(오늘 업무 다음) `💰 월별 수입 N`. 고른 달의 수입을 **입금일 타임라인**으로 보여 주고,
+  맨 위 요약 카드에 `이번 달 수입 합계(예상 포함)` · `입금 완료` · `확정·지급중` · `예정·대기` · `미수·지연`,
+  그 아래 `월별 흐름` 막대(11월 / 12월 / 1월, 막대를 누르면 달 이동)와 `고정 수입`(월급·급여일 입력),
+  `이 달 수입 직접 추가` 폼이 이어집니다. 각 항목에는 `11/05 목` 같은 입금일 배지, 상태 배지(색으로 구분),
+  금액, `세전 xxx원`·`정산일 회신 대기` 같은 부연이 붙고, `입금 확인 ✓`·`✎ 금액·입금일 수정` 버튼으로 바로 고칠 수 있습니다.
 - **✅ 오늘 업무 탭과 패널**: 탭 맨 앞 `✅ 오늘 업무 N`(N=남은 건수). `전체` 화면에서는 상단(필터바 아래)에
   `✅ 오늘의 핵심 업무 TOP 5` 패널이 고정으로 보이고, 탭을 누르면 업무만 크게 보는 화면이 됩니다.
   각 항목은 카테고리 배지 · 제목 · 실행 1줄 · 체크박스이고, 상단에 `n / 5 완료` + 프로그레스 바가 있습니다.
@@ -181,7 +228,7 @@ cd site/morning-brief && python3 -m http.server 8000
 `index.html`을 더블클릭해 `file://` 로 열면 브라우저가 fetch를 막습니다. 이때는 `data/briefs.js`의
 사본을 자동으로 사용하므로 화면은 뜨지만, 서버로 여는 편이 정확합니다.
 
-## 검증 결과 (2026-11-27 기준)
+## 검증 결과 (2026-11-29 기준)
 
-- `audit_briefs.py`: 아이템 69건 · URL 241개 형식 통과, 🎀 키티·콜라보 13건·✅ 오늘 업무 5건 원본 JSON 대조 통과. 7일치 원문의 URL **누락 0**, 숫자(수치) **누락 0**.
-- `dom_smoke_test.py`: **135개 검사 통과**(기본 진입, 탭·날짜 필터, 검색·자동 확장, XSS 텍스트 처리, 더 보기 토글, fallback/에러 화면, 키티·콜라보 탭, 비더레인보우 탭, 오늘 업무 체크·진행률·직접 추가·삭제·날짜별 저장·업무 데이터 없음 폴백). 기대값은 데이터에서 계산하므로 브리핑이 늘어도 그대로 돕니다.
+- `audit_briefs.py`: 아이템 78건 · URL 285개 형식 통과, 🎀 키티·콜라보 13건 · ✅ 오늘 업무 5건 · 💰 월별 수입 3개월 16건을 원본 JSON과 대조 통과. 8일치 원문의 URL **누락 0**, 숫자(수치) **누락 0**.
+- `dom_smoke_test.py`: **196개 검사 통과**(기본 진입, 탭·날짜 필터, 검색·자동 확장, XSS 텍스트 처리, 더 보기 토글, fallback/에러 화면, 키티·콜라보 탭, 비더레인보우 탭, 오늘 업무, 월별 수입 탭 — 입금일 정렬·월 전환·월급 입력 즉시 반영·직접 추가·입금 확인·행 편집·저장 유지·데이터 없음 폴백). 기대값은 데이터에서 계산하므로 브리핑이 늘어도 그대로 돕니다.
