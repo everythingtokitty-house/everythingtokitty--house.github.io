@@ -1519,7 +1519,7 @@ main:focus { outline: none; }
   color: #fff;
 }
 [data-theme="dark"] .income-month-chip[aria-pressed="true"] { color: #1a1a20; }
-.income-month-year { font-size: 9.5px; font-weight: 600; opacity: 0.72; }
+.income-month-year { margin-left: 1px; font-size: 10px; font-weight: 700; letter-spacing: 0; opacity: 0.7; }
 
 .income-bars {
   display: flex;
