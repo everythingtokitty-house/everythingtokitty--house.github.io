@@ -872,7 +872,7 @@
   };
   var WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
   var incomeStore = null;
-  var incomeUi = { main: null, sub: null, alert: null, tiles: {}, bars: {} };
+  var incomeUi = { main: null, sub: null, alert: null, tiles: {}, bars: {}, barValues: {}, timeline: null };
 
   function pad2(n) { return n < 10 ? "0" + n : String(n); }
 
@@ -1487,6 +1487,9 @@
       if (incomeUi.bars[m.month]) {
         incomeUi.bars[m.month].setAttribute("style", "height:" + barHeight(values[idx], maxValue) + "px");
       }
+      if (incomeUi.barValues[m.month]) {
+        incomeUi.barValues[m.month].textContent = won(values[idx]);
+      }
     });
     if (incomeTabCount) incomeTabCount.textContent = String(t.count);
   }
@@ -1516,7 +1519,7 @@
     var meta = monthMeta(month);
     var rows = incomeRows(month);
     var t = incomeTotals(rows);
-    incomeUi = { main: null, sub: null, alert: null, tiles: {}, bars: {}, timeline: null };
+    incomeUi = { main: null, sub: null, alert: null, tiles: {}, bars: {}, barValues: {}, timeline: null };
 
     var view = el("div", "income-view");
 
@@ -1590,7 +1593,8 @@
       col.setAttribute("data-month", m.month);
       col.setAttribute("aria-pressed", String(m.month === month));
       col.setAttribute("aria-label", m.label + " 수입 " + won(v) + "원");
-      col.appendChild(el("span", "income-bar-value", won(v)));
+      var valueLabel = el("span", "income-bar-value", won(v));
+      col.appendChild(valueLabel);
       var track = el("div", "income-bar-track");
       var fill = el("span", "income-bar-fill");
       fill.setAttribute("style", "height:" + barHeight(v, maxValue) + "px");
@@ -1599,6 +1603,7 @@
       col.appendChild(el("span", "income-bar-label", m.shortLabel));
       col.addEventListener("click", function () { selectIncomeMonth(m.month); });
       incomeUi.bars[m.month] = fill;
+      incomeUi.barValues[m.month] = valueLabel;
       bars.appendChild(col);
     });
     chart.appendChild(bars);
