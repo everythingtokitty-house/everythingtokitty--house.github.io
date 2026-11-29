@@ -225,6 +225,37 @@
       body.appendChild(cssBar);
     }
 
+    var ms = meta.measurement;
+    if (ms) {
+      body.appendChild(el("h4", "mini-h", "실제 업로드 영상 실측 규칙"));
+      body.appendChild(el("p", "mini-p", ms.intro));
+      body.appendChild(ul(ms.method));
+      body.appendChild(el("h4", "mini-h", "기준값 — 실제 프레임 실측으로 대체"));
+      var mrows = el("div", "spec-rows");
+      (ms.fields || []).forEach(function (f) {
+        var line = el("div", "spec-row");
+        line.appendChild(el("span", "spec-k", f.label));
+        line.appendChild(el("span", "spec-v", f.value + " — " + f.note));
+        mrows.appendChild(line);
+      });
+      body.appendChild(mrows);
+      body.appendChild(el("h4", "mini-h", "공개 영상에서 확인한 것"));
+      (ms.observations || []).forEach(function (ob) {
+        var card = el("div", "capcut-project");
+        card.appendChild(el("p", "capcut-name", ob.source));
+        var look = el("p", "capcut-look");
+        look.appendChild(el("b", null, "관찰 "));
+        look.appendChild(document.createTextNode(ob.look));
+        card.appendChild(look);
+        var take = el("p", "capcut-look");
+        take.appendChild(el("b", null, "적용 "));
+        take.appendChild(document.createTextNode(ob.take));
+        card.appendChild(take);
+        body.appendChild(card);
+      });
+      body.appendChild(el("p", "mini-p", ms.rule));
+    }
+
     var btn = $("story-copy");
     if (btn) {
       btn.addEventListener("click", function () {
@@ -245,6 +276,14 @@
     if (asof) asof.textContent = "확인 " + d.asof;
 
     body.appendChild(el("p", "drive-intro", d.intro));
+
+    var cm = meta.capcut;
+    if (cm) {
+      var cap = el("p", "drive-capcut");
+      cap.appendChild(el("b", null, "CapCut 개인 공간 "));
+      cap.appendChild(document.createTextNode(cm.account + " / " + cm.space + " · 폴더 " + (cm.folders || []).join(" · ")));
+      body.appendChild(cap);
+    }
 
     body.appendChild(el("h4", "mini-h", "원본을 고르는 순서"));
     var ol = el("ol", "mini-list");
@@ -412,7 +451,7 @@
 
     /* 3 drive */
     var d = t.drive || {};
-    var s3 = section("③", "실제 내 드라이브 레퍼런스", d.asof ? "확인 " + d.asof : "");
+    var s3 = section("③", "실제 내 드라이브·CapCut 레퍼런스", d.asof ? "확인 " + d.asof : "");
     var block = el("div", "drive-block");
     block.appendChild(el("p", "drive-track-folder", "폴더: " + (d.folder || "미확인")));
     if (d.files && d.files.length) {
@@ -428,6 +467,38 @@
     if (d.match && d.match.length) {
       block.appendChild(el("p", "summary-label", "Codex가 원본을 고르는 순서"));
       block.appendChild(ul(d.match));
+    }
+    var cc = t.capcut;
+    if (cc) {
+      block.appendChild(el("p", "summary-label", "CapCut 프로젝트"));
+      block.appendChild(el("p", "drive-track-folder", "CapCut 폴더: " + (cc.folder || "미확인")));
+      (cc.projects || []).forEach(function (p) {
+        var card = el("div", "capcut-project");
+        var top = el("p", "capcut-name");
+        top.appendChild(el("code", null, p.name));
+        top.appendChild(el("span", "capcut-badge", p.type));
+        top.appendChild(el("span", "capcut-len", p.length));
+        card.appendChild(top);
+        var look = el("p", "capcut-look");
+        look.appendChild(el("b", null, "화면 "));
+        look.appendChild(document.createTextNode(p.look));
+        card.appendChild(look);
+        var learn = el("p", "capcut-look");
+        learn.appendChild(el("b", null, "배울 점 "));
+        learn.appendChild(document.createTextNode(p.learn));
+        card.appendChild(learn);
+        block.appendChild(card);
+      });
+      if (cc.sub_styles && cc.sub_styles.length) {
+        block.appendChild(el("p", "summary-label", "하위 스타일"));
+        block.appendChild(ul(cc.sub_styles));
+      }
+      if (cc.note) {
+        var cn = el("div", "drive-note");
+        cn.appendChild(el("b", null, "주의 "));
+        cn.appendChild(document.createTextNode(cc.note));
+        block.appendChild(cn);
+      }
     }
     if (d.note) {
       var dn = el("div", "drive-note");
@@ -462,9 +533,29 @@
     s4.appendChild(hooks);
     panel.appendChild(s4);
 
-    /* 5 storyboard */
+    /* 5 platforms */
+    var s5 = section("⑤", "플랫폼별 편집법", "같은 계정도 플랫폼마다 다름");
+    var pgrid = el("div", "comp-grid");
+    (t.platforms || []).forEach(function (pf) {
+      var card = el("article", "comp pf");
+      card.setAttribute("data-platform", pf.name);
+      var top = el("div", "comp-top");
+      var left = el("div");
+      left.appendChild(el("p", "comp-name", "[" + pf.name + "]"));
+      left.appendChild(el("p", "comp-handle", pf.ratio + " · " + pf.length));
+      top.appendChild(left);
+      top.appendChild(el("p", "comp-scale", pf.target));
+      card.appendChild(top);
+      card.appendChild(ul(pf.rules));
+      card.appendChild(el("p", "comp-src", "예시 " + pf.examples.join(" / ")));
+      pgrid.appendChild(card);
+    });
+    s5.appendChild(pgrid);
+    panel.appendChild(s5);
+
+    /* 6 storyboard */
     var sb = t.storyboard || {};
-    var s5 = section("⑤", "1차 시각화 스토리보드", sb.format || "");
+    var s6 = section("⑥", "1차 시각화 스토리보드", sb.format || "");
     var sbc = el("div", "card codex-card");
     sbc.appendChild(el("p", "summary-label", "이 트랙의 챕터 구조"));
     sbc.appendChild(ul(sb.chapters));
@@ -473,11 +564,11 @@
       sbc.appendChild(ul(sb.ab));
     }
     if (sb.note) sbc.appendChild(el("p", "mini-p", sb.note));
-    s5.appendChild(sbc);
-    panel.appendChild(s5);
+    s6.appendChild(sbc);
+    panel.appendChild(s6);
 
-    /* 6 rules */
-    var s6 = section("⑥", "자막·사운드·컷 리듬", "편집 규칙");
+    /* 7 rules */
+    var s7 = section("⑦", "자막·사운드·컷 리듬", "편집 규칙");
     var rg = el("div", "rules-grid");
     [
       ["✂️", "컷 리듬", t.rules.cut],
@@ -493,18 +584,18 @@
       box.appendChild(ul(b[2]));
       rg.appendChild(box);
     });
-    s6.appendChild(rg);
-    panel.appendChild(s6);
-
-    /* 7 taboos */
-    var s7 = section("⑦", "금지·주의사항", "법·브랜드 가이드 우선");
-    var tc = el("div", "card taboo-card");
-    tc.appendChild(ul(t.taboos));
-    s7.appendChild(tc);
+    s7.appendChild(rg);
     panel.appendChild(s7);
 
-    /* 8 checklist */
-    var s8 = section("⑧", "시안 승인 전 체크리스트", "누르면 체크");
+    /* 8 taboos */
+    var s8 = section("⑧", "금지·주의사항", "법·브랜드 가이드 우선");
+    var tc = el("div", "card taboo-card");
+    tc.appendChild(ul(t.taboos));
+    s8.appendChild(tc);
+    panel.appendChild(s8);
+
+    /* 9 checklist */
+    var s9 = section("⑨", "시안 승인 전 체크리스트", "누르면 체크");
     var cl = el("div", "checklist");
     (t.checklist || []).forEach(function (x) {
       var label = el("label", "check");
@@ -519,11 +610,11 @@
       });
       cl.appendChild(label);
     });
-    s8.appendChild(cl);
-    panel.appendChild(s8);
+    s9.appendChild(cl);
+    panel.appendChild(s9);
 
-    /* 9 codex */
-    var s9 = section("⑨", "Codex 연결", "프롬프트·가이드 복사/다운로드");
+    /* 10 codex */
+    var s10 = section("⑩", "Codex 연결", "프롬프트·가이드 복사/다운로드");
     var cc = el("div", "card codex-card");
     cc.appendChild(el("p", "codex-file", "가이드 파일 · " + t.id + ".md (대시보드와 같은 내용)"));
     var pre = el("pre", "codex-pre");
@@ -572,8 +663,8 @@
     acts2.appendChild(dl);
 
     cc.appendChild(acts2);
-    s9.appendChild(cc);
-    panel.appendChild(s9);
+    s10.appendChild(cc);
+    panel.appendChild(s10);
 
     /* status */
     var status = $("status");

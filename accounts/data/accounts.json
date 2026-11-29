@@ -5,7 +5,7 @@
     "owner": "신은빈 (@everything_to_kitty)",
     "updated": "2026-11-30",
     "version": "1.0",
-    "link_prompt": "아래 파일은 내 계정·편집 유형별 가이드야. 작업을 시작할 때 내가 말한 계정/유형의 파일 1개만 읽고, 타겟·첫 3초 훅·자막 규칙·금지사항을 그대로 적용해.\n파일 경로: work/codex-account-guides/kitty.md · appletrip.md · characters.md · berainbow.md · food.md · brand-ad.md\n영상을 받으면 바로 자르지 말고, 먼저 숏컷+롱컷 통합 컷 계획표와 1차 시각화 스토리보드(HTML)를 만들어 브라우저로 보여줘 — Pretendard CDN·프레임 aspect-ratio·안전영역 absolute 등 README의 디자인·폰트 규격을 지키고, 실제 프레임 위 자막·칩 최종 위치, 컷 ID·타임코드, A/B 라디오, '선택 결과 복사'까지.\n시안에는 (1) 고른 훅 유형, (2) 경쟁사 차별점 한 줄, (3) 컷 순서표·자막 문구, (4) 드라이브 원본 파일명·수정본 근거를 넣고, 내가 복사한 선택 결과나 승인 뒤에 캡컷 편집으로 넘어가.\n가이드에 없는 내용은 추측하지 말고 '미확인'으로 표시해 물어봐. 원본은 드라이브에서 폴더명으로 찾고 최종본·직전 수정본을 비교해.",
+    "link_prompt": "아래 파일은 내 계정·편집 유형별 가이드야. 작업을 시작할 때 내가 말한 계정/유형의 파일 1개만 읽고, 타겟·첫 3초 훅·자막 규칙·금지사항을 그대로 적용해.\n파일 경로: work/codex-account-guides/kitty.md · appletrip.md · characters.md · berainbow.md · food.md · brand-ad.md\n영상을 받으면 바로 자르지 말고, 먼저 숏컷+롱컷 통합 컷 계획표와 1차 시각화 스토리보드(HTML)를 만들어 브라우저로 보여줘 — Pretendard CDN·프레임 aspect-ratio·안전영역 absolute 등 README의 디자인·폰트 규격을 지키고, 실제 프레임 위 자막·칩 최종 위치, 컷 ID·타임코드, A/B 라디오, '선택 결과 복사'까지.\n같은 계정이라도 인스타 릴스/유튜브 롱폼/제품 영상은 규칙을 구분해 적용해. 시안에는 (1) 고른 훅 유형, (2) 경쟁사 차별점 한 줄, (3) 컷 순서표·자막 문구, (4) 드라이브 원본 파일명·수정본 근거, (5) 적용한 플랫폼과 실측 자막 위치를 넣고, 내가 복사한 선택 결과나 승인 뒤에 캡컷 편집으로 넘어가.\n가이드에 없는 내용은 추측하지 말고 '미확인'으로 표시해 물어봐. 원본은 드라이브에서 폴더명으로 찾고 최종본·직전 수정본을 비교해.",
     "guide_steps": [
       {
         "title": "① 기존 프롬프트는 그대로 둔다",
@@ -339,6 +339,76 @@
         "콘솔 에러 0건, 외부 CDN은 폰트 1개만."
       ],
       "css": ":root{\n  --ink:#191922; --ink-2:#4b4c57; --ink-3:#7c7d88;\n  --line:#eae3df; --bg:#fffbf7; --card:#fff; --accent:#f2674f;\n  --safe-top:8%; --safe-bottom:20%;\n}\n*{box-sizing:border-box}\nhtml,body{margin:0;background:var(--bg);color:var(--ink);\n  font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;\n  font-size:15px;line-height:1.65;letter-spacing:-0.005em;-webkit-font-smoothing:antialiased;\n  word-break:keep-all;overflow-wrap:anywhere}\nh1,h2,h3{margin:0;letter-spacing:-0.03em;line-height:1.3}\n.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 40px}\n.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}\n.summary div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}\n.summary b{display:block;font-size:11px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:2px}\n.chapter{margin:28px 0 10px;font-size:17px;font-weight:800}\n.cuts{display:grid;gap:14px}\n.cut{display:grid;grid-template-columns:300px 1fr;gap:16px;\n  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}\n.frame{position:relative;width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#111}\n.frame.is-wide{aspect-ratio:16/9}\n.frame img{width:100%;height:100%;object-fit:cover;display:block}\n.frame .sub{position:absolute;left:50%;bottom:var(--safe-bottom);transform:translateX(-50%);\n  width:86%;text-align:center;font-size:15px;font-weight:800;color:#fff;\n  text-shadow:0 2px 6px rgba(0,0,0,.55);line-height:1.35}\n.frame .chip{position:absolute;left:8px;top:var(--safe-top);\n  background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;\n  padding:3px 8px;border-radius:999px}\n.meta{font-size:12.5px;color:var(--ink-2)}\n.meta b{color:var(--ink-3);font-size:10.5px;margin-right:4px}\n.ab{display:flex;gap:8px;margin-top:8px}\n.ab label{flex:1;display:flex;gap:6px;align-items:center;min-height:44px;\n  border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;cursor:pointer}\n.ab label:has(input:checked){border-color:var(--accent);background:#fff3ee}\n.ab input{accent-color:var(--accent)}\n.bar{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;\n  background:var(--bg);padding:10px 0;border-top:1px solid var(--line)}\n.btn{font:inherit;font-size:13px;font-weight:750;padding:10px 15px;min-height:44px;\n  border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}\n.btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}\n@media (max-width:720px){\n  .summary{grid-template-columns:1fr 1fr}\n  .cut{grid-template-columns:1fr}\n  .frame{max-width:320px;margin:0 auto}\n}"
+    },
+    "capcut": {
+      "account": "씽크누나",
+      "space": "user2391550037867’s space",
+      "folders": [
+        "방구석키티",
+        "애플트립",
+        "캐릭터모음집"
+      ],
+      "asof": "2026-11-30 (Codex 1차 초안에서 확인)",
+      "note": "집 맥북 CapCut 데스크톱에서 접근 가능한 개인 공간. 회사(CFS 등) 공간·프로젝트는 범위에서 제외한다.",
+      "caution": "폴더 이름이 같아도 숏폼과 롱폼은 타겟·구성이 다르다. 프로젝트를 열어 길이·비율·자막 언어를 확인한 뒤 하위 스타일을 정한다.",
+      "followup": "[후속 지시 — 1차 초안 검토 완료]\n아래 프로젝트 매칭과 분석 결과를 확정으로 반영해줘.\n1) CapCut 개인 공간(씽크누나 / user2391550037867’s space) 폴더 매칭 확정: 방구석키티 폴더 → 대표 프로젝트 1116-01(44초 22프레임, 굿즈 언박싱형), 애플트립 폴더 → 0901(24초 27프레임, 스타벅스×헬로키티 기프트카드), 캐릭터모음집 폴더 → 0914(23초 17프레임, 추천템 10 리스트형).\n2) 애플트립 0901·1012는 일본인/해외 유입 타겟의 한국 굿즈·스팟 숏폼으로, 유튜브 여행 롱폼(https://www.youtube.com/watch?v=d-2Yh4NViwo)과 분리해 하위 스타일로 저장해줘. 롱폼 요청이면 롱폼 스타일을 우선해.\n3) 맛집은 드라이브 맛집 콘텐츠/부엌간의 2차·수정본·나레이션 변경·배경0·음원 삽입 최종을 비교해 '무엇을 바꿨는지'를 확정해줘.\n4) 1차 초안에서 비어 있던 '중간~끝 구간'과 유튜브 레퍼런스(찰스엔터·에바·걍민경, 애플트립 대표 영상)의 적용 지점을 타임코드로 채워줘.\n5) 확정된 내용을 계정별 스킬(SKILL.md)로 저장하고, 저장 이름·위치·호출 문구를 표로 보여줘. 새 세션에서 실제로 읽히는지 확인한 결과까지 알려줘.\n6) 분석이 끝난 항목과 아직 '미확인'인 항목을 구분해서 목록으로 남겨줘.\n7) 내 업로드 영상(방구석키티·애플트립 롱폼, 인스타 릴스, 드라이브 완성본)의 실제 프레임을 열어 상단 훅 자막 위치·본문 자막 위치·폰트/색/배경 박스 유무를 수치로 기록하고, 반복 확인된 값만 스킬에 확정해줘."
+    },
+    "measurement": {
+      "title": "실제 업로드 영상 실측 규칙",
+      "intro": "자막 위치·폰트는 추측하지 않고 유저의 실제 업로드 영상 프레임에서 잰 값으로 확정합니다. 썸네일·접근성 트리·자막 텍스트만으로는 위치를 알 수 없습니다.",
+      "method": [
+        "① 공개 영상은 YouTube·인스타·틱톡에서 실제 재생 화면을 열어 프레임을 캡처한다(썸네일만으로 영상 내 자막 위치를 단정하지 않는다).",
+        "② 프레임에서 상단 훅 자막의 y 시작·끝(%), 본문 자막의 y(%), 좌우 여백(%), 줄 수를 기록한다.",
+        "③ 폰트는 계열(고딕/손글씨/명조)·굵기·색·외곽선·그림자·배경 박스 유무와 색을 적는다.",
+        "④ 같은 계정 최근 5편 이상에서 반복되는 값만 '규칙'으로 확정하고, 1회성 연출은 '예외'로 표시한다.",
+        "⑤ 측정값은 표로 남기고, 스킬(SKILL.md)에는 확정값만 옮긴다.",
+        "⑥ 확인하지 못한 값은 '미확인'으로 두고, 추정치를 실측처럼 쓰지 않는다."
+      ],
+      "fields": [
+        {
+          "label": "상단 훅 자막",
+          "value": "y 15~22%",
+          "note": "얼굴·제품을 가리지 않는 위치. 두 줄까지."
+        },
+        {
+          "label": "메인 본문 자막",
+          "value": "y 72~82%",
+          "note": "인스타 캡션·버튼 영역 위. 안전영역 준수."
+        },
+        {
+          "label": "좌우 여백",
+          "value": "8~12%",
+          "note": "한 줄 4~15자 유지."
+        },
+        {
+          "label": "폰트",
+          "value": "고딕 700~900",
+          "note": "손글씨풍은 제목에만."
+        },
+        {
+          "label": "색·효과",
+          "value": "흰색 + 외곽선/그림자",
+          "note": "배경 박스는 정보 강조에만."
+        }
+      ],
+      "observations": [
+        {
+          "source": "YouTube 방구석키티 · '영신타올 헬로키티 수건 전종 리뷰' (D6iqB9vU_2s · 4:57 · 16:9)",
+          "look": "썸네일: 제품 사진 콜라주 + 흰 말풍선 라벨(질문형) + 핑크 정보 바 + 하단 대형 흰색 고딕 제목. 제목 y≈72~88%, 핑크 바 y≈62~70%.",
+          "take": "롱폼 인트로·썸네일은 질문형 말풍선 → 핑크 정보 바 → 큰 흰 제목 순서."
+        },
+        {
+          "source": "YouTube 애플트립 · '회사째고 베이프키티 사러 일본 간 키티 중독자들' (d-2Yh4NViwo · 16:9 · 길이 미확인)",
+          "look": "썸네일: 3분할 콜라주 + 흰 손그림 낙서 + '1박2일' 말풍선 + 흰 서브 문구 + 핑크 대형 제목('오사카 키티 여행'). 제목 y≈74~90%.",
+          "take": "여행 롱폼은 3분할 콘셉트 + 핑크 제목 + 흰 서브. 인물 얼굴은 스티커로 가림."
+        },
+        {
+          "source": "TikTok @everything_to_kitty · 2026-02-06 영상 (0:59 · 296.9K 조회)",
+          "look": "길이 59초, 해시태그 #포멘트 #헬로키티. 자막 위치는 미확인(영상 프레임 확인 필요).",
+          "take": "틱톡은 1분 안팎 단편. 인스타 릴스와 같은 9:16 규칙을 쓰되 길이만 짧게."
+        }
+      ],
+      "rule": "썸네일 관찰은 인트로·썸네일 스타일 근거로만 쓰고, 영상 내 자막 위치는 실제 프레임을 열어 잰 값으로만 확정한다."
     }
   },
   "tracks": [
@@ -571,6 +641,23 @@
         ],
         "note": "언박싱·매장탐방 원본은 캠페인 폴더에 섞여 있습니다. 폴더만으로 하위 스타일을 확정하지 말고 파일을 열어 확인하세요."
       },
+      "capcut": {
+        "folder": "방구석키티",
+        "projects": [
+          {
+            "name": "1116-01",
+            "length": "44초 22프레임",
+            "type": "굿즈·언박싱형",
+            "look": "손난로 등 굿즈를 화면 가득 클로즈업하고, 그 위에 핑크 포인트 문구 + 큰 흰색 손글씨풍 제목.",
+            "learn": "제품이 프레임을 채우고 제목은 손글씨풍 큰 흰색. 핑크는 강조 단어 한 곳에만."
+          }
+        ],
+        "sub_styles": [
+          "언박싱형 — 개봉·구성품·디테일 (1116-01 기준)",
+          "매장탐방형 — 매장 동선·진열 (원본 확인 후 확정)"
+        ],
+        "note": "1116-01의 자막 폰트·위치·효과음 타이밍은 캡컷에서 직접 다시 확인하고, 확인된 값만 규칙으로 확정합니다."
+      },
       "storyboard": {
         "format": "숏폼 9:16 · 15~35초 / 롱폼 16:9 · 6~12분",
         "chapters": [
@@ -586,6 +673,39 @@
         ],
         "note": "롱폼은 CH1 오프닝 → 발견 → 개봉 → 매장 → 마무리로 나누고, 챕터마다 4~6초 머무는 장면을 1개 둡니다."
       },
+      "platforms": [
+        {
+          "name": "인스타 릴스 · 틱톡",
+          "ratio": "9:16 · 1080×1920",
+          "length": "15~35초 (틱톡 30~60초 허용)",
+          "target": "1020 여성 키티 팬",
+          "rules": [
+            "하위 스타일: 언박싱형 / 매장탐방형",
+            "훅 y 15~22%, 본문 y 72~82%",
+            "큰 흰색 손글씨풍 제목, 핑크는 강조 1곳",
+            "개봉 원음 살리고 BGM -18dB"
+          ],
+          "examples": [
+            "CapCut 1116-01 (44초 22프레임)",
+            "TikTok 0:59 영상"
+          ]
+        },
+        {
+          "name": "유튜브 롱폼",
+          "ratio": "16:9",
+          "length": "4~12분",
+          "target": "키티 덕후 심화 시청자",
+          "rules": [
+            "썸네일: 제품 콜라주 + 질문형 말풍선 + 핑크 정보 바 + 큰 흰 제목",
+            "인트로 15~20초에 제품 전체 보여주기",
+            "챕터 자막·현장음 호흡",
+            "자막 폰트·위치는 롱폼 프레임 실측값"
+          ],
+          "examples": [
+            "영신타올 헬로키티 수건 전종 리뷰 (4:57)"
+          ]
+        }
+      ],
       "sources": [
         "산리오코리아 @sanrio_kr 공개 팔로워 329,398 — adit.now/lens/channel/sanrio_kr (2026-11-30 확인)",
         "키덜트빈·두루미와거북이삼천갑자·레고도사꾸삐 채널 규모 — gogumafarm.kr 장르별 크리에이터 모음 (2026-06-25)"
@@ -793,6 +913,30 @@
         ],
         "note": "여행 원본이 쌓이면 '애플트립' 폴더를 새로 만들고 1차/수정본/최종 규칙을 그대로 쓰는 걸 권합니다."
       },
+      "capcut": {
+        "folder": "애플트립",
+        "projects": [
+          {
+            "name": "0901",
+            "length": "24초 27프레임",
+            "type": "한국 굿즈·스팟 소개 (해외 유입 타겟)",
+            "look": "스타벅스×헬로키티 기프트카드 — 한국어 메인 문구 + 핑크 강조 + 일본어 보조 문구 + KOREA 배지.",
+            "learn": "해외 유입 타겟은 한국어 메인 + 일본어 보조 2단 자막, 국가 배지로 맥락을 표시."
+          },
+          {
+            "name": "1012",
+            "length": "미확인",
+            "type": "같은 폴더 숏폼(해외 유입 타겟)",
+            "look": "미확인 — 열어서 확인 필요",
+            "learn": "0901과 같은 하위 스타일로 묶을지, 별도인지 확인."
+          }
+        ],
+        "sub_styles": [
+          "해외 유입 타겟 숏폼 — 0901·1012 (한국어 메인 + 일본어 보조 + KOREA 배지)",
+          "여행 롱폼 — YouTube watch?v=d-2Yh4NViwo 기준, 별도 스타일"
+        ],
+        "note": "같은 애플트립 폴더라도 숏폼(0901·1012)과 유튜브 롱폼(d-2Yh4NViwo)은 타겟·구성이 다릅니다. 요청에 '롱폼/브이로그'가 있으면 롱폼 스타일을 우선합니다."
+      },
       "storyboard": {
         "format": "릴스 9:16 · 20~40초 / 롱폼 16:9 · 8~15분",
         "chapters": [
@@ -808,6 +952,39 @@
         ],
         "note": "롱폼은 챕터마다 '이 장면에서 얻는 것'을 자막으로 먼저 알리고, 20~30초 재생 시안을 별도로 만듭니다."
       },
+      "platforms": [
+        {
+          "name": "인스타 릴스",
+          "ratio": "9:16 · 1080×1920",
+          "length": "20~40초",
+          "target": "한국 굿즈·스팟에 관심 있는 일본인·해외 유입 포함",
+          "rules": [
+            "한국어 메인 + 일본어 보조 2단 자막",
+            "KOREA 배지로 국가 맥락 표시",
+            "한국 굿즈·스팟 소개",
+            "훅 y 15~22%, 본문 y 72~82%"
+          ],
+          "examples": [
+            "CapCut 0901 (24초 27프레임, 스타벅스×헬로키티 기프트카드)",
+            "CapCut 1012 (미확인)"
+          ]
+        },
+        {
+          "name": "유튜브 롱폼",
+          "ratio": "16:9",
+          "length": "8~15분",
+          "target": "여행을 준비하는 한국 시청자",
+          "rules": [
+            "여행 동선 브이로그: 이동 → 도착 → 장소 → 이동",
+            "현장음 우선, BGM은 이동 구간만",
+            "3분할 콘셉트 썸네일 + 핑크 제목 + 흰 서브",
+            "자막 위치는 롱폼 프레임 실측값"
+          ],
+          "examples": [
+            "회사째고 베이프키티 사러 일본 간 키티 중독자들 (d-2Yh4NViwo)"
+          ]
+        }
+      ],
       "sources": [
         "코이티비·치사토 구독자 및 주간 성장 — tubeboard.kr/ranking/travel (2026-11)",
         "빠니보틀 구독자 261만·총 재생 7.37억 — kurve.gg 여행 채널 랭킹 (2026-11-30)",
@@ -1016,6 +1193,23 @@
         ],
         "note": "캐릭터 소식 영상을 드라이브에 쌓기 시작하면 '캐릭터모음집' 폴더와 '팝업별' 하위 폴더를 만드는 걸 권합니다."
       },
+      "capcut": {
+        "folder": "캐릭터모음집",
+        "projects": [
+          {
+            "name": "0914",
+            "length": "23초 17프레임",
+            "type": "추천템 리스트형",
+            "look": "모던하우스×디즈니 프린세스 추천템 10 — 매장 전경 + 분홍 상단 후킹 문구 + 큰 흰색 제목 + 2.~10. 번호 리스트 + '댓글 남겨주시면 구매링크 보내드릴게요!' CTA.",
+            "learn": "번호를 화면 같은 위치에 고정하고, CTA는 댓글 DM 유도로 저장·댓글을 동시에 만든다."
+          }
+        ],
+        "sub_styles": [
+          "추천템 리스트형 (0914 기준)",
+          "팝업·신상 단신형 (원본 확인 후 확정)"
+        ],
+        "note": "번호 리스트는 항목마다 같은 위치·같은 크기로. 마지막 CTA 문구는 고정 문장으로 쓰면 댓글 전환이 안정적입니다."
+      },
       "storyboard": {
         "format": "릴스 9:16 · 25~45초 / 카드뉴스 4:5",
         "chapters": [
@@ -1029,6 +1223,38 @@
         ],
         "note": "정보 카드는 3초 이상 고정. 카드뉴스는 기존 캔바 '산리오소식' 표지·내지 규격을 그대로 씁니다."
       },
+      "platforms": [
+        {
+          "name": "인스타 릴스",
+          "ratio": "9:16 · 1080×1920",
+          "length": "25~45초",
+          "target": "8대 캐릭터 덕후",
+          "rules": [
+            "리스트형: '2.'~'10.' 번호를 같은 위치에 고정",
+            "분홍 상단 후킹 문구 + 큰 흰색 제목",
+            "마지막 CTA는 '댓글 남겨주시면 구매링크 보내드릴게요!' 고정 문장",
+            "정보 카드는 3초 이상 고정"
+          ],
+          "examples": [
+            "CapCut 0914 (23초 17프레임, 모던하우스×디즈니 프린세스 추천템 10)"
+          ]
+        },
+        {
+          "name": "인스타 카드뉴스 · 블로그",
+          "ratio": "4:5 피드 · 1:1",
+          "length": "6~10장",
+          "target": "저장·검색으로 들어오는 사람",
+          "rules": [
+            "표지: 뉴스 배지 + 메인 헤드 + 서브 헤드 + 라인업",
+            "내지: 제목 / 금액 / 구성·사이즈 3단",
+            "마지막 장에 기준일·출처",
+            "캔바 '산리오소식' 템플릿 규격 유지"
+          ],
+          "examples": [
+            "캔바 '산리오소식' 템플릿"
+          ]
+        }
+      ],
       "sources": [
         "팝가 약 10만 팔로워 — mt.co.kr 2024-10-30 (스위트스팟 팝가스토어 기사)",
         "흰디 IG 10만+·공유 13만 건 — yna.co.kr 2026-11-03",
@@ -1239,6 +1465,12 @@
         ],
         "note": "촬영 원본과 완성본을 '비더레인보우/페를레' 처럼 제품별로 쌓기 시작하면 편집 속도가 크게 줄어듭니다."
       },
+      "capcut": {
+        "folder": "미확인",
+        "projects": [],
+        "sub_styles": [],
+        "note": "비더레인보우 CapCut 프로젝트는 아직 확인되지 않았습니다. 제품 촬영본이 생기면 '비더레인보우' 폴더를 만들고 이 칸에 추가합니다."
+      },
       "storyboard": {
         "format": "릴스 9:16 · 15~30초",
         "chapters": [
@@ -1254,6 +1486,38 @@
         ],
         "note": "쿠팡(악세사리)과 네이버(헬로키티) 채널이 다르므로 CTA 문구는 트랙별로 하나만 씁니다."
       },
+      "platforms": [
+        {
+          "name": "인스타 릴스",
+          "ratio": "9:16 · 1080×1920",
+          "length": "15~30초",
+          "target": "예비신부·선물 구매자",
+          "rules": [
+            "웨딩/데일리 착용 무드",
+            "얼굴보다 제품(목선·귀·손) 중심",
+            "소재·사이즈·가격 자막",
+            "구매 채널(쿠팡/네이버) 구분"
+          ],
+          "examples": [
+            "CapCut 미확인"
+          ]
+        },
+        {
+          "name": "쿠팡 · 스마트스토어 제품 영상",
+          "ratio": "1:1 / 4:5",
+          "length": "10~15초",
+          "target": "구매 직전 고객",
+          "rules": [
+            "진주 광택·마감 클로즈업",
+            "로고·제품명은 1초 이내",
+            "가격·구성·배송 정보 자막",
+            "무음 재생 고려(자막 필수)"
+          ],
+          "examples": [
+            "제품 촬영본 없음 — 미확인"
+          ]
+        }
+      ],
       "sources": [
         "플러브 제품 가격대 — flov.co.kr/category/jewellery/46",
         "사부작 제품 가격대·소재 표기 — sabuzac.co.kr",
@@ -1502,6 +1766,12 @@
         ],
         "note": "부엌간 파일은 2026-03-28, talkv 파일은 2026-06-24에 올라왔습니다. 오래된 완성본은 자막·사운드 규칙이 지금과 다를 수 있습니다."
       },
+      "capcut": {
+        "folder": "미확인 (CapCut 프로젝트명 미확인)",
+        "projects": [],
+        "sub_styles": [],
+        "note": "맛집은 CapCut 프로젝트명이 아직 확인되지 않았습니다. 드라이브 맛집 콘텐츠/부엌간의 2차·수정본·최종 비교로 규칙을 잡고, 프로젝트가 확인되면 이 칸에 추가합니다."
+      },
       "storyboard": {
         "format": "릴스 9:16 · 15~30초",
         "chapters": [
@@ -1517,6 +1787,38 @@
         ],
         "note": "8초 골든 구조(충격 → 동작 → 전경)를 스토리보드에서 컷 단위로 표시합니다."
       },
+      "platforms": [
+        {
+          "name": "인스타 릴스 · 틱톡",
+          "ratio": "9:16 · 1080×1920",
+          "length": "15~30초",
+          "target": "그 동네 거주자·여행자",
+          "rules": [
+            "8초 골든 구조(충격 → 동작 → 전경)",
+            "메뉴·가격·위치는 중앙 하단",
+            "시즐 원음 100%",
+            "지역·상권명 첫 자막"
+          ],
+          "examples": [
+            "드라이브 맛집 콘텐츠/부엌간 음원 삽입 최종"
+          ]
+        },
+        {
+          "name": "유튜브 쇼츠",
+          "ratio": "9:16",
+          "length": "15~30초",
+          "target": "검색으로 들어오는 사람",
+          "rules": [
+            "릴스와 같은 컷, 제목만 검색형으로",
+            "첫 자막에 지역+메뉴",
+            "출처·가격 기준일 캡션",
+            "미확인"
+          ],
+          "examples": [
+            "미확인"
+          ]
+        }
+      ],
       "sources": [
         "먹쩡 김현정·담니·부산상수커플 팔로워·참여율 — virev.ai/ko/blog/busan-influencers (2026-10-22)",
         "클로저푸드 틱톡 130만 — kitchenbase.com 푸드 인플루언서 TOP10 (2026-10-28)",
@@ -1775,6 +2077,12 @@
         ],
         "note": "브랜드명·계약 조건은 공개 문서에 적지 않았습니다. 대행 폴더는 참고용이며 내 계정 콘텐츠로 재편집하지 않습니다."
       },
+      "capcut": {
+        "folder": "미확인 (대행 작업은 개인 공간에 없을 수 있음)",
+        "projects": [],
+        "sub_styles": [],
+        "note": "브랜드 대행 작업은 회사 공간·별도 폴더에 있을 수 있어 개인 CapCut 공간에서 찾지 않습니다. 대행 폴더의 소재로 훅 구조만 참고하고, 내 계정 프로젝트와 섞지 않습니다."
+      },
       "storyboard": {
         "format": "릴스 9:16 · 20~30초 / 메타 소재 4:5·1:1 파생",
         "chapters": [
@@ -1789,6 +2097,38 @@
         ],
         "note": "브랜드 필수 컷(제품 단독·로고)과 광고 표기 위치를 상단 '준수 기준' 칸에 먼저 적고, 컷 카드마다 확보 여부를 표시합니다."
       },
+      "platforms": [
+        {
+          "name": "인스타 릴스",
+          "ratio": "9:16 · 1080×1920",
+          "length": "20~30초",
+          "target": "브랜드 구매자 + 기존 팔로워",
+          "rules": [
+            "3초 문제 → 사용 → 근거 → CTA",
+            "캡션 첫 줄 '#광고'/'#협찬'",
+            "브랜드 필수 태그·해시태그",
+            "효능 과장·AI 가상 전문가 금지"
+          ],
+          "examples": [
+            "메디큐브·달리프·크루도 레더 협업"
+          ]
+        },
+        {
+          "name": "메타 광고 소재",
+          "ratio": "4:5 / 1:1",
+          "length": "10~20초",
+          "target": "광고 도달 오디언스",
+          "rules": [
+            "첫 3초 훅·자막 크게",
+            "브랜드 로고 1초 이내",
+            "무음 시청 대비 자막 필수",
+            "브랜드 가이드 필수 컷 준수"
+          ],
+          "examples": [
+            "대행 폴더 4:5 광고 소재"
+          ]
+        }
+      ],
       "sources": [
         "이사배 IG 127.89만 — adit.now/lens/channel/risabae_art",
         "티나초이·푸메 규모 — kitchenbase.com (2026-10-28)",
