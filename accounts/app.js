@@ -374,6 +374,17 @@
     htxt.appendChild(el("p", "track-tagline", t.tagline));
     head.appendChild(htxt);
     var acts = el("div", "track-actions");
+    (t.links || []).forEach(function (l) {
+      var a = el("a", "link-chip");
+      a.setAttribute("href", l.url);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+      a.setAttribute("data-link", l.label);
+      a.appendChild(el("span", "link-chip-label", l.label));
+      a.appendChild(el("span", "link-chip-handle", l.handle));
+      a.title = l.what;
+      acts.appendChild(a);
+    });
     var callBtn = el("button", "call-chip", t.call + " 복사");
     callBtn.type = "button";
     callBtn.setAttribute("data-copy", "call");
@@ -382,6 +393,9 @@
     });
     acts.appendChild(callBtn);
     head.appendChild(acts);
+    if (t.links_note) {
+      head.appendChild(el("p", "track-links-note", t.links_note));
+    }
     panel.appendChild(head);
 
     /* 1 summary + target */

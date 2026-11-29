@@ -417,6 +417,21 @@
       "emoji": "🎀",
       "name": "방구석키티",
       "label": "@everything_to_kitty",
+      "links": [
+        {
+          "label": "Instagram",
+          "handle": "@everything_to_kitty",
+          "url": "https://www.instagram.com/everything_to_kitty",
+          "what": "릴스(숏폼)"
+        },
+        {
+          "label": "YouTube",
+          "handle": "@everything_to_kitty",
+          "url": "https://youtube.com/@everything_to_kitty",
+          "what": "롱폼 · 쇼츠"
+        }
+      ],
+      "links_note": "인스타는 숏폼, 유튜브는 롱폼·쇼츠. 같은 키티라도 릴스 규칙과 롱폼 규칙을 섞지 않는다.",
       "kind": "account",
       "tagline": "직접 사서 뜯어보는 1인칭 키티 덕질 기록 — 실물 리액션 + 정확한 가격·구성",
       "accent": "#e8557f",
@@ -675,10 +690,10 @@
       },
       "platforms": [
         {
-          "name": "인스타 릴스 · 틱톡",
+          "name": "인스타 릴스 · 틱톡 · 유튜브 쇼츠",
           "ratio": "9:16 · 1080×1920",
           "length": "15~35초 (틱톡 30~60초 허용)",
-          "target": "1020 여성 키티 팬",
+          "target": "1020 여성 키티 팬 (숏폼)",
           "rules": [
             "하위 스타일: 언박싱형 / 매장탐방형",
             "훅 y 15~22%, 본문 y 72~82%",
@@ -716,6 +731,21 @@
       "emoji": "✈️",
       "name": "애플트립",
       "label": "@apple_spot_trip",
+      "links": [
+        {
+          "label": "Instagram",
+          "handle": "@apple_spot_trip",
+          "url": "https://www.instagram.com/apple_spot_trip",
+          "what": "릴스(숏폼)"
+        },
+        {
+          "label": "YouTube",
+          "handle": "channel/UC3xMVLVQ3DuIVbrUVwikmAQ",
+          "url": "https://youtube.com/channel/UC3xMVLVQ3DuIVbrUVwikmAQ",
+          "what": "롱폼"
+        }
+      ],
+      "links_note": "인스타는 숏폼, 유튜브는 롱폼 전용(쇼츠 미운영). 유튜브 링크는 채널 ID 형식이다.",
       "kind": "account",
       "tagline": "여행 동선 안에 캐릭터 성지를 넣는 여행 채널 — 정보(동선·비용·예약) + 감성(현장음)",
       "accent": "#2f7f9e",
@@ -970,7 +1000,7 @@
           ]
         },
         {
-          "name": "유튜브 롱폼",
+          "name": "유튜브 롱폼 (쇼츠 미운영)",
           "ratio": "16:9",
           "length": "8~15분",
           "target": "여행을 준비하는 한국 시청자",
@@ -996,6 +1026,15 @@
       "emoji": "🧸",
       "name": "캐릭터모음집",
       "label": "@characters_zip",
+      "links": [
+        {
+          "label": "Instagram",
+          "handle": "@characters_zip",
+          "url": "https://www.instagram.com/characters_zip",
+          "what": "릴스 · 카드뉴스 (숏폼만)"
+        }
+      ],
+      "links_note": "숏폼만 운영한다. 유튜브 롱폼 채널은 없으므로 롱폼 스토리보드를 만들지 않는다.",
       "kind": "account",
       "tagline": "8대 캐릭터를 한 계정에서 비교하는 소식 큐레이터 — 기간·가격·증정까지 한 장에",
       "accent": "#6a55c9",
@@ -1243,7 +1282,7 @@
           "name": "인스타 카드뉴스 · 블로그",
           "ratio": "4:5 피드 · 1:1",
           "length": "6~10장",
-          "target": "저장·검색으로 들어오는 사람",
+          "target": "저장·검색으로 들어오는 사람 (유튜브 롱폼 없음)",
           "rules": [
             "표지: 뉴스 배지 + 메인 헤드 + 서브 헤드 + 라인업",
             "내지: 제목 / 금액 / 구성·사이즈 3단",
@@ -1267,6 +1306,15 @@
       "emoji": "🌈",
       "name": "비더레인보우",
       "label": "@be_rain_bow__",
+      "links": [
+        {
+          "label": "Instagram",
+          "handle": "@be_rain_bow__",
+          "url": "https://www.instagram.com/be_rain_bow__",
+          "what": "릴스(숏폼 중심) · 스토어 제품 영상 별도"
+        }
+      ],
+      "links_note": "숏폼 중심. 스토어(쿠팡·스마트스토어)용 제품 영상은 릴스와 별도 규격(1:1·4:5)으로 만든다.",
       "kind": "account",
       "tagline": "웨딩·비즈 악세사리 브랜드 — 손으로 만든 과정과 착용 순간을 파는 계정",
       "accent": "#c96a86",
@@ -1488,7 +1536,7 @@
       },
       "platforms": [
         {
-          "name": "인스타 릴스",
+          "name": "인스타 릴스 (숏폼 중심)",
           "ratio": "9:16 · 1080×1920",
           "length": "15~30초",
           "target": "예비신부·선물 구매자",
@@ -1531,6 +1579,8 @@
       "emoji": "🍜",
       "name": "맛집 숏폼",
       "label": "유형 · 맛집 릴스",
+      "links": [],
+      "links_note": "유형 트랙이라 계정 링크 없음. 완성본은 드라이브 맛집 콘텐츠에서 확인한다.",
       "kind": "format",
       "tagline": "첫 3초는 시즐·웨이팅·가격 — 저장되는 맛집 릴스의 8초 골든 구조",
       "accent": "#d9722c",
@@ -1830,6 +1880,8 @@
       "emoji": "📣",
       "name": "브랜드 광고·협찬",
       "label": "유형 · 협찬 릴스",
+      "links": [],
+      "links_note": "유형 트랙이라 계정 링크 없음. 협업 브랜드 태그·해시태그는 캠페인 가이드를 따른다.",
       "kind": "format",
       "tagline": "3초 문제제기 → 사용/비포애프터 → CTA — 광고를 콘텐츠처럼 만드는 규칙",
       "accent": "#1f7f92",

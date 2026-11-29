@@ -12,6 +12,8 @@
 | 항목 | 내용 |
 | --- | --- |
 | 채널 | Instagram @apple_spot_trip — 릴스<br>YouTube 애플트립 — 여행 롱폼 브이로그 |
+| 공식 링크 | [Instagram @apple_spot_trip](https://www.instagram.com/apple_spot_trip) — 릴스(숏폼)<br>[YouTube channel/UC3xMVLVQ3DuIVbrUVwikmAQ](https://youtube.com/channel/UC3xMVLVQ3DuIVbrUVwikmAQ) — 롱폼 |
+| 플랫폼 주의 | 인스타는 숏폼, 유튜브는 롱폼 전용(쇼츠 미운영). 유튜브 링크는 채널 ID 형식이다. |
 | 규모·조건 | 운영자: 신은빈 (여행 채널 명의)<br>여행 협업 제안 이력: AhaCreator(Pippit·상하이 디즈니랜드·USJ), Mico Widget<br>주요 무대: 도쿄·오사카, 부산·서울 국내 스팟 |
 | 콘텐츠 구성 | 일본 도시별 동선 가이드 (2박3일·3박4일)<br>캐릭터 성지 (산리오 매장·퓨로랜드·콜라보 카페)<br>비용·예약 정보 (입장권·패스·예약 오픈 시간)<br>롱폼 여행 브이로그 (이동·식사·발견의 호흡) |
 | 포지셔닝 | '정보만 있는 여행 가이드'도, '예쁘기만 한 브이로그'도 아니다. 캐릭터를 좋아하는 사람이 실제로 그 도시를 걸을 수 있게 동선·시간·비용을 붙인다. |
@@ -178,7 +180,7 @@ README의 'HTML 디자인·폰트 규격'을 그대로 적용한다: Pretendard 
 
 - 예시: CapCut 0901 (24초 27프레임, 스타벅스×헬로키티 기프트카드), CapCut 1012 (미확인)
 
-### 7-2. [유튜브 롱폼] 16:9 · 8~15분
+### 7-2. [유튜브 롱폼 (쇼츠 미운영)] 16:9 · 8~15분
 
 - 타겟: 여행을 준비하는 한국 시청자
 - 규칙:
