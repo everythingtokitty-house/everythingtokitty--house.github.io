@@ -508,14 +508,14 @@
       }
       if (cc.note) {
         var cn = el("div", "drive-note");
-        cn.appendChild(el("b", null, "주의 "));
+        cn.appendChild(el("b", null, "CapCut 주의 "));
         cn.appendChild(document.createTextNode(cc.note));
         block.appendChild(cn);
       }
     }
     if (d.note) {
       var dn = el("div", "drive-note");
-      dn.appendChild(el("b", null, "주의 "));
+      dn.appendChild(el("b", null, "드라이브 주의 "));
       dn.appendChild(document.createTextNode(d.note));
       block.appendChild(dn);
     }
