@@ -4652,19 +4652,19 @@
     "month": "2026-12",
     "label": "2026년 12월",
     "shortLabel": "12월",
-    "note": "월급 1건(수습 90%) · 정산 확정 4건 · 예정 2건 · 회신·업로드 대기 2건 (+11월 미수 츄파춥스 이월)",
+    "note": "월급 1건(수습 90%) · 정산 확정 4건 · 예정 3건 · 회신·업로드 대기 1건 (+11월 미수 츄파춥스 이월)",
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 670402,
-     "scheduledTotal": 3534350,
+     "scheduledTotal": 3689150,
      "overdueTotal": 0,
      "salaryTotal": 2730000,
      "salaryCount": 1,
      "salaryPaidTotal": 0,
-     "sideTotal": 1474752,
+     "sideTotal": 1629552,
      "sideCount": 8,
      "sidePaidTotal": 0,
-     "expectedTotal": 4204752,
+     "expectedTotal": 4359552,
      "count": 9
     },
     "items": [
@@ -4746,17 +4746,17 @@
      {
       "id": "adidas-alba-2026-12",
       "source": "아디다스 주말 알바",
-      "detail": "11/14~15 · 15시간",
+      "detail": "11/14~15 · 15시간 × 10,320원",
       "category": "side",
       "categoryLabel": "월급 외",
-      "amount": 0,
-      "gross": null,
-      "amountTbd": true,
+      "amount": 154800,
+      "gross": 154800,
+      "amountTbd": false,
       "status": "scheduled",
       "statusLabel": "예정·대기",
       "date": "2026-12-25",
       "dateNote": "",
-      "note": "12/25 입금 예정 · 금액은 행에서 직접 입력"
+      "note": "12/25 입금 예정 · 2026 최저시급 10,320원×15시간(3.3% 공제 시 149,692원, 휴게시간 차감 시 변동)"
      },
      {
       "id": "cj-wellcare-2026-12",
