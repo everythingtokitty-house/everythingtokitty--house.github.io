@@ -13,7 +13,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=1795970505">
+<link rel="stylesheet" href="./styles.css?v=1795970611">
 </head>
 <body>
 <a class="skip-link" href="#panel">본문으로 바로 가기</a>
@@ -60,7 +60,11 @@
         </div>
         <button type="button" class="btn btn--accent" id="story-copy">스토리보드 지시 프롬프트 복사</button>
       </div>
-      <div id="story-body"></div>
+      <p class="fold-lede" id="story-lede">숏컷+롱컷 계획표 → 챕터별 프레임·자막 시안 → A/B 선택·결과 복사 → 승인 후 캡컷</p>
+      <details class="fold" id="story-fold">
+        <summary>표준 2종 · 진행 순서 · 디자인·폰트 규격 · CSS 템플릿 펼치기</summary>
+        <div id="story-body"></div>
+      </details>
     </div>
   </div>
 </section>
@@ -75,7 +79,10 @@
         </div>
         <p class="drive-asof" id="drive-asof"></p>
       </div>
-      <div id="drive-body"></div>
+      <details class="fold" id="drive-fold">
+        <summary>원본 고르는 순서 · 폴더 7곳 · 파일명 규칙 · 없는 폴더 펼치기</summary>
+        <div id="drive-body"></div>
+      </details>
     </div>
   </div>
 </section>
@@ -113,6 +120,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="./data/accounts.js" defer></script>
-<script src="./app.js?v=1795970505" defer></script>
+<script src="./app.js?v=1795970611" defer></script>
 </body>
 </html>

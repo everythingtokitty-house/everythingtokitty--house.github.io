@@ -200,6 +200,31 @@
       body.appendChild(pre);
     }
 
+    var ds = meta.design;
+    if (ds) {
+      body.appendChild(el("h4", "mini-h", "HTML 디자인·폰트 규격 (필수)"));
+      body.appendChild(ul(ds.fonts));
+      body.appendChild(el("h4", "mini-h", "레이아웃·프레임"));
+      body.appendChild(ul(ds.layout));
+      body.appendChild(el("h4", "mini-h", "컴포넌트"));
+      body.appendChild(ul(ds.components));
+      body.appendChild(el("h4", "mini-h", "보여주기 전 확인"));
+      body.appendChild(ul(ds.checks));
+      body.appendChild(el("h4", "mini-h", "기본 CSS 템플릿 — 그대로 시작점으로"));
+      var cssPre = el("pre", "copy-example");
+      cssPre.textContent = ds.css;
+      body.appendChild(cssPre);
+      var cssBtn = el("button", "btn btn--ghost", "기본 CSS 템플릿 복사");
+      cssBtn.type = "button";
+      cssBtn.setAttribute("data-copy", "css");
+      cssBtn.addEventListener("click", function () {
+        copyText(ds.css, "CSS 템플릿을 복사했어요", cssBtn);
+      });
+      var cssBar = el("div", "codex-actions");
+      cssBar.appendChild(cssBtn);
+      body.appendChild(cssBar);
+    }
+
     var btn = $("story-copy");
     if (btn) {
       btn.addEventListener("click", function () {
