@@ -26,6 +26,12 @@
           for (var i = 0; i < tabs.length; i++) {
             if (tabs[i].textContent.indexOf("월별 수입") >= 0) { tabs[i].click(); break; }
           }
+          if (window.location.search.indexOf("timeline") >= 0) {
+            window.setTimeout(function () {
+              var target = d.querySelector(".income-filter");
+              if (target) target.scrollIntoView({ block: "start" });
+            }, 400);
+          }
         }, 700);
       } catch (e) {}
     });
