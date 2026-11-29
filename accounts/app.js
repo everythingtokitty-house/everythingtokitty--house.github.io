@@ -157,6 +157,57 @@
     }
   }
 
+  /* ---------- storyboard standard ---------- */
+  function renderStory(meta) {
+    var body = $("story-body");
+    if (!body) return;
+    clear(body);
+    var sb = meta.storyboard;
+    if (!sb) return;
+
+    body.appendChild(el("p", "drive-intro", sb.intro));
+
+    body.appendChild(el("h4", "mini-h", "진행 순서 — 계획 → 승인 → 캡컷"));
+    var ol = el("ol", "mini-list");
+    (sb.workflow || []).forEach(function (x) { ol.appendChild(el("li", null, x)); });
+    body.appendChild(ol);
+
+    body.appendChild(el("h4", "mini-h", "두 가지 HTML 형식"));
+    var grid = el("div", "spec-grid");
+    [sb.spec_a, sb.spec_b].forEach(function (spec) {
+      if (!spec) return;
+      var card = el("div", "spec");
+      card.appendChild(el("p", "spec-name", spec.name));
+      var rows = el("div", "spec-rows");
+      (spec.rows || []).forEach(function (r) {
+        var line = el("div", "spec-row");
+        line.appendChild(el("span", "spec-k", r.k));
+        line.appendChild(el("span", "spec-v", r.v));
+        rows.appendChild(line);
+      });
+      card.appendChild(rows);
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+
+    body.appendChild(el("h4", "mini-h", "지켜야 하는 규칙"));
+    body.appendChild(ul(sb.rules));
+
+    if (sb.copy_example) {
+      body.appendChild(el("h4", "mini-h", "'선택 결과 복사' 텍스트 예시"));
+      var pre = el("pre", "copy-example");
+      pre.textContent = sb.copy_example;
+      body.appendChild(pre);
+    }
+
+    var btn = $("story-copy");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        copyText(sb.prompt, "스토리보드 지시 프롬프트를 복사했어요", btn);
+      });
+    }
+  }
+
   /* ---------- drive (global) ---------- */
   function renderDrive(meta) {
     var d = meta.drive;
@@ -386,10 +437,29 @@
     s4.appendChild(hooks);
     panel.appendChild(s4);
 
-    /* 5 rules */
-    var s5 = section("⑤", "자막·사운드·컷 리듬", "편집 규칙");
+    /* 5 storyboard */
+    var sb = t.storyboard || {};
+    var s5 = section("⑤", "1차 시각화 스토리보드", sb.format || "");
+    var sbc = el("div", "card codex-card");
+    sbc.appendChild(el("p", "summary-label", "이 트랙의 챕터 구조"));
+    sbc.appendChild(ul(sb.chapters));
+    if (sb.ab && sb.ab.length) {
+      sbc.appendChild(el("p", "summary-label", "A/B로 물어볼 지점"));
+      sbc.appendChild(ul(sb.ab));
+    }
+    if (sb.note) sbc.appendChild(el("p", "mini-p", sb.note));
+    s5.appendChild(sbc);
+    panel.appendChild(s5);
+
+    /* 6 rules */
+    var s6 = section("⑥", "자막·사운드·컷 리듬", "편집 규칙");
     var rg = el("div", "rules-grid");
-    [["✂️", "컷 리듬", t.rules.cut], ["🔤", "자막", t.rules.subtitle], ["🔊", "사운드", t.rules.sound], ["🎯", "마무리·CTA", t.rules.ending]].forEach(function (b) {
+    [
+      ["✂️", "컷 리듬", t.rules.cut],
+      ["🔤", "자막", t.rules.subtitle],
+      ["🔊", "사운드", t.rules.sound],
+      ["🎯", "마무리·CTA", t.rules.ending]
+    ].forEach(function (b) {
       var box = el("div", "rule-block");
       var title = el("p", "rule-title");
       title.appendChild(el("span", null, b[0]));
@@ -398,18 +468,18 @@
       box.appendChild(ul(b[2]));
       rg.appendChild(box);
     });
-    s5.appendChild(rg);
-    panel.appendChild(s5);
-
-    /* 6 taboos */
-    var s6 = section("⑥", "금지·주의사항", "법·브랜드 가이드 우선");
-    var tc = el("div", "card taboo-card");
-    tc.appendChild(ul(t.taboos));
-    s6.appendChild(tc);
+    s6.appendChild(rg);
     panel.appendChild(s6);
 
-    /* 7 checklist */
-    var s7 = section("⑦", "시안 승인 전 체크리스트", "누르면 체크");
+    /* 7 taboos */
+    var s7 = section("⑦", "금지·주의사항", "법·브랜드 가이드 우선");
+    var tc = el("div", "card taboo-card");
+    tc.appendChild(ul(t.taboos));
+    s7.appendChild(tc);
+    panel.appendChild(s7);
+
+    /* 8 checklist */
+    var s8 = section("⑧", "시안 승인 전 체크리스트", "누르면 체크");
     var cl = el("div", "checklist");
     (t.checklist || []).forEach(function (x) {
       var label = el("label", "check");
@@ -424,11 +494,11 @@
       });
       cl.appendChild(label);
     });
-    s7.appendChild(cl);
-    panel.appendChild(s7);
+    s8.appendChild(cl);
+    panel.appendChild(s8);
 
-    /* 8 codex */
-    var s8 = section("⑧", "Codex 연결", "프롬프트·가이드 복사/다운로드");
+    /* 9 codex */
+    var s9 = section("⑨", "Codex 연결", "프롬프트·가이드 복사/다운로드");
     var cc = el("div", "card codex-card");
     cc.appendChild(el("p", "codex-file", "가이드 파일 · " + t.id + ".md (대시보드와 같은 내용)"));
     var pre = el("pre", "codex-pre");
@@ -477,8 +547,8 @@
     acts2.appendChild(dl);
 
     cc.appendChild(acts2);
-    s8.appendChild(cc);
-    panel.appendChild(s8);
+    s9.appendChild(cc);
+    panel.appendChild(s9);
 
     /* status */
     var status = $("status");
@@ -552,6 +622,7 @@
     DATA = data;
     META = data.meta || {};
     renderConnect(META);
+    renderStory(META);
     renderDrive(META);
     renderTabs(data.tracks);
     renderFooter(META);
