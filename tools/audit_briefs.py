@@ -251,16 +251,20 @@ INCOME_STATUS_LABELS = {
     "paid": "입금 완료", "confirmed": "확정·지급중",
     "scheduled": "예정·대기", "overdue": "미수·지연",
 }
+INCOME_CATEGORIES = ["salary", "side"]
+INCOME_CATEGORY_LABELS = {"salary": "월급", "side": "월급 외"}
 INCOME_SOURCES = glob.glob(os.path.join(ROOT, "work", "income-ledger.json"))
 income = data.get("income")
 
 
 def check_income(income):
-    for key in ("asOf", "months", "fixed", "statusLabels", "counts"):
+    for key in ("asOf", "months", "fixed", "statusLabels", "categoryLabels", "counts"):
         if key not in income:
             fail(f"income: 키 누락 {key}")
     if income.get("statusLabels") != INCOME_STATUS_LABELS:
         fail(f"income: 상태 라벨이 다름 {income.get('statusLabels')!r}")
+    if income.get("categoryLabels") != INCOME_CATEGORY_LABELS:
+        fail(f"income: 구분 라벨이 다름 {income.get('categoryLabels')!r}")
     months = income.get("months") or []
     if not months:
         fail("income: 월이 없음")
@@ -287,10 +291,13 @@ def check_income(income):
             fail(f"income {mon}: 날짜 없는 항목이 뒤에 오지 않음")
         seen = set()
         sums = {key: 0 for key in INCOME_STATUSES}
+        cat_sums = {key: 0 for key in INCOME_CATEGORIES}
+        cat_paid = {key: 0 for key in INCOME_CATEGORIES}
+        cat_counts = {key: 0 for key in INCOME_CATEGORIES}
         for item in items:
             iid = item.get("id", "?")
             total_items += 1
-            for key in ("id", "source", "amount", "status", "statusLabel", "date"):
+            for key in ("id", "source", "amount", "status", "statusLabel", "category", "categoryLabel", "date"):
                 if key not in item:
                     fail(f"income {mon} {iid}: 키 누락 {key}")
             if not str(item.get("source") or "").strip():
@@ -304,6 +311,12 @@ def check_income(income):
                 continue
             if item.get("statusLabel") != INCOME_STATUS_LABELS[status]:
                 fail(f"income {mon} {iid}: 상태 라벨 불일치")
+            category = item.get("category")
+            if category not in INCOME_CATEGORIES:
+                fail(f"income {mon} {iid}: 잘못된 구분 {category!r}")
+                category = None
+            elif item.get("categoryLabel") != INCOME_CATEGORY_LABELS[category]:
+                fail(f"income {mon} {iid}: 구분 라벨 불일치")
             amount = item.get("amount")
             if not isinstance(amount, int) or amount < 0:
                 fail(f"income {mon} {iid}: 금액 형식 오류 {amount!r}")
@@ -311,6 +324,12 @@ def check_income(income):
             if item.get("gross") is not None and item["gross"] < amount:
                 fail(f"income {mon} {iid}: 세전 금액이 실입금보다 작음")
             sums[status] += amount
+            if category:
+                cat_counts[category] += 1
+                if status == "paid":
+                    cat_paid[category] += amount
+                if status != "overdue":
+                    cat_sums[category] += amount
             date = item.get("date")
             if date is not None:
                 if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(date)):
@@ -321,20 +340,34 @@ def check_income(income):
         for key in INCOME_STATUSES:
             if totals.get(key + "Total") != sums[key]:
                 fail(f"income {mon}: {key} 합계 {totals.get(key + 'Total')} != 실제 {sums[key]}")
+        for key in INCOME_CATEGORIES:
+            if totals.get(key + "Total") != cat_sums[key]:
+                fail(f"income {mon}: {key} 합계 {totals.get(key + 'Total')} != 실제 {cat_sums[key]}")
+            if totals.get(key + "PaidTotal") != cat_paid[key]:
+                fail(f"income {mon}: {key} 입금 합계 {totals.get(key + 'PaidTotal')} != 실제 {cat_paid[key]}")
+            if totals.get(key + "Count") != cat_counts[key]:
+                fail(f"income {mon}: {key} 건수 {totals.get(key + 'Count')} != 실제 {cat_counts[key]}")
         expected = sums["paid"] + sums["confirmed"] + sums["scheduled"]
         if totals.get("expectedTotal") != expected:
             fail(f"income {mon}: 예상 포함 합계 {totals.get('expectedTotal')} != 실제 {expected}")
+        if totals.get("salaryTotal", 0) + totals.get("sideTotal", 0) != expected:
+            fail(f"income {mon}: 월급+월급 외 합계가 예상 포함 합계와 다름"
+                 f" ({totals.get('salaryTotal')} + {totals.get('sideTotal')} != {expected})")
         if totals.get("count") != len(items):
             fail(f"income {mon}: count {totals.get('count')} != 실제 {len(items)}")
+        if totals.get("salaryCount", 0) + totals.get("sideCount", 0) != len(items):
+            fail(f"income {mon}: 월급+월급 외 건수가 항목 수와 다름")
 
     for fixed in income.get("fixed") or []:
-        for key in ("id", "source", "amount", "status"):
+        for key in ("id", "source", "amount", "status", "category"):
             if key not in fixed:
                 fail(f"income fixed {fixed.get('id', '?')}: 키 누락 {key}")
         if not str(fixed.get("source") or "").strip():
             fail(f"income fixed {fixed.get('id', '?')}: 항목명 없음")
         if fixed.get("status") not in INCOME_STATUSES:
             fail(f"income fixed {fixed.get('id', '?')}: 잘못된 상태 {fixed.get('status')!r}")
+        if fixed.get("category") not in INCOME_CATEGORIES:
+            fail(f"income fixed {fixed.get('id', '?')}: 잘못된 구분 {fixed.get('category')!r}")
         if not isinstance(fixed.get("amount"), int) or fixed.get("amount") < 0:
             fail(f"income fixed {fixed.get('id', '?')}: 금액 형식 오류")
         if fixed.get("day") is not None and not (1 <= fixed["day"] <= 31):
@@ -345,6 +378,14 @@ def check_income(income):
         fail(f"income: counts.months({counts.get('months')}) != 실제({len(months)})")
     if counts.get("items") != total_items:
         fail(f"income: counts.items({counts.get('items')}) != 실제({total_items})")
+    salary_items = sum(m["totals"]["salaryCount"] for m in months)
+    side_items = sum(m["totals"]["sideCount"] for m in months)
+    if counts.get("salary") != salary_items:
+        fail(f"income: counts.salary({counts.get('salary')}) != 실제({salary_items})")
+    if counts.get("side") != side_items:
+        fail(f"income: counts.side({counts.get('side')}) != 실제({side_items})")
+    if salary_items + side_items != total_items:
+        fail("income: 월급/월급 외 건수 합이 전체 건수와 다름")
     if data["counts"].get("income", 0) != total_items:
         fail(f"counts.income({data['counts'].get('income')}) != 실제({total_items})")
 
@@ -369,13 +410,28 @@ def check_income(income):
         if not built:
             continue
         item = built[1]
-        if item["amount"] != source.get("amount"):
+        if item["amount"] != (source.get("amount") or 0):
             fail(f"income {iid}: 금액 불일치 {item['amount']} != {source.get('amount')}")
+        if source.get("amount") is None and not item.get("amountTbd"):
+            fail(f"income {iid}: 금액 미정(null)인데 amountTbd가 아님")
         if item["status"] != source.get("status"):
             fail(f"income {iid}: 상태 불일치 {item['status']} != {source.get('status')}")
+        if item["category"] != source.get("category"):
+            fail(f"income {iid}: 구분 불일치 {item['category']} != {source.get('category')}")
         if (item["date"] or None) != (source.get("date") or None):
             fail(f"income {iid}: 입금일 불일치 {item['date']} != {source.get('date')}")
-    print(f"💰 월별 수입 {len(months)}개월 · {total_items}건 · 원본 income-ledger.json 대조 완료")
+
+    # 월 목록이 원본과 같은지(순서 포함) — 이번 장부는 2026-11 ~ 2027-03 5개월이다
+    src_months = [m.get("month") for m in src.get("months") or []]
+    if keys != src_months:
+        fail(f"income: 월 목록이 원본과 다름 (원본 {src_months} / 빌드 {keys})")
+    for prev, cur in zip(keys, keys[1:]):
+        py, pm = int(prev[:4]), int(prev[5:])
+        ny, nm = int(cur[:4]), int(cur[5:])
+        if ny * 12 + nm != py * 12 + pm + 1:
+            fail(f"income: 월이 연속되지 않음 {prev} → {cur}")
+    print(f"💰 월별 수입 {len(months)}개월({keys[0]} ~ {keys[-1]}) · {total_items}건"
+          f" (💼 월급 {salary_items} · ✨ 월급 외 {side_items}) · 원본 income-ledger.json 대조 완료")
 
 
 if income:

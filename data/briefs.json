@@ -8,7 +8,7 @@
   "ideas": 34,
   "kitty": 19,
   "todos": 5,
-  "income": 16
+  "income": 21
  },
  "briefs": [
   {
@@ -4508,33 +4508,45 @@
  },
  "income": {
   "asOf": "2026-11-29",
-  "source": "memory/topics/creator-work-settlements/docs/settlement-ledger.md · personal-finance/TOPIC.md (2026-11-29 확인 기준)",
-  "note": "받은 돈은 장부에서 빼고, 미수·지연은 따로 표시합니다. 금액은 플랫폼 정산 리포트 원문의 실입금(세후) 기준이고 세전 금액은 gross에 남겼습니다.",
+  "source": "memory/topics/creator-work-settlements/docs/settlement-ledger.md · personal-finance/TOPIC.md · (주)올인원이엔씨 급여 자료(2026-11-29 사진) 확인 기준",
+  "note": "받은 돈은 장부에서 빼고, 미수·지연은 따로 표시합니다. 금액은 플랫폼 정산 리포트 원문의 실입금(세후) 기준이고 세전 금액은 gross에 남겼습니다. category는 salary(월급) / side(월급 외 수익)로 나눕니다.",
   "statusLabels": {
    "paid": "입금 완료",
    "confirmed": "확정·지급중",
    "scheduled": "예정·대기",
    "overdue": "미수·지연"
   },
+  "categoryLabels": {
+   "salary": "월급",
+   "side": "월급 외"
+  },
   "months": [
    {
     "month": "2026-11",
     "label": "2026년 11월",
     "shortLabel": "11월",
-    "note": "입금 완료 5건 · 미수 1건(츄파춥스)",
+    "note": "월급 1건 입금 완료 · 정산 입금 5건 · 미수 1건(츄파춥스)",
     "totals": {
-     "paidTotal": 150093,
+     "paidTotal": 2048489,
      "confirmedTotal": 0,
      "scheduledTotal": 0,
      "overdueTotal": 483500,
-     "expectedTotal": 150093,
-     "count": 6
+     "salaryTotal": 1898396,
+     "salaryCount": 1,
+     "salaryPaidTotal": 1898396,
+     "sideTotal": 150093,
+     "sideCount": 6,
+     "sidePaidTotal": 150093,
+     "expectedTotal": 2048489,
+     "count": 7
     },
     "items": [
      {
       "id": "musinsa-curator-2026-11",
       "source": "무신사 큐레이터",
       "detail": "9월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 28956,
       "gross": null,
       "amountTbd": false,
@@ -4548,6 +4560,8 @@
       "id": "rainbow-smartstore-2026-11",
       "source": "비더레인보우 스마트스토어",
       "detail": "11/09 26,801 + 11/12 33,360",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 60161,
       "gross": 60161,
       "amountTbd": false,
@@ -4561,6 +4575,8 @@
       "id": "naver-adpost-2026-11",
       "source": "네이버 애드포스트",
       "detail": "11/12 포인트 전환",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 13100,
       "gross": null,
       "amountTbd": false,
@@ -4571,9 +4587,26 @@
       "note": "포인트 전환분"
      },
      {
+      "id": "allinone-salary-2026-11",
+      "source": "(주)올인원이엔씨 월급",
+      "detail": "수습 급여 · 11/13 지급",
+      "category": "salary",
+      "categoryLabel": "월급",
+      "amount": 1898396,
+      "gross": null,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-11-13",
+      "dateNote": "",
+      "note": "급여 자료 원문: 11/13 실제 입금 완료"
+     },
+     {
       "id": "chupachups-ampr-2026-11",
       "source": "츄파춥스 (amPR)",
       "detail": "협업 원고료",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 483500,
       "gross": 500000,
       "amountTbd": false,
@@ -4587,6 +4620,8 @@
       "id": "coupang-partners-2026-11",
       "source": "쿠팡 파트너스",
       "detail": "9월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 40227,
       "gross": 41587,
       "amountTbd": false,
@@ -4600,6 +4635,8 @@
       "id": "naver-brandconnect-2026-11",
       "source": "네이버 브랜드 커넥트",
       "detail": "9월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 7649,
       "gross": 7910,
       "amountTbd": false,
@@ -4615,20 +4652,28 @@
     "month": "2026-12",
     "label": "2026년 12월",
     "shortLabel": "12월",
-    "note": "확정·지급중 4건 · 예정 2건 · 회신·업로드 대기 2건 (+11월 미수 츄파춥스 이월)",
+    "note": "월급 1건(수습 90%) · 정산 확정 4건 · 예정 2건 · 회신·업로드 대기 2건 (+11월 미수 츄파춥스 이월)",
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 670402,
-     "scheduledTotal": 804350,
+     "scheduledTotal": 3534350,
      "overdueTotal": 0,
-     "expectedTotal": 1474752,
-     "count": 8
+     "salaryTotal": 2730000,
+     "salaryCount": 1,
+     "salaryPaidTotal": 0,
+     "sideTotal": 1474752,
+     "sideCount": 8,
+     "sidePaidTotal": 0,
+     "expectedTotal": 4204752,
+     "count": 9
     },
     "items": [
      {
       "id": "musinsa-curator-2026-12",
       "source": "무신사 큐레이터",
       "detail": "10월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 30750,
       "gross": null,
       "amountTbd": false,
@@ -4642,6 +4687,8 @@
       "id": "29cm-curator-2026-12",
       "source": "29CM 큐레이터",
       "detail": "10월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 11561,
       "gross": 11956,
       "amountTbd": false,
@@ -4652,9 +4699,26 @@
       "note": "12/07 확정 · 익익월(M+2) 5영업일"
      },
      {
+      "id": "allinone-salary-2026-12",
+      "source": "(주)올인원이엔씨 월급",
+      "detail": "수습 90% · 세전 3,000,000원",
+      "category": "salary",
+      "categoryLabel": "월급",
+      "amount": 2730000,
+      "gross": 3000000,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2026-12-15",
+      "dateNote": "",
+      "note": "12/15 지급 예정 · 예상 실수령 270~275만 원(청년 소득세 감면 가정)"
+     },
+     {
       "id": "naver-brandconnect-2026-12",
       "source": "네이버 브랜드 커넥트",
       "detail": "10월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 20752,
       "gross": 21460,
       "amountTbd": false,
@@ -4668,6 +4732,8 @@
       "id": "coupang-partners-2026-12",
       "source": "쿠팡 파트너스",
       "detail": "10월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 202939,
       "gross": 209849,
       "amountTbd": false,
@@ -4681,6 +4747,8 @@
       "id": "adidas-alba-2026-12",
       "source": "아디다스 주말 알바",
       "detail": "11/14~15 · 15시간",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 0,
       "gross": null,
       "amountTbd": true,
@@ -4694,6 +4762,8 @@
       "id": "cj-wellcare-2026-12",
       "source": "CJ웰케어 냥냥클럽 팝업",
       "detail": "원고료 40만 + 현장구매 지원금 5만",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 435150,
       "gross": 450000,
       "amountTbd": false,
@@ -4707,6 +4777,8 @@
       "id": "dalief-reels-2026-12",
       "source": "달리프 릴스 협업",
       "detail": "헬로키티 콜라보 릴스 1회",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 290100,
       "gross": 300000,
       "amountTbd": false,
@@ -4720,6 +4792,8 @@
       "id": "medicube-boosterpro-2026-12",
       "source": "메디큐브 부스터프로X2",
       "detail": "헬로키티 에디션 피드·릴스",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 483500,
       "gross": 500000,
       "amountTbd": false,
@@ -4735,20 +4809,43 @@
     "month": "2027-01",
     "label": "2027년 1월",
     "shortLabel": "1월",
-    "note": "예정 2건 · 11월 실적분이 1/15에 들어옵니다",
+    "note": "월급 1건(수습 90%) · 정산 예정 2건 · 11월 실적분이 1/15에 들어옵니다",
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 0,
-     "scheduledTotal": 223181,
+     "scheduledTotal": 2953181,
      "overdueTotal": 0,
-     "expectedTotal": 223181,
-     "count": 2
+     "salaryTotal": 2730000,
+     "salaryCount": 1,
+     "salaryPaidTotal": 0,
+     "sideTotal": 223181,
+     "sideCount": 2,
+     "sidePaidTotal": 0,
+     "expectedTotal": 2953181,
+     "count": 3
     },
     "items": [
+     {
+      "id": "allinone-salary-2027-01",
+      "source": "(주)올인원이엔씨 월급",
+      "detail": "수습 90% · 세전 3,000,000원 · 수습기간 2027-01-11까지",
+      "category": "salary",
+      "categoryLabel": "월급",
+      "amount": 2730000,
+      "gross": 3000000,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2027-01-15",
+      "dateNote": "",
+      "note": "1/15 지급 예정 · 예상 실수령 270~275만 원"
+     },
      {
       "id": "naver-brandconnect-2027-01",
       "source": "네이버 브랜드 커넥트",
       "detail": "11월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 199297,
       "gross": 206098,
       "amountTbd": false,
@@ -4762,6 +4859,8 @@
       "id": "coupang-partners-2027-01",
       "source": "쿠팡 파트너스",
       "detail": "11월 실적분",
+      "category": "side",
+      "categoryLabel": "월급 외",
       "amount": 23884,
       "gross": 24699,
       "amountTbd": false,
@@ -4772,31 +4871,100 @@
       "note": "01/15 예정 · 12/25 확정 후 원천세 약 3.3% 공제"
      }
     ]
+   },
+   {
+    "month": "2027-02",
+    "label": "2027년 2월",
+    "shortLabel": "2월",
+    "note": "월급 1건 · 수습 종료 월(예상 실수령 292만 원)",
+    "totals": {
+     "paidTotal": 0,
+     "confirmedTotal": 0,
+     "scheduledTotal": 2920000,
+     "overdueTotal": 0,
+     "salaryTotal": 2920000,
+     "salaryCount": 1,
+     "salaryPaidTotal": 0,
+     "sideTotal": 0,
+     "sideCount": 0,
+     "sidePaidTotal": 0,
+     "expectedTotal": 2920000,
+     "count": 1
+    },
+    "items": [
+     {
+      "id": "allinone-salary-2027-02",
+      "source": "(주)올인원이엔씨 월급",
+      "detail": "수습 종료 월 · 예상 실수령",
+      "category": "salary",
+      "categoryLabel": "월급",
+      "amount": 2920000,
+      "gross": null,
+      "amountTbd": false,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2027-02-15",
+      "dateNote": "",
+      "note": "2/15 지급 예정 · 급여 자료의 예상 실수령액"
+     }
+    ]
+   },
+   {
+    "month": "2027-03",
+    "label": "2027년 3월",
+    "shortLabel": "3월",
+    "note": "월급 1건 · 정상 급여 100% (실수령 금액은 급여 자료에서 가려져 미정)",
+    "totals": {
+     "paidTotal": 0,
+     "confirmedTotal": 0,
+     "scheduledTotal": 0,
+     "overdueTotal": 0,
+     "salaryTotal": 0,
+     "salaryCount": 1,
+     "salaryPaidTotal": 0,
+     "sideTotal": 0,
+     "sideCount": 0,
+     "sidePaidTotal": 0,
+     "expectedTotal": 0,
+     "count": 1
+    },
+    "items": [
+     {
+      "id": "allinone-salary-2027-03",
+      "source": "(주)올인원이엔씨 월급",
+      "detail": "정상 급여 100% (세전 3,333,333원 · 실수령 300만 원대)",
+      "category": "salary",
+      "categoryLabel": "월급",
+      "amount": 0,
+      "gross": 3333333,
+      "amountTbd": true,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2027-03-15",
+      "dateNote": "",
+      "note": "급여 자료에서 금액 끝자리가 가려져 미정 — 정확한 실수령 확인 필요"
+     }
+    ]
    }
   ],
   "fixed": [
    {
-    "id": "fixed-allinone",
-    "source": "올인원이엔씨 월급",
-    "amount": 0,
-    "day": null,
-    "status": "scheduled",
-    "statusLabel": "예정·대기",
-    "note": "매월 고정 급여 · 금액과 급여일을 직접 입력하면 모든 달 합계에 반영됩니다"
-   },
-   {
     "id": "fixed-noteum",
-    "source": "노틈 / 기타 고정 수입",
+    "source": "기타 고정 수입",
+    "category": "side",
+    "categoryLabel": "월급 외",
     "amount": 0,
     "day": null,
     "status": "scheduled",
     "statusLabel": "예정·대기",
-    "note": "고정으로 들어오는 다른 수입이 있으면 여기에 적어 두세요"
+    "note": "월급 외에 매달 고정으로 들어오는 수입이 있으면 여기에 적어 두세요"
    }
   ],
   "counts": {
-   "months": 3,
-   "items": 16
+   "months": 5,
+   "items": 21,
+   "salary": 5,
+   "side": 16
   }
  }
 }

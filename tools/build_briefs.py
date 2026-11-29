@@ -581,6 +581,9 @@ INCOME_STATUS_LABELS = {
     "paid": "입금 완료", "confirmed": "확정·지급중",
     "scheduled": "예정·대기", "overdue": "미수·지연",
 }
+# 월급(salary)과 월급 외 수익(side)은 따로 집계한다.
+INCOME_CATEGORIES = ["salary", "side"]
+INCOME_CATEGORY_LABELS = {"salary": "월급", "side": "월급 외"}
 INCOME_FILENAME = "income-ledger.json"
 MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -595,9 +598,16 @@ def income_item(raw, month):
     status = str(raw.get("status") or "scheduled").strip()
     if status not in INCOME_STATUSES:
         raise ValueError(f"{item_id}: 알 수 없는 상태 {status!r}")
+    category = str(raw.get("category") or "").strip()
+    if category not in INCOME_CATEGORIES:
+        raise ValueError(f"{item_id}: category가 salary/side가 아닙니다 {category!r}")
+    # amount가 null이면 금액 미정(사진에서 가려진 건) — 0으로 두고 합계에서 빠지며 화면에는 '금액 미정'으로 보인다.
     amount = raw.get("amount")
-    if not isinstance(amount, int) or amount < 0:
-        raise ValueError(f"{item_id}: 금액이 0 이상의 정수가 아닙니다 {amount!r}")
+    amount_pending = amount is None
+    if amount_pending:
+        amount = 0
+    elif not isinstance(amount, int) or amount < 0:
+        raise ValueError(f"{item_id}: 금액이 0 이상의 정수(또는 null)가 아닙니다 {amount!r}")
     gross = raw.get("gross")
     if gross is not None and (not isinstance(gross, int) or gross < 0):
         raise ValueError(f"{item_id}: 세전 금액이 올바르지 않습니다 {gross!r}")
@@ -614,9 +624,11 @@ def income_item(raw, month):
         "id": item_id,
         "source": source,
         "detail": tidy(str(raw.get("detail") or "")),
+        "category": category,
+        "categoryLabel": INCOME_CATEGORY_LABELS[category],
         "amount": amount,
         "gross": gross,
-        "amountTbd": bool(raw.get("amountTbd")),
+        "amountTbd": bool(raw.get("amountTbd")) or amount_pending,
         "status": status,
         "statusLabel": INCOME_STATUS_LABELS[status],
         "date": date,
@@ -638,8 +650,18 @@ def income_month(raw):
     # 입금일 순(날짜 없는 항목은 뒤로) — 화면은 이 순서를 그대로 쓴다
     items.sort(key=lambda it: (it["date"] is None, it["date"] or ""))
     totals = {f"{key}Total": 0 for key in INCOME_STATUSES}
+    for key in INCOME_CATEGORIES:
+        totals[f"{key}Total"] = 0
+        totals[f"{key}Count"] = 0
+        totals[f"{key}PaidTotal"] = 0
     for item in items:
         totals[item["status"] + "Total"] += item["amount"]
+        totals[item["category"] + "Count"] += 1
+        if item["status"] == "paid":
+            totals[item["category"] + "PaidTotal"] += item["amount"]
+        # 월급/월급 외 합계는 '예상 포함'(미수 제외) 기준 — expectedTotal과 같은 범위로 맞춘다
+        if item["status"] != "overdue":
+            totals[item["category"] + "Total"] += item["amount"]
     totals["expectedTotal"] = totals["paidTotal"] + totals["confirmedTotal"] + totals["scheduledTotal"]
     totals["count"] = len(items)
     return {
@@ -681,9 +703,14 @@ def load_income(src_dir):
         day = raw.get("day")
         day = int(day) if isinstance(day, int) and 1 <= day <= 31 else None
         amount = raw.get("amount") if isinstance(raw.get("amount"), int) else 0
+        category = str(raw.get("category") or "side").strip()
+        if category not in INCOME_CATEGORIES:
+            category = "side"
         fixed.append({
             "id": str(raw.get("id") or f"fixed-{len(fixed) + 1}").strip(),
             "source": tidy(str(raw.get("source") or "")),
+            "category": category,
+            "categoryLabel": INCOME_CATEGORY_LABELS[category],
             "amount": max(0, amount),
             "day": day,
             "status": status,
@@ -695,9 +722,15 @@ def load_income(src_dir):
         "source": str(payload.get("source") or "").strip(),
         "note": tidy(str(payload.get("note") or "")),
         "statusLabels": INCOME_STATUS_LABELS,
+        "categoryLabels": INCOME_CATEGORY_LABELS,
         "months": months,
         "fixed": fixed,
-        "counts": {"months": len(months), "items": sum(m["totals"]["count"] for m in months)},
+        "counts": {
+            "months": len(months),
+            "items": sum(m["totals"]["count"] for m in months),
+            "salary": sum(m["totals"]["salaryCount"] for m in months),
+            "side": sum(m["totals"]["sideCount"] for m in months),
+        },
     }
 
 
@@ -780,10 +813,12 @@ def main():
         for month in income["months"]:
             t = month["totals"]
             print(f"💰 {month['label']}: {t['count']}건 · 예상 포함 {t['expectedTotal']:,}원"
-                  f" (입금 {t['paidTotal']:,} / 확정 {t['confirmedTotal']:,}"
-                  f" / 예정 {t['scheduledTotal']:,} / 미수 {t['overdueTotal']:,})")
+                  f" (💼 월급 {t['salaryTotal']:,} / ✨ 월급 외 {t['sideTotal']:,})"
+                  f" [입금 {t['paidTotal']:,} / 확정 {t['confirmedTotal']:,}"
+                  f" / 예정 {t['scheduledTotal']:,} / 미수 {t['overdueTotal']:,}]")
         fixed_sum = sum(f['amount'] for f in income['fixed'])
         print(f"💰 월별 수입: {income['counts']['months']}개월 · {income['counts']['items']}건"
+              f" (💼 월급 {income['counts']['salary']} · ✨ 월급 외 {income['counts']['side']})"
               f" · 고정 수입 슬롯 {len(income['fixed'])}개(기본 {fixed_sum:,}원)")
     print(f"저장: {json_path}")
 

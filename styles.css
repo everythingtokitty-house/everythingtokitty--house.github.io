@@ -48,6 +48,12 @@
   --income-overdue: #c33a22;
   --income-overdue-soft: #ffece7;
   --income-overdue-line: #ffcfc2;
+  --income-salary: #3f6fd8;
+  --income-salary-soft: #edf3ff;
+  --income-salary-line: #d3e0ff;
+  --income-side: #d9533a;
+  --income-side-soft: #fff1ec;
+  --income-side-line: #ffd6c9;
   --radius: 20px;
 }
 
@@ -96,6 +102,12 @@
   --income-overdue: #ff9d8a;
   --income-overdue-soft: #2c1a17;
   --income-overdue-line: #4a2a24;
+  --income-salary: #9dbcff;
+  --income-salary-soft: #17202f;
+  --income-salary-line: #2b3a55;
+  --income-side: #ffb59f;
+  --income-side-soft: #2c1a17;
+  --income-side-line: #4a2a24;
 }
 
 /* ---------- base ---------- */
@@ -1422,6 +1434,51 @@ main:focus { outline: none; }
   font-variant-numeric: tabular-nums;
 }
 .income-main-alert[hidden] { display: none; }
+.income-main-pending {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--income-scheduled);
+  font-variant-numeric: tabular-nums;
+}
+.income-main-pending[hidden] { display: none; }
+
+.income-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 10px;
+}
+.income-split-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  font-variant-numeric: tabular-nums;
+}
+.income-split-card--salary { background: var(--income-salary-soft); border-color: var(--income-salary-line); }
+.income-split-card--side { background: var(--income-side-soft); border-color: var(--income-side-line); }
+.income-split-label { font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink-3); }
+.income-split-card--salary .income-split-label { color: var(--income-salary); }
+.income-split-card--side .income-split-label { color: var(--income-side); }
+.income-split-value { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; }
+.income-split-count { font-size: 10px; font-weight: 700; color: var(--ink-3); }
+.income-split-bar {
+  display: flex;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--why-bg);
+}
+.income-split-bar-seg { display: block; height: 100%; transition: width 0.25s ease; }
+.income-split-bar-seg--salary { background: var(--income-salary); }
+.income-split-bar-seg--side { background: var(--income-side); }
 
 .income-tiles {
   display: grid;
@@ -1555,17 +1612,105 @@ main:focus { outline: none; }
   border-radius: 10px;
   background: var(--why-bg);
 }
-.income-bar-fill {
-  display: block;
+.income-bar-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   width: 76%;
+  height: 6px;
   border-radius: 8px 8px 4px 4px;
-  background: linear-gradient(180deg, #ffb59f, var(--accent-strong));
+  overflow: hidden;
   transition: height 0.25s ease;
 }
-.income-bar.is-active .income-bar-fill { background: linear-gradient(180deg, var(--accent), var(--accent-strong)); }
+.income-bar-seg { display: block; width: 100%; transition: height 0.25s ease; }
+.income-bar-seg--salary { background: linear-gradient(180deg, #a9c3ff, var(--income-salary)); }
+.income-bar-seg--side { background: linear-gradient(180deg, #ffc8a8, var(--income-side)); }
+[data-theme="dark"] .income-bar-seg--salary { background: var(--income-salary); }
+[data-theme="dark"] .income-bar-seg--side { background: var(--income-side); }
+.income-bar.is-active .income-bar-stack { box-shadow: 0 0 0 1px var(--accent-ink) inset; }
 .income-bar.is-active .income-bar-value { color: var(--accent-ink); }
 .income-bar-label { font-size: 11px; font-weight: 700; color: var(--ink-3); }
 .income-bar.is-active .income-bar-label { color: var(--accent-ink); }
+
+.income-legend {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.income-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.income-legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+.income-legend-item--salary::before { background: var(--income-salary); }
+.income-legend-item--side::before { background: var(--income-side); }
+
+.income-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.income-filter-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: var(--chip-bg);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.income-filter-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+.income-filter-btn .count { font-size: 10px; font-weight: 800; opacity: 0.75; }
+.income-filter-btn[aria-pressed="true"] {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+[data-theme="dark"] .income-filter-btn[aria-pressed="true"] { color: #1a1a20; }
+
+.income-timeline-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+.income-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.income-group-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.income-group--salary .income-group-title { color: var(--income-salary); }
+.income-group--side .income-group-title { color: var(--income-side); }
+.income-group-note {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.income-rows--salary,
+.income-rows--side { margin-top: 6px; }
 
 .income-rows {
   list-style: none;
@@ -1645,6 +1790,17 @@ main:focus { outline: none; }
   line-height: 1.6;
   white-space: nowrap;
 }
+.income-kind {
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.income-kind--salary { background: var(--income-salary-soft); border-color: var(--income-salary-line); color: var(--income-salary); }
+.income-kind--side { background: var(--income-side-soft); border-color: var(--income-side-line); color: var(--income-side); }
 .income-badge {
   padding: 1px 7px;
   border-radius: 999px;
@@ -1768,6 +1924,7 @@ main:focus { outline: none; }
 .income-field--amount input { width: 104px; }
 .income-field--date input { width: 138px; }
 .income-field--day input { width: 64px; }
+.income-field--kind select { min-width: 104px; }
 .income-field--status select { min-width: 104px; }
 .income-editor-acts { display: flex; gap: 5px; margin-left: auto; }
 
@@ -1869,6 +2026,7 @@ main:focus { outline: none; }
 .income-add-name { flex: 1 1 150px; }
 .income-add-amount { width: 100px; }
 .income-add-date { width: 138px; }
+.income-add-kind { min-width: 104px; }
 .income-add-status { min-width: 104px; }
 .income-add-btn {
   border: 1px solid var(--accent-strong);
