@@ -1,0 +1,15 @@
+{
+  "name": "계정별 편집·경쟁사 가이드",
+  "short_name": "편집 가이드",
+  "description": "방구석키티·애플트립·캐릭터모음집·비더레인보우와 맛집·브랜드 광고 유형의 타겟·경쟁사·첫 3초 훅·자막 규칙·Codex 프롬프트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF9",
+  "theme_color": "#FFFBF9",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
