@@ -167,9 +167,7 @@
     body.appendChild(el("p", "drive-intro", sb.intro));
 
     body.appendChild(el("h4", "mini-h", "진행 순서 — 계획 → 승인 → 캡컷"));
-    var ol = el("ol", "mini-list");
-    (sb.workflow || []).forEach(function (x) { ol.appendChild(el("li", null, x)); });
-    body.appendChild(ol);
+    body.appendChild(ul(sb.workflow));
 
     body.appendChild(el("h4", "mini-h", "두 가지 HTML 형식"));
     var grid = el("div", "spec-grid");
