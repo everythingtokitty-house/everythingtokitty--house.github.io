@@ -126,7 +126,7 @@ code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
   display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
 }
 .connect-step {
-  display: grid; grid-template-columns: 18px 1fr; gap: 7px;
+  display: grid; grid-template-columns: 1fr; gap: 0;
   padding: 8px 9px; border-radius: 12px;
   background: #fffdfc; border: 1px solid var(--line);
 }
@@ -601,4 +601,22 @@ main { padding-bottom: 24px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* ---------- narrow phones ---------- */
+@media (max-width: 560px) {
+  .header-inner { align-items: flex-start; }
+  .asof { display: none; }
+  .brand-title { white-space: normal; font-size: 16px; line-height: 1.3; }
+  .connect-steps { grid-template-columns: 1fr; }
+  .connect-step-title { font-size: 12px; }
+  .connect-step-body {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; font-size: 11px;
+  }
+  .track-head { padding: 16px 14px; }
+  .track-name { font-size: 21px; }
+  .track-actions { gap: 5px; }
+  .link-chip, .call-chip { padding: 6px 9px; font-size: 11px; }
+  .link-chip-handle { font-size: 10.5px; }
 }

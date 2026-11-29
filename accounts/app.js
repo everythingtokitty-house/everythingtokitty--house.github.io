@@ -118,7 +118,6 @@
     clear(steps);
     (meta.guide_steps || []).forEach(function (s, i) {
       var li = el("li", "connect-step");
-      li.appendChild(el("span", "connect-step-no", String(i + 1)));
       var body = el("div");
       body.appendChild(el("p", "connect-step-title", s.title));
       body.appendChild(el("p", "connect-step-body", s.body));
