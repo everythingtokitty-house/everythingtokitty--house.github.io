@@ -8,7 +8,7 @@
   "ideas": 34,
   "kitty": 19,
   "todos": 5,
-  "income": 21
+  "income": 22
  },
  "briefs": [
   {
@@ -4813,15 +4813,15 @@
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 0,
-     "scheduledTotal": 2953181,
+     "scheduledTotal": 2960007,
      "overdueTotal": 0,
      "salaryTotal": 2730000,
      "salaryCount": 1,
      "salaryPaidTotal": 0,
-     "sideTotal": 223181,
+     "sideTotal": 230007,
      "sideCount": 2,
      "sidePaidTotal": 0,
-     "expectedTotal": 2953181,
+     "expectedTotal": 2960007,
      "count": 3
     },
     "items": [
@@ -4843,17 +4843,17 @@
      {
       "id": "naver-brandconnect-2027-01",
       "source": "네이버 브랜드 커넥트",
-      "detail": "11월 실적분",
+      "detail": "11월 구매확정분",
       "category": "side",
       "categoryLabel": "월급 외",
-      "amount": 199297,
-      "gross": 206098,
+      "amount": 206123,
+      "gross": 213157,
       "amountTbd": false,
       "status": "scheduled",
       "statusLabel": "예정·대기",
       "date": "2027-01-15",
       "dateNote": "",
-      "note": "01/15 예정 · 12/22 확정"
+      "note": "01/15 예정 · 12/22 확정 (11/29 기준 133건 집계 중 · 11/30 구매확정분 추가 반영)"
      },
      {
       "id": "coupang-partners-2027-01",
@@ -4876,7 +4876,7 @@
     "month": "2027-02",
     "label": "2027년 2월",
     "shortLabel": "2월",
-    "note": "월급 1건 · 수습 종료 월(예상 실수령 292만 원)",
+    "note": "월급 1건(수습 종료 월) · 정산 예정 1건(카드지갑 등 12월 구매확정분)",
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 0,
@@ -4886,10 +4886,10 @@
      "salaryCount": 1,
      "salaryPaidTotal": 0,
      "sideTotal": 0,
-     "sideCount": 0,
+     "sideCount": 1,
      "sidePaidTotal": 0,
      "expectedTotal": 2920000,
-     "count": 1
+     "count": 2
     },
     "items": [
      {
@@ -4906,6 +4906,21 @@
       "date": "2027-02-15",
       "dateNote": "",
       "note": "2/15 지급 예정 · 급여 자료의 예상 실수령액"
+     },
+     {
+      "id": "naver-brandconnect-2027-02",
+      "source": "네이버 브랜드 커넥트",
+      "detail": "12월 구매확정분 (카드지갑 등 이월분)",
+      "category": "side",
+      "categoryLabel": "월급 외",
+      "amount": 0,
+      "gross": null,
+      "amountTbd": true,
+      "status": "scheduled",
+      "statusLabel": "예정·대기",
+      "date": "2027-02-15",
+      "dateNote": "",
+      "note": "02/15 예정 · 1/22 확정 (최근 30일 예상 수익 약 215만 원 중 12월 구매확정분 반영 예정)"
      }
     ]
    },
@@ -4962,9 +4977,9 @@
   ],
   "counts": {
    "months": 5,
-   "items": 21,
+   "items": 22,
    "salary": 5,
-   "side": 16
+   "side": 17
   }
  }
 }
