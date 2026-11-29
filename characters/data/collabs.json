@@ -3,8 +3,8 @@
     "title": "8대 캐릭터 국내·일본 콜라보 최신 소식",
     "as_of": "2026-11-29",
     "timezone": "Asia/Seoul",
-    "scope": "2026년 국내 콜라보 33건 + 일본 한정 산리오 소식 11건 (2026-11-29 업데이트)",
-    "total_items": 44,
+    "scope": "2026년 국내 콜라보 34건 + 일본 한정 산리오 소식 11건 (2026-11-29 베리시 추가 업데이트)",
+    "total_items": 45,
     "characters": 8,
     "verification_method": "web_fetch로 실제 페이지 확인 (검색 스니펫만으로 채운 값 없음)",
     "price_currency": "KRW(국내) + JPY(일본)",
@@ -20,7 +20,7 @@
     },
     "region_counts": {
       "JP": 11,
-      "KR": 33
+      "KR": 34
     },
     "japan_sources_note": "일본 항목은 sanrio.co.jp·puroland.jp·h-kuji.com·lawson.co.jp 공식 페이지만 web_fetch로 확인 (work/sanrio-japan-2026-11-26.json)",
     "generated_from": "work/character-collabs-2026-11-29.json"
@@ -1168,6 +1168,113 @@
             "티스토리 정리 2026-11-28 (warmnanlo.tistory.com/21)"
           ],
           "verification_note": "출시일·가격·5종 구성·이미지 URL 확인 완료"
+        },
+        {
+          "id": "sanrio-08",
+          "region": "KR",
+          "collab_name": "베리시(Verish) × 헬로키티 협업 KREAM 단독 선발매 (20종)",
+          "brand": "베리시(Verish) × KREAM",
+          "sales_channels": [
+            "KREAM 앱·웹 단독 선발매"
+          ],
+          "status": "진행 중 (11/27 11:00 ~ 12/4 11:00 10% 할인)",
+          "period": {
+            "start": "2026-11-27",
+            "end": "2026-12-04",
+            "note": "KREAM 브랜드샵 기준 11/27(금) 11:00 ~ 12/4(금) 11:00 10% 할인 (KREAM ONLY DROP은 11/30 11:00, 선발매 사은품 행사는 12/1 11:00까지 안내)"
+          },
+          "official_urls": [
+            "https://kream.co.kr/content/20328?tab=home_special_verishxhellokitty",
+            "https://kream.co.kr/brand-stores/verish"
+          ],
+          "image_urls": [
+            "https://kream-phinf.pstatic.net/MjAyNjExMjZfMTA1/MDAxNzk1NjcwOTE4NTA2.RQZf7_1HYPtmbN6--e7tuTCTXwbgbMLlsbO5og3nBeEg.Bd3b4XYmB0R0fnKJqysAX-ErsuG-0IYGHWk2GK1mq74g.JPEG/a_c26959f398f441abac771e1fb9db544c.jpg?cors=w_production_149777"
+          ],
+          "prices": [
+            {
+              "item": "보이쇼츠 / 로고 브리프팬티 (10% 할인가)",
+              "krw": 17900,
+              "note": "핑크·그레이 / 차콜"
+            },
+            {
+              "item": "트라이앵글 브라렛 / 로고 푸시업 브라 (10% 할인가)",
+              "krw": 38600,
+              "note": "핑크·그레이 / 차콜"
+            },
+            {
+              "item": "언더웨어 파우치 아이보리 (10% 할인가)",
+              "krw": 40500,
+              "note": "단일"
+            },
+            {
+              "item": "포인텔 버튼 브라탑 / 코튼 파자마 쇼츠 세트 (10% 할인가)",
+              "krw": 43200,
+              "note": "아이보리·차콜 / 핑크·차콜"
+            },
+            {
+              "item": "슬립 그레이 (10% 할인가)",
+              "krw": 57600,
+              "note": "단일"
+            },
+            {
+              "item": "포인텔 버튼 파자마 브라탑 세트 / 타월 로브 (10% 할인가)",
+              "krw": 79200,
+              "note": "아이보리·차콜 / 아이보리"
+            },
+            {
+              "item": "참 브라렛 SET 차콜 (10% 할인가)",
+              "krw": 97200,
+              "note": "단일"
+            },
+            {
+              "item": "포인텔 릴렉스드 라운지웨어 세트 / 포인텔 파자마 가디건 세트 (10% 할인가)",
+              "krw": 106200,
+              "note": "차콜 / 아이보리"
+            },
+            {
+              "item": "코튼 파자마 세트 핑크·차콜 (10% 할인가)",
+              "krw": 115200,
+              "note": "핑크·차콜"
+            }
+          ],
+          "lineup": [
+            "트라이앵글 브라렛 (핑크·그레이, 38,600원) · 보이쇼츠 (핑크·그레이, 17,900원)",
+            "로고 푸시업 브라 (차콜, 38,600원) · 로고 브리프팬티 (차콜, 17,900원)",
+            "참 브라렛 SET (차콜, 97,200원) · 언더웨어 파우치 (아이보리, 40,500원)",
+            "포인텔 버튼 브라탑 (아이보리·차콜, 43,200원) · 포인텔 버튼 파자마 브라탑 세트 (79,200원)",
+            "포인텔 릴렉스드 라운지웨어 세트 (차콜, 106,200원) · 포인텔 파자마 가디건 세트 (아이보리, 106,200원)",
+            "코튼 파자마 쇼츠 세트 (핑크·차콜, 43,200원) · 코튼 파자마 세트 (핑크·차콜, 115,200원)",
+            "슬립 (그레이, 57,600원) · 타월 로브 (아이보리, 79,200원)"
+          ],
+          "features": [
+            "KREAM 단독 선발매 전 품목 10% 할인 적용 (총 20종)",
+            "6만 원 이상 구매 시 헬로키티 로브 인형 또는 이어폰 세트 랜덤 증정"
+          ],
+          "offline": {
+            "visitable": false,
+            "venue": "KREAM 온라인 단독 선발매",
+            "address": "온라인 (kream.co.kr)",
+            "period": "2026-11-27 11:00 ~ 2026-12-04 11:00",
+            "hours": "상시",
+            "reservation": "불필요"
+          },
+          "recommended_accounts": [
+            "방구석키티",
+            "캐릭터모음집"
+          ],
+          "carousel": {
+            "cover_headline": "KREAM 단독 10% 할인…베리시×헬로키티 20종 풀라인업",
+            "body_points": [
+              "언더웨어 17,900원~ · 파자마·라운지웨어 43,200원~115,200원",
+              "11/27~12/4 KREAM 단독 전 품목 10% 할인",
+              "6만 원 이상 구매 시 키티 로브 인형/이어폰 세트 랜덤 증정"
+            ]
+          },
+          "sources": [
+            "KREAM 기획전 공식 페이지 (kream.co.kr/content/20328)",
+            "십나 SIBNA TODAY (sibna.kr/today/post/4237)"
+          ],
+          "verification_note": "KREAM 기획전 페이지 직접 접속해 20종 전 품목 및 10% 할인가 확인 완료"
         },
         {
           "id": "sanrio-jp-09",
@@ -3231,7 +3338,7 @@
   ],
   "summary": {
     "counts_by_character": {
-      "산리오 (헬로키티 중심)": 18,
+      "산리오 (헬로키티 중심)": 19,
       "디즈니": 3,
       "포켓몬": 4,
       "미피 (Miffy)": 4,
@@ -3306,8 +3413,8 @@
       }
     ],
     "image_url_coverage": {
-      "confirmed": 41,
-      "total": 44,
+      "confirmed": 42,
+      "total": 45,
       "missing": [
         "shinchan-03",
         "monchhichi-01",
@@ -3322,7 +3429,7 @@
     ],
     "counts_by_region": {
       "JP": 11,
-      "KR": 33
+      "KR": 34
     }
   }
 }
