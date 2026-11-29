@@ -769,7 +769,7 @@
   function load() {
     var fallback = (typeof window !== "undefined" && window.__ACCOUNTS_HUB__) ? window.__ACCOUNTS_HUB__ : null;
     if (typeof fetch !== "function") { init(fallback); return; }
-    fetch("./data/accounts.json").then(function (r) {
+    fetch("./data/accounts.json?v=" + Date.now()).then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     }).then(init)["catch"](function () { init(fallback); });
