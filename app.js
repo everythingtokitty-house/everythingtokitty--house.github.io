@@ -1344,7 +1344,9 @@
 
     var subParts = [];
     if (row.detail) subParts.push(row.detail);
-    if (row.gross) subParts.push("세전 " + won(row.gross) + "원");
+    if (row.gross && String(row.detail || "").replace(/,/g, "").indexOf(String(row.gross)) < 0) {
+      subParts.push("세전 " + won(row.gross) + "원");
+    }
     if (row.dateNote) subParts.push(row.dateNote);
     if (subParts.length) body.appendChild(el("p", "income-sub", subParts.join(" · ")));
     if (row.note) body.appendChild(el("p", "income-note", row.note));
