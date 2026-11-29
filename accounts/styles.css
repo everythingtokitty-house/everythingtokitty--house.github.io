@@ -46,7 +46,8 @@ body {
   line-height: 1.68;
   letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
-  overflow-wrap: anywhere;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 a { color: var(--accent-ink); }
@@ -421,11 +422,11 @@ main { padding-bottom: 24px; }
   border-radius: 8px; padding: 3px 7px; text-align: right; max-width: 46%;
   line-height: 1.4;
 }
-.comp-rows { margin-top: 9px; display: grid; gap: 6px; }
+.comp-rows { margin-top: 10px; display: grid; gap: 9px; }
 .comp-row { font-size: 12.5px; line-height: 1.58; }
 .comp-row b {
-  display: inline-block; margin-right: 5px; font-size: 10.5px; font-weight: 800;
-  color: var(--ink-3); letter-spacing: 0.02em;
+  display: block; margin: 0 0 1px; font-size: 10px; font-weight: 800;
+  color: var(--ink-3); letter-spacing: 0.05em;
 }
 .comp-row.diff b { color: var(--acc-ink); }
 .comp-src { margin: 8px 0 0; font-size: 10.5px; color: var(--ink-3); }
@@ -619,4 +620,10 @@ main { padding-bottom: 24px; }
   .track-actions { gap: 5px; }
   .link-chip, .call-chip { padding: 6px 9px; font-size: 11px; }
   .link-chip-handle { font-size: 10.5px; }
+}
+
+.positioning-note {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.6;
 }

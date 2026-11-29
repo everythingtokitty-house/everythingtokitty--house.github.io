@@ -407,7 +407,7 @@
     rows.appendChild(summaryRow("규모·조건", t.summary.scale.join(" / ")));
     rows.appendChild(summaryRow("구성", t.summary.mix.join(" / ")));
     c1.appendChild(rows);
-    var pos = el("p", "row-v");
+    var pos = el("p", "row-v positioning-note");
     pos.appendChild(el("strong", null, "포지셔닝 "));
     pos.appendChild(document.createTextNode(t.summary.positioning));
     c1.appendChild(pos);
