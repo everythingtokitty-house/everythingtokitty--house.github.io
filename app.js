@@ -2362,11 +2362,16 @@
       });
       els.dates.appendChild(btn);
     });
-    // 선택된 날짜 칩이 가로 스크롤 밖에 있으면 가운데로 옮긴다(페이지 스크롤은 건드리지 않음)
+    // 선택된 날짜 칩이 가로 스크롤 밖으로 나가 있을 때만 최소한으로 끌어온다
     var active = els.dates.querySelector('[aria-pressed="true"]');
     if (active && typeof active.offsetLeft === "number" && els.dates.clientWidth) {
-      var centered = active.offsetLeft - (els.dates.clientWidth - active.offsetWidth) / 2;
-      els.dates.scrollLeft = Math.max(0, centered);
+      var left = active.offsetLeft;
+      var right = left + active.offsetWidth;
+      if (left < els.dates.scrollLeft) {
+        els.dates.scrollLeft = left;
+      } else if (right > els.dates.scrollLeft + els.dates.clientWidth) {
+        els.dates.scrollLeft = right - els.dates.clientWidth;
+      }
     }
   }
 

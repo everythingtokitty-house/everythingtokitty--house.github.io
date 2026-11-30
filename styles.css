@@ -1132,8 +1132,9 @@ main:focus { outline: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  min-height: 45px;
+  justify-content: center;
+  gap: 3px;
+  min-height: 44px;
   padding: 4px 1px 3px;
   border: 1px solid transparent;
   border-radius: 11px;
@@ -1145,7 +1146,7 @@ main:focus { outline: none; }
 .cal-cell:hover { background: var(--bg-soft); border-color: var(--line); }
 .cal-cell.is-blank { visibility: hidden; pointer-events: none; }
 .cal-daynum {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -2404,7 +2405,8 @@ main:focus { outline: none; }
   .hub-desc { font-size: 9.5px; }
   .view-label { font-size: 10.5px; }
   .view-tab { min-height: 50px; }
-  .cal-cell { min-height: 56px; }
+  .cal-cell { min-height: 58px; }
+  .cal-daynum { font-size: 13px; }
   .cal-item-title { font-size: 13.5px; }
   .cal-day-title, .cal-sec-title { font-size: 16px; }
   .today-title, .cal-hero-title, .extras-title { font-size: 22px; }
