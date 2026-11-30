@@ -874,3 +874,8 @@ main { padding-bottom: 24px; }
   .acct-btn .acct-handle { display: none; }
   .brand-title { font-size: 16.5px; }
 }
+
+@media (max-width: 480px) {
+  .brand-kicker { display: none; }
+  .brand-title { line-height: 1.25; }
+}
