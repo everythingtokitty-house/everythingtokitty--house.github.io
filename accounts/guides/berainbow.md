@@ -256,6 +256,13 @@ README의 'HTML 디자인·폰트 규격'을 그대로 적용한다: Pretendard 
 아래 블록 전체를 `.claude/commands/berainbow.md` 로 저장하고 Claude Code에서 `/berainbow` 로 부릅니다.
 
 ```markdown
+---
+description: "비더레인보우(@be_rain_bow__) 편집 — 페를레 진주 세트·비즈 악세사리의 착용샷, 제작 과정, 후기 숏폼. 인스타 릴스·틱톡·유튜브 쇼츠 3채널에 같은 마스터를 올리고, 쿠팡은 악세사리 4대 라인업(웨딩·진주 / 실버 / 행운 / 비즈·공주) 단일 채널로 운영한다."
+argument-hint: <원본 영상 경로> [숏폼|롱폼]
+allowed-tools: Read Write Edit Bash
+---
+<!-- 저장: .claude/commands/berainbow.md · 실행: /berainbow -->
+
 [가이드: 비더레인보우] 작업 폴더의 berainbow.md를 읽고 이번 제품 원본에 적용해줘.
 - 타겟은 셀프웨딩 예비신부와 부모님·친구 선물 구매자. 목적은 '착용감 + 소재 + 가격'.
 - 첫 1.5초는 착용 결과(목선·귀) 클로즈업, 이후 디테일 3연타 → 착용 → 가격·구성 순서로 컷 순서표를 만들어줘.

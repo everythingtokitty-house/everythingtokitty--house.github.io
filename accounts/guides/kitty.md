@@ -263,6 +263,13 @@ README의 'HTML 디자인·폰트 규격'을 그대로 적용한다: Pretendard 
 아래 블록 전체를 `.claude/commands/kitty.md` 로 저장하고 Claude Code에서 `/kitty` 로 부릅니다.
 
 ```markdown
+---
+description: "방구석키티(@everything_to_kitty) 편집 — 산리오·헬로키티 신상 언박싱, 매장 탐방, 콜라보 소식, 그리고 키티 롱폼 브이로그. '언박싱형'과 '매장탐방형'을 원본 보고 고른다."
+argument-hint: <원본 영상 경로> [숏폼|롱폼]
+allowed-tools: Read Write Edit Bash
+---
+<!-- 저장: .claude/commands/kitty.md · 실행: /kitty -->
+
 [가이드: 방구석키티] 작업 폴더의 kitty.md를 읽고 이번 원본에 적용해줘.
 - 타겟은 1020 여성(팔로워 85%), 목적은 '실물 확인 + 가격 + 지금 살 수 있는지'.
 - 시안 단계에서 훅 5종 중 2안을 골라 첫 장면과 문구를 보여주고, 언박싱형/매장탐방형 중 무엇으로 갔는지 한 줄로 밝혀줘.

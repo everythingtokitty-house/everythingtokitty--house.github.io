@@ -237,6 +237,13 @@ README의 'HTML 디자인·폰트 규격'을 그대로 적용한다: Pretendard 
 아래 블록 전체를 `.claude/commands/food.md` 로 저장하고 Claude Code에서 `/food` 로 부릅니다.
 
 ```markdown
+---
+description: "맛집 숏폼(유형 · 맛집 릴스) 편집 — 로컬·핫플 맛집 릴스. 부산 거점 + 서울. 매장 협찬과 내돈내산 모두 포함."
+argument-hint: <원본 영상 경로> [숏폼|롱폼]
+allowed-tools: Read Write Edit Bash
+---
+<!-- 저장: .claude/commands/food.md · 실행: /food -->
+
 [가이드: 맛집 숏폼] 작업 폴더의 food.md를 읽고 이번 원본에 적용해줘.
 - 첫 3초는 시즐 클로즈업(0~1.5초), 이후 8초 골든 구조(충격→동작→전경)로 컷 순서표를 만들어줘.
 - 자막은 중앙 하단, 메뉴·가격·위치를 확인된 값만. 확인 안 되면 '미확인'으로 비워줘.

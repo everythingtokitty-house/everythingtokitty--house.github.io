@@ -949,7 +949,7 @@
       block.appendChild(fl);
     }
     if (d.match && d.match.length) {
-      block.appendChild(el("p", "summary-label", "Codex가 원본을 고르는 순서"));
+      block.appendChild(el("p", "summary-label", "AI가 원본을 고르는 순서"));
       block.appendChild(ul(d.match));
     }
     var cc = t.capcut;
@@ -1098,19 +1098,19 @@
     panel.appendChild(s9);
 
     /* 10 codex */
-    var s10 = section("⑩", "Codex 연결", "프롬프트·가이드 복사/다운로드");
+    var s10 = section("⑩", "Claude Code 연결", "커맨드 파일·가이드 복사/다운로드");
     var cc = el("div", "card codex-card");
-    cc.appendChild(el("p", "codex-file", "가이드 파일 · " + t.id + ".md (대시보드와 같은 내용)"));
+    cc.appendChild(el("p", "codex-file", ".claude/commands/" + t.id + ".md (아래 전체를 저장 → /" + t.id + ")"));
     var pre = el("pre", "codex-pre");
-    pre.textContent = t.prompt;
+    pre.textContent = t.command || t.prompt;
     cc.appendChild(pre);
 
     var acts2 = el("div", "codex-actions");
-    var copyPrompt = el("button", "btn btn--accent", "프롬프트 복사");
+    var copyPrompt = el("button", "btn btn--accent", "커맨드 복사");
     copyPrompt.type = "button";
     copyPrompt.setAttribute("data-copy", "prompt");
     copyPrompt.addEventListener("click", function () {
-      copyText(t.prompt, "Codex 프롬프트를 복사했어요", copyPrompt);
+      copyText(t.command || t.prompt, "Claude Code 커맨드를 복사했어요", copyPrompt);
     });
     acts2.appendChild(copyPrompt);
 

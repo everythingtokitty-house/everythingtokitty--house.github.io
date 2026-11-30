@@ -238,6 +238,13 @@ README의 'HTML 디자인·폰트 규격'을 그대로 적용한다: Pretendard 
 아래 블록 전체를 `.claude/commands/brand-ad.md` 로 저장하고 Claude Code에서 `/brand-ad` 로 부릅니다.
 
 ```markdown
+---
+description: "브랜드 광고·협찬(유형 · 협찬 릴스) 편집 — 메디큐브·달리프·크루도 레더·CJ 등 유가·제품 협찬 릴스. 브랜드 가이드(필수 태그·해시태그·공개 기간)가 있는 작업."
+argument-hint: <원본 영상 경로> [숏폼|롱폼]
+allowed-tools: Read Write Edit Bash
+---
+<!-- 저장: .claude/commands/brand-ad.md · 실행: /brand-ad -->
+
 [가이드: 브랜드 광고] 작업 폴더의 brand-ad.md를 읽고 이번 협찬 원본에 적용해줘.
 - 0~3초 문제제기 또는 결과, 3~10초 사용/비포애프터, 10~20초 근거, 20~30초 CTA 1개 구조로 시안을 짜줘.
 - 캡션 첫 줄 '#광고' 또는 '#협찬', 브랜드 필수 태그·해시태그·제품 표기를 체크리스트로 확인해줘.

@@ -236,6 +236,13 @@ README의 'HTML 디자인·폰트 규격'을 그대로 적용한다: Pretendard 
 아래 블록 전체를 `.claude/commands/characters.md` 로 저장하고 Claude Code에서 `/characters` 로 부릅니다.
 
 ```markdown
+---
+description: "캐릭터모음집(@characters_zip) 편집 — 산리오·디즈니·포켓몬·미피·짱구·몬치치·리락쿠마·스누피의 국내외 신상·팝업·콜라보 숏폼과 카드뉴스."
+argument-hint: <원본 영상 경로> [숏폼|롱폼]
+allowed-tools: Read Write Edit Bash
+---
+<!-- 저장: .claude/commands/characters.md · 실행: /characters -->
+
 [가이드: 캐릭터모음집] 작업 폴더의 characters.md를 읽고 이번 소식 묶음을 정리해줘.
 - 타겟은 8대 캐릭터를 동시에 좋아하는 덕후. 목적은 '이번 주 어디서 뭘 살 수 있나'.
 - 표지에 기준일과 항목 수, 각 항목에 기간·장소·가격(미확인 표기)·증정을 넣어줘.

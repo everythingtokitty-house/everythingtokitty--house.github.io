@@ -250,6 +250,13 @@ README의 'HTML 디자인·폰트 규격'을 그대로 적용한다: Pretendard 
 아래 블록 전체를 `.claude/commands/appletrip.md` 로 저장하고 Claude Code에서 `/appletrip` 로 부릅니다.
 
 ```markdown
+---
+description: "애플트립(@apple_spot_trip) 편집 — 일본·국내 여행 릴스와 롱폼 브이로그. 키티·산리오 스팟(퓨로랜드, 산리오 기프트게이트, 콜라보 카페)을 여행 동선에 넣는 작업."
+argument-hint: <원본 영상 경로> [숏폼|롱폼]
+allowed-tools: Read Write Edit Bash
+---
+<!-- 저장: .claude/commands/appletrip.md · 실행: /appletrip -->
+
 [가이드: 애플트립] 작업 폴더의 appletrip.md를 읽고 이번 여행 원본에 적용해줘.
 - 타겟은 도쿄·오사카 2박3일을 준비하는 2030 여성 여행자. 목적은 '동선·비용·예약 정보'.
 - 도착·간판 오프닝 금지. 첫 1.5초는 가장 눈에 띄는 장면(굿즈·뷰·음식)으로 시작.
