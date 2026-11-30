@@ -125,6 +125,17 @@ code {
 .hero-meta div { border-top: 1px solid var(--line); padding-top: 8px; }
 .hero-meta dt { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .hero-meta dd { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.lineup-row {
+  list-style: none; margin: 22px 0 0; padding: 0; display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 560px;
+}
+.lineup-row li {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 10px 9px; border-radius: 10px; border: 1px solid var(--line);
+  background: rgba(255, 253, 250, 0.72); box-shadow: inset 0 3px 0 var(--c);
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3;
+}
+.lineup-row em { font-style: normal; font-size: 9px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .btn {
@@ -394,14 +405,14 @@ code {
 .hc i { font-style: normal; font-size: 9.5px; letter-spacing: 0.04em; }
 .hc--perle { background: #FBF8F2; color: #3D5C8C; box-shadow: 0 0 0 1px #BAD7FF inset; }
 .hc--perle i { font-family: var(--serif); font-style: italic; font-size: 11px; }
-.hc--beads { background: #EFE8DC; color: #1F232B; }
-.hc--beads i { font-family: var(--serif); font-size: 8.5px; letter-spacing: 0.14em; }
-.hc--review { background: #F3D6C7; }
-.hc--review i { font-family: var(--serif-kr); font-size: 9px; }
-.hc--order { background: #A7B3A0; color: #FFFDFA; }
-.hc--order i { font-size: 8.5px; letter-spacing: 0.1em; }
-.hc--kitty { background: #FFFDFA; color: #B97F8B; box-shadow: 0 0 0 1px #E7C3C6 inset; }
-.hc--kitty i { font-family: var(--serif); font-size: 10px; }
+.hc--silver { background: #C6C9CC; color: #2B2F35; box-shadow: 0 0 0 1px #FFFDFA inset; }
+.hc--silver i { font-size: 7.5px; font-weight: 700; letter-spacing: 0.1em; }
+.hc--lucky { background: #A7B3A0; color: #FFFDFA; }
+.hc--lucky i { font-family: var(--serif); font-style: italic; font-size: 10px; }
+.hc--princess { background: #F3D6C7; color: #1F232B; box-shadow: 0 0 0 1px #E7C3C6 inset; }
+.hc--princess i { font-family: var(--serif); font-size: 8.5px; letter-spacing: 0.06em; }
+.hc--revieworder { background: #E7C3C6; color: #FFFDFA; }
+.hc--revieworder i { font-family: var(--serif); font-size: 9px; }
 .copy-inline {
   margin-top: 12px; appearance: none; border: 1px solid var(--line-2); background: transparent;
   border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 11.5px; color: var(--ink-2); cursor: pointer;
@@ -517,6 +528,30 @@ code {
 .cell--review figcaption { color: var(--muted); background: linear-gradient(transparent, rgba(255, 253, 250, 0.92) 40%); }
 .cell--review figcaption b { color: var(--blue-ink); }
 .cell--beads { background: radial-gradient(75% 65% at 42% 32%, #FFFFFF 0%, #F4EEE3 52%, #E7DECF 100%); }
+.cell--silver {
+  background:
+    radial-gradient(70% 60% at 72% 20%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(150deg, #E8EAEC 0%, #C6C9CC 56%, #9EA3A8 100%);
+}
+.cell--silver::before {
+  content: ""; position: absolute; left: 16%; right: 14%; top: 44%; height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), #FFFFFF 38%, #F2F4F6 62%, rgba(255, 255, 255, 0.25));
+  transform: rotate(-11deg); box-shadow: 0 1px 2px rgba(31, 35, 43, 0.24);
+}
+.cell--silver::after {
+  content: ""; position: absolute; left: 50%; top: 52%; width: 26%; aspect-ratio: 1; margin-left: -13%;
+  border-radius: 50%; border: 2px solid #F8FAFB;
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.85), 0 1px 3px rgba(31, 35, 43, 0.2);
+}
+.cell--silver figcaption { color: #2B2F35; background: linear-gradient(transparent, rgba(238, 240, 242, 0.92) 40%); }
+.cell--silver figcaption b { color: var(--blue-ink); }
+.cell--lucky {
+  background: linear-gradient(150deg, #C2CCBA 0%, #A7B3A0 56%, #88957F 100%);
+  display: grid; place-items: center; padding-bottom: 14%;
+}
+.cell-clover { width: 40%; height: auto; position: relative; filter: drop-shadow(0 1px 2px rgba(31, 35, 43, 0.18)); }
+.cell--lucky figcaption { color: rgba(255, 253, 250, 0.95); background: linear-gradient(transparent, rgba(70, 82, 62, 0.55)); }
+.cell--lucky figcaption b { color: #FFFDFA; }
 .cell--blue { background: linear-gradient(150deg, #E7F0FE 0%, #BAD7FF 58%, #CBE0FC 100%); display: grid; place-items: center; }
 .cell-typo { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-size: 13px; line-height: 1.2; color: #2E4468; text-align: center; letter-spacing: 0.01em; }
 .cell--blue figcaption { color: #2E4468; background: linear-gradient(transparent, rgba(231, 240, 254, 0.85) 40%); }
@@ -558,7 +593,7 @@ code {
 .shoot-num { margin: 0 0 6px; font-family: var(--serif); font-size: 12px; color: var(--blue-ink); letter-spacing: 0.1em; }
 .shoot-card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
 .shoot-card .tick-list li { font-size: 12px; }
-.bg-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.bg-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .bg-card {
   position: relative; border-radius: 12px; padding: 46px 16px 14px; border: 1px solid var(--line);
   display: flex; flex-direction: column; gap: 2px;
@@ -569,6 +604,7 @@ code {
 .bg-card--ivory { background: linear-gradient(135deg, #FBF8F2, #F1EAE0); }
 .bg-card--beige { background: linear-gradient(135deg, #E4D2BE, #D9C4AE); }
 .bg-card--blue { background: linear-gradient(135deg, #F2F7FF, #E7F0FE); }
+.bg-card--silver { background: linear-gradient(135deg, #E6E9EB, #C6C9CC); }
 
 /* ---------- 07 채널 ---------- */
 .channel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -660,6 +696,7 @@ code {
   .section { padding: 58px 0; }
   .hero { padding: 34px 0 0; }
   .hero-meta { grid-template-columns: 1fr 1fr; }
+  .lineup-row { grid-template-columns: 1fr 1fr; max-width: none; }
   .hero-art { gap: 10px; }
   .art-card--main { grid-column: 1 / -1; grid-row: auto; }
   .art-card--main img { height: auto; aspect-ratio: 4 / 3; padding: 4% 4% 10%; }
