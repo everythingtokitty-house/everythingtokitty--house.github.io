@@ -5,31 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFBF9">
-<title>🎬 계정별 편집·경쟁사 가이드 · 방구석키티·애플트립·캐릭터모음집·비더레인보우 + 맛집·브랜드 광고</title>
-<meta name="description" content="방구석키티·애플트립·캐릭터모음집·비더레인보우 4개 계정과 맛집·브랜드 광고 2개 유형의 타겟, 경쟁사 비교, 첫 3초 훅 5종, 자막·사운드 규칙, 금지사항을 한 페이지에. Codex 프롬프트와 가이드 .md 복사·다운로드 제공.">
-<meta property="og:title" content="계정별 편집·경쟁사 가이드">
-<meta property="og:description" content="6개 트랙의 타겟·경쟁사·첫 3초 훅·자막 규칙·금지사항과 Codex 연결 프롬프트">
+<title>🎀 크리에이터 3계정 대시보드 · 방구석키티·애플트립·캐릭터모음집 + 프롬프트·대본·캡션 생성기</title>
+<meta name="description" content="방구석키티(@everything_to_kitty)·애플트립(@apple_spot_trip)·캐릭터모음집(@characters_zip)의 실측 규모·캡션 패턴·첫 3초 훅·금지사항을 한 화면에. 제품 링크와 가이드라인을 넣으면 Codex 프롬프트·대본·캡션을 바로 만들어 줍니다.">
+<meta property="og:title" content="크리에이터 3계정 대시보드 · 프롬프트·대본·캡션 생성기">
+<meta property="og:description" content="3개 계정 실측 분석 + 링크·가이드라인 기반 Codex 프롬프트·대본·캡션 생성기">
 <meta property="og:type" content="website">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=1796007550">
+<link rel="stylesheet" href="./styles.css?v=1796011154">
 </head>
 <body>
-<a class="skip-link" href="#panel">본문으로 바로 가기</a>
+<a class="skip-link" href="#gen">생성기로 바로 가기</a>
 
 <header class="app-header">
   <div class="wrap header-inner">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">🎬</span>
+      <span class="brand-mark" aria-hidden="true">🎀</span>
       <div class="brand-text">
-        <p class="brand-kicker">6 트랙 · 계정 4 + 유형 2</p>
-        <h1 class="brand-title">계정별 편집·경쟁사 가이드</h1>
+        <p class="brand-kicker">크리에이터 3계정 · 실측 분석 + 생성기</p>
+        <h1 class="brand-title">계정 대시보드</h1>
       </div>
     </div>
     <p class="asof" id="asof">기준일 확인 중…</p>
   </div>
+  <div class="wrap">
+    <nav class="acct-nav" id="acct-nav" aria-label="크리에이터 계정 바로가기"></nav>
+    <nav class="site-jump" aria-label="다른 대시보드">
+      <a href="../berainbow/">🌈 비더레인보우</a>
+      <a href="../">☀️ 모닝 브리핑</a>
+      <a href="../characters/">🎀 캐릭터 콜라보</a>
+      <a href="../appletrip/">✈️ 애플트립</a>
+    </nav>
+  </div>
 </header>
+
+<section class="gen" id="gen" aria-labelledby="gen-title">
+  <div class="wrap">
+    <div class="gen-card">
+      <div class="gen-head">
+        <div>
+          <p class="connect-kicker">가이드라인 · 제품링크 기반</p>
+          <h2 class="gen-title" id="gen-title">🤖 프롬프트 · 대본 · 캡션 생성기</h2>
+        </div>
+        <p class="gen-asof" id="gen-asof"></p>
+      </div>
+      <p class="gen-lede" id="gen-lede"></p>
+
+      <div class="gen-step">
+        <p class="gen-label"><span class="gen-no">①</span> 계정</p>
+        <div class="gen-chips" id="gen-accounts" role="group" aria-label="계정 선택"></div>
+      </div>
+
+      <div class="gen-step">
+        <p class="gen-label"><span class="gen-no">②</span> 플랫폼</p>
+        <div class="gen-chips" id="gen-platforms" role="group" aria-label="플랫폼 선택"></div>
+      </div>
+
+      <div class="gen-step">
+        <p class="gen-label"><span class="gen-no">③</span> 제품/장소 링크 + 가이드라인</p>
+        <div class="gen-presets" id="gen-presets"></div>
+        <label class="gen-field">
+          <span class="gen-field-label">제품/장소 링크 (URL)</span>
+          <input id="gen-url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.oliveyoung.co.kr/…">
+        </label>
+        <label class="gen-field">
+          <span class="gen-field-label">가이드라인 · 메모 (가격·구성·기간·유의사항을 줄바꿈으로)</span>
+          <textarea id="gen-memo" rows="7" placeholder="- 가격: 38,000원 (쿠폰 적용 전)&#10;- 기간: 11/25~12/27&#10;- 구성: 본품 + 키티 파우치 증정&#10;- 무료배송, 한정 수량"></textarea>
+        </label>
+        <p class="gen-live" id="gen-live" aria-live="polite"></p>
+      </div>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn--accent" id="gen-run">프롬프트 · 대본 · 캡션 생성</button>
+        <button type="button" class="btn btn--ghost" id="gen-clear">비우기</button>
+      </div>
+      <p class="gen-note" id="gen-note"></p>
+    </div>
+    <div class="gen-results" id="gen-results"></div>
+  </div>
+</section>
 
 <section class="connect" aria-labelledby="connect-title">
   <div class="wrap">
@@ -119,7 +174,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="./data/accounts.js?v=1796007550" defer></script>
-<script src="./app.js?v=1796007550" defer></script>
+<script src="./data/accounts.js?v=1796011154" defer></script>
+<script src="./generator.js?v=1796011154" defer></script>
+<script src="./app.js?v=1796011154" defer></script>
 </body>
 </html>

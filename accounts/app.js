@@ -7,6 +7,8 @@
   var META = null;
   var current = null;
   var toastTimer = null;
+  var genState = { account: "kitty", platform: "reels" };
+  var genResult = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -328,6 +330,421 @@
     body.appendChild(two);
   }
 
+  /* ---------- account quick nav ---------- */
+  function genCfg() { return (DATA && DATA.generator) || null; }
+
+  function genAccountCfg() {
+    var g = genCfg();
+    return g && g.accounts ? (g.accounts[genState.account] || null) : null;
+  }
+
+  function scrollToEl(id) {
+    var n = $(id);
+    if (n && typeof n.scrollIntoView === "function") {
+      try { n.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { /* 구형 */ }
+    }
+  }
+
+  function renderAccountNav() {
+    var g = genCfg(), box = $("acct-nav");
+    if (!g || !box) return;
+    clear(box);
+    ["kitty", "appletrip", "characters"].forEach(function (id) {
+      var a = g.accounts[id];
+      if (!a) return;
+      var b = el("button", "acct-btn");
+      b.type = "button";
+      b.setAttribute("data-acct", id);
+      b.appendChild(el("span", "acct-emoji", a.emoji));
+      var tx = el("span", "acct-text");
+      tx.appendChild(el("b", null, a.name));
+      tx.appendChild(el("span", "acct-handle", a.handle));
+      b.appendChild(tx);
+      if (b.style && typeof b.style.setProperty === "function") b.style.setProperty("--tab-acc", a.accent);
+      b.addEventListener("click", function () {
+        select(id, true);
+        scrollToEl("panel");
+      });
+      box.appendChild(b);
+    });
+    var gen = el("button", "acct-btn acct-btn--gen");
+    gen.type = "button";
+    gen.setAttribute("data-acct", "generator");
+    gen.appendChild(el("span", "acct-emoji", "🧩"));
+    var gt = el("span", "acct-text");
+    gt.appendChild(el("b", null, "생성기"));
+    gt.appendChild(el("span", "acct-handle", "대본·캡션 바로"));
+    gen.appendChild(gt);
+    gen.addEventListener("click", function () { scrollToEl("gen"); });
+    box.appendChild(gen);
+  }
+
+  /* ---------- generator ---------- */
+  function genSetAccount(id) {
+    var g = genCfg();
+    if (!g || !g.accounts[id]) return;
+    genState.account = id;
+    var allowed = g.accounts[id].platforms || [];
+    if (allowed.indexOf(genState.platform) < 0) genState.platform = allowed[0];
+    renderGenAccounts();
+    renderGenPlatforms();
+  }
+
+  function renderGenAccounts() {
+    var g = genCfg(), box = $("gen-accounts");
+    if (!g || !box) return;
+    clear(box);
+    ["kitty", "appletrip", "characters"].forEach(function (id) {
+      var a = g.accounts[id];
+      if (!a) return;
+      var b = el("button", "gen-chip");
+      b.type = "button";
+      b.setAttribute("data-gen-account", id);
+      b.setAttribute("aria-pressed", genState.account === id ? "true" : "false");
+      if (b.style && typeof b.style.setProperty === "function") b.style.setProperty("--tab-acc", a.accent);
+      b.appendChild(el("span", "gen-chip-emoji", a.emoji));
+      var tx = el("span", "gen-chip-text");
+      tx.appendChild(el("b", null, a.name));
+      tx.appendChild(el("span", "gen-chip-sub", a.tone));
+      b.appendChild(tx);
+      b.addEventListener("click", function () { genSetAccount(id); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderGenPlatforms() {
+    var g = genCfg(), box = $("gen-platforms");
+    if (!g || !box) return;
+    clear(box);
+    var a = genAccountCfg();
+    if (!a) return;
+    (a.platforms || []).forEach(function (pid) {
+      var p = g.platforms[pid];
+      if (!p) return;
+      var b = el("button", "gen-chip gen-chip--sm");
+      b.type = "button";
+      b.setAttribute("data-gen-platform", pid);
+      b.setAttribute("aria-pressed", genState.platform === pid ? "true" : "false");
+      var tx = el("span", "gen-chip-text");
+      tx.appendChild(el("b", null, p.label));
+      tx.appendChild(el("span", "gen-chip-sub", p.ratio.split(" ")[0] + " · " + (a.lengths && a.lengths[pid] ? a.lengths[pid] : p.length)));
+      b.appendChild(tx);
+      b.addEventListener("click", function () {
+        genState.platform = pid;
+        renderGenPlatforms();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderGenPresets() {
+    var g = genCfg(), box = $("gen-presets");
+    if (!g || !box) return;
+    clear(box);
+    box.appendChild(el("span", "gen-presets-label", "예시로 채우기"));
+    (g.presets || []).forEach(function (p) {
+      var b = el("button", "preset-btn");
+      b.type = "button";
+      b.setAttribute("data-preset", p.id);
+      b.textContent = p.label;
+      b.addEventListener("click", function () { applyPreset(p); });
+      box.appendChild(b);
+    });
+  }
+
+  function applyPreset(p) {
+    genSetAccount(p.account);
+    genState.platform = p.platform;
+    renderGenPlatforms();
+    var u = $("gen-url"), m = $("gen-memo");
+    if (u) u.value = p.url;
+    if (m) m.value = p.memo;
+    updateGenLive();
+    toast(p.label + " 예시를 채웠어요");
+  }
+
+  function updateGenLive() {
+    var box = $("gen-live"), g = genCfg();
+    if (!box || !g || !window.CreatorGen) return;
+    var u = $("gen-url"), m = $("gen-memo");
+    var b = window.CreatorGen.parse({ url: u ? u.value : "", memo: m ? m.value : "" }, g);
+    clear(box);
+    if (b.empty) {
+      box.appendChild(el("span", "gen-live-hint", "링크를 넣으면 도메인을, 메모를 넣으면 가격·기간·구성을 바로 읽습니다."));
+      return;
+    }
+    box.appendChild(el("span", "gen-live-label", "실시간 파싱"));
+    (b.chips.length ? b.chips : ["읽은 정보 없음 — 메모에 가격·기간을 적어주세요"]).forEach(function (c) {
+      box.appendChild(el("span", "parse-chip", c));
+    });
+  }
+
+  function renderGenResults() {
+    var box = $("gen-results");
+    if (!box) return;
+    clear(box);
+    if (!genResult) return;
+
+    var sum = el("div", "gen-summary");
+    sum.appendChild(el("span", "gen-summary-acct", genResult.account.emoji + " " + genResult.account.name));
+    sum.appendChild(el("span", "gen-summary-pf", genResult.platform.label + " · " + genResult.platform.ratio));
+    sum.appendChild(el("span", "gen-summary-cnt", "결과 3개"));
+    box.appendChild(sum);
+
+    genResult.results.forEach(function (r, i) { box.appendChild(genResultCard(r, i)); });
+  }
+
+  function genResultCard(r, i) {
+    var card = el("article", "res");
+    card.setAttribute("data-result", r.key);
+
+    var head = el("div", "res-head");
+    var left = el("div", "res-head-text");
+    left.appendChild(el("p", "res-kicker", (i + 1) + " · " + r.kicker));
+    left.appendChild(el("h3", "res-title", r.title));
+    head.appendChild(left);
+    var btn = el("button", "btn btn--accent res-copy", "복사");
+    btn.type = "button";
+    btn.setAttribute("data-copy", r.key);
+    btn.addEventListener("click", function () { copyText(r.text, r.kicker.replace(/^\S+\s/, "") + " 복사했어요", btn); });
+    head.appendChild(btn);
+    card.appendChild(head);
+
+    var body = el("div", "res-body");
+    if (r.rows && r.rows.length) {
+      (r.blocks || []).forEach(function (bl) {
+        var bd = el("div", "res-block");
+        bd.appendChild(el("p", "res-h", bl.head));
+        bl.lines.forEach(function (l) { bd.appendChild(el("p", "res-line", l)); });
+        body.appendChild(bd);
+      });
+      body.appendChild(el("p", "res-h", "■ 컷 구성"));
+      var table = el("div", "cut-table");
+      var hrow = el("div", "cut-row cut-row--head");
+      ["구간", "화면", "자막", "사운드"].forEach(function (h) { hrow.appendChild(el("span", null, h)); });
+      table.appendChild(hrow);
+      r.rows.forEach(function (row) {
+        var line = el("div", "cut-row");
+        line.appendChild(el("span", "cut-t", row.t));
+        line.appendChild(el("span", "cut-shot", row.shot));
+        var sub = el("span", "cut-sub");
+        sub.appendChild(el("span", "cut-kr", row.kr));
+        if (row.jp) sub.appendChild(el("span", "cut-jp", "🇯🇵 " + row.jp));
+        line.appendChild(sub);
+        line.appendChild(el("span", "cut-sound", row.sound || "—"));
+        table.appendChild(line);
+      });
+      body.appendChild(table);
+    } else {
+      var pre = el("pre", "res-pre");
+      pre.textContent = r.text;
+      body.appendChild(pre);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  function runGenerate() {
+    var g = genCfg();
+    if (!g || !window.CreatorGen) { toast("생성기를 불러오지 못했어요 — 새로고침해 주세요"); return; }
+    var u = $("gen-url"), m = $("gen-memo");
+    var url = u ? u.value : "";
+    var memo = m ? m.value : "";
+    if (!String(url).trim() && !String(memo).trim()) {
+      toast("링크나 가이드라인을 먼저 넣어주세요");
+      if (u && u.focus) u.focus();
+      return;
+    }
+    genResult = window.CreatorGen.generate({ account: genState.account, platform: genState.platform, url: url, memo: memo }, DATA);
+    renderGenResults();
+    scrollToEl("gen-results");
+    toast("프롬프트·대본·캡션을 만들었어요");
+  }
+
+  function clearGenerator() {
+    var u = $("gen-url"), m = $("gen-memo");
+    if (u) u.value = "";
+    if (m) m.value = "";
+    genResult = null;
+    var box = $("gen-results");
+    if (box) clear(box);
+    updateGenLive();
+  }
+
+  function openGenerator(accountId) {
+    if (accountId) genSetAccount(accountId);
+    scrollToEl("gen");
+  }
+
+  function renderGenerator() {
+    var g = genCfg();
+    if (!g) return;
+    var a = $("gen-asof"), b = $("gen-lede"), c = $("gen-note");
+    if (a) a.textContent = g.asof + " 기준";
+    if (b) b.textContent = g.intro || "";
+    if (c) c.textContent = g.note || "";
+    renderGenAccounts();
+    renderGenPlatforms();
+    renderGenPresets();
+    updateGenLive();
+
+    var run = $("gen-run"), clr = $("gen-clear");
+    if (run) run.addEventListener("click", runGenerate);
+    if (clr) clr.addEventListener("click", clearGenerator);
+    var u = $("gen-url"), m = $("gen-memo");
+    if (u && u.addEventListener) u.addEventListener("input", updateGenLive);
+    if (m && m.addEventListener) m.addEventListener("input", updateGenLive);
+  }
+
+  /* ---------- account analysis dashboard ---------- */
+  function dashStats(accId, t) {
+    var a = DATA.analysis.accounts[accId], p = a.profile, out = [];
+    out.push({ v: p.ig_followers, l: "인스타 팔로워", n: "게시물 " + p.ig_posts });
+    if (p.yt_subs && p.yt_subs !== "—") {
+      out.push({ v: p.yt_subs, l: "유튜브 구독자", n: "동영상 " + p.yt_videos + " · 조회 " + p.yt_views });
+    } else {
+      out.push({ v: "없음", l: "유튜브 채널", n: "인스타 숏폼·캐러셀만" });
+    }
+    var ratios = [], names = [];
+    (t.platforms || []).forEach(function (pf) {
+      ratios.push(pf.ratio.split(" ")[0]);
+      names.push(pf.name);
+    });
+    out.push({ v: ratios.join(" / ") || "9:16", l: "대표 포맷", n: names.join(" / ") });
+    out.push({ v: p.ig_recent.replace(/^최근 6건\s*(중\s*)?/, ""), l: "최근 6건 구성", n: "임베드에서 직접 확인" });
+    return out;
+  }
+
+  function renderDash(t) {
+    var a = DATA.analysis.accounts[t.id];
+    var sec = el("section", "dash");
+    sec.setAttribute("data-dash", t.id);
+
+    var head = el("div", "dash-head");
+    var lf = el("div");
+    lf.appendChild(el("p", "dash-kicker", "계정 분석 · " + DATA.analysis.asof + " 실측"));
+    lf.appendChild(el("h3", "dash-title", t.links && t.links[0] ? t.links[0].handle : t.name));
+    head.appendChild(lf);
+    var gb = el("button", "btn btn--accent dash-gen", "이 계정으로 생성기");
+    gb.type = "button";
+    gb.setAttribute("data-gen-open", t.id);
+    gb.addEventListener("click", function () { openGenerator(t.id); });
+    head.appendChild(gb);
+    sec.appendChild(head);
+
+    sec.appendChild(el("p", "dash-headline", a.headline));
+
+    var stats = el("div", "dash-stats");
+    dashStats(t.id, t).forEach(function (s) {
+      var box = el("div", "dash-stat");
+      box.appendChild(el("p", "dash-stat-v", s.v));
+      box.appendChild(el("p", "dash-stat-l", s.l));
+      box.appendChild(el("p", "dash-stat-n", s.n));
+      stats.appendChild(box);
+    });
+    sec.appendChild(stats);
+
+    var grid = el("div", "dash-grid");
+    var b1 = el("div", "dash-box");
+    b1.appendChild(el("p", "dash-h", "콘텐츠 축"));
+    var tl = el("ul", "dash-list");
+    (a.themes || []).forEach(function (th) {
+      var li = el("li");
+      li.appendChild(el("b", null, th.name));
+      li.appendChild(el("span", "dash-ex", " — " + th.example));
+      tl.appendChild(li);
+    });
+    b1.appendChild(tl);
+    grid.appendChild(b1);
+
+    var b2 = el("div", "dash-box");
+    b2.appendChild(el("p", "dash-h", "캡션 구조 (실제 게시물 기준)"));
+    var ol = el("ol", "dash-steps");
+    (a.structure || []).forEach(function (s) { ol.appendChild(el("li", null, s)); });
+    b2.appendChild(ol);
+    grid.appendChild(b2);
+    sec.appendChild(grid);
+
+    if (a.script_style) {
+      var ss = el("div", "dash-script");
+      ss.appendChild(el("p", "dash-h", "🎙 실제 대본 2종에서 뽑은 말투 순서"));
+      ss.appendChild(el("p", "dash-src", a.script_style.source));
+      var beats = el("ol", "beat-list");
+      (a.script_style.beats || []).forEach(function (bt) {
+        var li = el("li", "beat");
+        li.appendChild(el("span", "beat-no", String(bt.no)));
+        var bd = el("div");
+        bd.appendChild(el("p", "beat-name", bt.name));
+        bd.appendChild(el("p", "beat-ex", "\u201C" + bt.example + "\u201D"));
+        if (bt.example2) bd.appendChild(el("p", "beat-ex", "\u201C" + bt.example2 + "\u201D"));
+        li.appendChild(bd);
+        beats.appendChild(li);
+      });
+      ss.appendChild(beats);
+      (a.script_style.notes || []).forEach(function (n) { ss.appendChild(el("p", "dash-note", "· " + n)); });
+      sec.appendChild(ss);
+    }
+
+    sec.appendChild(el("p", "dash-h", "실제 캡션 " + (a.caption_samples || []).length + "건 — 첫 줄 → CTA → 태그"));
+    var caps = el("div", "cap-list");
+    (a.caption_samples || []).forEach(function (c) {
+      var card = el("article", "cap");
+      card.appendChild(el("p", "cap-theme", c.theme));
+      card.appendChild(el("p", "cap-first", "\u201C" + c.first + "\u201D"));
+      card.appendChild(el("p", "cap-cta", "→ " + c.cta));
+      card.appendChild(el("p", "cap-tags", c.tags));
+      if (c.jp) card.appendChild(el("p", "cap-jp", "🇯🇵 " + c.jp));
+      caps.appendChild(card);
+    });
+    sec.appendChild(caps);
+
+    var det = el("details", "fold dash-more");
+    det.appendChild(el("summary", null, "숫자 쓰는 법 · 말투 · 해시태그 · CTA 규칙 · 출처 펼치기"));
+    var db = el("div");
+    var addH = function (h, arr) {
+      if (!arr || !arr.length) return;
+      db.appendChild(el("p", "dash-h", h));
+      var ul2 = el("ul", "dash-list");
+      arr.forEach(function (x) { ul2.appendChild(el("li", null, x)); });
+      db.appendChild(ul2);
+    };
+    addH("숫자 쓰는 법", a.numbers);
+    addH("말투", a.voice);
+    addH("이모지", a.emoji);
+    addH("해시태그 규칙", a.hashtags);
+    addH("CTA 규칙", a.cta_rules);
+    addH("유튜브 제목 패턴", a.yt_titles);
+    if (a.jp_rule) db.appendChild(el("p", "dash-note", "🇯🇵 " + a.jp_rule));
+    var pf = el("div", "dash-profile");
+    pf.appendChild(el("p", "dash-h", "프로필 실측"));
+    var rows2 = el("div", "rows");
+    var pr = a.profile;
+    [
+      ["인스타 이름", pr.ig_name], ["인스타 규모", "팔로워 " + pr.ig_followers + " · 게시물 " + pr.ig_posts],
+      ["유튜브", pr.yt_name + (pr.yt_subs !== "—" ? " · 구독자 " + pr.yt_subs + " · 동영상 " + pr.yt_videos : "")],
+      ["유튜브 소개", pr.yt_bio], ["확인일", pr.source]
+    ].forEach(function (r) {
+      var row = el("div", "row");
+      row.appendChild(el("p", "row-k", r[0]));
+      row.appendChild(el("p", "row-v", r[1]));
+      rows2.appendChild(row);
+    });
+    pf.appendChild(rows2);
+    db.appendChild(pf);
+    var srcs = el("div", "dash-srcs");
+    (a.sources || []).forEach(function (s) {
+      var link = el("a", "src-link", s);
+      link.setAttribute("href", s);
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener");
+      srcs.appendChild(link);
+    });
+    db.appendChild(srcs);
+    det.appendChild(db);
+    sec.appendChild(det);
+    return sec;
+  }
+
   /* ---------- tabs ---------- */
   function renderTabs(tracks) {
     var tabs = $("tabs");
@@ -394,6 +811,10 @@
       head.appendChild(el("p", "track-links-note", t.links_note));
     }
     panel.appendChild(head);
+
+    if (DATA.analysis && DATA.analysis.accounts && DATA.analysis.accounts[t.id]) {
+      panel.appendChild(renderDash(t));
+    }
 
     /* 1 summary + target */
     var s1 = section("①", "요약 & 타겟", t.kind === "account" ? "계정 정체성" : "유형 정의");
@@ -748,6 +1169,8 @@
     }
     DATA = data;
     META = data.meta || {};
+    renderAccountNav();
+    renderGenerator();
     renderConnect(META);
     renderStory(META);
     renderDrive(META);
@@ -775,8 +1198,20 @@
   window.__ACCOUNTS_HUB_APP__ = {
     init: init,
     select: select,
-    getState: function () { return { track: current }; },
-    getData: function () { return DATA; }
+    getState: function () { return { track: current, gen: { account: genState.account, platform: genState.platform }, result: genResult ? genResult.results : null }; },
+    getData: function () { return DATA; },
+    getGenResult: function () { return genResult; },
+    setGenAccount: genSetAccount,
+    setGenPlatform: function (id) { genState.platform = id; renderGenPlatforms(); },
+    applyPresetIndex: function (i) { var g = genCfg(); if (g && g.presets[i]) applyPreset(g.presets[i]); },
+    setInput: function (url, memo) {
+      var u = $("gen-url"), m = $("gen-memo");
+      if (u) u.value = url || "";
+      if (m) m.value = memo || "";
+      updateGenLive();
+    },
+    runGenerate: runGenerate,
+    openGenerator: openGenerator
   };
 
   if (document.readyState === "loading" && document.addEventListener) {
