@@ -832,8 +832,13 @@
     var pfId = input.platform || (acc.platforms || [])[0] || "reels";
     if ((acc.platforms || []).indexOf(pfId) < 0) pfId = (acc.platforms || [])[0];
     var pf = { id: pfId, label: platformFor(acc, g, pfId).label };
-    var b = parse({ url: input.url, memo: input.memo }, g);
     var rules = parseBrandRules(input.memo);
+    // 브랜드 규칙 줄(브랜드:·필수: 등)은 본문 파싱에서 제외 — 제목·훅에 새지 않게
+    var cleaned = String(input.memo || "").split(/\r?\n/).filter(function (line) {
+      return !/^(브랜드|제품|필수|금지|태그|마감|가이드)\s*[:：]/.test(line.trim());
+    }).join("\n");
+    var b = parse({ url: input.url, memo: cleaned }, g);
+    if (rules.product) b.title = rules.product;
 
     var cs = concepts(b, acc, pf, rules);
     var planLines = [];
