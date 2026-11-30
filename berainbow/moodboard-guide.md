@@ -304,7 +304,7 @@ Editorial jewelry still life for a Korean self-wedding pearl accessory brand.
 Soft natural window light from the left, warm afternoon (3-5pm), gentle diffusion.
 Background: creamy ivory silk (#FBF8F2) with 3-4 soft folds, one vintage glass dish, a single dried flower stem.
 Product: freshwater pearl necklace and matching earrings, 6mm pearls, thin gold-filled chain.
-Palette limited to #FBF8F2, #FFFDFA, #EFE8DC, #F3D6C7, with one accent of #BAD7FF (a thin ribbon or edge only, never a large area).
+Palette limited to #FBF8F2, #FFFDFA, #EFE8DC, with one accent of #BAD7FF (a thin ribbon or edge only, never a large area).
 Composition: close-up, product-centered, generous negative space on the upper third for a short serif caption.
 No text, no logo, no watermark, no people's faces, no harsh flash, no saturated colors, no plastic shine.
 Aspect ratio 1:1, high detail, soft grain.
