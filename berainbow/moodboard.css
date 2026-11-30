@@ -284,15 +284,16 @@ code {
   position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
-.logo-stage img { width: 66%; mix-blend-mode: multiply; }
+.logo-stage img { width: 57%; mix-blend-mode: multiply; }
 .logo-stage--ivory { background: var(--ivory); }
 .logo-stage--paper { background: var(--paper); }
 .logo-stage--blue { background:
-  radial-gradient(70% 70% at 50% 40%, #FFFFFF, rgba(255,255,255,0) 70%), var(--ivory); }
+  linear-gradient(180deg, #FFFFFF, #F7FAFF); }
 .logo-tag {
   position: absolute; top: 12px; left: 12px; width: 26px; height: 26px; border-radius: 50%;
   display: grid; place-items: center; font-family: var(--serif); font-size: 11px;
-  background: rgba(255, 253, 250, 0.9); border: 1px solid var(--line); color: var(--ink-2);
+  background: #FFFFFF; border: 1px solid rgba(31, 35, 43, 0.16); color: var(--ink-2);
+  box-shadow: 0 1px 4px rgba(31, 35, 43, 0.08);
 }
 .wm-demo {
   position: absolute; right: 12px; bottom: 12px; font-size: 8px; letter-spacing: 0.2em;
