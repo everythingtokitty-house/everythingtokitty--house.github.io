@@ -859,3 +859,18 @@ main { padding-bottom: 24px; }
   .res-copy { align-self: stretch; justify-content: center; }
   .gen-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ---------- small screens: header compact ---------- */
+.brand-kicker {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw;
+}
+.site-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.site-jump::-webkit-scrollbar { display: none; }
+.site-jump a { flex: none; }
+
+@media (max-width: 480px) {
+  .acct-btn { padding: 7px 10px; gap: 5px; }
+  .acct-btn .acct-text b { font-size: 11.5px; }
+  .acct-btn .acct-handle { display: none; }
+  .brand-title { font-size: 16.5px; }
+}
