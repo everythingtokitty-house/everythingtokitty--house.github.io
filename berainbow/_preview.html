@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>모바일 미리보기 · 무드보드</title>
+<title>미리보기 · 무드보드</title>
 <style>
   html, body { margin: 0; background: #cfc9bd; }
   #stage { position: fixed; inset: 0; display: flex; justify-content: center; overflow: hidden; }
@@ -11,13 +11,15 @@
 </style>
 </head>
 <body>
-<div id="stage"><iframe id="f" src="./moodboard.html" title="모바일 미리보기"></iframe></div>
+<div id="stage"><iframe id="f" src="./moodboard.html" title="미리보기"></iframe></div>
 <script>
   var f = document.getElementById('f');
+  var params = new URLSearchParams(location.search);
+  var w = parseInt(params.get('w') || '390', 10);
+  f.style.width = w + 'px';
   f.addEventListener('load', function () {
     try {
-      var h = f.contentDocument.documentElement.scrollHeight;
-      f.style.height = h + 'px';
+      f.style.height = f.contentDocument.documentElement.scrollHeight + 'px';
       f.contentDocument.documentElement.style.scrollBehavior = 'auto';
     } catch (e) { /* noop */ }
   });
