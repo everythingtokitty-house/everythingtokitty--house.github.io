@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="./styles.css?v=1796007815">
+<link rel="stylesheet" href="./styles.css?v=1796017781">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -72,6 +72,9 @@
     <button class="tab" id="tab-season" role="tab" data-tab="season" aria-selected="false" aria-controls="panel-season" tabindex="-1">
       <span class="tab-ico" aria-hidden="true">🎬</span><span class="tab-label">시즌 마케팅<span class="tab-sub">영상 기획</span></span>
     </button>
+    <button class="tab" id="tab-ads" role="tab" data-tab="ads" aria-selected="false" aria-controls="panel-ads" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">📢</span><span class="tab-label">광고 소재<span class="tab-sub">12월 쿠팡 · 1월 메타</span></span>
+    </button>
     <button class="tab" id="tab-gpt" role="tab" data-tab="gpt" aria-selected="false" aria-controls="panel-gpt" tabindex="-1">
       <span class="tab-ico" aria-hidden="true">🤖</span><span class="tab-label">GPT 프롬프트<span class="tab-sub">복사해서 실행</span></span>
     </button>
@@ -100,6 +103,15 @@
 
     <h3 class="sub-title">확정 전략</h3>
     <div class="strategy-grid" id="strategy-grid"></div>
+
+    <button class="ad-teaser" type="button" data-goto="ads">
+      <span class="ad-teaser-ico" aria-hidden="true">📢</span>
+      <span class="ad-teaser-text">
+        <b>12월 쿠팡 · 1월 메타 광고소재 기획</b>
+        <em>라인업별 소재 4종씩 · 12월 570,000원 / 1월 650,000원 · 손익분기 ROAS 173%</em>
+      </span>
+      <span class="ad-teaser-arrow" aria-hidden="true">→</span>
+    </button>
 
     <div class="two-col">
       <div>
@@ -212,7 +224,70 @@
     <div class="reel-list" id="reel-list"></div>
   </section>
 
-  <!-- 5. GPT 자동화 프롬프트 허브 -->
+  <!-- 5. 광고 소재 기획 -->
+  <section class="panel" id="panel-ads" role="tabpanel" aria-labelledby="tab-ads" data-panel="ads" hidden>
+    <div class="section-head">
+      <p class="eyebrow">Ad Creatives</p>
+      <h2 class="section-title">📢 12월 쿠팡 · 1월 메타 광고소재 기획</h2>
+      <p class="ads-kicker" id="ads-kicker"></p>
+      <p class="section-lead" id="ads-lead"></p>
+    </div>
+
+    <div class="ad-now" id="ads-now"></div>
+
+    <h3 class="sub-title">집행 타임라인 <span class="hint">12/1 → 1/31</span></h3>
+    <div class="ad-timeline" id="ads-timeline"></div>
+
+    <div class="ad-jump">
+      <a href="#cp-block">12월 · 쿠팡 소재 4종 →</a>
+      <a href="#meta-block">1월 · 메타 소재 4종 →</a>
+    </div>
+
+    <article class="ad-block" id="cp-block">
+      <header class="ad-block-head">
+        <p class="ad-block-when">12월 · 쿠팡</p>
+        <h3>12월 쿠팡 광고 소재 기획</h3>
+        <p class="ad-block-lead" id="cp-lead"></p>
+      </header>
+
+      <h4 class="ad-sub">타깃</h4>
+      <ul class="ad-targets" id="cp-targets"></ul>
+
+      <h4 class="ad-sub">라인업별 추천 소재 4종 <span class="hint">구도 · 카피 훅 · 상세 소구</span></h4>
+      <div class="ad-grid" id="cp-creatives"></div>
+
+      <h4 class="ad-sub">쿠팡 광고 운영 체크리스트</h4>
+      <ul class="dash-list ad-check" id="cp-checklist"></ul>
+
+      <h4 class="ad-sub">예산 · 판정 기준 <span class="hint">순마진 57.9%에서 역산</span></h4>
+      <div id="cp-budget"></div>
+    </article>
+
+    <article class="ad-block" id="meta-block">
+      <header class="ad-block-head">
+        <p class="ad-block-when">1월 · 메타</p>
+        <h3>1월 메타(인스타 · 릴스) 광고 소재 기획</h3>
+        <p class="ad-block-lead" id="meta-lead"></p>
+      </header>
+
+      <h4 class="ad-sub">타깃</h4>
+      <ul class="ad-targets" id="meta-targets"></ul>
+
+      <h4 class="ad-sub">반응률 높은 포맷 4종 <span class="hint">3초 훅 · 본문 · CTA · 랜딩</span></h4>
+      <div class="ad-grid" id="meta-formats"></div>
+
+      <h4 class="ad-sub">A/B 테스트 가이드</h4>
+      <ul class="ad-ab" id="meta-ab"></ul>
+
+      <h4 class="ad-sub">예산 · 판정 기준</h4>
+      <div id="meta-budget"></div>
+    </article>
+
+    <h3 class="sub-title">공통 금지 · 주의</h3>
+    <ul class="dash-list ad-rules" id="ads-rules"></ul>
+  </section>
+
+  <!-- 6. GPT 자동화 프롬프트 허브 -->
   <section class="panel" id="panel-gpt" role="tabpanel" aria-labelledby="tab-gpt" data-panel="gpt" hidden>
     <div class="section-head">
       <p class="eyebrow">Automation</p>
@@ -275,7 +350,7 @@
     <div class="card json-card" id="json-card"></div>
   </section>
 
-  <!-- 6. 단가 · 마진 계산기 -->
+  <!-- 7. 단가 · 마진 계산기 -->
   <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" data-panel="calc" hidden>
     <div class="section-head">
       <p class="eyebrow" id="calc-kicker">Unit &amp; Margin</p>
@@ -384,7 +459,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="./data/dashboard.js?v=1796007815" defer></script>
-<script src="./app.js?v=1796007815" defer></script>
+<script src="./data/dashboard.js?v=1796017781" defer></script>
+<script src="./app.js?v=1796017781" defer></script>
 </body>
 </html>

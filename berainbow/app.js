@@ -745,6 +745,216 @@
     }
   }
 
+  /* ---------- 광고 소재 (12월 쿠팡 · 1월 메타) ---------- */
+  function adCopyText(item, kind) {
+    if (kind === "meta") {
+      return "[3초 훅] " + item.hook3 + "\n" +
+        "[본문] " + item.primary + "\n" +
+        "[CTA] " + item.cta + "\n" +
+        "[타깃] " + item.target + "\n" +
+        "[랜딩] " + item.landing;
+    }
+    return "[카피 훅] " + item.hook + "\n" +
+      "[상세 상단 소구] " + item.detail + "\n" +
+      "[구도] " + item.composition;
+  }
+
+  function dlRow(dl, term, desc) {
+    dl.appendChild(el("dt", null, term));
+    dl.appendChild(el("dd", null, desc));
+  }
+
+  function adThumb(id) {
+    var thumb = el("div", "ad-thumb");
+    thumb.setAttribute("aria-hidden", "true");
+    thumb.setAttribute("data-ad-thumb", id);
+    thumb.appendChild(el("span", "ad-thumb-box"));
+    thumb.appendChild(el("span", "ad-thumb-product"));
+    thumb.appendChild(el("span", "ad-thumb-ribbon"));
+    thumb.appendChild(el("span", "ad-thumb-free", "여백 20%"));
+    return thumb;
+  }
+
+  function adBudgetTable(budget) {
+    var wrap = el("div", "table-wrap ad-budget");
+    var table = el("table", "ad-budget-table");
+    var thead = document.createElement("thead");
+    var htr = document.createElement("tr");
+    budget.head.forEach(function (h, i) {
+      var th = document.createElement("th");
+      th.setAttribute("scope", "col");
+      if (i > 0) th.className = "num";
+      th.textContent = h;
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    budget.rows.forEach(function (row, ri) {
+      var tr = document.createElement("tr");
+      if (ri === budget.rows.length - 1) tr.className = "ad-budget-total";
+      row.forEach(function (cell, ci) {
+        var td = el("td", ci > 0 ? "num" : null, cell);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function renderAds() {
+    var ads = DATA.ads;
+    if (!ads) return;
+    var kicker = $("ads-kicker");
+    if (kicker) kicker.textContent = ads.kicker;
+    var lead = $("ads-lead");
+    if (lead) lead.textContent = ads.lead;
+
+    var now = $("ads-now");
+    if (now) {
+      clear(now);
+      (ads.now || []).forEach(function (n) {
+        var tile = el("div", "ad-now-tile");
+        tile.appendChild(el("p", "ad-now-label", n.label));
+        tile.appendChild(el("p", "ad-now-value", n.value));
+        tile.appendChild(el("p", "ad-now-note", n.note));
+        now.appendChild(tile);
+      });
+    }
+
+    var tl = $("ads-timeline");
+    if (tl) {
+      clear(tl);
+      (ads.timeline || []).forEach(function (t) {
+        var card = el("div", "ad-phase ad-phase--" + (t.channel === "쿠팡" ? "cp" : "meta"));
+        card.setAttribute("data-phase", t.id);
+        card.appendChild(el("p", "ad-phase-when", t.when));
+        card.appendChild(el("p", "ad-phase-ch", t.channel));
+        card.appendChild(el("p", "ad-phase-title", t.title));
+        card.appendChild(el("p", "ad-phase-detail", t.detail));
+        tl.appendChild(card);
+      });
+    }
+
+    /* 12월 쿠팡 */
+    var cp = ads.coupang;
+    var cpLead = $("cp-lead");
+    if (cpLead) cpLead.textContent = cp.lead;
+    var cpTargets = $("cp-targets");
+    if (cpTargets) {
+      clear(cpTargets);
+      cp.targets.forEach(function (t) { cpTargets.appendChild(el("li", "ad-target", t)); });
+    }
+    var cpList = $("cp-creatives");
+    if (cpList) {
+      clear(cpList);
+      cp.creatives.forEach(function (c) {
+        var card = el("article", "ad-card");
+        card.setAttribute("data-ad", c.id);
+        var head = el("div", "ad-head");
+        head.appendChild(el("span", "ad-n", c.n));
+        var title = el("div", "ad-head-text");
+        title.appendChild(el("h4", "ad-title", c.title));
+        title.appendChild(el("p", "ad-lineup", c.lineup + " · " + c.window));
+        head.appendChild(title);
+        head.appendChild(copyButton("카피 복사", function () { return adCopyText(c, "coupang"); }, "광고 카피·구도를 복사했어요."));
+        card.appendChild(head);
+
+        var body = el("div", "ad-body");
+        body.appendChild(adThumb(c.id));
+        var dl = el("dl", "ad-dl");
+        dlRow(dl, "썸네일 구도", c.composition);
+        dlRow(dl, "1줄 카피 훅", "\u201C" + c.hook + "\u201D");
+        dlRow(dl, "상세 상단 소구", c.detail);
+        dlRow(dl, "왜 먹히나", c.angle);
+        dlRow(dl, "목표 지표", c.kpi);
+        body.appendChild(dl);
+        card.appendChild(body);
+        cpList.appendChild(card);
+      });
+    }
+
+    var cpCheck = $("cp-checklist");
+    if (cpCheck) {
+      clear(cpCheck);
+      cp.checklist.forEach(function (c) { cpCheck.appendChild(el("li", null, c)); });
+    }
+    var cpBudget = $("cp-budget");
+    if (cpBudget) {
+      clear(cpBudget);
+      cpBudget.appendChild(adBudgetTable(cp.budget));
+      cpBudget.appendChild(el("p", "ad-budget-note", cp.budget.note));
+    }
+
+    /* 1월 메타 */
+    var mt = ads.meta;
+    var mtLead = $("meta-lead");
+    if (mtLead) mtLead.textContent = mt.lead;
+    var mtTargets = $("meta-targets");
+    if (mtTargets) {
+      clear(mtTargets);
+      mt.targets.forEach(function (t) { mtTargets.appendChild(el("li", "ad-target", t)); });
+    }
+    var mtList = $("meta-formats");
+    if (mtList) {
+      clear(mtList);
+      mt.formats.forEach(function (f) {
+        var card = el("article", "ad-card ad-card--meta");
+        card.setAttribute("data-ad", f.id);
+        var head = el("div", "ad-head");
+        head.appendChild(el("span", "ad-n", f.n));
+        var title = el("div", "ad-head-text");
+        title.appendChild(el("h4", "ad-title", f.title));
+        title.appendChild(el("p", "ad-lineup", f.format + " · 목표 " + f.goal));
+        head.appendChild(title);
+        head.appendChild(copyButton("소재 세트 복사", function () { return adCopyText(f, "meta"); }, "훅·본문·CTA·타깃을 복사했어요."));
+        card.appendChild(head);
+
+        var hook = el("div", "ad-hook");
+        hook.appendChild(el("p", "ad-hook-label", "3초 훅"));
+        hook.appendChild(el("p", "ad-hook-text", "\u201C" + f.hook3 + "\u201D"));
+        hook.appendChild(el("p", "ad-hook-flow", "구성 · " + f.flow));
+        card.appendChild(hook);
+
+        var body = el("div", "ad-body ad-body--stack");
+        body.appendChild(el("p", "ad-primary", f.primary));
+        var dl = el("dl", "ad-dl ad-dl--meta");
+        dlRow(dl, "CTA 버튼", f.cta);
+        dlRow(dl, "타깃", f.target);
+        dlRow(dl, "랜딩", f.landing);
+        dlRow(dl, "A/B", f.ab);
+        body.appendChild(dl);
+        card.appendChild(body);
+        mtList.appendChild(card);
+      });
+    }
+
+    var ab = $("meta-ab");
+    if (ab) {
+      clear(ab);
+      mt.ab_guide.forEach(function (g, i) {
+        var li = el("li", "ad-ab-item");
+        li.appendChild(el("span", "ad-ab-n", String(i + 1).padStart(2, "0")));
+        li.appendChild(el("span", "ad-ab-text", g));
+        ab.appendChild(li);
+      });
+    }
+    var mtBudget = $("meta-budget");
+    if (mtBudget) {
+      clear(mtBudget);
+      mtBudget.appendChild(adBudgetTable(mt.budget));
+      mtBudget.appendChild(el("p", "ad-budget-note", mt.budget.note));
+    }
+
+    var rules = $("ads-rules");
+    if (rules) {
+      clear(rules);
+      (ads.rules || []).forEach(function (r) { rules.appendChild(el("li", null, r)); });
+    }
+  }
+
   /* ---------- 대상 제품 선택 · 프롬프트 실시간 치환 ---------- */
   var KEY_PROMPT_TARGET = "berainbow.prompt.target.v1";
   /* + 신규 상품 — 직접 등록한 상품(이 브라우저에 영구 저장) */
@@ -1611,7 +1821,7 @@
   }
 
   /* ---------- 탭 ---------- */
-  var TAB_IDS = ["today", "seo", "bench", "season", "gpt", "calc"];
+  var TAB_IDS = ["today", "seo", "bench", "season", "ads", "gpt", "calc"];
   function setTab(key, scroll) {
     if (TAB_IDS.indexOf(key) < 0) key = "today";
     state.tab = key;
@@ -1680,6 +1890,7 @@
     renderSeo();
     renderBench();
     renderSeasons();
+    renderAds();
     bindCalc();
     bindPrompts();
     bindTabs();
