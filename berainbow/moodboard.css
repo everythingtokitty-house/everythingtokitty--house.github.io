@@ -147,8 +147,8 @@ code {
 }
 .art-card img { width: 100%; mix-blend-mode: multiply; }
 .art-card--main { grid-row: span 2; background: var(--ivory); }
-.art-card--main img { aspect-ratio: 4 / 5; object-fit: contain; padding: 6% 2% 2%; }
-.art-card--sub img { aspect-ratio: 1; object-fit: contain; padding: 4% 2% 2%; }
+.art-card--main img { height: 100%; object-fit: cover; }
+.art-card--sub img { height: 100%; object-fit: cover; }
 .art-card figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: 7px 10px; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
@@ -284,7 +284,7 @@ code {
   position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
-.logo-stage img { width: 62%; mix-blend-mode: multiply; }
+.logo-stage img { width: 66%; mix-blend-mode: multiply; }
 .logo-stage--ivory { background: var(--ivory); }
 .logo-stage--paper { background: var(--paper); }
 .logo-stage--blue { background:
@@ -374,7 +374,7 @@ code {
   width: 66px; height: 66px; border-radius: 50%; overflow: hidden; flex: none;
   border: 1px solid var(--line); background: var(--ivory); display: grid; place-items: center;
 }
-.pm-avatar img { width: 86%; mix-blend-mode: multiply; }
+.pm-avatar img { width: 80%; mix-blend-mode: multiply; }
 .pm-id { min-width: 0; }
 .pm-handle { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
 .pm-stats { margin: 3px 0 0; display: flex; gap: 12px; font-size: 11px; color: var(--muted); }

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 미리보기 · 무드보드</title>
+<style>
+  html, body { margin: 0; background: #cfc9bd; }
+  #stage { position: fixed; inset: 0; display: flex; justify-content: center; overflow: hidden; }
+  iframe { width: 390px; height: 12000px; border: 0; background: #FBF8F2; display: block; }
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="f" src="./moodboard.html" title="모바일 미리보기"></iframe></div>
+<script>
+  var f = document.getElementById('f');
+  f.addEventListener('load', function () {
+    try {
+      var h = f.contentDocument.documentElement.scrollHeight;
+      f.style.height = h + 'px';
+      f.contentDocument.documentElement.style.scrollBehavior = 'auto';
+    } catch (e) { /* noop */ }
+  });
+  window.pageHeight = function () { return f.contentDocument.documentElement.scrollHeight; };
+  window.setOffset = function (y) { f.style.marginTop = (-y) + 'px'; return f.getBoundingClientRect().top; };
+</script>
+</body>
+</html>
