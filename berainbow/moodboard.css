@@ -147,8 +147,8 @@ code {
 }
 .art-card img { width: 100%; mix-blend-mode: multiply; }
 .art-card--main { grid-row: span 2; background: var(--ivory); }
-.art-card--main img { height: 100%; object-fit: cover; }
-.art-card--sub img { height: 100%; object-fit: cover; }
+.art-card--main img { height: 100%; object-fit: contain; padding: 5% 4% 9%; }
+.art-card--sub img { height: 100%; object-fit: contain; padding: 8%; }
 .art-card figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: 7px 10px; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
