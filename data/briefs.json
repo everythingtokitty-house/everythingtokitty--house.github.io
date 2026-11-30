@@ -4965,19 +4965,19 @@
     "month": "2026-11",
     "label": "2026년 11월",
     "shortLabel": "11월",
-    "note": "월급 1건 입금 완료 · 정산 입금 5건 · 미수 1건(츄파춥스)",
+    "note": "월급 1건 입금 완료 · 정산 입금 6건 (츄파춥스 11/30 입금 확인)",
     "totals": {
-     "paidTotal": 2048489,
+     "paidTotal": 2531989,
      "confirmedTotal": 0,
      "scheduledTotal": 0,
-     "overdueTotal": 483500,
+     "overdueTotal": 0,
      "salaryTotal": 1898396,
      "salaryCount": 1,
      "salaryPaidTotal": 1898396,
-     "sideTotal": 150093,
+     "sideTotal": 633593,
      "sideCount": 6,
-     "sidePaidTotal": 150093,
-     "expectedTotal": 2048489,
+     "sidePaidTotal": 633593,
+     "expectedTotal": 2531989,
      "count": 7
     },
     "items": [
@@ -5042,21 +5042,6 @@
       "note": "급여 자료 원문: 11/13 실제 입금 완료"
      },
      {
-      "id": "chupachups-ampr-2026-11",
-      "source": "츄파춥스 (amPR)",
-      "detail": "협업 원고료",
-      "category": "side",
-      "categoryLabel": "월급 외",
-      "amount": 483500,
-      "gross": 500000,
-      "amountTbd": false,
-      "status": "overdue",
-      "statusLabel": "미수·지연",
-      "date": "2026-11-15",
-      "dateNote": "예정일 경과",
-      "note": "11/15 예정일 경과 · 11/25 인사이트 회신 후 김하은 매니저 내부 보고 답신 대기"
-     },
-     {
       "id": "coupang-partners-2026-11",
       "source": "쿠팡 파트너스",
       "detail": "9월 실적분",
@@ -5085,6 +5070,21 @@
       "date": "2026-11-16",
       "dateNote": "",
       "note": "11/16 지급 완료 · 토스뱅크 실입금은 은행 앱 확인 몫"
+     },
+     {
+      "id": "chupachups-ampr-2026-11",
+      "source": "츄파춥스 (amPR)",
+      "detail": "협업 원고료",
+      "category": "side",
+      "categoryLabel": "월급 외",
+      "amount": 483500,
+      "gross": 500000,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-11-30",
+      "dateNote": "",
+      "note": "11/30 실제 입금 확인 (당초 11/15 예정 · 세전 50만 원, 3.3% 공제 후 483,500원)"
      }
     ]
    },
@@ -5092,7 +5092,7 @@
     "month": "2026-12",
     "label": "2026년 12월",
     "shortLabel": "12월",
-    "note": "월급 1건(수습 90%) · 정산 확정 4건 · 예정 3건 · 회신·업로드 대기 1건 (+11월 미수 츄파춥스 이월)",
+    "note": "월급 1건(수습 90%) · 정산 확정 4건 · 예정 3건 · 회신·업로드 대기 1건",
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 670402,
