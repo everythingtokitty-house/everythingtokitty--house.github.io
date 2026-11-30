@@ -37,8 +37,86 @@
     document.body.removeChild(area);
   }
 
+  /* ✨ 지금 시즌 추천 바이오 — 프리셋 전환 · 신상품명 반영 · 복사 */
+  var bioRoot = document.getElementById("bio-card");
+  var bioPresets = [];
+  var bioJson = document.getElementById("bio-presets-data");
+  if (bioJson) {
+    try { bioPresets = JSON.parse(bioJson.textContent) || []; } catch (e) { bioPresets = []; }
+  }
+  var bioState = { id: bioPresets.length ? bioPresets[0].id : "", product: "" };
+  var bioPre = document.getElementById("bio-preview");
+  var bioInput = document.getElementById("bio-product");
+  var bioCount = document.getElementById("bio-count");
+  var bioPm = document.getElementById("pm-bio");
+  var BIO_LIMIT = 150;
+
+  function bioFind(id) {
+    for (var i = 0; i < bioPresets.length; i++) {
+      if (bioPresets[i].id === id) return bioPresets[i];
+    }
+    return bioPresets.length ? bioPresets[0] : null;
+  }
+
+  function bioLines() {
+    var preset = bioFind(bioState.id);
+    if (!preset) return [];
+    var lines = preset.lines.slice();
+    var product = String(bioState.product || "").replace(/\s+/g, " ").replace(/^ | $/g, "");
+    if (product) lines.splice(2, 0, "🆕 " + product);
+    return lines;
+  }
+
+  function bioText() { return bioLines().join("\n"); }
+
+  function bioCharCount(text) {
+    return String(text).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "_").length;
+  }
+
+  function paintBio() {
+    var active = bioFind(bioState.id);
+    bioState.id = active ? active.id : bioState.id;
+    if (bioRoot) {
+      Array.prototype.forEach.call(bioRoot.querySelectorAll("[data-bio-preset]"), function (btn) {
+        var on = btn.getAttribute("data-bio-preset") === bioState.id;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    var text = bioText();
+    if (bioPre) bioPre.textContent = text;
+    if (bioPm) bioPm.textContent = text;
+    if (bioCount) {
+      var len = bioCharCount(text);
+      bioCount.textContent = len + " / " + BIO_LIMIT;
+      bioCount.classList.toggle("is-over", len > BIO_LIMIT);
+    }
+  }
+
+  if (bioRoot && bioPresets.length) {
+    Array.prototype.forEach.call(bioRoot.querySelectorAll("[data-bio-preset]"), function (btn) {
+      btn.addEventListener("click", function () {
+        bioState.id = btn.getAttribute("data-bio-preset");
+        paintBio();
+      });
+    });
+    if (bioInput) {
+      bioInput.addEventListener("input", function () {
+        bioState.product = bioInput.value;
+        paintBio();
+      });
+    }
+    paintBio();
+  }
+
   /* 값 복사 (HEX 등) */
   document.addEventListener("click", function (event) {
+    var bioCopy = event.target.closest("[data-bio-copy]");
+    if (bioCopy) {
+      copyText(bioText()).then(function () { toast("바이오를 복사했어요 — 인스타 프로필에 붙여넣으세요"); });
+      return;
+    }
+
     var hexBtn = event.target.closest("[data-copy]");
     if (hexBtn) {
       var value = hexBtn.getAttribute("data-copy");

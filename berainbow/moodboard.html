@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./moodboard.css?v=1796018530">
+<link rel="stylesheet" href="./moodboard.css?v=1796019170">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -47,7 +47,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Brand Visual Moodboard<span class="dot">·</span>v1.2<span class="dot">·</span>2026.11.30</p>
+        <p class="eyebrow">Brand Visual Moodboard<span class="dot">·</span>v1.3<span class="dot">·</span>2026.11.30</p>
         <h1 class="hero-title">가장 빛나는 날을 위한,<br><em>로맨틱 한 방울</em></h1>
         <p class="hero-lead">
           비더레인보우(<b>@be_rain_bow__</b>)의 비주얼 컨셉 기획서입니다.
@@ -482,8 +482,8 @@
               <p class="pm-stats"><span><b>15</b> 게시물</span><span><b>4,507</b> 팔로워</span></p>
             </div>
           </div>
-          <p class="pm-name">비더레인보우 | 웨딩 진주 · 실버 · 비즈</p>
-          <p class="pm-bio">가장 빛나는 날을 위한, 로맨틱 한 방울<br>웨딩 진주 · 925 실버 · 행운 아이템 · 비즈 &amp; 공주<br>악세사리 구매 → 쿠팡 스토어</p>
+          <p class="pm-name">비더레인보우 | 웨딩 진주 · 비즈 · 행운 악세사리</p>
+          <p class="pm-bio" id="pm-bio">비더레인보우 | 웨딩 진주 · 비즈 · 행운 악세사리<br>"가장 빛나는 날을 위한, 공주들의 악세사리 가게"<br>웨딩 진주 · 핸드메이드 비즈악세사리 · 행운 아이템<br>🩶 악세사리 구매는 아래 링크에서 확인해보세요 :)</p>
           <ul class="pm-highlights">
             <li><span class="hc hc--perle"><i>Perle</i></span><em>Perle Wedding</em></li>
             <li><span class="hc hc--silver"><i>SILVER</i></span><em>Silver</em></li>
@@ -543,18 +543,66 @@
 
       <div class="bio-card" id="bio-card">
         <div class="bio-head">
-          <h3>개선된 프로필 바이오</h3>
-          <button class="btn btn--ghost btn--sm" type="button" data-copy-target="bio-text" data-copy-label="바이오 복사">복사</button>
+          <div class="bio-head-text">
+            <p class="bio-kicker">Profile Bio · Season Preset</p>
+            <h3 id="bio-title">✨ 지금 시즌 추천 바이오</h3>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" data-bio-copy>바이오 복사</button>
         </div>
-<pre class="bio-text" id="bio-text">비더레인보우 | 웨딩 진주 · 실버 · 비즈
-"가장 빛나는 날을 위한, 로맨틱 한 방울"
-웨딩 진주 · 925 실버 · 행운 아이템 · 비즈 &amp; 공주
-🩶 악세사리 구매 → 쿠팡 스토어 (프로필 링크)
-링크: 쿠팡 1개만 고정 · 신상·재오픈 소식은 스토리에서</pre>
+        <p class="bio-lead">
+          바이오는 한 번 정해 두는 문구가 아니라 <b>시즌·콘텐츠·신상품마다 바꿔 다는 간판</b>입니다.
+          지금은 유저가 직접 정한 <b>대표 바이오</b>를 기본으로 열어 두고, 시즌 프리셋을 누르면 아래 미리보기가 바로 바뀝니다.
+        </p>
+        <div class="bio-presets" role="group" aria-label="시즌 바이오 프리셋">
+          <button class="bio-preset is-active" type="button" data-bio-preset="current" aria-pressed="true">
+            <span class="bio-preset-top"><span class="bio-preset-emoji" aria-hidden="true">👑</span><span class="bio-preset-label">현재 대표 바이오</span></span>
+            <span class="bio-preset-badge">유저 확정 · 기본</span>
+            <span class="bio-preset-when">지금 이 계정에 그대로 쓰는 대표 문구</span>
+          </button>
+          <button class="bio-preset" type="button" data-bio-preset="dec" aria-pressed="false">
+            <span class="bio-preset-top"><span class="bio-preset-emoji" aria-hidden="true">🎄</span><span class="bio-preset-label">12월 연말 · 선물 시즌</span></span>
+            <span class="bio-preset-badge">12월 시즌</span>
+            <span class="bio-preset-when">12월 연말·크리스마스 선물 수요</span>
+          </button>
+          <button class="bio-preset" type="button" data-bio-preset="minimal" aria-pressed="false">
+            <span class="bio-preset-top"><span class="bio-preset-emoji" aria-hidden="true">🤍</span><span class="bio-preset-label">상시 · 미니멀 에디토리얼</span></span>
+            <span class="bio-preset-badge">상시</span>
+            <span class="bio-preset-when">시즌 이벤트 없이 브랜드 톤만 유지할 때</span>
+          </button>
+          <button class="bio-preset" type="button" data-bio-preset="jan" aria-pressed="false">
+            <span class="bio-preset-top"><span class="bio-preset-emoji" aria-hidden="true">🍀</span><span class="bio-preset-label">1월 새해 · 행운 &amp; 재오픈 시즌</span></span>
+            <span class="bio-preset-badge">1월 전환</span>
+            <span class="bio-preset-when">1월 새해 인사·공주 시리즈 재오픈</span>
+          </button>
+          <button class="bio-preset" type="button" data-bio-preset="wedding" aria-pressed="false">
+            <span class="bio-preset-top"><span class="bio-preset-emoji" aria-hidden="true">💍</span><span class="bio-preset-label">웨딩 · 하객 &amp; 데일리 신상</span></span>
+            <span class="bio-preset-badge">웨딩 시즌</span>
+            <span class="bio-preset-when">웨딩·하객 시즌에 착용 컷 콘텐츠를 올릴 때</span>
+          </button>
+        </div>
+        <div class="bio-product-row">
+          <label class="bio-product-label" for="bio-product">신상품명</label>
+          <input class="bio-product" id="bio-product" type="text" maxlength="24" placeholder="예: 행운 산타 거북이 키링" autocomplete="off">
+          <span class="bio-count" id="bio-count">0 / 150</span>
+        </div>
+        <p class="bio-hint">신상품명을 넣으면 바이오 3번째 줄에 '🆕 신상품명'이 자동으로 들어갑니다. 비우면 원래 4줄 그대로예요.</p>
+<pre class="bio-text" id="bio-preview">비더레인보우 | 웨딩 진주 · 비즈 · 행운 악세사리
+"가장 빛나는 날을 위한, 공주들의 악세사리 가게"
+웨딩 진주 · 핸드메이드 비즈악세사리 · 행운 아이템
+🩶 악세사리 구매는 아래 링크에서 확인해보세요 :)</pre>
         <p class="bio-note">
           링크를 나누면 클릭이 갈라집니다. 4대 라인업을 모두 <b>쿠팡 한 스토어</b>에서 파니 프로필 링크는 하나로 고정하고,
           신상·리뉴얼 재오픈 소식은 <b>스토리 링크 스티커</b>로 보냅니다. 링크트리·인폭 주소는 <b>개설 후 확정</b>(현재 미확인).
         </p>
+        <script type="application/json" id="bio-presets-data">
+[
+  {"id":"current","lines":["비더레인보우 | 웨딩 진주 · 비즈 · 행운 악세사리","\"가장 빛나는 날을 위한, 공주들의 악세사리 가게\"","웨딩 진주 · 핸드메이드 비즈악세사리 · 행운 아이템","🩶 악세사리 구매는 아래 링크에서 확인해보세요 :)"]},
+  {"id":"dec","lines":["비더레인보우 | Pearl & Silver","올겨울, 작은 행운과 빛을 선물하세요 ✨","Wedding · 925 Silver · Lucky","🎁 연말 기프트 & 로켓배송 ↓"]},
+  {"id":"minimal","lines":["be the rainbow 비더레인보우","빛이 스미는 순간을 위한 주얼리","Pearl · 925 Silver · Lucky Charm","📦 로켓·선물 주문은 아래 링크"]},
+  {"id":"jan","lines":["비더레인보우","새해 첫 행운 한 스푼, 나만의 주얼리 🤍","Lucky · 925 Silver · Princess Beads","🛍️ 신상 · 재오픈 오픈런 링크 ↓"]},
+  {"id":"wedding","lines":["비더레인보우 | 웨딩 진주 & 실버","가장 빛나는 날부터 매일의 룩까지","Perle Wedding · 925 Silver","✨ 착용 컷 신상 보러가기 ↓"]}
+]
+        </script>
       </div>
     </div>
   </section>
@@ -1130,7 +1178,7 @@
             <h3>가이드 요약 (붙여넣기용)</h3>
             <button class="btn btn--ghost btn--sm" type="button" data-copy-target="codex-summary" data-copy-label="가이드 요약 복사">복사</button>
           </div>
-<pre class="codex-pre" id="codex-summary"># 비더레인보우 비주얼 가이드 v1.2 (2026-11-30)
+<pre class="codex-pre" id="codex-summary"># 비더레인보우 비주얼 가이드 v1.3 (2026-11-30)
 브랜드: 비더레인보우 @be_rain_bow__ / 셀프웨딩·진주 + 실버·행운·비즈 악세사리, 2~3만 원대
 타깃: 2030 예비신부, 혼주, 친구 선물 구매자
 판매: 쿠팡 = 악세사리 전용(로켓그로스) — 4대 라인업 모두 같은 스토어
@@ -1161,6 +1209,8 @@
 금지: 900 고딕·검정 외곽선·형광 옐로·3줄 이상·"폐업했는데" 류 후킹 자막(피드)
 
 [하이라이트 5종] Perle Wedding(#FBF8F2) · Silver(#C6C9CC) · Lucky(#A7B3A0) · Beads·Princess(#F3D6C7) · Review·Order(#E7C3C6), 1080×1080 원형 크롭 60%
+
+[바이오] 대표 4줄 고정 + 시즌 프리셋 4종(12월 연말 / 상시 미니멀 / 1월 새해 / 웨딩 신상), 150자 이내. 신상품명을 넣으면 3번째 줄에 '🆕 신상품명'
 
 [피드] 꽉 찬 컷 70% : 여백 컷 30% = 9칸 중 6:3. 한 판에 웨딩·실버·행운·비즈가 최소 1칸씩. 여백 칸은 로고·아이콘·한 줄만.
 [촬영] 창가 자연광 오후 3~5시, 화이트 실크·레이스 리본·유리 접시, 디테일 7 : 라이프스타일 3
@@ -1203,11 +1253,12 @@
 
 <footer class="app-footer">
   <div class="wrap">
-    <p class="footer-line"><b>비더레인보우 브랜드 무드보드 v1.2</b> · 2026-11-30 · <a href="./index.html">사업 대시보드</a> · <a href="https://www.instagram.com/be_rain_bow__/" target="_blank" rel="noopener">@be_rain_bow__</a></p>
+    <p class="footer-line"><b>비더레인보우 브랜드 무드보드 v1.3</b> · 2026-11-30 · <a href="./index.html">사업 대시보드</a> · <a href="https://www.instagram.com/be_rain_bow__/" target="_blank" rel="noopener">@be_rain_bow__</a></p>
     <p class="footer-note">
       근거: 사용자 제공 로고 3종(JPG 2000×2000, 색상값은 픽셀 추출), 2026-11-30 제미나이 피드백(경쟁사 비교·컬러·바이오·3채널),
       아트피스(<code>artpeace.kr</code>) 무드보드 구성 5항목. v1.1에서 4대 라인업(웨딩·진주 / 실버 / 행운 / 비즈·공주)을 반영하고 악세사리 외 상품 문구를 정리했습니다.
       v1.2에서 콘텐츠 유형별 폰트·레이아웃 틀 4종(릴스 2틀 · 쇼츠 · 피드 3컷 · 스토어 3컷)을 추가했습니다.
+      v1.3에서 프로필 바이오를 시즌·신상품 전환형으로 바꿔, 유저 확정 대표 바이오와 시즌 프리셋 4종을 버튼으로 전환·복사할 수 있게 했습니다.
       브랜드 사실(가격·팔로워 4,507)은 2026-11-27 주간 리포트 기준입니다.
       링크트리·인폭 주소는 아직 개설 전이므로 확정값이 아닙니다.
     </p>
@@ -1215,6 +1266,6 @@
   </div>
 </footer>
 
-<script src="./moodboard.js?v=1796018530" defer></script>
+<script src="./moodboard.js?v=1796019170" defer></script>
 </body>
 </html>

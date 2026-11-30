@@ -258,6 +258,51 @@ main { padding: 34px 0 60px; }
 .channel-steps li { margin: 4px 0; }
 .channel-note { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
 
+/* ---------- ✨ 지금 시즌 추천 바이오 ---------- */
+.bio-card {
+  margin-top: 14px; padding: 18px 18px 16px;
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.bio-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.bio-head-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.bio-title { margin: 0; font-size: 15.5px; color: var(--navy); }
+.bio-asof { margin: 0; font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
+.bio-lead { margin: 8px 0 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.bio-presets { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); }
+.bio-preset {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  text-align: left; padding: 10px 12px; font: inherit; cursor: pointer;
+  border: 1px solid var(--line-2); border-radius: 12px; background: #FFFDFA;
+  transition: border-color .18s ease, background .18s ease;
+}
+.bio-preset:hover { border-color: var(--gold-2); }
+.bio-preset.is-active {
+  border-color: var(--sky-2); background: var(--sky-soft);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16) inset;
+}
+.bio-preset-top { display: flex; align-items: center; gap: 6px; }
+.bio-preset-emoji { font-size: 14px; line-height: 1; }
+.bio-preset-label { font-size: 12px; font-weight: 700; color: var(--navy); }
+.bio-preset-badge { font-size: 10px; font-weight: 700; color: var(--sky-ink); letter-spacing: 0.02em; }
+.bio-preset-when { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+.bio-product-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
+.bio-product-label { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.bio-product {
+  flex: 1 1 200px; min-width: 0; padding: 8px 10px; font: inherit; font-size: 12.5px;
+  border: 1.5px solid var(--line-2); border-radius: 10px; background: #fff; color: var(--ink);
+}
+.bio-product:focus { outline: none; border-color: var(--sky-2); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+.bio-count { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bio-count.is-over { color: var(--warn); font-weight: 700; }
+.bio-preview {
+  margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: #F8F5EE;
+  border: 1px solid var(--line); font-family: var(--sans); font-size: 12.5px;
+  line-height: 1.85; white-space: pre-wrap; color: var(--ink-2);
+}
+.bio-hint { margin: 8px 0 0; font-size: 11px; color: var(--gold); line-height: 1.5; }
+.bio-note { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
 /* ---------- 전략 ---------- */
 .strategy-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(264px, 1fr)); }
 .strategy {

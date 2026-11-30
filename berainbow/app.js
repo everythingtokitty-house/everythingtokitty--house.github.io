@@ -263,6 +263,135 @@
     if (c.note) root.appendChild(el("p", "channel-note", c.note));
   }
 
+  /* ---------- ✨ 지금 시즌 추천 바이오 ---------- */
+  var bio = { id: null, product: "" };
+  var bioEls = { buttons: [], pre: null, count: null };
+
+  function bioPreset(id) {
+    var list = (DATA && DATA.bio && DATA.bio.presets) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i];
+    }
+    return list.length ? list[0] : null;
+  }
+
+  function bioLines() {
+    var p = bioPreset(bio.id);
+    if (!p) return [];
+    var lines = p.lines.slice();
+    var product = String(bio.product || "").replace(/\s+/g, " ").replace(/^ | $/g, "");
+    if (product) lines.splice(2, 0, "🆕 " + product);
+    return lines;
+  }
+
+  function bioText() { return bioLines().join("\n"); }
+
+  function charCount(text) {
+    return String(text).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, "_").length;
+  }
+
+  function setBioPreset(id) {
+    if (!bioPreset(id)) return;
+    bio.id = id;
+    paintBio();
+  }
+
+  function paintBio() {
+    if (!DATA || !DATA.bio) return;
+    var active = bioPreset(bio.id);
+    bio.id = active ? active.id : DATA.bio.default_id;
+    bioEls.buttons.forEach(function (btn) {
+      var on = btn.getAttribute("data-bio-preset") === bio.id;
+      btn.className = "bio-preset" + (on ? " is-active" : "");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var text = bioText();
+    if (bioEls.pre) bioEls.pre.textContent = text;
+    if (bioEls.count) {
+      var len = charCount(text);
+      bioEls.count.textContent = len + " / " + DATA.bio.limit;
+      bioEls.count.className = "bio-count" + (len > DATA.bio.limit ? " is-over" : "");
+    }
+  }
+
+  function renderBio() {
+    var root = $("bio-card");
+    if (!root || !DATA.bio) return;
+    clear(root);
+    var b = DATA.bio;
+    bio.id = bioPreset(bio.id) ? bio.id : b.default_id;
+    bioEls = { buttons: [], pre: null, count: null };
+
+    var head = el("div", "bio-head");
+    var headText = el("div", "bio-head-text");
+    var title = el("h3", "bio-title", b.title);
+    title.id = "bio-title";
+    headText.appendChild(title);
+    if (b.asof) headText.appendChild(el("p", "bio-asof", b.asof + " · 인스타 프로필 4줄 · 150자 이내"));
+    head.appendChild(headText);
+    head.appendChild(copyButton(b.copy_label || "바이오 복사", bioText, "바이오를 복사했어요 — 인스타 프로필에 그대로 붙여넣으세요."));
+    root.appendChild(head);
+
+    if (b.lead) root.appendChild(el("p", "bio-lead", b.lead));
+
+    var group = el("div", "bio-presets");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "시즌 바이오 프리셋");
+    (b.presets || []).forEach(function (p) {
+      var btn = el("button", "bio-preset");
+      btn.type = "button";
+      btn.setAttribute("data-bio-preset", p.id);
+      btn.setAttribute("aria-pressed", "false");
+      var top = el("span", "bio-preset-top");
+      top.appendChild(el("span", "bio-preset-emoji", p.emoji || ""));
+      top.appendChild(el("span", "bio-preset-label", p.label));
+      btn.appendChild(top);
+      if (p.badge) btn.appendChild(el("span", "bio-preset-badge", p.badge));
+      if (p.when) btn.appendChild(el("span", "bio-preset-when", p.when));
+      btn.addEventListener("click", function () { setBioPreset(p.id); });
+      bioEls.buttons.push(btn);
+      group.appendChild(btn);
+    });
+    root.appendChild(group);
+
+    var row = el("div", "bio-product-row");
+    var label = el("label", "bio-product-label", b.product_label || "신상품명");
+    label.setAttribute("for", "bio-product");
+    row.appendChild(label);
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "bio-product";
+    input.id = "bio-product";
+    input.maxLength = 24;
+    input.autocomplete = "off";
+    input.placeholder = b.product_placeholder || "";
+    input.value = bio.product;
+    input.setAttribute("data-bio-product", "1");
+    row.appendChild(input);
+    bioEls.count = el("span", "bio-count");
+    row.appendChild(bioEls.count);
+    root.appendChild(row);
+    if (b.product_hint) root.appendChild(el("p", "bio-hint", b.product_hint));
+
+    bioEls.pre = el("pre", "bio-preview", bioText());
+    bioEls.pre.id = "bio-preview";
+    bioEls.pre.setAttribute("data-bio-preview", "1");
+    root.appendChild(bioEls.pre);
+
+    if (b.note) root.appendChild(el("p", "bio-note", b.note));
+
+    input.addEventListener("input", function () {
+      bio.product = input.value;
+      paintBio();
+    });
+    input.addEventListener("change", function () {
+      bio.product = input.value;
+      paintBio();
+    });
+
+    paintBio();
+  }
+
   function renderOps() {
     var root = $("ops-card");
     if (!root || !DATA.ops) return;
@@ -1882,6 +2011,7 @@
     renderMeta();
     renderKpis();
     renderChannels();
+    renderBio();
     renderOps();
     renderStrategy();
     renderDiag();
@@ -1949,6 +2079,11 @@
     setShare: setShare,
     won: won,
     buildReelCopy: buildReelCopy,
+    bioText: bioText,
+    bioState: function () { return bio; },
+    setBioPreset: setBioPreset,
+    setBioProduct: function (value) { bio.product = String(value || ""); paintBio(); },
+    charCount: charCount,
     setTab: setTab,
     buildPrompt: buildPrompt,
     applyPromptItem: applyPromptItem,
