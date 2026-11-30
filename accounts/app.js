@@ -7,7 +7,7 @@
   var META = null;
   var current = null;
   var toastTimer = null;
-  var genState = { account: "kitty", platform: "reels" };
+  var genState = { account: "kitty", platform: "reels", mode: "content" };
   var genResult = null;
 
   function $(id) { return document.getElementById(id); }
@@ -412,6 +412,53 @@
     });
   }
 
+  function renderGenMode() {
+    var box = $("gen-mode");
+    if (!box) return;
+    clear(box);
+    [["content", "콘텐츠 생성기", "링크·가이드라인 → 커맨드·대본·캡션"],
+     ["collab", "브랜드 협업", "브랜드 정보 → 기획 3안 → 대본 → 캡션+점검"]].forEach(function (m) {
+      var b = el("button", "gen-chip" + (genState.mode === m[0] ? " is-on" : ""));
+      b.type = "button";
+      b.setAttribute("data-gen-mode", m[0]);
+      var tx = el("span", "gen-chip-text");
+      tx.appendChild(el("span", null, m[1]));
+      tx.appendChild(el("span", "gen-chip-sub", m[2]));
+      b.appendChild(tx);
+      b.addEventListener("click", function () {
+        genState.mode = m[0];
+        renderGenMode();
+        var note = $("gen-note");
+        if (note) note.textContent = genState.mode === "collab"
+          ? "브랜드·제품·필수 문구·금지어·마감을 한 번에 붙여넣으면 기획 3안이 나옵니다. 고른 안으로 대본·캡션을 만듭니다."
+          : (genCfg() ? genCfg().note : "");
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderHistory() {
+    var box = $("gen-history");
+    if (!box) return;
+    clear(box);
+    var list = (DATA && DATA.history) || [];
+    box.appendChild(el("p", "gen-history-head", "최근 작업 이력 " + list.length + "건"));
+    if (!list.length) {
+      box.appendChild(el("p", "gen-history-empty", "아직 기록이 없습니다 — Claude Code에서 history.py add 로 남깁니다."));
+      return;
+    }
+    list.slice(0, 6).forEach(function (h) {
+      var row = el("div", "gen-history-row");
+      row.appendChild(el("span", "gen-history-date", h.date || ""));
+      var mid = el("span", "gen-history-title");
+      mid.appendChild(el("span", null, h.title || "(제목 없음)"));
+      if (h.adopted) mid.appendChild(el("span", "gen-history-adopted", "채택: " + h.adopted));
+      if (h.fixes && h.fixes.length) mid.appendChild(el("span", "gen-history-fix", "고침: " + h.fixes.join(" / ")));
+      row.appendChild(mid);
+      box.appendChild(row);
+    });
+  }
+
   function renderGenPlatforms() {
     var g = genCfg(), box = $("gen-platforms");
     if (!g || !box) return;
@@ -488,7 +535,7 @@
     var sum = el("div", "gen-summary");
     sum.appendChild(el("span", "gen-summary-acct", genResult.account.emoji + " " + genResult.account.name));
     sum.appendChild(el("span", "gen-summary-pf", genResult.platform.label + " · " + genResult.platform.ratio));
-    sum.appendChild(el("span", "gen-summary-cnt", "결과 3개"));
+    sum.appendChild(el("span", "gen-summary-cnt", "결과 " + genResult.results.length + "개"));
     box.appendChild(sum);
 
     genResult.results.forEach(function (r, i) { box.appendChild(genResultCard(r, i)); });
@@ -555,10 +602,13 @@
       if (u && u.focus) u.focus();
       return;
     }
-    genResult = window.CreatorGen.generate({ account: genState.account, platform: genState.platform, url: url, memo: memo }, DATA);
+    var payload = { account: genState.account, platform: genState.platform, url: url, memo: memo };
+    genResult = genState.mode === "collab" && window.CreatorGen.generateCollab
+      ? window.CreatorGen.generateCollab(payload, DATA)
+      : window.CreatorGen.generate(payload, DATA);
     renderGenResults();
     scrollToEl("gen-results");
-    toast("프롬프트·대본·캡션을 만들었어요");
+    toast(genState.mode === "collab" ? "기획 3안·대본·캡션을 만들었어요" : "커맨드·대본·캡션을 만들었어요");
   }
 
   function clearGenerator() {
@@ -583,9 +633,11 @@
     if (a) a.textContent = g.asof + " 기준";
     if (b) b.textContent = g.intro || "";
     if (c) c.textContent = g.note || "";
+    renderGenMode();
     renderGenAccounts();
     renderGenPlatforms();
     renderGenPresets();
+    renderHistory();
     updateGenLive();
 
     var run = $("gen-run"), clr = $("gen-clear");

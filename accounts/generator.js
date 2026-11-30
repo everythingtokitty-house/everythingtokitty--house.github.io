@@ -645,7 +645,16 @@
   function buildPrompt(b, acc, pf, g, script) {
     var p = platformFor(acc, g, pf.id);
     var out = [];
-    out.push("[가이드: " + acc.name + "] " + acc.guide_file + " 규칙과 아래 대본으로 1차 스토리보드 시각화 → 승인 → CapCut 자동 배치까지 진행해줘.");
+    out.push("---");
+    out.push("description: " + acc.name + "(" + acc.handle + ") " + p.label + " 편집 — 대본·컷·자막을 이 규칙으로 만든다. 스토리보드 승인 전에는 드래프트를 만들지 않는다.");
+    out.push("argument-hint: <원본 영상 경로> [" + p.ratio + " · " + p.length + "]");
+    out.push("allowed-tools: Read Write Edit Bash");
+    out.push("---");
+    out.push("<!-- 저장: .claude/commands/" + acc.id + ".md · 실행: /" + acc.id + " -->");
+    out.push("");
+    out.push("인자: `$ARGUMENTS` — 원본 영상 경로·요청. 비어 있으면 무엇을 편집할지 먼저 묻는다.");
+    out.push("");
+    out.push("[가이드: " + acc.name + "] " + acc.guide_file + " 규칙과 아래 대본으로 스토리보드 시각화 → 승인 → CapCut 드래프트 생성까지 진행한다.");
     out.push("");
     out.push("■ 계정: " + acc.name + " (" + acc.handle + ") · " + acc.audience + " · 톤: " + acc.tone);
     out.push("■ 플랫폼: " + p.label + " · " + p.ratio + " · " + p.length + (p.cuts ? " · 컷 " + p.cuts + "개" : "") + (p.note ? " · " + p.note : ""));
@@ -674,17 +683,17 @@
     out.push(script.text);
     out.push("");
     out.push("■ 진행 순서 (이 순서를 지켜)");
-    out.push("1) 먼저 회사 스토리보드 규격(A/B안 · 숏컷+롱컷 통합 컷 계획표)으로 1차 스토리보드 HTML을 만들어 브라우저로 보여줘. 프레임 aspect-ratio 고정(9:16 · 16:9), Pretendard, 자막은 absolute+transform으로 안전영역 정렬, '선택 결과 복사' 버튼, 390px·1440px 확인.");
-    out.push("2) 내가 A/B와 문구를 고르거나 승인하면, 그 결과를 반영해 CapCut 프로젝트에 컷·자막·나레이션을 순서대로 자동 배치해줘. 자막은 위 컷별 자막을 그대로 넣고, 나레이션은 TTS/녹음 파일과 시간을 맞춰.");
-    out.push("3) 자막 위치·폰트·컷 길이는 " + acc.guide_file + " 실측값을 따르고 임의로 바꾸지 마.");
-    out.push("4) 렌더 전에 컷 순서 · 자막 오탈자 · 금액 · 기간을 체크리스트로 확인해서 보고해.");
+    out.push("1) plan JSON으로 저장하고 `python3 \"_shared/scripts/storyboard.py\" --plan \"...\" --mode both --open` 으로 **1차 스토리보드** HTML을 만들어 브라우저로 연다. 숏폼·롱폼 모두 이 단계 없이 진행하지 않는다.");
+    out.push("2) 내가 A/B와 문구를 고르거나 '이대로 진행'이라고 하면 `capcut_build.py --approve`로 승인을 기록하고, `--print`로 명령을 보여준 뒤 `--run`으로 CapCut 드래프트를 만든다.");
+    out.push("3) 자막 위치·크기·색은 `_shared/스타일스펙/" + acc.name + ".json` 수치만 쓰고, 서체는 `--style-ref`로 복사한다. 임의로 바꾸지 않는다.");
+    out.push("4) `capcut lint`·`capcut info`와 체크리스트(컷 순서·자막 오탈자·금액·기간)를 확인해 보고한다. 불일치가 있으면 완료라고 말하지 않는다.");
     out.push("");
     out.push("■ 금지");
     out.push("- 확인되지 않은 가격·재고·발매일 단정, 근거 없는 최상급 표현('완판·최저가·1위·역대급').");
     out.push("- 브랜드 공식 계정처럼 보이는 톤·로고, 다른 계정 영상 무단 재편집.");
     if (acc.jp) out.push("- 일본어 자막 생략, 임의 번역으로 지명·금액 표기 틀리기.");
     out.push("");
-    out.push("※ 정적 페이지에서 만든 프롬프트라 링크를 열 수 없다. 위에 적힌 사실만 근거로 하고, 모르는 값은 '미확인'으로 표시해.");
+    out.push("※ 정적 페이지에서 만든 커맨드라 링크를 열 수 없다. 위에 적힌 사실만 근거로 하고, 모르는 값은 '미확인'으로 표시한다.");
     return out.join("\n");
   }
 
@@ -712,8 +721,8 @@
       results: [
         {
           key: "prompt",
-          kicker: "🤖 Codex 자동편집 툴 전달용 프롬프트",
-          title: "복사 1번 → Codex에 붙여넣기 + 원본 영상 첨부",
+          kicker: "🟣 Claude Code 슬래시 커맨드 (.claude/commands/" + acc.id + ".md)",
+          title: "복사 → .claude/commands/" + acc.id + ".md 로 저장 → Claude Code에서 /" + acc.id,
           text: prompt
         },
         {
@@ -734,9 +743,144 @@
     };
   }
 
+
+  /* ---------------- 브랜드 협업 모드 ---------------- */
+
+  function parseBrandRules(memo) {
+    var r = { brand: "", product: "", required: [], forbidden: [], tags: [], deadline: "", lines: [] };
+    String(memo || "").split(/\r?\n/).forEach(function (line) {
+      var t = line.trim();
+      if (!t) return;
+      r.lines.push(t);
+      var m = /^(브랜드|제품|필수|금지|태그|마감|가이드)\s*[:：]\s*(.+)$/.exec(t);
+      if (!m) return;
+      var k = m[1], v = m[2].trim();
+      if (k === "브랜드") r.brand = v;
+      else if (k === "제품") r.product = v;
+      else if (k === "마감") r.deadline = v;
+      else if (k === "가이드") r.guide = v;
+      else {
+        var items = v.split(/[,·\/]/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (k === "필수") r.required = r.required.concat(items);
+        else if (k === "금지") r.forbidden = r.forbidden.concat(items);
+        else if (k === "태그") r.tags = r.tags.concat(items);
+      }
+    });
+    return r;
+  }
+
+  function brandCheck(rules, text) {
+    var pass = [], fail = [];
+    (rules.required || []).forEach(function (w) {
+      if (w && text.indexOf(w) >= 0) pass.push("필수 문구 ✓ " + w);
+      else if (w) fail.push("필수 문구 누락: " + w);
+    });
+    (rules.forbidden || []).forEach(function (w) {
+      if (w && text.indexOf(w) >= 0) fail.push("금지어 사용: " + w);
+    });
+    (rules.tags || []).forEach(function (t) {
+      if (t && text.indexOf(t) >= 0) pass.push("필수 태그 ✓ " + t);
+      else if (t) fail.push("필수 태그 누락: " + t);
+    });
+    if (!rules.deadline) fail.push("업로드 마감일 미확인 — 유저에게 확인");
+    else pass.push("마감: " + rules.deadline);
+    return { pass: pass, fail: fail };
+  }
+
+  function concepts(b, acc, pf, rules) {
+    var ctx = ctxFor(b, acc);
+    var hooks = hookLines(b, acc);
+    var title = (rules.product || ctx.title);
+    var brand = rules.brand || "브랜드";
+    var list = [
+      {
+        no: "1안", name: "정보형 — 가격·구성 먼저",
+        line: "“" + title + " 이거 실화예요?”",
+        scene: "제품 전체 1.5초 → 가격·구성 자막 → 실사용",
+        target: acc.audience,
+        diff: "브랜드 공식 이미지 대신 직접 써본 컷 + 확인된 가격만",
+        risk: "가격 미확인 상태에서 숫자를 쓰면 위반"
+      },
+      {
+        no: "2안", name: "결과 먼저 — 사용 장면 훅",
+        line: hooks[0] || "“이거 하나 때문에 오늘 바꿨어요”",
+        scene: "결과(사용 장면) 1.5초 → 제품 → 이유 설명",
+        target: acc.audience,
+        diff: "첫 3초에 결과를 던져 이탈을 줄임",
+        risk: "결과가 실제 사용 장면이어야 함(연출 금지)"
+      },
+      {
+        no: "3안", name: "비교형 — 대안과 나란히",
+        line: "“이거 vs 저거, 뭐가 다를까”",
+        scene: "두 제품 나란히 → 차이 3개 → 결론",
+        target: acc.audience,
+        diff: "타 브랜드를 깎지 않고 선택지로 비교",
+        risk: "비교 대상 브랜드 비방으로 읽히면 광고 심의 리스크"
+      }
+    ];
+    return list;
+  }
+
+  function generateCollab(input, data) {
+    input = input || {};
+    var g = (data && data.generator) || {};
+    ASOF = g.asof || "";
+    var acc = accountOf(g, input.account || "kitty");
+    if (!acc) return null;
+    acc.cta_keyword = acc.cta_keyword || "키티";
+    acc.cta_caption = acc.cta_caption || acc.cta_link;
+    var pfId = input.platform || (acc.platforms || [])[0] || "reels";
+    if ((acc.platforms || []).indexOf(pfId) < 0) pfId = (acc.platforms || [])[0];
+    var pf = { id: pfId, label: platformFor(acc, g, pfId).label };
+    var b = parse({ url: input.url, memo: input.memo }, g);
+    var rules = parseBrandRules(input.memo);
+
+    var cs = concepts(b, acc, pf, rules);
+    var planLines = [];
+    var brand = rules.brand || "브랜드";
+    planLines.push("[브랜드 협업 기획안] " + brand + (rules.product ? " · " + rules.product : "") + " — " + acc.name + " " + pf.label);
+    planLines.push("마감: " + (rules.deadline || "미확인"));
+    planLines.push("");
+    cs.forEach(function (c) {
+      planLines.push("■ " + c.no + " · " + c.name);
+      planLines.push("  훅: " + c.line);
+      planLines.push("  첫 장면: " + c.scene);
+      planLines.push("  타깃: " + c.target);
+      planLines.push("  차별점: " + c.diff);
+      planLines.push("  리스크: " + c.risk);
+      planLines.push("");
+    });
+    planLines.push("→ 번호 하나를 고르면 그 안으로 대본·스토리보드를 만듭니다.");
+    planLines.push("→ 스토리보드 승인 전에는 캡컷 드래프트를 만들지 않습니다.");
+
+    var script = buildScript(b, acc, pf, g);
+    var caption = buildCaption(b, acc, pf, g);
+    var chk = brandCheck(rules, caption.text + "\n" + script.text);
+    var capText = caption.text;
+    capText += "\n\n■ 가이드 점검 (" + (chk.fail.length ? chk.fail.length + "건 위반" : "통과") + ")";
+    chk.pass.forEach(function (x) { capText += "\n✓ " + x; });
+    chk.fail.forEach(function (x) { capText += "\n✗ " + x; });
+    if (chk.fail.length) capText += "\n→ 위반을 고친 뒤에 업로드하세요.";
+
+    return {
+      mode: "collab",
+      account: { id: acc.id, name: acc.name, handle: acc.handle, emoji: acc.emoji, tone: acc.tone },
+      platform: { id: pfId, label: pf.label, ratio: platformFor(acc, g, pfId).ratio, length: platformFor(acc, g, pfId).length },
+      brandRules: rules,
+      brief: b,
+      results: [
+        { key: "concept", kicker: "🧭 기획안 3안", title: brand + " × " + acc.name + " · " + pf.label, text: planLines.join("\n") },
+        { key: "script", kicker: "🎬 대본 & 컷 구성", title: acc.name + " · " + pf.label, text: script.text, blocks: script.blocks, rows: script.rows },
+        { key: "caption", kicker: "✍️ 캡션·해시태그 + 가이드 점검", title: acc.handle, text: capText }
+      ]
+    };
+  }
+
   global.CreatorGen = {
     parse: parse,
     generate: generate,
+    generateCollab: generateCollab,
+    parseBrandRules: parseBrandRules,
     hookLines: hookLines,
     cutRows: cutRows,
     platformOf: platformOf,
