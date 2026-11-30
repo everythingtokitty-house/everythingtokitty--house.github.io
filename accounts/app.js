@@ -894,7 +894,8 @@
     panel.appendChild(s1);
 
     /* 2 competitors */
-    var s2 = section("②", "경쟁사·레퍼런스", (t.competitors || []).length + "곳 비교");
+    var s2 = section("②", "경쟁사·레퍼런스", (t.competitors || []).length + "곳 비교" +
+      ((t.vlog_references && t.vlog_references.length) ? " + 브이로그 레퍼런스 " + t.vlog_references.length + "곳" : ""));
     var cgrid = el("div", "comp-grid");
     (t.competitors || []).forEach(function (c) {
       var card = el("article", "comp");
