@@ -3,6 +3,8 @@
 비더레인보우(`@be_rain_bow__`) 1인 사업자 전용 운영·마케팅 대시보드. 순수 HTML/CSS/JS, 빌드 도구 없음.
 
 - 사이트: https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/berainbow/
+- 브랜드 무드보드: https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/berainbow/moodboard.html (`moodboard.html` · `moodboard.css` · `moodboard.js` · `assets/logo-*.jpg`)
+- Codex용 가이드: `moodboard-guide.md`(배포본 = `work/berainbow-moodboard-guide.md`)
 - 자동화 데이터: `./data/dashboard.json`
 - 데이터 생성: `python3 site/berainbow/tools/build_data.py` → `data/dashboard.json`, `data/dashboard.js`
 - 검수: `python3 tools/audit_berainbow.py`, `python3 tools/dom_smoke_test.py` (신규 상품 등록 → 새로고침 유지 → 삭제 포함)
@@ -26,3 +28,7 @@
 
 ## 업데이트
 매주 금요일. `build_data.py`의 해당 주차 값(KPI·진단·일정)을 고치고 `bash scripts/deploy-berainbow.sh`를 실행한다.
+
+## 브랜드 무드보드 (`moodboard.html`, 2026-11-30 v1.0)
+비주얼 컨셉 기획 페이지. 컬러 50:30:20(시그니처 블루 `#BAD7FF` — 블루 로고 픽셀 추출 실측값) · 로고 3종 규칙 · 타이포 · 하이라이트 커버 5종 · 3×3 피드 그리드 · 촬영·보정 수치 · 3채널 · Codex 인계 요약. HEX 복사 버튼, 체크리스트(`berainbow.moodboard.v1`), 인쇄 스타일 포함. 대시보드 헤더의 `🎨 브랜드 무드보드` 링크로 연결된다.
+- 로고 이미지는 웹용으로 크롭·축소한 사본(900px)이며, URL에 `?v=2` 캐시 키가 붙어 있다. 로고를 교체하면 `?v=` 값을 올려야 브라우저 캐시에 묻히지 않는다.
