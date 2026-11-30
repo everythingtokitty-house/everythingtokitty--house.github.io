@@ -920,6 +920,70 @@
     });
     s2.appendChild(cgrid);
 
+    if (t.longform) {
+      var lf = t.longform;
+      var lfCard = el("article", "comp longform");
+      var lfTop = el("div", "comp-top");
+      var lfLeft = el("div");
+      lfLeft.appendChild(el("p", "comp-name", "롱폼 기준"));
+      lfLeft.appendChild(el("p", "comp-handle", lf.standard || ""));
+      lfTop.appendChild(lfLeft);
+      lfTop.appendChild(el("p", "comp-scale", lf.band || ""));
+      lfCard.appendChild(lfTop);
+      var lfRows = el("div", "comp-rows");
+      [["실측 롱폼", lf.measured], ["챕터 마커", lf.chapters], ["썸네일", lf.thumbnail], ["일본어 병기", lf.jp_subtitles]].forEach(function (r) {
+        if (!r[1]) return;
+        var line = el("p", "comp-row");
+        line.appendChild(el("b", null, r[0]));
+        line.appendChild(document.createTextNode(r[1]));
+        lfRows.appendChild(line);
+      });
+      if (lf.subtitle_styles && lf.subtitle_styles.length) {
+        var ssLine = el("p", "comp-row");
+        ssLine.appendChild(el("b", null, "자막 3종"));
+        ssLine.appendChild(document.createTextNode(lf.subtitle_styles.join(" / ")));
+        lfRows.appendChild(ssLine);
+      }
+      lfCard.appendChild(lfRows);
+      if (lf.unverified && lf.unverified.length) {
+        lfCard.appendChild(el("p", "comp-src", "직접 확인 필요 " + lf.unverified.join(" · ")));
+      }
+      s2.appendChild(lfCard);
+    }
+
+    if (t.vlog_references && t.vlog_references.length) {
+      s2.appendChild(el("p", "summary-label", "브이로그 레퍼런스 " + t.vlog_references.length + "곳 (유저 지정 — 하나 고르거나 조합)"));
+      var vgrid = el("div", "comp-grid");
+      t.vlog_references.forEach(function (v) {
+        var card = el("article", "comp vlogref");
+        card.setAttribute("data-plan", v.plan);
+        var top = el("div", "comp-top");
+        var left = el("div");
+        left.appendChild(el("p", "comp-name", v.plan + " · " + v.name));
+        left.appendChild(el("p", "comp-handle", v.handle + " · " + (v.scale || "")));
+        top.appendChild(left);
+        top.appendChild(el("p", "comp-scale", v.user_point));
+        card.appendChild(top);
+        var rowsBox = el("div", "comp-rows");
+        (v.videos || []).forEach(function (x) {
+          var l1 = el("p", "comp-row");
+          l1.appendChild(el("b", null, x.length));
+          l1.appendChild(document.createTextNode(x.title + " · " + (x.views || "") ));
+          rowsBox.appendChild(l1);
+        });
+        (v.observed || []).forEach(function (o) {
+          var l2 = el("p", "comp-row");
+          l2.appendChild(el("b", null, "실측"));
+          l2.appendChild(document.createTextNode(o));
+          rowsBox.appendChild(l2);
+        });
+        card.appendChild(rowsBox);
+        card.appendChild(el("p", "comp-src", "채널 " + (v.channel_url || "") + " · 미확인 " + (v.unverified || []).join(", ")));
+        vgrid.appendChild(card);
+      });
+      s2.appendChild(vgrid);
+    }
+
     if (t.stats && t.stats.length) {
       var stats = el("div", "stats");
       t.stats.forEach(function (s) {
