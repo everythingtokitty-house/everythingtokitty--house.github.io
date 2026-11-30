@@ -224,6 +224,47 @@
     });
   }
 
+  function renderChannels() {
+    var root = $("channel-card");
+    if (!root || !DATA.channels) return;
+    clear(root);
+    var c = DATA.channels;
+
+    var head = el("div", "channel-head");
+    head.appendChild(el("h3", "channel-title", c.title));
+    head.appendChild(el("span", "channel-asof", c.asof));
+    root.appendChild(head);
+    if (c.lead) root.appendChild(el("p", "channel-lead", c.lead));
+
+    var grid = el("div", "channel-grid");
+    (c.items || []).forEach(function (ch) {
+      var card = el("a", "channel-item channel-item--" + (ch.tone || "mid"));
+      card.setAttribute("href", ch.url);
+      card.setAttribute("target", "_blank");
+      card.setAttribute("rel", "noopener");
+      card.setAttribute("data-channel", ch.id);
+      card.appendChild(el("p", "channel-label", ch.label));
+      card.appendChild(el("p", "channel-handle", ch.handle));
+      var val = el("p", "channel-value");
+      val.appendChild(el("span", "channel-num", ch.metric));
+      val.appendChild(el("span", "channel-unit", " " + ch.unit));
+      card.appendChild(val);
+      card.appendChild(el("p", "channel-sub", ch.sub));
+      card.appendChild(el("p", "channel-role", ch.role + " · " + ch.format));
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+
+    if ((c.steps || []).length) {
+      var ol = el("ol", "channel-steps");
+      c.steps.forEach(function (s) {
+        ol.appendChild(el("li", null, s));
+      });
+      root.appendChild(ol);
+    }
+    if (c.note) root.appendChild(el("p", "channel-note", c.note));
+  }
+
   function renderOps() {
     var root = $("ops-card");
     if (!root || !DATA.ops) return;
@@ -1670,6 +1711,7 @@
 
     renderMeta();
     renderKpis();
+    renderChannels();
     renderOps();
     renderStrategy();
     renderDiag();

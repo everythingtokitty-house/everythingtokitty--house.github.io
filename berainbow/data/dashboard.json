@@ -11,6 +11,12 @@
     "sheet_name": "비더레인보우 주문현황",
     "sheet_label": "📊 주문·리뷰 구글시트",
     "instagram_url": "https://www.instagram.com/be_rain_bow__/",
+    "tiktok_url": "https://www.tiktok.com/@b_therainbow",
+    "tiktok_handle": "@b_therainbow",
+    "youtube_url": "https://www.youtube.com/channel/UCkscbUg8aOfX-D5RtBKWOag",
+    "youtube_handle": "@비더레인보우",
+    "youtube_channel_id": "UCkscbUg8aOfX-D5RtBKWOag",
+    "channel_asof": "2026-11-30",
     "asof": "2026-11-27",
     "asof_label": "2026-11-27(금) 실측",
     "update_badge": "매주 금요일 업데이트",
@@ -71,6 +77,57 @@
       "tone": "warn"
     }
   ],
+  "channels": {
+    "title": "공식 채널 3곳 — 같은 영상, 채널별로 다르게 올린다",
+    "lead": "숏폼은 인스타 릴스·틱톡·유튜브 쇼츠 세 곳에 올립니다. 9:16 마스터 1개를 워터마크 없이 만들어 두고, 채널마다 커버·첫 문구·해시태그만 바꿔 올리면 편집은 한 번, 노출은 세 번입니다.",
+    "asof": "2026-11-30 확인",
+    "items": [
+      {
+        "id": "instagram",
+        "label": "인스타그램",
+        "handle": "@be_rain_bow__",
+        "url": "https://www.instagram.com/be_rain_bow__/",
+        "metric": "4,507",
+        "unit": "팔로워",
+        "sub": "게시물 15개 · 2026-11-27 실측",
+        "role": "브랜드 신뢰·저장·DM 상담",
+        "format": "릴스 9:16 · 15~30초",
+        "tone": "warn"
+      },
+      {
+        "id": "tiktok",
+        "label": "틱톡",
+        "handle": "@b_therainbow",
+        "url": "https://www.tiktok.com/@b_therainbow",
+        "metric": "771",
+        "unit": "팔로워",
+        "sub": "좋아요 12.8K · 2026-11-30 확인",
+        "role": "신규 유입·알고리즘 노출",
+        "format": "9:16 · 15~30초",
+        "tone": "mid"
+      },
+      {
+        "id": "youtube",
+        "label": "유튜브 쇼츠",
+        "handle": "@비더레인보우",
+        "url": "https://www.youtube.com/channel/UCkscbUg8aOfX-D5RtBKWOag",
+        "metric": "23",
+        "unit": "구독자",
+        "sub": "동영상 16개(쇼츠 중심) · 2026-11-30 확인",
+        "role": "검색 유입·제작 과정 아카이브",
+        "format": "9:16 · 30~60초",
+        "tone": "mid"
+      }
+    ],
+    "steps": [
+      "① 9:16 마스터 1개(15~30초)를 워터마크 없이 만든다 — 앱에서 바로 내려받은 영상은 워터마크가 붙어 다른 채널에서 노출이 깎인다.",
+      "② 인스타 릴스: 착용·제작 과정 중심, 커버는 제품 클로즈업, 캡션에 가격·구매 채널(쿠팡 악세사리 / 네이버 키티).",
+      "③ 틱톡: 첫 1초에 결과 컷을 먼저, 자막은 짧게, 해시태그는 3~5개(#비즈반지 #진주목걸이 #셀프웨딩).",
+      "④ 유튜브 쇼츠: 제목에 검색어를 넣고('진주 웨딩 세트 3종', '셀프웨딩 액세서리') 설명 첫 줄에 구매 채널, #Shorts 표기.",
+      "⑤ 셋 다 올린 뒤 24시간 반응이 가장 좋은 채널의 훅 문구를 다음 편 마스터에 반영한다."
+    ],
+    "note": "채널별 계정이 셋이라 댓글·DM이 흩어집니다. 구매 문의는 인스타 DM과 스마트스토어 톡톡으로 모으고, 틱톡·쇼츠 댓글에는 '프로필 링크'로만 안내합니다. 쿠팡(악세사리)과 네이버(헬로키티) 채널 분리는 콘텐츠에서도 그대로 지킵니다."
+  },
   "strategy": [
     {
       "id": "channel",
@@ -1148,6 +1205,10 @@
       {
         "key": "kpis",
         "desc": "품절 수·베스트 순위·팔로워·가격 격차·매출·공지 수"
+      },
+      {
+        "key": "channels",
+        "desc": "공식 채널 3곳(인스타그램·틱톡·유튜브 쇼츠)의 링크·규모·역할과 3채널 교차 운영 순서"
       },
       {
         "key": "tasks",
