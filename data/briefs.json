@@ -4947,8 +4947,8 @@
   ]
  },
  "income": {
-  "asOf": "2026-11-29",
-  "source": "memory/topics/creator-work-settlements/docs/settlement-ledger.md · personal-finance/TOPIC.md · (주)올인원이엔씨 급여 자료(2026-11-29 사진) 확인 기준",
+  "asOf": "2026-11-30",
+  "source": "memory/topics/creator-work-settlements/docs/settlement-ledger.md · personal-finance/TOPIC.md · (주)올인원이엔씨 급여 자료(2026-11-29 사진) 확인 기준 · 2026-11-30 주간 정산 리포트(브랜드커넥트·쿠팡 파트너스 원문 조회)",
   "note": "받은 돈은 장부에서 빼고, 미수·지연은 따로 표시합니다. 금액은 플랫폼 정산 리포트 원문의 실입금(세후) 기준이고 세전 금액은 gross에 남겼습니다. category는 salary(월급) / side(월급 외 수익)로 나눕니다.",
   "statusLabels": {
    "paid": "입금 완료",
@@ -5253,15 +5253,15 @@
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 0,
-     "scheduledTotal": 2960007,
+     "scheduledTotal": 3001188,
      "overdueTotal": 0,
      "salaryTotal": 2730000,
      "salaryCount": 1,
      "salaryPaidTotal": 0,
-     "sideTotal": 230007,
+     "sideTotal": 271188,
      "sideCount": 2,
      "sidePaidTotal": 0,
-     "expectedTotal": 2960007,
+     "expectedTotal": 3001188,
      "count": 3
     },
     "items": [
@@ -5301,14 +5301,14 @@
       "detail": "11월 실적분",
       "category": "side",
       "categoryLabel": "월급 외",
-      "amount": 23884,
-      "gross": 24699,
+      "amount": 65065,
+      "gross": 67285,
       "amountTbd": false,
       "status": "scheduled",
       "statusLabel": "예정·대기",
       "date": "2027-01-15",
       "dateNote": "",
-      "note": "01/15 예정 · 12/25 확정 후 원천세 약 3.3% 공제"
+      "note": "01/15 예정 · 11/30 수익 요약 11월 최종 수익금 67,285원(11/29 기준 집계 중, 11/26 24,699원에서 증가) · 12/25 확정 후 원천세 약 3.3% 공제"
      }
     ]
    },
@@ -5360,7 +5360,7 @@
       "statusLabel": "예정·대기",
       "date": "2027-02-15",
       "dateNote": "",
-      "note": "02/15 예정 · 1/22 확정 (최근 30일 예상 수익 약 215만 원 중 12월 구매확정분 반영 예정)"
+      "note": "02/15 예정 · 1/22 확정 (최근 30일 예상 수익 약 235만 원 중 12월 구매확정분 반영 예정)"
      }
     ]
    },
