@@ -170,7 +170,7 @@
         "id": "minimal",
         "emoji": "🤍",
         "label": "상시 · 미니멀 에디토리얼",
-        "badge": "",
+        "badge": "상시",
         "when": "시즌 이벤트 없이 브랜드 톤만 유지할 때",
         "lines": [
           "be the rainbow 비더레인보우",
