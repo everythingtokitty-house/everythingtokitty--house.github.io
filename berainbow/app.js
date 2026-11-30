@@ -811,6 +811,8 @@
     if (kicker) kicker.textContent = ads.kicker;
     var lead = $("ads-lead");
     if (lead) lead.textContent = ads.lead;
+    var basis = $("ads-basis");
+    if (basis) basis.textContent = ads.basis || "";
 
     var now = $("ads-now");
     if (now) {

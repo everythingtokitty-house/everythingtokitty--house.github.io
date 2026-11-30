@@ -597,6 +597,7 @@ main { padding: 34px 0 60px; }
 }
 
 .ad-now { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.ad-basis { margin: 8px 2px 0; font-size: 11px; line-height: 1.65; color: var(--muted); }
 .ad-now-tile {
   padding: 13px 15px; background: var(--paper); border: 1px solid var(--line);
   border-radius: 13px; box-shadow: var(--shadow);
