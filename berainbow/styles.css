@@ -605,7 +605,7 @@ main { padding: 34px 0 60px; }
 .ad-now-value { margin: 4px 0 4px; font-family: var(--num); font-size: 19px; font-weight: 600; color: var(--navy); }
 .ad-now-note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--ink-2); }
 
-.ad-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.ad-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .ad-phase {
   padding: 13px 14px 14px; border-radius: 13px; background: var(--paper);
   border: 1px solid var(--line); border-top: 3px solid var(--sky-2); box-shadow: var(--shadow);
@@ -639,10 +639,10 @@ main { padding: 34px 0 60px; }
 .ad-targets { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .ad-target { font-size: 11.5px; padding: 4px 11px; border-radius: 999px; background: #F7FAFD; border: 1px solid var(--line); color: var(--ink-2); }
 
-.ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.ad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .ad-card { display: flex; flex-direction: column; background: #FDFCFA; border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px 16px; }
 .ad-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-.ad-n { font-family: var(--num); font-size: 12px; font-weight: 700; color: var(--sky-ink); margin-top: 2px; }
+.ad-n { flex: none; font-family: var(--num); font-size: 12px; font-weight: 700; color: var(--sky-ink); margin-top: 2px; }
 .ad-card--meta .ad-n { color: #8E5560; }
 .ad-head-text { flex: 1 1 auto; }
 .ad-title { margin: 0 0 3px; font-size: 14px; line-height: 1.4; letter-spacing: -0.01em; }
