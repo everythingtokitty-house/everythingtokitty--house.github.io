@@ -2247,6 +2247,12 @@
   }
 
   /* ---------- chrome (tabs / dates / status) ---------- */
+  function viewFromHash() {
+    if (typeof location === "undefined" || !location || !location.hash) return "";
+    var key = String(location.hash).replace(/^#/, "").trim();
+    return VIEW_BY_KEY[key] ? key : "";
+  }
+
   function renderViews(counts) {
     if (!els.tabs) return;
     els.tabs.textContent = "";
@@ -2597,6 +2603,8 @@
       ensureIncomeMonth();
       state.date = data.latestDate || (data.briefs[0] && data.briefs[0].date) || "all";
       ensureCalState();
+      var hashView = viewFromHash();
+      if (hashView) state.view = hashView;
       els.results.textContent = "";
       if (els.todayChip) {
         els.todayChip.textContent = formatDate(isoToday()) + " " + CAL_WEEKDAYS[isoWeekday(isoToday())];
@@ -2665,6 +2673,16 @@
         }
       }
     });
+
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("hashchange", function () {
+        var next = viewFromHash();
+        if (next && next !== state.view) {
+          state.view = next;
+          render();
+        }
+      });
+    }
 
     window.addEventListener("scroll", function () {
       if (!els.bar) return;
