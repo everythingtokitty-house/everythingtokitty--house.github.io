@@ -355,41 +355,49 @@ main { padding: 34px 0 60px; }
 .diag-verdict { margin: 0; font-size: 12px; color: var(--warn); font-weight: 500; }
 .diag-action { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); }
 
-/* ---------- 리스크 카드 ---------- */
-.risk-card {
+/* ---------- 4대 라인업 카드 ---------- */
+.lineup-card {
   margin-top: 34px; border-radius: 18px; overflow: hidden;
-  border: 1px solid rgba(168, 72, 47, 0.28);
+  border: 1px solid var(--sky-line);
   background:
-    radial-gradient(520px 200px at 100% 0%, rgba(168, 72, 47, 0.09), transparent 70%),
-    linear-gradient(175deg, #FFFDFB, #FDF4F0);
+    radial-gradient(520px 200px at 100% 0%, rgba(125, 211, 252, 0.18), transparent 70%),
+    linear-gradient(175deg, #FFFFFF, #F8FCFE);
   box-shadow: var(--shadow);
 }
-.risk-head {
+.lineup-head {
   display: flex; align-items: center; gap: 10px;
   padding: 18px 22px 12px;
 }
-.risk-flag { font-size: 20px; }
-.risk-title { font-size: 18px; color: #6E2A18; }
-.risk-lead { margin: 0 22px 16px; font-size: 13px; color: #5C4034; max-width: 80ch; }
-.risk-cols { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 0; border-top: 1px solid rgba(168, 72, 47, 0.16); }
-.risk-col { padding: 16px 22px 18px; }
-.risk-col + .risk-col { border-left: 1px solid rgba(168, 72, 47, 0.16); background: rgba(255,255,255,.5); }
-.risk-sub { font-size: 13px; color: #6E2A18; margin-bottom: 10px; font-family: var(--sans); font-weight: 700; }
-.risk-subline { display: flex; align-items: center; gap: 10px; }
-.risk-counter { margin-left: auto; font-size: 11px; font-weight: 700; color: #8E3A26; background: #FBE6DF; padding: 2px 9px; border-radius: 999px; }
-.risk-cons { margin: 0; padding-left: 17px; font-size: 12.5px; color: #5C4034; }
-.risk-cons li { margin: 6px 0; }
-.risk-cons li::marker { color: #C9775B; }
-.risk-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: risk; }
-.risk-check { display: flex; gap: 10px; align-items: flex-start; }
-.risk-check .task-box { border-color: rgba(168,72,47,.35); }
-.risk-check .task-check input:checked + .task-box { background: linear-gradient(150deg, #B4562F, #8E3A26); border-color: #8E3A26; }
-.risk-check-title { margin: 1px 0 1px; font-size: 12.5px; font-weight: 700; color: #4A2A1E; }
-.risk-check-detail { margin: 0; font-size: 11.5px; color: #6B4A3D; }
-.risk-check.is-done .risk-check-title { text-decoration: line-through; text-decoration-color: rgba(168,72,47,.4); color: #8A6A5C; }
-.risk-verdict {
-  margin: 0; padding: 14px 22px 18px; font-size: 12.5px; font-weight: 600; color: #6E2A18;
-  border-top: 1px solid rgba(168, 72, 47, 0.16); background: rgba(168, 72, 47, 0.05);
+.lineup-flag { font-size: 20px; }
+.lineup-title { font-size: 18px; color: var(--ink); }
+.lineup-lead { margin: 0 22px 16px; font-size: 13px; color: var(--ink-2); max-width: 84ch; }
+.lineup-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(125, 211, 252, 0.35);
+}
+.lineup-item {
+  padding: 16px 22px 18px;
+  border-left: 1px solid rgba(125, 211, 252, 0.28);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.28);
+}
+.lineup-item:nth-child(odd) { border-left: 0; }
+.lineup-item:nth-last-child(-n+2) { border-bottom: 0; }
+.lineup-top { display: flex; align-items: baseline; gap: 8px; }
+.lineup-num { font-family: var(--num); font-size: 11.5px; font-weight: 700; color: var(--sky-ink); letter-spacing: 0.08em; }
+.lineup-name { font-size: 15.5px; color: var(--ink); }
+.lineup-status {
+  display: inline-block; margin: 7px 0 9px; font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; background: var(--sky-soft); color: var(--sky-ink);
+  letter-spacing: 0.02em;
+}
+.lineup-item--main .lineup-status { background: var(--good-bg); color: var(--good); }
+.lineup-item--soon .lineup-status { background: var(--pearl); color: var(--gold); }
+.lineup-products { margin: 0 0 5px; font-size: 12.5px; color: var(--ink-2); }
+.lineup-color { margin: 0 0 6px; font-size: 11.5px; color: var(--muted); }
+.lineup-note { margin: 0; font-size: 11.5px; color: var(--muted); }
+.lineup-footer {
+  margin: 0; padding: 12px 22px 16px; font-size: 11.5px; color: var(--muted);
+  border-top: 1px solid rgba(125, 211, 252, 0.28); background: rgba(125, 211, 252, 0.06);
 }
 
 /* ---------- 가격 로드맵 ---------- */
@@ -670,6 +678,11 @@ main { padding: 34px 0 60px; }
 }
 .inline-warn strong { display: block; font-size: 13px; color: #6E2A18; margin-bottom: 5px; }
 .inline-warn p { margin: 0; font-size: 12.5px; color: #5C4034; }
+.inline-warn.lineup-note {
+  background: var(--sky-soft); border-color: var(--sky-line);
+}
+.inline-warn.lineup-note strong { color: var(--sky-ink); }
+.inline-warn.lineup-note p { color: var(--ink-2); }
 
 /* ---------- 벤치마킹 ---------- */
 .bench-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
@@ -884,8 +897,10 @@ main { padding: 34px 0 60px; }
 @media (max-width: 940px) {
   .two-col { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .two-col > div > .sub-title:first-child { margin-top: 30px; }
-  .risk-cols { grid-template-columns: minmax(0, 1fr); }
-  .risk-col + .risk-col { border-left: 0; border-top: 1px solid rgba(168, 72, 47, 0.16); }
+  .lineup-grid { grid-template-columns: minmax(0, 1fr); }
+  .lineup-item { border-left: 0; }
+  .lineup-item:nth-last-child(-n+2) { border-bottom: 1px solid rgba(125, 211, 252, 0.28); }
+  .lineup-item:last-child { border-bottom: 0; }
   .twocol-mini { grid-template-columns: minmax(0, 1fr); }
   .season-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
@@ -923,10 +938,10 @@ main { padding: 34px 0 60px; }
   .margin-table th, .margin-table td { padding: 9px 9px; font-size: 12px; }
   .reel-table th:nth-child(2), .reel-table td:nth-child(2) { display: none; }
   .reel, .season, .prompt, .bench, .card { padding: 15px 15px; }
-  .risk-head { padding: 15px 16px 10px; }
-  .risk-lead { margin: 0 16px 13px; font-size: 12.5px; }
-  .risk-col { padding: 13px 16px 15px; }
-  .risk-verdict { padding: 12px 16px 15px; }
+  .lineup-head { padding: 15px 16px 10px; }
+  .lineup-lead { margin: 0 16px 13px; font-size: 12.5px; }
+  .lineup-item { padding: 13px 16px 15px; }
+  .lineup-footer { padding: 11px 16px 14px; }
   .json-fields { grid-template-columns: 100px 1fr; gap: 6px 10px; }
   .name-text { font-size: 14px; }
   .toast { bottom: 18px; width: calc(100vw - 32px); border-radius: 14px; }

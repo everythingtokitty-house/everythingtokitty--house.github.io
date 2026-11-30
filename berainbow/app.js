@@ -3,7 +3,6 @@
   "use strict";
 
   var KEY_TASK = "berainbow.tasks.v1";
-  var KEY_RISK = "berainbow.risk.v1";
   var KEY_COST = "berainbow.cost.v1";
   var KEY_LINK = "berainbow.sellerlink.v1";
   var KEY_SHARE = "berainbow.share.v1";
@@ -11,7 +10,6 @@
   var state = {
     tab: "today",
     done: {},
-    riskDone: {},
     cost: 0,
     sellerLink: false,
     share: 70
@@ -407,12 +405,12 @@
         updateTaskProgress();
       });
 
-      if (t.goto === "risk-card") {
-        var jump = el("button", "linkish", "리스크 카드 보기 →");
+      if (t.goto === "lineup-card") {
+        var jump = el("button", "linkish", "4대 라인업 보기 →");
         jump.type = "button";
-        jump.setAttribute("data-goto-anchor", "risk-card");
+        jump.setAttribute("data-goto-anchor", "lineup-card");
         jump.addEventListener("click", function () {
-          var target = $("risk-card");
+          var target = $("lineup-card");
           if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "center" });
         });
         body.appendChild(jump);
@@ -433,72 +431,33 @@
     }
   }
 
-  function riskDoneCount() {
-    var n = 0;
-    DATA.risk.checks.forEach(function (c) { if (state.riskDone[c.id]) n++; });
-    return n;
-  }
-  function renderRisk() {
-    var root = $("risk-card");
-    if (!root) return;
+  function renderLineups() {
+    var root = $("lineup-card");
+    if (!root || !DATA.lineups) return;
     clear(root);
 
-    var head = el("div", "risk-head");
-    head.appendChild(el("span", "risk-flag", "⚠️"));
-    head.appendChild(el("h3", "risk-title", DATA.risk.title.replace("⚠️ ", "")));
+    var head = el("div", "lineup-head");
+    head.appendChild(el("span", "lineup-flag", "🌈"));
+    head.appendChild(el("h3", "lineup-title", DATA.lineups.title.replace("🌈 ", "")));
     root.appendChild(head);
-    root.appendChild(el("p", "risk-lead", DATA.risk.lead));
+    root.appendChild(el("p", "lineup-lead", DATA.lineups.lead));
 
-    var cols = el("div", "risk-cols");
-
-    var cons = el("div", "risk-col");
-    cons.appendChild(el("h4", "risk-sub", "서류가 없을 때 생기는 일"));
-    var cul = el("ul", "risk-cons");
-    DATA.risk.consequences.forEach(function (c) { cul.appendChild(el("li", null, c)); });
-    cons.appendChild(cul);
-    cols.appendChild(cons);
-
-    var chk = el("div", "risk-col");
-    var chkHead = el("div", "risk-subline");
-    chkHead.appendChild(el("h4", "risk-sub", "사입 전 확인 6항목"));
-    var counter = el("span", "risk-counter", riskDoneCount() + " / " + DATA.risk.checks.length);
-    chkHead.appendChild(counter);
-    chk.appendChild(chkHead);
-
-    var list = el("ol", "risk-checks");
-    DATA.risk.checks.forEach(function (c) {
-      var li = el("li", "risk-check");
-      li.setAttribute("data-id", c.id);
-      if (state.riskDone[c.id]) li.className = "risk-check is-done";
-      var label = el("label", "task-check");
-      var input = document.createElement("input");
-      input.type = "checkbox";
-      input.setAttribute("data-risk", c.id);
-      input.id = "chk-" + c.id;
-      input.checked = !!state.riskDone[c.id];
-      var mark = el("span", "task-box");
-      mark.setAttribute("aria-hidden", "true");
-      label.appendChild(input);
-      label.appendChild(mark);
-      label.appendChild(el("span", "visually-hidden", c.title));
-      var body = el("div", "risk-check-body");
-      body.appendChild(el("p", "risk-check-title", c.title));
-      body.appendChild(el("p", "risk-check-detail", c.detail));
-      li.appendChild(label);
-      li.appendChild(body);
-      list.appendChild(li);
-      input.addEventListener("change", function (ev) {
-        var checked = !!(ev.target && ev.target.checked);
-        state.riskDone[c.id] = checked;
-        save(KEY_RISK, state.riskDone);
-        li.className = checked ? "risk-check is-done" : "risk-check";
-        counter.textContent = riskDoneCount() + " / " + DATA.risk.checks.length;
-      });
+    var grid = el("div", "lineup-grid");
+    DATA.lineups.items.forEach(function (item) {
+      var card = el("div", "lineup-item lineup-item--" + (item.tone || "mid"));
+      card.setAttribute("data-lineup", item.id);
+      var top = el("div", "lineup-top");
+      top.appendChild(el("span", "lineup-num", item.n));
+      top.appendChild(el("h4", "lineup-name", item.title));
+      card.appendChild(top);
+      card.appendChild(el("p", "lineup-status", item.status));
+      card.appendChild(el("p", "lineup-products", item.products));
+      card.appendChild(el("p", "lineup-color", item.color));
+      card.appendChild(el("p", "lineup-note", item.note));
+      grid.appendChild(card);
     });
-    chk.appendChild(list);
-    cols.appendChild(chk);
-    root.appendChild(cols);
-    root.appendChild(el("p", "risk-verdict", DATA.risk.verdict));
+    root.appendChild(grid);
+    if (DATA.lineups.footer) root.appendChild(el("p", "lineup-footer", DATA.lineups.footer));
   }
 
   function renderPricing() {
@@ -1694,7 +1653,6 @@
   function start(data) {
     DATA = data;
     state.done = load(KEY_TASK, {});
-    state.riskDone = load(KEY_RISK, {});
     state.cost = (function () {
       var saved = load(KEY_COST, null);
       if (saved === null || saved === undefined || saved === "") {
@@ -1716,7 +1674,7 @@
     renderStrategy();
     renderDiag();
     renderTasks();
-    renderRisk();
+    renderLineups();
     renderPricing();
     renderMargin();
     renderSeo();
