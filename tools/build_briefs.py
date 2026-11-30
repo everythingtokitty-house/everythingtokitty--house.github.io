@@ -75,17 +75,10 @@ DOMAIN_LABELS = {
 URL_RE = re.compile(r"https?://[^\s,]+")
 TRAIL = ".,;:)]}'\","  # URL 끝에 붙은 문장부호 제거용
 
-# 🎀 키티·콜라보 탭 — work/character-collabs-YYYY-MM-DD.json 의 산리오(헬로키티 중심) 항목을 옮긴다.
-CHARACTERS_URL = "https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/characters/"
-KITTY_CHARACTER_ID = "sanrio"
-REGION_LABELS = {"KR": "🇰🇷 국내", "JP": "🇯🇵 일본 한정"}
-PERIOD_LABELS = {
-    "promotion": "행사 기간", "start": "시작", "end": "종료",
-    "phase1": "1차 출시", "camp_mug": "캠프컵 출시", "phase2": "2차 출시",
-    "popup_gangnam": "강남 팝업", "popup_busan": "부산 팝업",
-    "collab_start": "협업 시작", "release": "출시", "store": "매장 판매",
-    "note": "비고",
-}
+# 📅 캘린더 탭 — work/calendar-events.json (fetch_calendar.py가 구글 캘린더에서 받아 저장)
+CALENDAR_FILENAME = "calendar-events.json"
+CALENDAR_CATEGORY_KEYS = ["deadline", "settlement", "upload", "collab", "move",
+                          "work", "payment", "personal", "etc"]
 
 
 def host_label(url: str) -> str:
@@ -358,127 +351,75 @@ def parse_file(path):
     }
 
 
-def pretty_dt(value):
-    """'2026-11-12T10:00:00+09:00' → '2026-11-12 10:00'."""
-    text = str(value)
-    if "T" in text:
-        text = text.replace("T", " ")[:16]
-    return text.replace("+09:00", "").strip()
+def load_calendar(src_dir):
+    """work/calendar-events.json 을 사이트 데이터로 만든다. 없거나 형식이 깨지면 None(탭 숨김)."""
+    path = os.path.join(src_dir, CALENDAR_FILENAME)
+    if not os.path.isfile(path):
+        return None
+    try:
+        payload = json.load(open(path, encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as err:
+        print(f"경고: 캘린더 원본을 읽지 못했습니다 {path} ({err})", file=sys.stderr)
+        return None
+    if not isinstance(payload, dict):
+        print(f"경고: 캘린더 원본 형식이 올바르지 않습니다 {path}", file=sys.stderr)
+        return None
 
+    cats = [c for c in payload.get("categories") or [] if isinstance(c, dict) and c.get("key")]
+    if not cats:
+        cats = [{"key": key, "label": key, "emoji": ""} for key in CALENDAR_CATEGORY_KEYS]
+    cat_keys = [c["key"] for c in cats]
 
-def kitty_schedule(period):
-    """period 딕셔너리를 카드에 그대로 읽을 수 있는 짧은 줄 목록으로 바꾼다(최대 4줄)."""
-    if not isinstance(period, dict):
-        return []
-    lines, used = [], set()
-    start, end = period.get("start"), period.get("end")
-    if start and end:
-        lines.append(f"{pretty_dt(start)} ~ {pretty_dt(end)}")
-        used.update({"start", "end"})
-    for key, value in period.items():
-        if key in used or key == "note" or value in (None, ""):
+    events, seen = [], set()
+    for raw in payload.get("events") or []:
+        if not isinstance(raw, dict):
             continue
-        label = PERIOD_LABELS.get(key, key)
-        text = pretty_dt(value)
-        lines.append(f"{label} {text}" if text.lower() != "none" else label)
-    return lines[:4]
+        start = str(raw.get("start") or "").strip()
+        title = tidy(str(raw.get("title") or ""))
+        if not DATE_RE.match(start) or not title:
+            print(f"경고: 캘린더 일정을 건너뜁니다 {raw.get('id')!r} ({title[:30]})", file=sys.stderr)
+            continue
+        end = str(raw.get("end") or "").strip()
+        if not DATE_RE.match(end) or end < start:
+            end = start
+        category = str(raw.get("category") or "etc").strip()
+        if category not in cat_keys:
+            category = "etc" if "etc" in cat_keys else cat_keys[0]
+        event_id = str(raw.get("id") or f"cal-{len(events) + 1}").strip()
+        if event_id in seen:
+            event_id = f"{event_id}-{len(events) + 1}"
+        seen.add(event_id)
+        events.append({
+            "id": event_id,
+            "title": title,
+            "rawTitle": tidy(str(raw.get("rawTitle") or title)),
+            "tag": str(raw.get("tag") or "").strip(),
+            "category": category,
+            "allDay": bool(raw.get("allDay")),
+            "start": start,
+            "end": end,
+            "startTime": str(raw.get("startTime") or ""),
+            "endTime": str(raw.get("endTime") or ""),
+            "timeLabel": str(raw.get("timeLabel") or ("종일" if raw.get("allDay") else "")),
+            "location": tidy(str(raw.get("location") or "")),
+            "description": tidy(str(raw.get("description") or "")),
+            "htmlLink": str(raw.get("htmlLink") or ""),
+        })
+    events.sort(key=lambda e: (e["start"], e["startTime"] or "00:00", e["title"]))
 
-
-def kitty_price(prices):
-    """가격 목록을 '최저~최고원 · n개 품목' 형태의 한 줄과 비고로 요약한다.
-
-    일본 한정 항목은 원화로 환산하지 않고 엔화(税込) 그대로 '¥880' 형태로 보여준다.
-    """
-    prices = prices or []
-    if not prices:
-        return "미확인", ""
-    values = [p.get("krw") for p in prices if isinstance(p.get("krw"), int)]
-    jpys = [p.get("jpy") for p in prices if isinstance(p.get("jpy"), int)]
-    notes = []
-    for p in prices:
-        note = (p.get("note") or "").strip()
-        if note and note not in notes:
-            notes.append(note)
-    price_note = " / ".join(notes)
-
-    if not values:
-        if jpys:
-            low, high = min(jpys), max(jpys)
-            line = f"¥{high:,}" if low == high else f"¥{low:,}~{high:,}"
-            if len(prices) > 1:
-                line += f" · {len(prices)}개 품목"
-            if len(jpys) < len(prices):
-                line += " · 일부 미확인"
-            return line, price_note
-        return "미확인", price_note
-    if max(values) == 0:
-        return "입장 무료", price_note
-    paid = [v for v in values if v > 0]
-    low, high = min(paid), max(paid)
-    line = f"{high:,}원" if low == high else f"{low:,}~{high:,}원"
-    if len(prices) > 1:
-        line += f" · {len(prices)}개 품목"
-    if len(values) < len(prices):
-        line += " · 일부 미확인"
-    return line, price_note
-
-
-def kitty_item(item):
-    schedule = kitty_schedule(item.get("period"))
-    price_line, price_note = kitty_price(item.get("prices"))
-    offline = item.get("offline") or {}
-    visit = None
-    if offline.get("visitable"):
-        fields = {k: offline.get(k) for k in ("venue", "address", "period", "hours")}
-        fields = {k: v for k, v in fields.items()
-                  if v and v != "지점별 상이" and not (k == "hours" and str(v).startswith("미확인"))}
-        if fields:
-            visit = fields
-    carousel = item.get("carousel") or {}
     return {
-        "id": item.get("id", ""),
-        "title": item.get("collab_name", ""),
-        "brand": item.get("brand", ""),
-        "status": item.get("status", ""),
-        "region": item.get("region", "KR"),
-        "regionLabel": REGION_LABELS.get(item.get("region", "KR"), ""),
-        "schedule": schedule,
-        "priceLine": price_line,
-        "priceNote": price_note,
-        "headline": carousel.get("cover_headline", ""),
-        "points": [p for p in (carousel.get("body_points") or []) if p],
-        "visit": visit,
-        "links": sources_of(item.get("official_urls") or []),
+        "asOf": str(payload.get("asOf") or "").strip(),
+        "source": str(payload.get("source") or "Google Calendar").strip(),
+        "calendarId": str(payload.get("calendarId") or "").strip(),
+        "range": payload.get("range") or {},
+        "categories": cats,
+        "counts": {
+            "events": len(events),
+            "byCategory": {key: sum(1 for e in events if e["category"] == key) for key in cat_keys},
+        },
+        "sourceFile": os.path.relpath(path, src_dir),
+        "events": events,
     }
-
-
-def load_kitty_collabs(src_dir):
-    """work/character-collabs-*.json 중 최신 파일의 산리오(헬로키티) 항목을 카드 데이터로 만든다."""
-    paths = sorted(glob.glob(os.path.join(src_dir, "character-collabs-*.json")))
-    for path in reversed(paths):
-        try:
-            payload = json.load(open(path, encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as err:
-            print(f"경고: 콜라보 원본을 읽지 못했습니다 {path} ({err})", file=sys.stderr)
-            continue
-        sanrio = next((c for c in payload.get("characters", [])
-                       if c.get("id") == KITTY_CHARACTER_ID), None)
-        if not sanrio or not sanrio.get("items"):
-            continue
-        meta = payload.get("meta", {})
-        items = [kitty_item(it) for it in sanrio["items"]]
-        # 종료된 건은 목록 맨 뒤로(그 외 순서는 원본 유지)
-        items.sort(key=lambda it: 1 if it["status"].strip().startswith("종료") else 0)
-        return {
-            "asOf": meta.get("as_of", ""),
-            "title": "산리오(헬로키티) 국내·일본 콜라보 최신 소식",
-            "characterName": sanrio.get("name_ko", "산리오"),
-            "sourceFile": os.path.relpath(path, src_dir),
-            "siteUrl": CHARACTERS_URL,
-            "siteTitle": "🎀 8대 캐릭터 콜라보 전체 사이트 보기 →",
-            "items": items,
-        }
-    return None
 
 
 # ✅ 오늘의 핵심 업무 TOP 5 — work/morning-todos-YYYY-MM-DD.json (또는 morning-todos-latest.json)
@@ -750,7 +691,6 @@ def main():
     briefs.sort(key=lambda b: b["date"], reverse=True)
 
     latest = briefs[0]["date"]
-    kitty = load_kitty_collabs(args.src_dir)
     payload = {
         "updatedAt": f"{latest} 08:00 KST 기준",
         "latestDate": latest,
@@ -759,15 +699,9 @@ def main():
             "items": sum(len(b["items"]) for b in briefs),
             "extras": sum(len(b["extras"]) for b in briefs),
             "ideas": sum(len(b["ideas"]) for b in briefs),
-            "kitty": len(kitty["items"]) if kitty else 0,
         },
         "briefs": briefs,
     }
-    if kitty:
-        payload["kittyCollabs"] = kitty
-    else:
-        print("경고: character-collabs-*.json 에서 산리오 항목을 찾지 못해 키티·콜라보 탭 데이터를 넣지 않았습니다",
-              file=sys.stderr)
 
     todos = load_todos(args.src_dir, latest)
     if todos:
@@ -784,6 +718,14 @@ def main():
     else:
         print("알림: 수입 장부(income-ledger.json)가 없어 월별 수입 탭 없이 빌드합니다")
         payload["counts"]["income"] = 0
+
+    calendar = load_calendar(args.src_dir)
+    if calendar:
+        payload["calendar"] = calendar
+        payload["counts"]["calendar"] = calendar["counts"]["events"]
+    else:
+        print("알림: 캘린더 원본(calendar-events.json)이 없어 캘린더 탭 없이 빌드합니다")
+        payload["counts"]["calendar"] = 0
 
     os.makedirs(args.out_dir, exist_ok=True)
     json_path = os.path.join(args.out_dir, "briefs.json")
@@ -805,8 +747,13 @@ def main():
               f" AI={sum(1 for i in b['items'] if i['category']=='ai')}"
               f" 단신={len(b['extras'])} 아이디어={len(b['ideas'])} 주의={len(b['caveats'])}")
     print(f"합계: {payload['counts']}")
-    if kitty:
-        print(f"🎀 키티·콜라보: {len(kitty['items'])}건 ({kitty['sourceFile']}, {kitty['asOf']} 기준)")
+    if calendar:
+        print(f"📅 캘린더: {len(calendar['events'])}건 ({calendar['sourceFile']}, "
+              f"{(calendar.get('range') or {}).get('from', '')} ~ {(calendar.get('range') or {}).get('to', '')} 직전)")
+        for cat in calendar["categories"]:
+            n = calendar["counts"]["byCategory"].get(cat["key"], 0)
+            if n:
+                print(f"   {cat['emoji']} {cat['label']}: {n}건")
     if todos:
         print(f"✅ 오늘 업무: {len(todos['items'])}건 ({todos['sourceFile']}, {todos['date']} 기준)")
     if income:

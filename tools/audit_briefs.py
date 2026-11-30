@@ -100,85 +100,101 @@ if total_items != data["counts"]["items"]:
     fail(f"counts.items({data['counts']['items']}) != 실제({total_items})")
 
 
-# ---- 🎀 키티·콜라보 섹션 (원본 work/character-collabs-*.json 대조) ----
-COLLAB_SOURCES = sorted(glob.glob(os.path.join(ROOT, "work", "character-collabs-*.json")))
-kitty = data.get("kittyCollabs")
-kitty_urls = set()
+# ---- 📅 캘린더 탭 (원본 work/calendar-events.json 대조) ----
+CALENDAR_SOURCES = glob.glob(os.path.join(ROOT, "work", "calendar-events.json"))
+CALENDAR_CATEGORIES = ["deadline", "settlement", "upload", "collab", "move", "work", "payment", "personal", "etc"]
+calendar = data.get("calendar")
 
 
-def check_kitty(kitty):
-    for key in ("asOf", "title", "characterName", "sourceFile", "siteUrl", "items"):
-        if not kitty.get(key):
-            fail(f"kittyCollabs: 키가 없거나 비었음 ({key})")
-    site_url = kitty.get("siteUrl", "")
-    if not re.match(r"^https://[\w.-]+/", site_url):
-        fail(f"kittyCollabs: 전체 사이트 링크 형식 오류 {site_url!r}")
-    if "/characters/" not in site_url:
-        fail(f"kittyCollabs: 전체 사이트 링크가 /characters/ 가 아님 {site_url}")
+def check_calendar(cal):
+    for key in ("asOf", "source", "range", "categories", "events", "counts"):
+        if not cal.get(key):
+            fail(f"calendar: 키가 없거나 비었음 ({key})")
+    keys = [c.get("key") for c in cal.get("categories") or []]
+    if len(set(keys)) != len(keys):
+        fail(f"calendar: 카테고리 key 중복 {keys}")
+    if "etc" not in keys:
+        fail(f"calendar: 기타(etc) 카테고리가 없음 {keys}")
+    for cat in cal.get("categories") or []:
+        if not cat.get("label") or not cat.get("emoji"):
+            fail(f"calendar: 카테고리 라벨/이모지 없음 {cat}")
 
+    events = cal.get("events") or []
+    if not events:
+        fail("calendar: 일정이 0건")
     seen = set()
-    for item in kitty["items"]:
-        iid = item.get("id", "?")
-        for key in ("id", "title", "brand", "status", "priceLine", "headline", "links"):
-            if not item.get(key):
-                fail(f"kittyCollabs {iid}: 필드 없음/비었음 ({key})")
-        if not item.get("schedule"):
-            fail(f"kittyCollabs {iid}: 일정 없음")
-        if not item.get("points"):
-            fail(f"kittyCollabs {iid}: 핵심 포인트 없음")
-        if len(item.get("points") or []) > 3:
-            fail(f"kittyCollabs {iid}: 핵심 포인트가 3개를 넘음")
-        if iid in seen:
-            fail(f"kittyCollabs: 중복 id {iid}")
-        seen.add(iid)
-        for link in item.get("links") or []:
-            kitty_urls.add(link.get("url", ""))
-            if not link.get("label", "").strip():
-                fail(f"kittyCollabs {iid}: 링크 라벨 없음 {link.get('url')}")
-
-
-def check_kitty_source(kitty):
-    src_path = os.path.join(ROOT, "work", kitty.get("sourceFile") or "")
-    if not os.path.isfile(src_path):
-        if not COLLAB_SOURCES:
-            fail("kittyCollabs: 대조할 character-collabs 원본이 없음")
-            return
-        src_path = COLLAB_SOURCES[-1]
-    payload = json.load(open(src_path, encoding="utf-8"))
-    sanrio = next((c for c in payload.get("characters", []) if c.get("id") == "sanrio"), None)
-    if not sanrio:
-        fail(f"{os.path.basename(src_path)}: 산리오(sanrio) 항목 없음")
-        return
-    src_items = {it.get("id"): it for it in sanrio.get("items", [])}
-    built = {it.get("id"): it for it in kitty["items"]}
-    missing = sorted(set(src_items) - set(built))
-    extra = sorted(set(built) - set(src_items))
-    if missing:
-        fail(f"kittyCollabs: 원본 산리오 {len(missing)}건 누락 {missing}")
-    if extra:
-        fail(f"kittyCollabs: 원본에 없는 항목 {extra}")
-    for iid, src in src_items.items():
-        item = built.get(iid)
-        if not item:
+    by_cat = {}
+    starts = []
+    rng = cal.get("range") or {}
+    for ev in events:
+        eid = ev.get("id", "?")
+        for key in ("id", "title", "category", "allDay", "start", "end", "timeLabel"):
+            if key not in ev:
+                fail(f"calendar {eid}: 키 누락 {key}")
+        if not str(ev.get("title") or "").strip():
+            fail(f"calendar {eid}: 제목 없음")
+        if ev.get("category") not in keys:
+            fail(f"calendar {eid}: 카테고리가 정의에 없음 {ev.get('category')!r}")
+        if eid in seen:
+            fail(f"calendar: 중복 id {eid}")
+        seen.add(eid)
+        start, end = str(ev.get("start") or ""), str(ev.get("end") or "")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", start):
+            fail(f"calendar {eid}: 시작일 형식 오류 {start!r}")
             continue
-        if item["title"] != src.get("collab_name"):
-            fail(f"kittyCollabs {iid}: 콜라보명 불일치")
-        src_urls = {u.rstrip(TRAIL) for u in src.get("official_urls") or []}
-        got_urls = {l.get("url") for l in item.get("links") or []}
-        if src_urls - got_urls:
-            fail(f"kittyCollabs {iid}: 공식 링크 누락 {sorted(src_urls - got_urls)}")
-        if got_urls - src_urls:
-            fail(f"kittyCollabs {iid}: 원본에 없는 링크 {sorted(got_urls - src_urls)}")
-    print(f"🎀 키티·콜라보 {len(kitty['items'])}건 · 원본 {os.path.basename(src_path)} 대조 완료")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", end):
+            fail(f"calendar {eid}: 종료일 형식 오류 {end!r}")
+        if end < start:
+            fail(f"calendar {eid}: 종료일이 시작일보다 빠름 {start} ~ {end}")
+        if rng.get("from") and start < rng["from"]:
+            fail(f"calendar {eid}: 범위 밖 일정 {start} < {rng['from']}")
+        if rng.get("to") and start >= rng["to"]:
+            fail(f"calendar {eid}: 범위 밖 일정 {start} >= {rng['to']}")
+        starts.append(start)
+        by_cat[ev.get("category")] = by_cat.get(ev.get("category"), 0) + 1
+        if ev.get("allDay") is False and not str(ev.get("timeLabel") or "").strip():
+            fail(f"calendar {eid}: 시간 일정인데 시간 표시가 없음")
+
+    if starts != sorted(starts):
+        fail("calendar: 일정이 시작일 순으로 정렬되지 않음")
+    counts = cal.get("counts") or {}
+    if counts.get("events") != len(events):
+        fail(f"calendar: counts.events({counts.get('events')}) != 실제({len(events)})")
+    for key in keys:
+        if (counts.get("byCategory") or {}).get(key) != by_cat.get(key, 0):
+            fail(f"calendar: {key} 건수 불일치")
+    if data["counts"].get("calendar", 0) != len(events):
+        fail(f"counts.calendar({data['counts'].get('calendar')}) != 실제({len(events)})")
+
+    if not CALENDAR_SOURCES:
+        fail("calendar: 대조할 work/calendar-events.json 이 없음")
+        return
+    src = json.load(open(CALENDAR_SOURCES[0], encoding="utf-8"))
+    src_items = {it.get("id"): it for it in src.get("events") or []}
+    built_items = {it.get("id"): it for it in events}
+    if set(src_items) != set(built_items):
+        fail(f"calendar: 원본과 일정 id가 다름 (원본 {len(src_items)} / 빌드 {len(built_items)})"
+             f" 누락 {sorted(set(src_items) - set(built_items))[:5]} 추가 {sorted(set(built_items) - set(src_items))[:5]}")
+    for eid, source in src_items.items():
+        built = built_items.get(eid)
+        if not built:
+            continue
+        for field in ("title", "start", "end", "category", "timeLabel"):
+            if str(source.get(field) or "") != str(built.get(field) or ""):
+                fail(f"calendar {eid}: {field} 불일치 {built.get(field)!r} != {source.get(field)!r}")
+        if bool(source.get("allDay")) != bool(built.get("allDay")):
+            fail(f"calendar {eid}: 종일 여부 불일치")
+    if (src.get("range") or {}) != rng:
+        fail(f"calendar: 범위가 원본과 다름 {rng} != {src.get('range')}")
+    print(f"📅 캘린더 {len(events)}건 ({rng.get('from')} ~ {rng.get('to')} 직전) · "
+          f"원본 {os.path.basename(CALENDAR_SOURCES[0])} 대조 완료 · " +
+          " · ".join(f"{k} {by_cat.get(k, 0)}" for k in keys if by_cat.get(k)))
 
 
-if kitty:
-    check_kitty(kitty)
-    check_kitty_source(kitty)
-    if data["counts"].get("kitty", 0) != len(kitty["items"]):
-        fail(f"counts.kitty({data['counts'].get('kitty')}) != 실제({len(kitty['items'])})")
-elif COLLAB_SOURCES:
-    fail("kittyCollabs 없음 — character-collabs 원본은 있는데 키티·콜라보 탭 데이터가 없습니다")
+if calendar:
+    check_calendar(calendar)
+elif CALENDAR_SOURCES:
+    fail("calendar 없음 — work/calendar-events.json 은 있는데 캘린더 데이터가 없습니다")
 
 # ---- ✅ 오늘 업무 패널 (원본 work/morning-todos-*.json 대조) ----
 TODOS_SOURCES = sorted(glob.glob(os.path.join(ROOT, "work", "morning-todos-*.json")))
@@ -441,7 +457,7 @@ else:
         fail("income 없음 — work/income-ledger.json 은 있는데 월별 수입 데이터가 없습니다")
 
 # URL 형식
-for url in sorted(all_urls | kitty_urls):
+for url in sorted(all_urls):
     p = urlparse(url)
     if p.scheme not in ("http", "https") or not p.netloc:
         fail(f"URL 형식 오류: {url}")

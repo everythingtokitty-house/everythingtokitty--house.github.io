@@ -6,9 +6,9 @@
   "items": 96,
   "extras": 95,
   "ideas": 39,
-  "kitty": 19,
   "todos": 5,
-  "income": 22
+  "income": 22,
+  "calendar": 39
  },
  "briefs": [
   {
@@ -4280,628 +4280,6 @@
    ]
   }
  ],
- "kittyCollabs": {
-  "asOf": "2026-11-29",
-  "title": "산리오(헬로키티) 국내·일본 콜라보 최신 소식",
-  "characterName": "산리오 (헬로키티 중심)",
-  "sourceFile": "character-collabs-2026-11-29.json",
-  "siteUrl": "https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/characters/",
-  "siteTitle": "🎀 8대 캐릭터 콜라보 전체 사이트 보기 →",
-  "items": [
-   {
-    "id": "sanrio-jp-01",
-    "title": "Happyくじ 'Sanrio characters Holiday Collection 2026' — 일본 편의점 12/4 발매",
-    "brand": "Happyくじ (산리오 라이선스)",
-    "status": "출시 예정 (2026-12-04)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-12-04 ~ 재고 소진 시"
-    ],
-    "priceLine": "¥880",
-    "priceNote": "하즈레 없음 · 전 11등급 + 라스트상",
-    "headline": "12/4 일본 편의점에서…산리오 발레코어 Happyくじ 880엔",
-    "points": [
-     "12/4(금)부터 패밀리마트·로손 순차 발매",
-     "특상 쿠로미·라스트상 키티 40cm 누이구루미",
-     "1회 880엔·전 11등급+라스트상"
-    ],
-    "visit": {
-     "venue": "일본 전국 패밀리마트·로손·미니스톱·이토요카도 등 편의점·양판점",
-     "address": "일본 전국 (점포별 취급)",
-     "period": "2026-12-04 ~ 재고 소진 시",
-     "hours": "점포별 상이"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/mx-happy-kuji-20261125/"
-     },
-     {
-      "label": ".h-kuji.com",
-      "url": "https://www.h-kuji.com/goods/sanrio-holiday2026/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-02",
-    "title": "'키키＆라라 당리쿠지' — 일본 산리오숍·편의점 11/21 발매",
-    "brand": "산리오 당리쿠지",
-    "status": "판매중 (2026-11-21~)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11-21 ~ 재고 소진 시"
-    ],
-    "priceLine": "¥880",
-    "priceNote": "하즈레 없음 · 전 12등급 + 라스트 스페셜상",
-    "headline": "키키＆라라 당리쿠지 880엔…1등은 팬케이크 메이커",
-    "points": [
-     "11/21부터 산리오숍·편의점 순차 발매",
-     "전 12등급 + 라스트 스페셜상 쿠션",
-     "1회 880엔·하즈레 없음"
-    ],
-    "visit": {
-     "venue": "일본 전국 산리오숍·편의점 취급점",
-     "address": "일본 전국 (점포별 취급)",
-     "period": "2026-11-21 ~ 재고 소진 시",
-     "hours": "점포별 상이"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/ts-atarikuji-20261112/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-03",
-    "title": "'스위트 레이스 케이크' 디자인 시리즈 — 일본 산리오 직영점 11/27 발매",
-    "brand": "산리오 오리지널",
-    "status": "출시 예정 (2026-11-27)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11-27 ~ 재고 소진 시"
-    ],
-    "priceLine": "¥748~6,600 · 8개 품목",
-    "priceNote": "시크릿 타입 — 디자인 선택 불가",
-    "headline": "6,600엔 케이크 누이구루미…산리오 11/27 신작",
-    "points": [
-     "11/27 산리오 직영점·온라인숍 발매",
-     "누이구루미＆네크리스 세트 6,600엔",
-     "케이크 모양 파우치·바인더까지 8종"
-    ],
-    "visit": {
-     "venue": "일본 산리오 직영점·백화점 산리오 코너",
-     "address": "일본 전국 (점포별 취급)",
-     "period": "2026-11-27 ~ 재고 소진 시",
-     "hours": "점포별 상이 (온라인 10:00~)"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/mx-sweet-lace-cake-202611/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-04",
-    "title": "돈키호테 한정 '쿠로미·시나모롤' 서브컬처 시리즈 — 겨울 아우터 11/28",
-    "brand": "돈키호테 (산리오 라이선스)",
-    "status": "출시 예정 (2026-11-28)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11-28 ~ 재고 소진 시"
-    ],
-    "priceLine": "¥9,899",
-    "priceNote": "",
-    "headline": "9,899엔 퍼 아우터…돈키호테 한정 쿠로미·시나모롤",
-    "points": [
-     "11/28부터 돈키호테 취급점 발매",
-     "쿠로미·시나모롤 각 4종, M/L",
-     "아우터+레그워머 세트 9,899엔"
-    ],
-    "visit": {
-     "venue": "일본 돈키호테 취급점",
-     "address": "일본 전국 (점포별 취급)",
-     "period": "2026-11-28 ~ 재고 소진 시",
-     "hours": "점포별 상이"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/ku-cn-donki-20261117/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-05",
-    "title": "SANRIO CAFE 하라주쿠 1주년 — 크리스마스 한정 메뉴·특별 장식 (12/1~)",
-    "brand": "SANRIO CAFE 하라주쿠",
-    "status": "진행중 (한정 메뉴 2026-12-01~12-25)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-12-01 ~ 2026-12-25"
-    ],
-    "priceLine": "¥800~7,000 · 3개 품목",
-    "priceNote": "4명부터 · 2일 전까지 예약 / 2명부터 · 2일 전까지 예약 / 어린이 포함",
-    "headline": "도쿄 하라주쿠 1주년…산리오 카페 크리스마스 7,000엔",
-    "points": [
-     "12/1~12/25 크리스마스 한정 메뉴",
-     "애프터눈티 7,000엔·좌석료 800엔",
-     "특별 장식은 2027-02-14까지"
-    ],
-    "visit": {
-     "venue": "SANRIO CAFE 하라주쿠점 3F",
-     "address": "도쿄도 시부야구 진구마에 1-16-4 다케시타도리 스퀘어 3F",
-     "period": "2026-12-01 ~ 2026-12-25 (한정 메뉴)",
-     "hours": "11:00~20:00 (L.O. 19:00)"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/shop/mx-harajuku-shop-1st-anniversary-20261116/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-06",
-    "title": "산리오 퓨로랜드 'Puroland Illumination Christmas' (11/6~12/25)",
-    "brand": "산리오 퓨로랜드",
-    "status": "진행중 (2026-11-06~12-25)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11-06 ~ 2026-12-25"
-    ],
-    "priceLine": "¥2,800~3,900 · 2개 품목",
-    "priceNote": "변동가 3,900~6,900엔 · 날짜별 상이 / 변동가 2,800~4,600엔",
-    "headline": "도쿄 근교 퓨로랜드 크리스마스…11/6~12/25",
-    "points": [
-     "11/6~12/25 일루미네이션 크리스마스",
-     "데이 패스포트 3,900엔~ (변동가)",
-     "12/3·9·10 휴관·방문예약 필수"
-    ],
-    "visit": {
-     "venue": "산리오 퓨로랜드",
-     "address": "도쿄도 타마시 오치아이 1-31",
-     "period": "2026-11-06 ~ 2026-12-25",
-     "hours": "공식 스케줄 확인 (휴관 12/3·9·10)"
-    },
-    "links": [
-     {
-      "label": ".puroland.jp",
-      "url": "https://www.puroland.jp/event-campaign/2026_christmas/"
-     },
-     {
-      "label": ".puroland.jp",
-      "url": "https://www.puroland.jp/passport/list/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-07",
-    "title": "'Sanrio Hello Stage 루쿠아 사우스점' 오사카 그랜드오픈 (11/24)",
-    "brand": "산리오 헬로 스테이지",
-    "status": "진행중 (2026-11-24 오픈)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11-24 ~ 상시 운영"
-    ],
-    "priceLine": "¥110~2,497 · 5개 품목",
-    "priceNote": "상품 구매 시에만",
-    "headline": "오사카 우메다에 산리오 1호점…11/24 오픈",
-    "points": [
-     "11/24 루쿠아 사우스 11F 그랜드오픈",
-     "점포 한정 굿즈 693~2,497엔",
-     "입점은 정리권 필요·10:00~20:00"
-    ],
-    "visit": {
-     "venue": "루쿠아 사우스 11F",
-     "address": "오사카부 오사카시 기타구 우메다 3-1-1",
-     "period": "2026-11-24 ~ 상시",
-     "hours": "10:00~20:00"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/shop/mx-lucua-south-open-20261106/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-08",
-    "title": "#C-pla 한정 '슈가바니즈 후와후와 킨차쿠' 캡슐토이 (11월 하순)",
-    "brand": "#C-pla (산리오 라이선스)",
-    "status": "판매중 (2026-11 하순~)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11 하순 ~ 재고 소진 시"
-    ],
-    "priceLine": "¥400",
-    "priceNote": "",
-    "headline": "400엔 캡슐…#C-pla 한정 슈가바니즈 킨차쿠",
-    "points": [
-     "11월 하순부터 #C-pla 점포 발매",
-     "시로우사·쿠로우사 등 전 6종",
-     "1회 400엔"
-    ],
-    "visit": {
-     "venue": "일본 전국 #C-pla 점포",
-     "address": "일본 전국 (점포별 취급)",
-     "period": "2026-11 하순 ~ 재고 소진 시",
-     "hours": "점포별 상이"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/si-cpla-capsule-toy-20261117/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-01",
-    "title": "스타벅스 코리아 × 헬로키티 '위드 헬로키티' 크리스마스 MD",
-    "brand": "스타벅스 코리아",
-    "status": "진행중",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "행사 기간 2026-11-19 ~ 2026-12-31",
-     "1차 출시 2026-11-19 (10종)",
-     "캠프컵 출시 2026-11-23 (캠프컵 텀블러 3종)",
-     "2차 출시 2026-12-02 예정 (12종)"
-    ],
-    "priceLine": "23,000~61,000원 · 8개 품목",
-    "priceNote": "신세계몰 표시가 기준, 스타벅스 공지 가격표에는 미기재",
-    "headline": "1분 만에 품절…스타벅스 헬로키티, 뭐가 그렇게 잘 팔렸나",
-    "points": [
-     "11/19 1차 10종 오픈런",
-     "워크백 59,000원·글라스 23,000원이 리셀 2배",
-     "12/2 2차 12종 예고, 캠프컵 52,000원"
-    ],
-    "visit": {
-     "venue": "전국 스타벅스 매장(일부 미판매 매장 있음)",
-     "period": "2026-11-19 ~ 2026-12-31 (재고 소진 시 조기 종료)",
-     "hours": "매장별 상이 (출시일 오전 7시 오픈 매장에 오픈런)"
-    },
-    "links": [
-     {
-      "label": "신세계그룹 뉴스룸",
-      "url": "https://www.shinsegaegroupnewsroom.com/starbucks-x-hello-kitty-christmas-promotion/"
-     },
-     {
-      "label": "연합뉴스",
-      "url": "https://www.yna.co.kr/view/AKR20261119114800030"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-02",
-    "title": "소니코리아 × 헬로키티 한정판 헤드폰 컬렉션",
-    "brand": "소니코리아",
-    "status": "판매중(한정 수량)",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "시작 2026-10-14"
-    ],
-    "priceLine": "119,000~559,000원 · 3개 품목",
-    "priceNote": "",
-    "headline": "헤드폰에 키티를 입혔다…55만 9천 원짜리 한정판",
-    "points": [
-     "XM6 559,000원 / CH730N 239,000원 / CH530 119,000원",
-     "파우치+에코백 동봉",
-     "3개 채널에서만 한정 판매"
-    ],
-    "visit": {
-     "venue": "소니스토어 압구정점",
-     "address": "서울 강남구(압구정)",
-     "period": "2026-10-14 ~ (한정 수량 소진 시)"
-    },
-    "links": [
-     {
-      "label": "베타뉴스",
-      "url": "https://www.betanews.net/article/view/beta202610140097"
-     },
-     {
-      "label": "씨넷코리아",
-      "url": "https://www.cnet.co.kr/view/?no=20261014194744"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-04",
-    "title": "젤라또 피케 × 산리오캐릭터즈 2탄 'BABY MOCO' 컬렉션 (+부산 팝업)",
-    "brand": "젤라또 피케",
-    "status": "판매중 / 팝업 예정",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "시작 2026-11-12",
-     "강남 팝업 2026-11-12 ~ 2026-11-22 (종료)",
-     "부산 팝업 2026-12-04 ~ 2026-12-17 (예정)"
-    ],
-    "priceLine": "65,000~224,000원 · 5개 품목",
-    "priceNote": "",
-    "headline": "잠든 키티를 입는다…젤라또 피케 22만 원 룸웨어",
-    "points": [
-     "11/12 출시, 5캐릭터",
-     "부산 센텀시티 팝업 12/4~17",
-     "12월 부산 나들이 코스로"
-    ],
-    "visit": {
-     "venue": "신세계백화점 센텀시티점 (부산) / 신세계백화점 강남점(종료)",
-     "address": "부산 해운대구 센텀시티 (신세계百 센텀시티점)",
-     "period": "2026-12-04 ~ 2026-12-17"
-    },
-    "links": [
-     {
-      "label": "다이어리포인트",
-      "url": "https://www.diarypoint.com/news/articleView.html?idxno=7100"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-05",
-    "title": "아이파크몰 용산점 × 산리오캐릭터즈 '물음표 상점: 크리스마스 기프트 숍'",
-    "brand": "아이파크몰",
-    "status": "진행중",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "2026-11-13 ~ 2026-12-27"
-    ],
-    "priceLine": "입장 무료",
-    "priceNote": "무료. 캐릭터 상품 가격 미확인",
-    "headline": "용산에 헬로키티 크리스마스 마을이 생겼다 (입장 무료)",
-    "points": [
-     "아이파크몰 용산 11/13~12/27",
-     "대형 에어벌룬·포토부스·스탬프 챌린지",
-     "금·토는 21시까지"
-    ],
-    "visit": {
-     "venue": "용산 아이파크몰 6층 리빙파크 및 몰 곳곳",
-     "address": "서울 용산구 한강대로23길 55",
-     "period": "2026-11-13 ~ 2026-12-27",
-     "hours": "월~목 10:30-20:30 / 금~토 10:30-21:00 / 일 10:30-20:30"
-    },
-    "links": [
-     {
-      "label": "연합뉴스",
-      "url": "https://www.yna.co.kr/view/AKR20261113031300030"
-     },
-     {
-      "label": "팝플리",
-      "url": "https://popply.co.kr/popup/6666"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-06",
-    "title": "뮤이즈(mu) × 헬로키티 '블랙&핑크 퀼트 14종' (오늘 11/29 온라인 런칭)",
-    "brand": "뮤이즈(mu) × 산리오코리아",
-    "status": "판매 중 (11/29 온라인 오픈)",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "2026-11-20 ~ 재고 소진 시"
-    ],
-    "priceLine": "미확인",
-    "priceNote": "공식 판매가 미공개 — 올리브영 브랜드관 상품 페이지 기준",
-    "headline": "오늘(11/29) 올리브영 온라인 풀린다…뮤이즈×헬로키티 블랙&핑크 퀼트 14종",
-    "points": [
-     "11/29 올리브영 온라인몰 런칭",
-     "홍대점 단독 오프라인 + 온라인 14종",
-     "화장품 파우치 4종 + 거울 키링 3종"
-    ],
-    "visit": {
-     "venue": "올리브영 컬러그라운드 홍대점",
-     "address": "서울 마포구 홍익로 일대 (홍대점 단독)",
-     "period": "2026-11-20 ~ 재고 소진 시",
-     "hours": "매장 영업시간"
-    },
-    "links": [
-     {
-      "label": ".instagram.com",
-      "url": "https://www.instagram.com/sanrio_kr/"
-     },
-     {
-      "label": ".oliveyoung.co.kr",
-      "url": "https://www.oliveyoung.co.kr/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-07",
-    "title": "티머니 × 산리오캐릭터즈 '스테인드글라스' 교통카드 5종 (11/30 GS25)",
-    "brand": "티머니 × GS25",
-    "status": "출시 예정 (2026-11-30)",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "2026-11-30 ~ 재고 소진 시"
-    ],
-    "priceLine": "5,000원",
-    "priceNote": "권장 소비자가",
-    "headline": "내일(11/30) GS25 5,000원 오픈런…티머니×산리오 스테인드글라스 5종",
-    "points": [
-     "11/30 전국 GS25 출시 · 장당 5,000원",
-     "키티·쿠로미·시나모롤·푸린·포차코 5종",
-     "앞면 캐릭터 · 뒷면 실루엣 양면 디자인"
-    ],
-    "visit": {
-     "venue": "전국 GS25 편의점",
-     "address": "전국 점포별 재고 상이",
-     "period": "2026-11-30 ~ 재고 소진 시",
-     "hours": "24시간 (점포별 상이)"
-    },
-    "links": [
-     {
-      "label": "뉴스핌",
-      "url": "https://www.newspim.com/news/view/20261118001157"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-08",
-    "title": "베리시(Verish) × 헬로키티 협업 KREAM 단독 선발매 (20종)",
-    "brand": "베리시(Verish) × KREAM",
-    "status": "진행 중 (11/27 11:00 ~ 12/4 11:00 10% 할인)",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "2026-11-27 ~ 2026-12-04"
-    ],
-    "priceLine": "17,900~115,200원 · 9개 품목",
-    "priceNote": "핑크·그레이 / 차콜 / 단일 / 아이보리·차콜 / 핑크·차콜 / 아이보리·차콜 / 아이보리 / 차콜 / 아이보리 / 핑크·차콜",
-    "headline": "KREAM 단독 10% 할인…베리시×헬로키티 20종 풀라인업",
-    "points": [
-     "언더웨어 17,900원~ · 파자마·라운지웨어 43,200원~115,200원",
-     "11/27~12/4 KREAM 단독 전 품목 10% 할인",
-     "6만 원 이상 구매 시 키티 로브 인형/이어폰 세트 랜덤 증정"
-    ],
-    "visit": null,
-    "links": [
-     {
-      "label": "kream.co.kr",
-      "url": "https://kream.co.kr/content/20328?tab=home_special_verishxhellokitty"
-     },
-     {
-      "label": "kream.co.kr",
-      "url": "https://kream.co.kr/brand-stores/verish"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-09",
-    "title": "키디랜드 21개점 선행 'Hello Kitty Winter Ribbon' (12/11 발매)",
-    "brand": "산리오 × 키디랜드",
-    "status": "출시 예정 (2026-12-11)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-12-11 ~ 재고 소진 시"
-    ],
-    "priceLine": "미확인",
-    "priceNote": "가격 미공개 (발매 시 매장 표기)",
-    "headline": "일본 키디랜드 21개점 선행…'Hello Kitty Winter Ribbon' 12/11 발매",
-    "points": [
-     "12/11(금) 키디랜드 21개점 선행 판매",
-     "겨울 리본 스타일업 마스코트 & 퍼 파우치",
-     "3,500엔 이상 한정 키라키라 스티커 증정"
-    ],
-    "visit": {
-     "venue": "일본 키디랜드 21개점 (하라주쿠·우메다 등)",
-     "address": "일본 주요 21개 지점",
-     "period": "2026-12-11 ~ 재고 소진 시"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/kt-kiddyland-20261127/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-10",
-    "title": "이온(AEON) 한정 산리오 '빅 리본 시리즈' (11월 하순~)",
-    "brand": "T'S FACTORY × 이온(AEON) 한정",
-    "status": "판매 중 (11월 하순~)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11-27 ~ 재고 소진 시"
-    ],
-    "priceLine": "¥880",
-    "priceNote": "삼각 미니파우치 580엔, 도트 텀블러·스태킹 체스트·더스트박스 880엔",
-    "headline": "일본 이온 마트 한정…200~880엔 산리오 '빅 리본 시리즈'",
-    "points": [
-     "11월 하순~ 일본 이온·이온스타일 한정",
-     "키티·쿠로미·시나모롤 등 5캐릭터",
-     "파우치·체스트·텀블러 200~880엔 가성비"
-    ],
-    "visit": {
-     "venue": "일본 이온(AEON)·이온스타일 문구 코너",
-     "address": "일본 주요 지역 이온 매장",
-     "period": "2026-11 하순 ~ 재고 소진 시",
-     "hours": "매장별 상이"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/mx-tsfactory-20261127/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-jp-11",
-    "title": "BLACK LABEL CRESTBRIDGE × 헬로키티 콜라보 어패럴 (12/4 발매)",
-    "brand": "BLACK LABEL CRESTBRIDGE × 산리오",
-    "status": "선행 판매·예약 중 (일반 12/4)",
-    "region": "JP",
-    "regionLabel": "🇯🇵 일본 한정",
-    "schedule": [
-     "2026-11-27 ~ 재고 소진 시"
-    ],
-    "priceLine": "¥24,200",
-    "priceNote": "니트 39,600엔 / 스타장 79,200엔 / 이세탄 신주쿠 한정 다운 88,000엔",
-    "headline": "이세탄 신주쿠 선행…BLACK LABEL CRESTBRIDGE × 헬로키티 겨울 컬렉션",
-    "points": [
-     "체크 머플러 24,200엔 · 니트 39,600엔",
-     "이세탄 신주쿠 한정 다운 88,000엔",
-     "12/4 일반 발매 · 온라인 ~12/2 예약"
-    ],
-    "visit": {
-     "venue": "이세탄 신주쿠점 & 일부 블랙라벨 매장",
-     "address": "도쿄도 신주쿠구 신주쿠 3-14-1 (이세탄 신주쿠점)",
-     "period": "선행 중 / 일반 12/4~",
-     "hours": "10:00~20:00"
-    },
-    "links": [
-     {
-      "label": ".sanrio.co.jp",
-      "url": "https://www.sanrio.co.jp/news/goods/kt-black-label-crestbridge-20261127/"
-     }
-    ]
-   },
-   {
-    "id": "sanrio-03",
-    "title": "CJ온스타일 × K리그 × 산리오캐릭터즈 '2026 태닝에디션' 온라인 팝업",
-    "brand": "CJ온스타일",
-    "status": "종료",
-    "region": "KR",
-    "regionLabel": "🇰🇷 국내",
-    "schedule": [
-     "2026-11-12 10:00 ~ 2026-11-18"
-    ],
-    "priceLine": "20,000~25,000원 · 2개 품목",
-    "priceNote": "",
-    "headline": "헬로키티가 FC서울 유니폼을 입었다 — 29개 구단 153종",
-    "points": [
-     "CJ온스타일 앱 7일 한정",
-     "인형 키링 20,000원",
-     "구단별 캐릭터 배정표가 구매 포인트"
-    ],
-    "visit": null,
-    "links": [
-     {
-      "label": "CJ온스타일",
-      "url": "https://corp.cjonstyle.com/ko/newsroom/press/180"
-     },
-     {
-      "label": "CJ 뉴스룸",
-      "url": "https://cjnews.cj.net/cj%EC%98%A8%EC%8A%A4%ED%83%80%EC%9D%BC-k%EB%A6%AC%EA%B7%B8x%EC%82%B0%EB%A6%AC%EC%98%A4%EC%BA%90%EB%A6%AD%ED%84%B0%EC%A6%88-%EC%98%A8%EB%9D%BC%EC%9D%B8-%ED%8C%9D%EC%97%85/"
-     }
-    ]
-   }
-  ]
- },
  "todos": {
   "date": "2026-11-30",
   "weekday": "월",
@@ -5421,5 +4799,702 @@
    "salary": 5,
    "side": 17
   }
+ },
+ "calendar": {
+  "asOf": "2026-11-30T13:21:06+09:00",
+  "source": "Google Calendar · everythingtokitty@gmail.com",
+  "calendarId": "everythingtokitty@gmail.com",
+  "range": {
+   "from": "2026-11-01",
+   "to": "2027-02-01"
+  },
+  "categories": [
+   {
+    "key": "deadline",
+    "label": "협업 마감",
+    "emoji": "⏰"
+   },
+   {
+    "key": "settlement",
+    "label": "정산·입금",
+    "emoji": "💰"
+   },
+   {
+    "key": "upload",
+    "label": "업로드",
+    "emoji": "📤"
+   },
+   {
+    "key": "collab",
+    "label": "협업·공구",
+    "emoji": "🎀"
+   },
+   {
+    "key": "move",
+    "label": "이동·방문",
+    "emoji": "🚄"
+   },
+   {
+    "key": "work",
+    "label": "알바·업무",
+    "emoji": "💼"
+   },
+   {
+    "key": "payment",
+    "label": "결제일",
+    "emoji": "💳"
+   },
+   {
+    "key": "personal",
+    "label": "개인",
+    "emoji": "🎨"
+   },
+   {
+    "key": "etc",
+    "label": "기타",
+    "emoji": "•"
+   }
+  ],
+  "counts": {
+   "events": 39,
+   "byCategory": {
+    "deadline": 7,
+    "settlement": 15,
+    "upload": 5,
+    "collab": 4,
+    "move": 3,
+    "work": 2,
+    "payment": 2,
+    "personal": 1,
+    "etc": 0
+   }
+  },
+  "sourceFile": "calendar-events.json",
+  "events": [
+   {
+    "id": "uoudaublo0hjn5s8q6pqbvh500",
+    "title": "CJ 산리오 냥냥클럽 팝업 기획안 전달",
+    "rawTitle": "[마감] CJ 산리오 냥냥클럽 팝업 기획안 전달",
+    "tag": "마감",
+    "category": "deadline",
+    "allDay": true,
+    "start": "2026-11-03",
+    "end": "2026-11-04",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "CJ웰케어 하루한알 건강구미 × 산리오 냥냥클럽 팝업스토어 릴스 영상 기획안 BAT 이유빈 담당자에게 전달 마감일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=dW91ZGF1YmxvMGhqbjVzOHE2cHFidmg1MDAgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "s7pm5rers7n36h7o1op8vfso68",
+    "title": "메디큐브 헬로키티 부스터글로우 입금 (483,500원)",
+    "rawTitle": "[정산완료] 메디큐브 헬로키티 부스터글로우 입금 (483,500원)",
+    "tag": "정산완료",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-11-03",
+    "end": "2026-11-04",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "에이피알(메디큐브) 헬로키티 부스터글로우 협업 정산 완료 (483,500원 수령 확인)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=czdwbTVyZXJzN24zNmg3bzFvcDh2ZnNvNjggZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "h7cd3rp6oa5kuv4kb1322cgalk",
+    "title": "KTX 074 (부산→서울)",
+    "rawTitle": "[이동] KTX 074 (부산→서울)",
+    "tag": "이동",
+    "category": "move",
+    "allDay": false,
+    "start": "2026-11-06",
+    "end": "2026-11-06",
+    "startTime": "20:40",
+    "endTime": "23:23",
+    "timeLabel": "20:40~23:23",
+    "location": "부산역",
+    "description": "KTX 074 직통 / 일반실 15호차 9C (1명)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=aDdjZDNycDZvYTVrdXY0a2IxMzIyY2dhbGsgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "7fdq7048n8n5jr6ghp908r2hn8",
+    "title": "CJ 산리오 냥냥클럽 팝업 현장 촬영 (오전 10시)",
+    "rawTitle": "[방문] CJ 산리오 냥냥클럽 팝업 현장 촬영 (오전 10시)",
+    "tag": "방문",
+    "category": "move",
+    "allDay": false,
+    "start": "2026-11-08",
+    "end": "2026-11-08",
+    "startTime": "10:00",
+    "endTime": "12:00",
+    "timeLabel": "10:00~12:00",
+    "location": "용산 아이파크몰 리빙파크 3F",
+    "description": "용산 아이파크몰 오픈 전 촬영 방문 (오전 10시). 사전 퀵 수령한 초코캣 한알구미 본품 지참 필수! 현장 5만원 이상 실구매 결제 장면 촬영 포함. 동반1인(이효진) 사전등록 완료. 입장 시 산리오 냥냥클럽 팝업스토어 방문 전달.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=N2ZkcTcwNDhuOG41anI2Z2hwOTA4cjJobjggZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "sv35vbcvbijd7f0oh19k3plfj0",
+    "title": "KTX (서울→부산)",
+    "rawTitle": "[이동] KTX (서울→부산)",
+    "tag": "이동",
+    "category": "move",
+    "allDay": false,
+    "start": "2026-11-08",
+    "end": "2026-11-08",
+    "startTime": "16:52",
+    "endTime": "19:35",
+    "timeLabel": "16:52~19:35",
+    "location": "서울역",
+    "description": "서울역 16:52 출발 -> 부산행 KTX",
+    "htmlLink": "https://www.google.com/calendar/event?eid=c3YzNXZiY3ZiaWpkN2Ywb2gxOWszcGxmajAgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "l7rl6g5rpsciqgi8mb0i0vfgco",
+    "title": "CJ 산리오 냥냥클럽 팝업 영상 초안 전달",
+    "rawTitle": "[마감] CJ 산리오 냥냥클럽 팝업 영상 초안 전달",
+    "tag": "마감",
+    "category": "deadline",
+    "allDay": true,
+    "start": "2026-11-10",
+    "end": "2026-11-11",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "팝업 방문 촬영본 기반 IG 릴스 영상 초안 전달 마감일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=bDdybDZnNXJwc2NpcWdpOG1iMGkwdmZnY28gZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "alhks5cmme88c866v9hal0pfdg",
+    "title": "무신사 큐레이터 10월 실적 입금 (28,956원 / 11-05 입금완료)",
+    "rawTitle": "[정산완료] 무신사 큐레이터 10월 실적 입금 (28,956원 / 11-05 입금완료)",
+    "tag": "정산완료",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-11-10",
+    "end": "2026-11-11",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "무신사 큐레이터 10월 첫 실적(방문 290회, 결제 9건) 확정 수익 29,944원에서 3.3% 사업소득세 공제 후 실수령액 28,956원이 11월 5일 카카오뱅크로 조기 입금 완료됨.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=YWxoa3M1Y21tZTg4Yzg2NnY5aGFsMHBmZGcgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "4d6b8040rjudse5fpc7vfrmfb4",
+    "title": "다니엘 웰링턴×헬로키티 릴스 초안 전달",
+    "rawTitle": "[마감] 다니엘 웰링턴×헬로키티 릴스 초안 전달",
+    "tag": "마감",
+    "category": "deadline",
+    "allDay": true,
+    "start": "2026-11-11",
+    "end": "2026-11-12",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "다니엘 웰링턴 × 헬로키티 × André 릴스 협업 영상 초안 브랜드 전달 및 컨펌 마감일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NGQ2YjgwNDByanVkc2U1ZnBjN3Zmcm1mYjQgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "3shc79m2bksb55ofpf5dvj8gs8",
+    "title": "CJ 산리오 냥냥클럽 팝업 릴스 업로드",
+    "rawTitle": "[업로드] CJ 산리오 냥냥클럽 팝업 릴스 업로드",
+    "tag": "업로드",
+    "category": "upload",
+    "allDay": true,
+    "start": "2026-11-12",
+    "end": "2026-11-13",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "산리오 냥냥클럽 팝업 홍보 IG 릴스 콘텐츠 최종 업로드일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=M3NoYzc5bTJia3NiNTVvZnBmNWR2ajhnczggZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "as2csskmlghncuf5mnbhls4gfo",
+    "title": "달리프 헬로키티 협업 제품 검수",
+    "rawTitle": "[제품 수령/촬영 준비] 달리프 헬로키티 협업 제품 검수",
+    "tag": "제품 수령/촬영 준비",
+    "category": "collab",
+    "allDay": true,
+    "start": "2026-11-13",
+    "end": "2026-11-13",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "달리프 × 헬로키티 협업 제품 수령·검수 및 주말 촬영 준비\n\n· 11/10(화) 오후 출고 요청분 — 11/12~13 수령 예상, 도착하면 바로 개봉 검수\n· 구성 확인: 달리프 글램 스타일링 픽서 200ml 헬로키티 에디션 / 미니공병 / 동전지갑(GWP) 누락·파손 여부\n· 2027 아크릴 캘린더는 재고 부족으로 미배송 → 누끼컷 이미지 파일은 아직 못 받음(필요하면 담당자에게 요청)\n· 송장 번호가 아직 안 왔음 — 오늘까지 안 오면 김준성 실장(010-9647-9600 · 카톡)에게 확인\n· 주말 촬영 준비: GWP·한정판 패키지 중심으로 컷 구성, 제품 사용 컷은 서브\n· 다음 단계: 11/16(월) 16:00 초안 마감 → 11/17~22 업로드",
+    "htmlLink": "https://www.google.com/calendar/event?eid=YXMyY3Nza21sZ2huY3VmNW1uYmhsczRnZm8gZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "5gtfk3svr639p5csstn72k0c1s",
+    "title": "잉코×산리오 헬로키티 공구 시작 (00:00)",
+    "rawTitle": "[공구 오픈] 잉코×산리오 헬로키티 공구 시작 (00:00)",
+    "tag": "공구 오픈",
+    "category": "collab",
+    "allDay": true,
+    "start": "2026-11-13",
+    "end": "2026-11-14",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "잉코×산리오 헬로키티 공동구매 오픈 — 11/13(금) 00:00 판매 시작. 6일간 진행, 11/18(수) 23:59 마감.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NWd0Zmszc3ZyNjM5cDVjc3N0bjcyazBjMXMgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "063q1sgpfpg1d4v0p0kul8257k",
+    "title": "잉코×산리오 헬로키티 온열방석·손난로 공동구매",
+    "rawTitle": "[공구] 잉코×산리오 헬로키티 온열방석·손난로 공동구매",
+    "tag": "공구",
+    "category": "collab",
+    "allDay": true,
+    "start": "2026-11-13",
+    "end": "2026-11-19",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "잉코(INKO) × 산리오 헬로키티 공동구매\n기간: 2026-11-13(금) 00:00 ~ 2026-11-18(수) 23:59 (6일간)\n\n[상품 1] 잉코 산리오 헬로키티 USB 메모리폼 온열 전기방석\n- 정가 59,000원 → 공구가 48,900원 (17% 할인, 무료배송)\n- 셀러 수수료: 건당 5,440원\n- 링크: https://haruu.celebrity.place/?gc=2024 (비밀번호 4RYA49)\n\n[상품 2] 잉코 산리오 헬로키티 USB 휴대용 핫팩 손난로 (로즈우드 / 어반그레이 / 릴렉스블루)\n- 정가 39,000원 → 공구가 28,900원 (26% 할인, 무료배송)\n- 셀러 수수료: 건당 3,200원\n- 링크: https://haruu.celebrity.place/?gc=2025 (비밀번호 G63VK7)\n\n[CS] http://pf.kakao.com/_LQZKn/chat\n[가이드] https://featpaper.com/v/BL6dEAcG\n[정산] 구매확정 7일 후 자동 정산 (사업자는 공구 종료 7일 뒤 세금계산서 발행)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=MDYzcTFzZ3BmcGcxZDR2MHAwa3VsODI1N2sgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "fnki90s8odk1p84ca7o04k1e1c",
+    "title": "아디다스 근무 (13:00~19:00)",
+    "rawTitle": "[알바] 아디다스 근무 (13:00~19:00)",
+    "tag": "알바",
+    "category": "work",
+    "allDay": false,
+    "start": "2026-11-14",
+    "end": "2026-11-14",
+    "startTime": "13:00",
+    "endTime": "19:00",
+    "timeLabel": "13:00~19:00",
+    "location": "",
+    "description": "아디다스 주말 알바 근무 (13:00~19:00 / 6시간)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=Zm5raTkwczhvZGsxcDg0Y2E3bzA0azFlMWMgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "nj556huk8hl2ikuf12fskujc84",
+    "title": "amPR 츄파춥스×산리오 협업 입금 (483,500원)",
+    "rawTitle": "[정산] amPR 츄파춥스×산리오 협업 입금 (483,500원)",
+    "tag": "정산",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-11-15",
+    "end": "2026-11-16",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "amPR 농심 츄파춥스×산리오 콘텐츠 협업단가 세전 50만 원 - 3.3% 공제 후 실수령액 483,500원 (업로드 익월 15일 입금)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=bmo1NTZodWs4aGwyaWt1ZjEyZnNrdWpjODQgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "73245u6qolsqfobte8dlf9lt80",
+    "title": "아디다스 근무 (11:00~20:00)",
+    "rawTitle": "[알바] 아디다스 근무 (11:00~20:00)",
+    "tag": "알바",
+    "category": "work",
+    "allDay": false,
+    "start": "2026-11-15",
+    "end": "2026-11-15",
+    "startTime": "11:00",
+    "endTime": "20:00",
+    "timeLabel": "11:00~20:00",
+    "location": "",
+    "description": "아디다스 주말 알바 근무 (11:00~20:00 / 9시간)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NzMyNDV1NnFvbHNxZm9idGU4ZGxmOWx0ODAgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "nhgq794ocq99d0ut4f3qq9t7nc",
+    "title": "네이버 브랜드 커넥트 입금 (7,649원 / 11-16 지급)",
+    "rawTitle": "[정산완료] 네이버 브랜드 커넥트 입금 (7,649원 / 11-16 지급)",
+    "tag": "정산완료",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-11-16",
+    "end": "2026-11-17",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "네이버 브랜드 커넥트 어필리에이트 정산금 7,649원 (토스뱅크 100*****5789) — 2026-11-16 지급 완료\n- 지급 리포트 조회(2026-11-23): 2026.11 지급분, 수익 기준월 2026.09, 세전 7,910원 → 원천세 708원 → 세후 7,649원\n- 지급일자 2026.11.16, 지급 상태 \"지급 완료\"\n- 근거: brandconnect.naver.com > 정산 관리 > 커넥트 정산 > 지급 리포트 (2026-11-23 조회)\n- 토스뱅크 계좌의 실제 입금 여부는 은행 앱 확인 필요",
+    "htmlLink": "https://www.google.com/calendar/event?eid=bmhncTc5NG9jcTk5ZDB1dDRmM3FxOXQ3bmMgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "54kr4l2kklll9475723sg7jtec",
+    "title": "다니엘 웰링턴×헬로키티 릴스 & 스토리 게시",
+    "rawTitle": "[업로드] 다니엘 웰링턴×헬로키티 릴스 & 스토리 게시",
+    "tag": "업로드",
+    "category": "upload",
+    "allDay": true,
+    "start": "2026-11-16",
+    "end": "2026-11-17",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "다니엘 웰링턴 × 헬로키티 신상위크 릴스 업로드 및 스토리 1회(제품 링크 포함) 업로드 필수일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NTRrcjRsMmtrbGxsOTQ3NTcyM3NnN2p0ZWMgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "nnvdghvstfi35aiu2une2rn71s",
+    "title": "쿠팡 파트너스 10월 실적 입금 (40,227원 / 11-16 지급)",
+    "rawTitle": "[정산완료] 쿠팡 파트너스 10월 실적 입금 (40,227원 / 11-16 지급)",
+    "tag": "정산완료",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-11-16",
+    "end": "2026-11-17",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "쿠팡 파트너스 10월 실적 정산 — 2026-11-16 지급 완료\n- 공급가액(수익) 41,587원 / 원천세 1,360원 / 지급금액 40,227원\n- 2026-11-23 지급 리포트 조회: 지급일자 2026.11.16, 지급 상태 \"지급 완료\"\n- 정산 상세(2026.10): 구매 66건·취소 5건·합산 1,385,220원·수익 41,587원, 정산 보류 \"아니오\"\n- 근거: partners.coupang.com > 수익 리포트 > 지급 리포트/정산 리포트 AF1435993 (2026-11-23 조회)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=bm52ZGdodnN0ZmkzNWFpdTJ1bmUycm43MXMgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "fboafth8seld424nesfti4350g",
+    "title": "달리프×헬로키티 릴스 초안 전달 (16:00)",
+    "rawTitle": "[초안 완료] 달리프×헬로키티 릴스 초안 전달 (16:00)",
+    "tag": "초안 완료",
+    "category": "deadline",
+    "allDay": false,
+    "start": "2026-11-16",
+    "end": "2026-11-16",
+    "startTime": "16:00",
+    "endTime": "16:30",
+    "timeLabel": "16:00~16:30",
+    "location": "",
+    "description": "달리프(DALIEF) × 헬로키티 콜라보 릴스 — 초안 전달 마감 (11/16 월 16:00 이내)\n\n▍협업 조건\n· 브랜드: 비건 헤어케어 달리프(DALIEF) / 대행 CMR\n· 담당: 김준성 실장 010-9647-9600 · junseong@cmr-official.com (카카오톡 소통 합의, 11/10)\n· 콘텐츠: 인스타그램 피드 릴스 1회 게시 (@everything_to_kitty)\n· 원고료: 30만 원 / 2차 활용 시 별도 유가\n· 일정: 11/16(월) 16:00 초안 → 브랜드 피드백 → 11/17~22 중 게시\n\n▍배송 제품 (11/9~10 변경 확정)\n· 달리프 글램 스타일링 픽서 200ml 헬로키티 에디션 + 미니공병 + 동전지갑(구매금액별 사은품)\n· 헤어마스카라 10ml는 브랜드 공급 이슈로 제외 → 헤어픽서로 대체\n· 2027 아크릴 캘린더는 재고 부족으로 미배송 → 릴스 안에 누끼컷 이미지로 삽입해 노출(합의 완료)\n· 배송지: 부산광역시 강서구 명지국제7로 110 더힐시그니처 115동 903호 (신은빈 / 010-4206-1727)\n· 11/10(화) 오후 출고 요청 완료 → 11/12~13 수령 예상. 송장 번호는 아직 못 받음\n\n▍초안 체크\n· 헬로키티 콜라보 GWP·한정판 구성품 중심으로 연출 (제품 사용은 서브)\n· 2027 아크릴 캘린더 누끼컷 삽입 컷 포함\n· 브랜드 가이드 PDF(달리프 11월 헬로키티 인플루언서 컨텐츠 가이드_261015.pdf) 준수\n· 16:00 넘기지 말고 전달\n\n▍상태\n· 2026-11-16 14:36 유저 확인: 초안 제출 완료 (마감 16:00 이전 전달)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=ZmJvYWZ0aDhzZWxkNDI0bmVzZnRpNDM1MGcgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "6qq8dlfa11efo1qt8r63nik86k",
+    "title": "달리프×헬로키티 릴스 업로드 기간 (11/17~22)",
+    "rawTitle": "[업로드 완료] 달리프×헬로키티 릴스 업로드 기간 (11/17~22)",
+    "tag": "업로드 완료",
+    "category": "upload",
+    "allDay": true,
+    "start": "2026-11-17",
+    "end": "2026-11-23",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "달리프 × 헬로키티 콜라보 릴스 — 업로드 기간 (11/17 화 ~ 11/22 일)\n\n· 11/16 16:00 초안 전달 → 브랜드 피드백 반영 후 이 기간 안에 인스타그램 피드 릴스 1회 게시\n· 게시 계정: @everything_to_kitty 피드 릴스\n· 연출: 헬로키티 콜라보 GWP·한정판 구성품 중심, 제품 사용은 서브\n· 2027 아크릴 캘린더는 배송 불가 → 누끼컷 이미지로 삽입해 노출\n· 제품 구성: 달리프 글램 스타일링 픽서 200ml 헬로키티 에디션 + 미니공병 + 동전지갑\n· 원고료 30만 원 (2차 활용 시 별도 유가)\n· 담당: CMR 김준성 실장 010-9647-9600 · junseong@cmr-official.com (카톡 소통)\n· 게시 후 링크와 캡션 확인해서 담당자에게 공유\n\n· 상태: 2026-11-20 11:00 유저 업로드 완료 확인 (정산 일자는 메일·가이드 미기재, 확인 후 등록 예정)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NnFxOGRsZmExMWVmbzFxdDhyNjNuaWs4NmsgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "8i8pa1ou24sqgqb1vsu1pj1j3o",
+    "title": "잉코×산리오 헬로키티 공구 마감 (23:59)",
+    "rawTitle": "[공구 마감] 잉코×산리오 헬로키티 공구 마감 (23:59)",
+    "tag": "공구 마감",
+    "category": "deadline",
+    "allDay": true,
+    "start": "2026-11-18",
+    "end": "2026-11-19",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "잉코×산리오 헬로키티 공동구매 마감 — 11/18(수) 23:59 종료. 구매확정 7일 후 자동 정산.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=OGk4cGExb3UyNHNxZ3FiMXZzdTFwajFqM28gZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "6ug2b4c4e6kt4di7rrt8j8c154",
+    "title": "네이버 브랜드 커넥트 10월 실적 확정 (21,460원)",
+    "rawTitle": "[확정완료] 네이버 브랜드 커넥트 10월 실적 확정 (21,460원)",
+    "tag": "확정완료",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-11-22",
+    "end": "2026-11-23",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "네이버 브랜드 커넥트 10월 수익 확정일 (2026-11-22) — 확정 완료\n- 확정 금액(세전) 21,460원 (수익 기준월 2026.10)\n- 확정 통지: 2026-11-22 10:01 네이버 메일 \"[브랜드 커넥트] 커넥트 수익이 확정되었습니다.\" — 2026.10 / 21,460원 / 다음 정기 지급일(매월 15일)\n- 지급: 원천세 3.3% 공제 후 20,752원, 2026-12-15 토스뱅크 100*****5789 지급 예정 (정산 페이지 \"12월 정산\" 카드로 확인)\n- 근거: brandconnect.naver.com 커넥트 정산 수익·지급 리포트 + 네이버 메일 (2026-11-23 조회)\n- 참고: 쇼핑 커넥트는 전월 구매확정 건 기준, 매월 22일 수익 확정 → 익월 15일 지급",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NnVnMmI0YzRlNmt0NGRpN3JydDhqOGMxNTQgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "g4vvfblsa6oc1g8ltu4vd6upvk",
+    "title": "메디큐브 부스터프로X2 헬로키티 에디션 제품 출고",
+    "rawTitle": "[출고예정] 메디큐브 부스터프로X2 헬로키티 에디션 제품 출고",
+    "tag": "출고예정",
+    "category": "collab",
+    "allDay": true,
+    "start": "2026-11-30",
+    "end": "2026-12-01",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "수급 지연으로 11/30(월)경 출고 예정. 담당: 이해인(lee.hi@apr-in.com)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=ZzR2dmZibHNhNm9jMWc4bHR1NHZkNnVwdmsgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "c24ohu31u0732ien69tpfq9oag",
+    "title": "메디큐브 부스터프로X2 피드 1차본·캡션 전달",
+    "rawTitle": "[초안마감] 메디큐브 부스터프로X2 피드 1차본·캡션 전달",
+    "tag": "초안마감",
+    "category": "deadline",
+    "allDay": true,
+    "start": "2026-12-03",
+    "end": "2026-12-04",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "가이드라인 기준 피드 가편 및 캡션 검수용 1차 전달일.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=YzI0b2h1MzF1MDczMmllbjY5dHBmcTlvYWcgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "ndal02biij15vtpj6e8t4041a0",
+    "title": "메디큐브 부스터프로X2 릴스 1차본·캡션·무편집본 전달",
+    "rawTitle": "[초안마감] 메디큐브 부스터프로X2 릴스 1차본·캡션·무편집본 전달",
+    "tag": "초안마감",
+    "category": "deadline",
+    "allDay": true,
+    "start": "2026-12-04",
+    "end": "2026-12-05",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "가이드라인 기준 릴스 가편·캡션 및 BCA 검수 대비 무편집 원본 함께 전달.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=bmRhbDAyYmlpajE1dnRwajZlOHQ0MDQxYTAgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "i1q75s888k00hjrs78reqevjqo",
+    "title": "29CM 큐레이터 10월 실적 입금 (11,956원 / 세후 약 11,561원)",
+    "rawTitle": "[정산예정] 29CM 큐레이터 10월 실적 입금 (11,956원 / 세후 약 11,561원)",
+    "tag": "정산예정",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-07",
+    "end": "2026-12-08",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "29CM 큐레이터 10월 실적(방문 128회, 결제 2건) 확정 수익 11,956원 — 2026-12-07(월) 입금 예정\n- 2026-11-23 대시보드(curator.29cm.co.kr/earnings-summary) 2026.10 조회: 총 방문 128회 / 결제 2건(직접 1·간접 1) / 결제금액 183,190원(직접 103,646 + 간접 79,544) / 총 확정 수익 11,956원 — \"예상\"에서 \"확정\"으로 표기 변경\n- 운영정책: 활동월 말일 구매확정 기준 산정 → 익월 20일경 최종 확정 → 익익월(M+2) 5영업일 지급 = 2026-12-07\n- 3.3% 원천세 공제 시 실수령 약 11,561원, 카카오뱅크 33331835*****\n- 2026.11 실적(11-01~11-23): 방문 73회, 결제 0건, 예상 수익 0원 → 2027-01-07경 정산 예정",
+    "htmlLink": "https://www.google.com/calendar/event?eid=aTFxNzVzODg4azAwaGpyczc4cmVxZXZqcW8gZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "03e4imu9j2f603vo8osnqd3qts",
+    "title": "무신사 큐레이터 10월 실적 입금 (약 30,750원)",
+    "rawTitle": "[정산예정] 무신사 큐레이터 10월 실적 입금 (약 30,750원)",
+    "tag": "정산예정",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-07",
+    "end": "2026-12-08",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "무신사 큐레이터 10월 실적(방문 290회, 결제 9건) 예상 수익 31,800원 입금 예정일. 무신사 큐레이터 운영정책상 '익익월(M+2) 5영업일' 지급 규정에 따라 11월 20일경 최종 확정 후 12월 7일(월) 카카오뱅크 계좌(33331835*****)로 입금 (3.3% 원천세 공제 시 약 30,750원 실수령 예상).",
+    "htmlLink": "https://www.google.com/calendar/event?eid=MDNlNGltdTlqMmY2MDN2bzhvc25xZDNxdHMgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "6lk30gfumjp5j12bd1hn8oqimo",
+    "title": "메디큐브 부스터프로X2 피드 최종 업로드 (50만 원 VAT 포함)",
+    "rawTitle": "[업로드] 메디큐브 부스터프로X2 피드 최종 업로드 (50만 원 VAT 포함)",
+    "tag": "업로드",
+    "category": "upload",
+    "allDay": true,
+    "start": "2026-12-08",
+    "end": "2026-12-09",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "피드 최종 업로드일. 총 협업비 500,000원(VAT 포함, IG 피드&릴스 + 2차 활용 무기한). 담당: 이해인(lee.hi@apr-in.com) / 김은혜C(rlrladms@apr-in.com). 대외비 준수.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NmxrMzBnZnVtanA1ajEyYmQxaG44b3FpbW8gZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "e4cpelrd86d7vvofhm0svvbf48",
+    "title": "메디큐브 부스터프로X2 릴스 최종 업로드",
+    "rawTitle": "[업로드] 메디큐브 부스터프로X2 릴스 최종 업로드",
+    "tag": "업로드",
+    "category": "upload",
+    "allDay": true,
+    "start": "2026-12-09",
+    "end": "2026-12-10",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "릴스 최종 업로드일. 필수 해시태그(#메디큐브 #부스터프로2 #1등기기 #물광 #헬로키티), @medicube_korea 태그, 협찬 광고 레이블 필수.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=ZTRjcGVscmQ4NmQ3dnZvZmhtMHN2dmJmNDggZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "1qj2m4u97fqnehe6fdggbsaakk",
+    "title": "네이버 브랜드 커넥트 10월분 입금 (20,752원)",
+    "rawTitle": "[정산예정] 네이버 브랜드 커넥트 10월분 입금 (20,752원)",
+    "tag": "정산예정",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "네이버 브랜드 커넥트 10월 실적 정산금 20,752원 지급 예정 (2026-12-15) — 금액 확정\n- 2026-11-23 정산 페이지 \"12월 정산\" 카드: 수익 지급 예정 / 지급 예정 금액 20,752원 / 지급 예정일 2026.12.15\n- 세전 확정 21,460원(2026-11-22 확정) → 원천세 3.3% 공제 20,752원\n- 지급 계좌: 토스뱅크 100*****5789 (자동 정산)\n- 근거: brandconnect.naver.com > 정산 관리 > 커넥트 정산 (2026-11-23 조회)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=MXFqMm00dTk3ZnFuZWhlNmZkZ2dic2Fha2sgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "lepgbn3ssis12bpukofrcmvuo0_20261215",
+    "title": "신한카드 결제일",
+    "rawTitle": "💳 신한카드 결제일",
+    "tag": "💳",
+    "category": "payment",
+    "allDay": true,
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "매달 15일 신한카드 이용대금 결제일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=bGVwZ2JuM3NzaXMxMmJwdWtvZnJjbXZ1bzBfMjAyNjEyMTUgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "e2pq9dhob9r6nftdb686tfdim8",
+    "title": "쿠팡 파트너스 10월 실적 입금 (202,939원 / 세전 209,849원)",
+    "rawTitle": "[정산확정] 쿠팡 파트너스 10월 실적 입금 (202,939원 / 세전 209,849원)",
+    "tag": "정산확정",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "쿠팡 파트너스 10월 실적 정산 — 2026-12-15 입금 예정 (금액 확정)\n- 정산 월 2026. 11. (파트너스 ID AF1435993): 공급가액 209,849원, 원천세 6,910원, 지급예정금액 202,939원\n- 산출 근거: 구매 7,923,838원 - 취소 932,210원 = 합산 6,991,628원 → 수익금 209,849원\n- 지급 리포트 상태 \"지급 진행 중\" (지급일 2026-12-15경 예정, 2026-11-26 조회 기준)\n- ※ 2026. 10. 정산 41,587원(원천세 1,360원 / 실지급 40,227원, 11-16 지급 완료)은 9월 실적분입니다. 10월 실적분은 익월 정산(2026. 11.)으로 정상 확정된 것으로 누락·차액이 아닙니다.\n- 11월 실적은 수익 요약 기준 24,699원(구매 930,220원·합산 822,750원, 2026-11-25 업데이트). 12-25 확정 후 2027-01-15 지급 예정.\n- 근거: partners.coupang.com > 수익 리포트 > 정산 리포트·지급 리포트·수익 요약 (2026-11-26 10:06 조회)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=ZTJwcTlkaG9iOXI2bmZ0ZGI2ODZ0ZmRpbTggZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "1qj1etl3917guin21jkkhs2kfk",
+    "title": "반셀프 인테리어 원데이클래스",
+    "rawTitle": "🎨 반셀프 인테리어 원데이클래스",
+    "tag": "🎨",
+    "category": "personal",
+    "allDay": true,
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "수강료 50,000원 적용 (반셀프 인테리어 원데이클래스 운영팀)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=MXFqMWV0bDM5MTdndWluMjFqa2toczJrZmsgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "s5i8e0fai1339nnjuq4su6thns",
+    "title": "네이버 브랜드 커넥트 11월 실적 확정 (예상 213,157원)",
+    "rawTitle": "[수익확정 예정] 네이버 브랜드 커넥트 11월 실적 확정 (예상 213,157원)",
+    "tag": "수익확정 예정",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-22",
+    "end": "2026-12-23",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "네이버 브랜드 커넥트 11월 수익 확정 예정일 (2026-12-22)\n- 확정 예정 금액(세전) 213,157원 — 2026.11 \"수익 집계 중\" (2026-11-30 10:12 KST 조회, 최근 133건 기준이며 11/30 구매확정분 추가 예정)\n  (11-23 206,098원 → 11-29·11-30 213,157원)\n- 확정 후 2027-01-15에 토스뱅크 100*****5789로 지급 예정 (원천세 3.3% 공제 시 206,123원)\n- 근거: brandconnect.naver.com > 정산 관리 > 커넥트 정산 수익 리포트 (2026-11-30 조회)\n- 확정 전 직권취소로 금액이 바뀔 수 있어 주간 리포트에서 정정",
+    "htmlLink": "https://www.google.com/calendar/event?eid=czVpOGUwZmFpMTMzOW5uanVxNHN1NnRobnMgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "5ktc9b75lnnl8hu04v8r4o53l4",
+    "title": "아디다스 주말 알바비 입금",
+    "rawTitle": "[정산] 아디다스 주말 알바비 입금",
+    "tag": "정산",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "11/14(토) 13:00~19:00(6시간) + 11/15(일) 11:00~20:00(9시간) 총 15시간 아디다스 단기 알바 급여 입금 예정일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=NWt0YzliNzVsbm5sOGh1MDR2OHI0bzUzbDQgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "k9leqhclv23v6ur29t21bqlhj8",
+    "title": "CJ 산리오 냥냥클럽 팝업 정산 (순수익 385,150원 / 입금 435,150원)",
+    "rawTitle": "[정산] CJ 산리오 냥냥클럽 팝업 정산 (순수익 385,150원 / 입금 435,150원)",
+    "tag": "정산",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "총 협업비 450,000원(기본 원고료 40만원 + 현장구매 지원금 5만원) - 원천징수 3.3%(14,850원) = 통장 입금액 435,150원. 현장 제품 구매비 50,000원 지출 제외 시 실제 순 실수령액은 385,150원입니다. (지급일: 11월 업로드 기준 익월 말일)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=azlsZXFoY2x2MjN2NnVyMjl0MjFicWxoajggZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "fm3qe9967u0ai1g6p8eunaqpb4",
+    "title": "네이버 브랜드 커넥트 11월분 입금 (예상 206,123원 / 세전 213,157원)",
+    "rawTitle": "[정산예정] 네이버 브랜드 커넥트 11월분 입금 (예상 206,123원 / 세전 213,157원)",
+    "tag": "정산예정",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2027-01-15",
+    "end": "2027-01-16",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "네이버 브랜드 커넥트 11월 실적 정산금 지급 예정 (2027-01-15)\n- 수익 예정 금액(세전) 213,157원 — 2026-11-30 10:12 KST 조회, 2026.11 \"수익 집계 중\", 확정 예정일 2026.12.22\n  (11-16 186,024원 → 11-23 206,098원 → 11-29·11-30 213,157원)\n- 원천세 3.3% 공제 시 실수령 206,123원 (확정 전 직권취소로 금액 변동 가능)\n- 12/1 이후 구매확정분은 2027-02-15 지급 (금액 미정)\n- 지급 계좌: 토스뱅크 100*****5789 (자동 정산)\n- 근거: brandconnect.naver.com > 정산 관리 > 커넥트 정산 > 지급 리포트 (2026.12 정산 20,752원 / 지급 예정일 2026.12.15, 2026-11-30 조회)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=Zm0zcWU5OTY3dTBhaTFnNnA4ZXVuYXFwYjQgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "lepgbn3ssis12bpukofrcmvuo0_20270115",
+    "title": "신한카드 결제일",
+    "rawTitle": "💳 신한카드 결제일",
+    "tag": "💳",
+    "category": "payment",
+    "allDay": true,
+    "start": "2027-01-15",
+    "end": "2027-01-16",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "매달 15일 신한카드 이용대금 결제일",
+    "htmlLink": "https://www.google.com/calendar/event?eid=bGVwZ2JuM3NzaXMxMmJwdWtvZnJjbXZ1bzBfMjAyNzAxMTUgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "0n9019bhh54id2j4245tu7bss4",
+    "title": "쿠팡 파트너스 11월 실적 입금 (집계 67,285원 / 1-15)",
+    "rawTitle": "[정산예정] 쿠팡 파트너스 11월 실적 입금 (집계 67,285원 / 1-15)",
+    "tag": "정산예정",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2027-01-15",
+    "end": "2027-01-16",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "쿠팡 파트너스 11월 실적 정산 — 2027-01-15 지급 예정 (금액 집계 중)\n- 2026-11-30 조회 수익 요약: 11월 최종 수익금 67,285원 (구매 3,654,700원·취소 -177,130원·합산 3,477,570원 / 최근 업데이트 2026-11-29)\n  (11-26 조회 24,699원 → 11-30 조회 67,285원. 대시보드 \"이번 달 집계\"는 66,529원으로 표시 기준이 다름)\n- 11월 30일 주문분까지 반영되어 12월 25일경 2026. 12. 정산 리포트에서 최종 확정, 원천세 약 3.3% 공제 후 2027-01-15경 입금 (예상 실수령 약 65,000원)\n- 참고: 10월 실적분 공급가액 209,849원 - 원천세 6,910원 = 실지급 202,939원, 지급 리포트 \"지급 진행 중\"(지급일자 미표기) → 2026-12-15 예정\n- 근거: partners.coupang.com > 수익 리포트 > 수익 요약 (2026-11-30 10:15 KST 조회)",
+    "htmlLink": "https://www.google.com/calendar/event?eid=MG45MDE5YmhoNTRpZDJqNDI0NXR1N2JzczQgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   }
+  ]
  }
 }

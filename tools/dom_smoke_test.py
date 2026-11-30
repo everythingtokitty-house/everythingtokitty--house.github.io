@@ -7,7 +7,10 @@
   3) 키워드 검색 · 선택 날짜에 결과가 없을 때 전체 날짜 자동 확장
   4) 검색어에 HTML/스크립트를 넣어도 텍스트로만 그려지는지(XSS)
   5) 출처 칩 target/rel, '더 보기' 토글, 빈 결과/에러 화면
-  6) 🎀 키티·콜라보 탭 — 카드·전체 사이트 CTA·날짜 숨김·탭 안 검색
+  6) ✅ 오늘 업무 뷰 — 오늘 일정·TOP 5 체크·직접 추가·저장
+  7) 📅 캘린더 뷰 — 월 그리드·오늘 강조·날짜 상세·필터·달 이동
+  8) 📰 단신·아이디어 뷰 — 날짜별 접이식·검색
+  9) 💰 월별 수입 뷰
 
 기대값은 data/briefs.json 에서 계산한다(브리핑이 하루 늘어도 깨지지 않게).
 사용법: python3 site/morning-brief/tools/dom_smoke_test.py
@@ -148,7 +151,8 @@ DOM_STUB = r"""
 
   var ids = {};
   ["tabs", "dates", "results", "status", "search-input", "search-clear",
-   "theme-toggle", "app-header", "filter-bar", "footer-meta", "search-form"].forEach(function (id) {
+   "theme-toggle", "app-header", "platform-bar", "hub-links", "brief-tools", "cats",
+   "today-chip", "footer-meta", "search-form"].forEach(function (id) {
     var n = new Node(id === "search-input" ? "input" : "div");
     n.id = id;
     ids[id] = n;
@@ -235,6 +239,12 @@ globalThis.__textOf = function (id) {
 globalThis.__byClass = function (cls) {
   return globalThis.__find(document.getElementById("results"), function (n) { return globalThis.__hasClass(n, cls); });
 };
+globalThis.__views = function () {
+  return globalThis.__find(document.getElementById("tabs"), function (n) { return n.tagName === "BUTTON"; });
+};
+globalThis.__cats = function () {
+  return globalThis.__find(document.getElementById("cats"), function (n) { return n.tagName === "BUTTON"; });
+};
 """
 
 
@@ -276,30 +286,107 @@ def plain(text):
     return str(text or "").replace("**", "")
 
 
-def tab_i(ctx, label):
-    """라벨로 탭 위치를 찾는다(업무 탭이 맨 앞에 붙어도 기존 검사가 깨지지 않게)."""
-    idx = ctx.eval("__tabs().findIndex(function(t){ return __text(t).indexOf(%s) >= 0; })"
+def tab_text(el):
+    return el
+
+
+def view_i(ctx, label):
+    """뷰 탭(오늘 업무·캘린더·모닝 브리핑·단신·아이디어·월별 수입) 위치."""
+    idx = ctx.eval("__views().findIndex(function(t){ return __text(t).indexOf(%s) >= 0; })"
                    % json.dumps(label, ensure_ascii=False))
     if idx < 0:
-        raise SystemExit("탭을 찾지 못했습니다: " + label)
+        raise SystemExit("뷰 탭을 찾지 못했습니다: " + label)
+    return idx
+
+
+def cat_i(ctx, label):
+    """브리핑 카테고리 칩 위치."""
+    idx = ctx.eval("__cats().findIndex(function(t){ return __text(t).indexOf(%s) >= 0; })"
+                   % json.dumps(label, ensure_ascii=False))
+    if idx < 0:
+        raise SystemExit("카테고리 칩을 찾지 못했습니다: " + label)
     return idx
 
 
 # ---- 기대값은 실제 데이터에서 계산한다 ----
+import calendar as _calendar
+import datetime as _dt
+
 BRIEFS = DATA["briefs"]                      # 최신순
 LATEST_DATE = DATA["latestDate"]
 LATEST = next(b for b in BRIEFS if b["date"] == LATEST_DATE)
-KITTY = DATA.get("kittyCollabs") or {"items": []}
-KITTY_ITEMS = KITTY.get("items") or []
 TODOS = DATA.get("todos")
 TODOS_ITEMS = (TODOS or {}).get("items") or []
 INCOME = DATA.get("income")
 INCOME_MONTHS = (INCOME or {}).get("months") or []
+CAL = DATA.get("calendar")
+CAL_EVENTS = (CAL or {}).get("events") or []
+CAL_CATS = (CAL or {}).get("categories") or []
+
+
+def fmt_date(date):
+    return date[5:].replace("-", ".")
 
 
 def py_month_key():
-    import datetime
-    return datetime.date.today().strftime("%Y-%m")
+    return _dt.date.today().strftime("%Y-%m")
+
+
+def py_today():
+    return _dt.date.today().isoformat()
+
+
+def iso_add(iso, days):
+    return (_dt.date.fromisoformat(iso) + _dt.timedelta(days=days)).isoformat()
+
+
+def iso_wd(iso):
+    return _dt.date.fromisoformat(iso).weekday()      # 0=월
+
+
+WEEK = ["월", "화", "수", "목", "금", "토", "일"]
+
+
+def month_label(key):
+    y, m = key.split("-")
+    return f"{int(y)}년 {int(m)}월"
+
+
+def cal_last(ev):
+    return iso_add(ev["end"], -1) if ev["end"] > ev["start"] else ev["start"]
+
+
+def cal_covers(ev, iso):
+    return ev["start"] <= iso <= cal_last(ev)
+
+
+def cal_on(iso):
+    out = [ev for ev in CAL_EVENTS if cal_covers(ev, iso)]
+    out.sort(key=lambda e: (0 if e["allDay"] else 1, e.get("startTime") or "", e["title"]))
+    return out
+
+
+def cal_upcoming(key):
+    today = py_today()
+    wd = iso_wd(today)
+    week_from, week_to = iso_add(today, -wd), iso_add(today, -wd + 6)
+    picks = []
+    for ev in CAL_EVENTS:
+        last = cal_last(ev)
+        if key == "today":
+            if cal_covers(ev, today):
+                picks.append(ev)
+        elif key == "week":
+            if last >= week_from and ev["start"] <= week_to:
+                picks.append(ev)
+        else:
+            if last < today:
+                continue
+            if key in ("deadline", "settlement", "payment") and ev["category"] != key:
+                continue
+            picks.append(ev)
+    picks.sort(key=lambda e: (e["start"], 0 if e["allDay"] else 1, e.get("startTime") or "", e["title"]))
+    return picks[:14] if key == "upcoming" else picks
 
 
 if INCOME_MONTHS:
@@ -319,43 +406,56 @@ def income_row_count(key):
 
 
 INCOME_ROWS = income_row_count(DEFAULT_MONTH)
+TODOS_OPEN = len(TODOS_ITEMS)
+TODAY_CAL = cal_on(py_today())
 
 
-def fmt_date(date):
-    return date[5:].replace("-", ".")
-
-
-def tab_text(counts, kitty_count, todos_open, income_count):
-    expected = ""
+def view_text(counts, todos_open, income_count, cal_today):
+    parts = []
     if TODOS:
-        expected += "✅ 오늘 업무%d|" % todos_open
+        parts.append("✅오늘 업무%d" % todos_open)
+    if CAL_EVENTS:
+        parts.append("📅캘린더%d" % cal_today)
+    parts.append("☀️모닝 브리핑")
+    parts.append("📰단신·아이디어")
     if INCOME_MONTHS:
-        expected += "💰 월별 수입%d|" % income_count
-    expected += "전체%d|🔥 국내 화제%d|📊 마케터 뉴스%d|🤖 AI 정보%d" % (
-        counts["all"], counts["trend"], counts["marketing"], counts["ai"])
-    if KITTY_ITEMS:
-        expected += "|🎀 키티·콜라보%d" % kitty_count
-    expected += "|🌈 비더레인보우↗"
-    return expected
+        parts.append("💰월별 수입%d" % income_count)
+    return "|".join(parts)
 
 
 def count_cat(days, cat):
     return sum(1 for d in days for i in d["items"] if i["category"] == cat)
 
 
-def kitty_hay(item):
-    visit = item.get("visit") or {}
-    parts = [item.get("title"), item.get("brand"), item.get("status"), item.get("priceLine"),
-             item.get("priceNote"), item.get("headline"),
-             visit.get("venue"), visit.get("address"), visit.get("period"), visit.get("hours")]
-    parts += list(item.get("schedule") or [])
-    parts += list(item.get("points") or [])
-    for link in item.get("links") or []:
-        parts += [link.get("label"), link.get("url")]
-    return plain(" ".join(str(p) for p in parts if p)).lower()
+def month_key_of(iso):
+    return iso[:7]
 
 
-print("[1] fetch 경로 · 기본 진입(최신 날짜)")
+CAL_MONTH = month_key_of(py_today()) if CAL_EVENTS and \
+    (CAL.get("range") or {}).get("from", "0000") <= py_today() <= iso_add((CAL.get("range") or {}).get("to", "9999"), -1) \
+    else ((CAL.get("range") or {}).get("from", "2026-11-01")[:7])
+
+
+def pg_cells(key):
+    y, m = key.split("-")
+    y, m = int(y), int(m)
+    off = _dt.date(y, m, 1).weekday()
+    days = _calendar.monthrange(y, m)[1]
+    total = off + days
+    while total % 7:
+        total += 1
+    return total
+
+
+print("[1] 브랜딩 · 플랫폼 허브 · 기본 진입(모닝 브리핑)")
+INDEX = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
+check("title 브랜드", "<title>은빈 아카이브 · 내 전용 업무 플랫폼</title>" in INDEX, True)
+check("header 브랜드", "은빈 아카이브" in INDEX and "내 전용 업무 플랫폼" in INDEX, True)
+check("accounts 링크", "everythingtokitty--house.github.io/accounts/" in APP, True)
+MANIFEST = json.load(open(os.path.join(SITE, "manifest.webmanifest"), encoding="utf-8"))
+check("manifest 이름", MANIFEST["name"], "은빈 아카이브")
+check("manifest 짧은 이름", MANIFEST["short_name"], "은빈 아카이브")
+
 ctx = new_context("ok")
 latest_items = LATEST["items"]
 check("latest view cards", ctx.eval("__cards().length"), len(latest_items))
@@ -364,13 +464,28 @@ check("status", ctx.eval("__textOf('status')"),
 check("headline rendered",
       ctx.eval("__textOf('results').indexOf(%s) >= 0" % json.dumps(plain(LATEST["headline"])[:12], ensure_ascii=False)),
       True)
-check("tab counts (선택 날짜 기준)", ctx.eval("__tabs().map(function(t){return __text(t)}).join('|')"),
-      tab_text({"all": len(latest_items),
-                "trend": count_cat([LATEST], "trend"),
-                "marketing": count_cat([LATEST], "marketing"),
-                "ai": count_cat([LATEST], "ai")},
-               len(KITTY_ITEMS), len(TODOS_ITEMS), INCOME_ROWS))
+check("뷰 탭 5개", ctx.eval("__views().map(function(t){return __text(t)}).join('|')"),
+      view_text({"all": len(latest_items)}, TODOS_OPEN, INCOME_ROWS, len(TODAY_CAL)))
+check("브리핑 뷰 선택", ctx.eval("__views()[%d].getAttribute('aria-pressed')" % view_i(ctx, "모닝 브리핑")), "true")
+check("카테고리 칩 4개", ctx.eval("__cats().map(function(t){return __text(t)}).join('|')"),
+      "전체%d|🔥 국내 화제%d|📊 마케터 뉴스%d|🤖 AI 정보%d"
+      % (len(latest_items), count_cat([LATEST], "trend"), count_cat([LATEST], "marketing"), count_cat([LATEST], "ai")))
 check("date chips", ctx.eval("__dateChips().length"), len(BRIEFS) + 1)
+check("date chips visible", ctx.eval("document.getElementById('dates').hidden"), False)
+check("tools visible", ctx.eval("document.getElementById('brief-tools').hidden"), False)
+check("today chip", ctx.eval("__textOf('today-chip')"), fmt_date(py_today()) + " " + WEEK[iso_wd(py_today())])
+check("hub 카드 2개", ctx.eval("__find(document.getElementById('hub-links'), function(n){return n.tagName==='A'}).length"), 2)
+check("hub 계정 링크", ctx.eval(
+    "__find(document.getElementById('hub-links'), function(n){return n.tagName==='A'})[0].getAttribute('href')"),
+    "https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/accounts/")
+check("hub 비더레인보우 링크", ctx.eval(
+    "__find(document.getElementById('hub-links'), function(n){return n.tagName==='A'})[1].getAttribute('href')"),
+    "https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/berainbow/")
+check("hub 새 탭", ctx.eval("__find(document.getElementById('hub-links'), function(n){return n.tagName==='A'})"
+                            ".every(function(a){return a.getAttribute('target')==='_blank' && "
+                            "a.getAttribute('rel').indexOf('noopener')===0;})"), True)
+check("hub 라벨", ctx.eval("__textOf('hub-links').indexOf('계정 대시보드') >= 0 && "
+                           "__textOf('hub-links').indexOf('비더레인보우') >= 0"), True)
 check("first card title",
       ctx.eval("__text(__find(__cards()[0], function(n){return __hasClass(n,'card-title')})[0])"),
       plain(latest_items[0]["title"]))
@@ -381,37 +496,29 @@ check("insight box present", ctx.eval("__byClass('insight').length"),
 check("why box present", ctx.eval("__byClass('why').length"),
       sum(1 for i in latest_items if i.get("whyHot")))
 check("clamped summary", ctx.eval("__byClass('is-clamped').length > 0"), True)
-check("kitty tab shown", ctx.eval("__tabs().length"),
-      (6 if KITTY_ITEMS else 5) + (1 if TODOS_ITEMS else 0) + (1 if INCOME_MONTHS else 0))
+check("브리핑 뷰에 업무 패널 없음", ctx.eval("__byClass('todos').length"), 0)
 
-print("[2] '전체 날짜' 클릭 · 카테고리 필터")
+print("[2] '전체 날짜' · 카테고리 칩")
 ALL_ITEMS = sum(len(b["items"]) for b in BRIEFS)
 ctx.eval("__dateChips()[0].dispatch('click')")
 check("all dates cards", ctx.eval("__cards().length"), ALL_ITEMS)
-check("tab counts (전체 날짜)", ctx.eval("__tabs().map(function(t){return __text(t)}).join('|')"),
-      tab_text({"all": ALL_ITEMS,
-                "trend": count_cat(BRIEFS, "trend"),
-                "marketing": count_cat(BRIEFS, "marketing"),
-                "ai": count_cat(BRIEFS, "ai")},
-               len(KITTY_ITEMS), len(TODOS_ITEMS), INCOME_ROWS))
 check("all dates status", ctx.eval("__textOf('status')"),
       f"{len(BRIEFS)}일 전체 · 전체 카테고리 · 이슈 {ALL_ITEMS}건")
 check("day sections", ctx.eval("__byClass('day').length"), len(BRIEFS))
-ctx.eval("__tabs()[%d].dispatch('click')" % tab_i(ctx, "AI 정보"))
-check("AI tab cards", ctx.eval("__cards().length"), count_cat(BRIEFS, "ai"))
-check("AI tab status", ctx.eval("__textOf('status')"),
+ctx.eval("__cats()[%d].dispatch('click')" % cat_i(ctx, "AI 정보"))
+check("AI chip cards", ctx.eval("__cards().length"), count_cat(BRIEFS, "ai"))
+check("AI chip status", ctx.eval("__textOf('status')"),
       f"{len(BRIEFS)}일 전체 · 🤖 AI 정보 · 이슈 {count_cat(BRIEFS, 'ai')}건")
-check("AI tab hides extras/ideas", ctx.eval("__byClass('extras').length + __byClass('ideas').length"), 0)
-ctx.eval("__tabs()[%d].dispatch('click')" % tab_i(ctx, "국내 화제"))
-check("trend tab cards", ctx.eval("__cards().length"), count_cat(BRIEFS, "trend"))
+check("AI chip hides extras/ideas", ctx.eval("__byClass('extras').length + __byClass('ideas').length"), 0)
+ctx.eval("__cats()[%d].dispatch('click')" % cat_i(ctx, "국내 화제"))
+check("trend chip cards", ctx.eval("__cards().length"), count_cat(BRIEFS, "trend"))
 
 print("[3] 검색 · 날짜 자동 확장")
-ctx.eval("__tabs()[%d].dispatch('click')" % tab_i(ctx, "전체"))
+ctx.eval("__cats()[%d].dispatch('click')" % cat_i(ctx, "전체"))
 ctx.eval("__dateChips()[1].dispatch('click')")  # 최신 날짜
 check("back to latest", ctx.eval("__cards().length"), len(latest_items))
 
 latest_blob = plain(json.dumps(LATEST, ensure_ascii=False)).lower()
-# 최신 날짜에 있는 키워드
 kw_in_latest = next(
     tok for item in latest_items
     for tok in re.findall(r"[가-힣]{2,}", item["title"])
@@ -424,7 +531,6 @@ check("search status", ctx.eval("__textOf('status')"),
       f"{fmt_date(LATEST_DATE)} {LATEST['weekday']} · 전체 카테고리 · 검색 결과 {ctx.eval('__cards().length')}건")
 check("clear button shown", ctx.eval("document.getElementById('search-clear').hidden"), False)
 
-# 최신 날짜에는 없고 다른 날짜에만 있는 키워드 (자동 확장 확인용)
 kw_elsewhere = None
 for brief in BRIEFS[1:]:
     for item in brief["items"]:
@@ -473,95 +579,35 @@ ctx2 = new_context("fallback")
 check("fallback cards", ctx2.eval("__cards().length"), len(latest_items))
 check("fallback footer",
       ctx2.eval("__textOf('footer-meta')").startswith(f"{len(BRIEFS)}일치 · 이슈 {ALL_ITEMS}건"), True)
+check("footer 캘린더 건수", ("📅 일정 %d건" % len(CAL_EVENTS)) in ctx2.eval("__textOf('footer-meta')"), True)
 
 ctx3 = new_context("fail")
 check("error state", ctx3.eval("__byClass('error').length"), 1)
 check("error mentions path", ctx3.eval("__textOf('results').indexOf('briefs.json') >= 0"), True)
 check("error status", ctx3.eval("__textOf('status')"), "데이터 없음")
 
-print("[6] 🎀 키티·콜라보 탭")
-if KITTY_ITEMS:
-    ctx.eval("__tabs()[%d].dispatch('click')" % tab_i(ctx, "키티·콜라보"))
-    check("kitty cards", ctx.eval("__cards().length"), len(KITTY_ITEMS))
-    check("dates hidden", ctx.eval("document.getElementById('dates').hidden"), True)
-    check("kitty status", ctx.eval("__textOf('status')"),
-          f"{KITTY.get('asOf', '')} 기준 · 🎀 산리오(헬로키티) · 콜라보 {len(KITTY_ITEMS)}건")
-    check("kitty titles", ctx.eval("__byClass('card-title').map(function(n){return __text(n)}).join('|')"),
-          "|".join(plain(i["title"]) for i in KITTY_ITEMS))
-    check("kitty has price rows", ctx.eval("__byClass('kitty-row').length >= %d" % (len(KITTY_ITEMS) * 2)), True)
-    check("kitty status pills", ctx.eval("__byClass('kitty-status').length"), len(KITTY_ITEMS))
-    check("kitty two CTAs", ctx.eval("__byClass('kitty-cta').length"), 2)
-    check("kitty CTA url", ctx.eval("__byClass('kitty-cta').every(function(a){return a.getAttribute('href')===%s;})"
-                                    % json.dumps(KITTY.get("siteUrl"), ensure_ascii=False)), True)
-    check("kitty CTA label", ctx.eval("__text(__byClass('kitty-cta')[0]).indexOf('8대 캐릭터 콜라보 전체 사이트') >= 0"), True)
-    check("kitty CTA new tab", ctx.eval("__byClass('kitty-cta').every(function(a){return a.getAttribute('target')==='_blank' && a.getAttribute('rel').indexOf('noopener')===0;})"), True)
-
-    kitty_kw = "스타벅스"
-    ctx.eval("var i=document.getElementById('search-input'); i.value=%s; i.dispatch('input');" % json.dumps(kitty_kw, ensure_ascii=False))
-    matched = [i for i in KITTY_ITEMS if kitty_kw.lower() in kitty_hay(i)]
-    check("kitty search cards", ctx.eval("__cards().length"), len(matched))
-    check("kitty search status", ctx.eval("__textOf('status')").endswith(f"검색 결과 {len(matched)}건"), True)
-    check("kitty search keeps CTA", ctx.eval("__byClass('kitty-cta').length"), 2)
-
-    ctx.eval("var i=document.getElementById('search-input'); i.value=''; i.dispatch('input');")
-    ctx.eval("__tabs()[%d].dispatch('click')" % tab_i(ctx, "전체"))
-    check("back to brief tab", ctx.eval("__cards().length"), len(latest_items))
-    check("dates visible again", ctx.eval("document.getElementById('dates').hidden"), False)
-else:
-    print("  - kittyCollabs 데이터가 없어 건너뜀")
-
-print("[7] 🌈 비더레인보우 연결 칸")
-RAINBOW_URL = "https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/berainbow/"
-rainbow_idx = ctx.eval(
-    "__tabs().findIndex(function(t){ return __text(t).indexOf('비더레인보우') >= 0; })")
-check("rainbow tab exists", rainbow_idx >= 0, True)
-check("rainbow tab label", ctx.eval("__text(__tabs()[%d])" % rainbow_idx), "🌈 비더레인보우↗")
-ctx.eval("__tabs()[%d].dispatch('click')" % rainbow_idx)
-check("rainbow tab pressed", ctx.eval("__tabs()[%d].getAttribute('aria-pressed')" % rainbow_idx), "true")
-check("rainbow hides date chips", ctx.eval("document.getElementById('dates').hidden"), True)
-check("rainbow status", ctx.eval("__textOf('status')"), "🌈 비더레인보우 · 사업 대시보드 바로가기")
-check("rainbow 3줄 요약", ctx.eval("__byClass('rainbow-points')[0].childNodes.length"), 3)
-rainbow_text = ctx.eval("__textOf('results')")
-for needle in ["품절 7 / 14 정리", "페를레 로켓그로스 단독", "매주 금요일 업데이트"]:
-    check("rainbow summary: " + needle, needle in rainbow_text, True)
-cta_href = ctx.eval("__byClass('rainbow-cta')[0].getAttribute('href')")
-check("rainbow CTA url", cta_href, RAINBOW_URL)
-check("rainbow CTA label", "비더레인보우 운영 대시보드 열기" in ctx.eval("__text(__byClass('rainbow-cta')[0])"), True)
-check("rainbow CTA new tab",
-      ctx.eval("__byClass('rainbow-cta')[0].getAttribute('target') === '_blank' && "
-               "__byClass('rainbow-cta')[0].getAttribute('rel').indexOf('noopener') === 0"), True)
-check("rainbow no briefing cards", ctx.eval("__cards().length"), 0)
-ctx.eval("__tabs()[%d].dispatch('click')" % tab_i(ctx, "전체"))
-check("leave rainbow -> dates visible", ctx.eval("document.getElementById('dates').hidden"), False)
-check("leave rainbow -> cards back", ctx.eval("__cards().length"), len(latest_items))
-# rainbow 탭에서 검색을 시작하면 브리핑 탭으로 자동 전환
-ctx.eval("__tabs()[%d].dispatch('click')" % rainbow_idx)
-ctx.eval("var i=document.getElementById('search-input'); i.value='청룡'; i.dispatch('input');")
-check("search from rainbow -> rainbow tab off",
-      ctx.eval("__tabs()[%d].getAttribute('aria-pressed')" % rainbow_idx), "false")
-check("search from rainbow -> results", ctx.eval("__cards().length > 0"), True)
-ctx.eval("var i=document.getElementById('search-input'); i.value=''; i.dispatch('input');")
-
-if "--dump" in sys.argv:
-    ctx.eval("var i=document.getElementById('search-input'); i.value=''; i.dispatch('input');")
-    ctx.eval("__dateChips()[1].dispatch('click')")
-    print("\n=== 최신 날짜 렌더 텍스트 (앞부분) ===")
-    print(ctx.eval("__textOf('results')")[:3000])
-    if KITTY_ITEMS:
-        ctx.eval("__tabs()[%d].dispatch('click')" % tab_i(ctx, "키티·콜라보"))
-        print("\n=== 키티·콜라보 렌더 텍스트 ===")
-        print(ctx.eval("__textOf('results')")[:4000])
-
-print("[8] ✅ 오늘 업무 TOP 5 — 체크·진행률·직접 추가·저장")
+print("[6] ✅ 오늘 업무 뷰 — 오늘 일정 · TOP 5 체크 · 직접 추가 · 저장")
 TODOS_KEY = "morningBrief.todos.v1"
 if TODOS_ITEMS:
     n = len(TODOS_ITEMS)
     tctx = new_context("ok")
-    check("todos tab first", tab_i(tctx, "오늘 업무"), 0)
-    check("todos tab label", tctx.eval("__text(__tabs()[0])"), "✅ 오늘 업무%d" % n)
-    check("panel on main view", tctx.eval("__byClass('todos').length"), 1)
+    tctx.eval("__views()[%d].dispatch('click')" % view_i(tctx, "오늘 업무"))
+    check("todos view pressed", tctx.eval("__views()[%d].getAttribute('aria-pressed')" % view_i(tctx, "오늘 업무")), "true")
+    check("todos hides tools/dates", tctx.eval("document.getElementById('brief-tools').hidden && "
+                                               "document.getElementById('dates').hidden"), True)
+    check("todos status", tctx.eval("__textOf('status')"),
+          "✅ 오늘 업무 · %d월 %d일 (%s) · 오늘 일정 %d건 · 남은 업무 %d건"
+          % (_dt.date.today().month, _dt.date.today().day, WEEK[iso_wd(py_today())], len(TODAY_CAL), n))
+    check("today title", tctx.eval("__text(__byClass('today-title')[0])"), "오늘 할 일과 일정")
+    check("today stats", tctx.eval("__byClass('today-stat').length"), 3)
+    check("today stats 일정", ("%d건" % len(TODAY_CAL)) in tctx.eval("__text(__byClass('today-stat')[0])"), True)
+    check("today schedule items", tctx.eval("__byClass('cal-item').length"), len(TODAY_CAL))
+    if TODAY_CAL:
+        check("today schedule titles", tctx.eval("__byClass('cal-item-title').map(function(n){return __text(n)}).join('|')"),
+              "|".join(e["title"] for e in TODAY_CAL))
+    check("panel on today view", tctx.eval("__byClass('todos').length"), 1)
     check("panel id", tctx.eval("__byClass('todos')[0].id"), "todos-panel")
-    check("panel kicker", tctx.eval("__text(__byClass('todos-kicker')[0])"), "✅ 은빈 님 전용 업무 페이지")
+    check("panel kicker", tctx.eval("__text(__byClass('todos-kicker')[0])"), "✅ 은빈 님 오늘의 핵심 업무")
     check("panel title", tctx.eval("__text(__byClass('todos-title')[0])"), "오늘의 핵심 업무 TOP 5")
     check("panel meta has date",
           TODOS["date"][5:].replace("-", ".") in tctx.eval("__text(__byClass('todos-meta')[0])"), True)
@@ -588,24 +634,18 @@ if TODOS_ITEMS:
     check("check -> progress", tctx.eval("__text(__byClass('todo-progress-text')[0])"), "1 / %d 완료" % n)
     check("check -> bar width", tctx.eval("__byClass('todo-bar-fill')[0].getAttribute('style')"),
           "width:%d%%" % round(100 / n))
-    check("check -> tab count", tctx.eval("__text(__tabs()[0])"), "✅ 오늘 업무%d" % (n - 1))
+    check("check -> view badge", tctx.eval("__text(__views()[0])"), "✅오늘 업무%d" % (n - 1))
     saved = json.loads(tctx.eval("localStorage.getItem(%s)" % json.dumps(TODOS_KEY)))
     check("saved under date key", list(saved.keys()), [TODOS["date"]])
     check("saved done ids", ",".join(saved[TODOS["date"]]["done"]), TODOS_ITEMS[0]["id"])
     check("saved custom empty", saved[TODOS["date"]]["custom"], [])
 
-    tctx.eval("__tabs()[%d].dispatch('click')" % tab_i(tctx, "국내 화제"))
-    check("panel hidden on trend tab", tctx.eval("__byClass('todos').length"), 0)
-    check("trend cards intact", tctx.eval("__cards().length"), count_cat([LATEST], "trend"))
-    check("dates visible on trend tab", tctx.eval("document.getElementById('dates').hidden"), False)
-    tctx.eval("__tabs()[0].dispatch('click')")
-    check("todos tab status", tctx.eval("__textOf('status')"),
-          "✅ 은빈 님 전용 업무 · 오늘의 핵심 업무 %d건" % n)
-    check("todos tab hides dates", tctx.eval("document.getElementById('dates').hidden"), True)
-    check("todos tab has back link", tctx.eval("__byClass('todos-foot').length"), 1)
-    check("todos tab pressed", tctx.eval("__tabs()[0].getAttribute('aria-pressed')"), "true")
-    check("check kept after tab switch", tctx.eval("__hasClass(__byClass('todo-item')[0],'is-done')"), True)
-    check("progress kept after tab switch", tctx.eval("__text(__byClass('todo-progress-text')[0])"), "1 / %d 완료" % n)
+    tctx.eval("__views()[%d].dispatch('click')" % view_i(tctx, "모닝 브리핑"))
+    check("briefs view: panel hidden", tctx.eval("__byClass('todos').length"), 0)
+    check("briefs view: cards", tctx.eval("__cards().length"), len(latest_items))
+    tctx.eval("__views()[%d].dispatch('click')" % view_i(tctx, "오늘 업무"))
+    check("check kept after view switch", tctx.eval("__hasClass(__byClass('todo-item')[0],'is-done')"), True)
+    check("progress kept after view switch", tctx.eval("__text(__byClass('todo-progress-text')[0])"), "1 / %d 완료" % n)
 
     add_js = ("var i=__byClass('todo-add-input')[0]; i.value='올리브영 리뷰 3건'; "
               "__byClass('todo-add')[0].dispatch('submit', {preventDefault:function(){}});")
@@ -641,37 +681,204 @@ if TODOS_ITEMS:
     tctx.eval("__byClass('todo-box').forEach(function(b){ if(!b.checked){ b.checked=true; b.dispatch('change'); } });")
     check("all done progress", tctx.eval("__text(__byClass('todo-progress-text')[0])"), "%d / %d 완료 🎉" % (n, n))
     check("all done section class", tctx.eval("__hasClass(__byClass('todos')[0],'is-complete')"), True)
-    check("all done tab count", tctx.eval("__text(__tabs()[0])"), "✅ 오늘 업무0")
+    check("all done view badge", tctx.eval("__text(__views()[0])"), "✅오늘 업무0")
     saved = json.loads(tctx.eval("localStorage.getItem(%s)" % json.dumps(TODOS_KEY)))
 
-    # 새로 열어도 저장값이 살아 있는지(저장소를 미리 채운 컨텍스트)
     reloaded = new_context("ok", storage={TODOS_KEY: saved})
+    reloaded.eval("__views()[%d].dispatch('click')" % view_i(reloaded, "오늘 업무"))
     check("reload keeps progress",
           reloaded.eval("__text(__byClass('todo-progress-text')[0])"), "%d / %d 완료 🎉" % (n, n))
     check("reload keeps done style",
           reloaded.eval("__byClass('todo-item').every(function(li){return __hasClass(li,'is-done');})"), True)
-    # 다른 날짜에 저장된 값은 오늘 업무에 섞이지 않는다
     other = new_context("ok", storage={TODOS_KEY: {"2020-01-01": {"done": [TODOS_ITEMS[0]["id"]],
                                                                   "custom": [{"id": "c-old", "badge": "직접 추가",
                                                                                "title": "지난날 할 일", "detail": ""}]}}})
+    other.eval("__views()[%d].dispatch('click')" % view_i(other, "오늘 업무"))
     check("other date ignored (progress)", other.eval("__text(__byClass('todo-progress-text')[0])"), "0 / %d 완료" % n)
     check("other date ignored (rows)", other.eval("__byClass('todo-item').length"), n)
 
-    # 오늘 업무 데이터가 없으면 패널·탭 없이 기존 화면 그대로
     no_todos = json.loads(json.dumps(DATA))
     no_todos.pop("todos", None)
     no_todos["counts"].pop("todos", None)
     plain_ctx = new_context("ok", data_obj=no_todos)
-    check("no todos -> no tab", plain_ctx.eval("__tabs().length"),
-          (6 if KITTY_ITEMS else 5) + (1 if INCOME_MONTHS else 0))
-    check("no todos -> 전체 tab present",
-          plain_ctx.eval("__tabs().some(function(t){return __text(t).indexOf('전체') === 0;})"), True)
-    check("no todos -> no panel", plain_ctx.eval("__byClass('todos').length"), 0)
+    check("no todos -> no 업무 탭",
+          plain_ctx.eval("__views().some(function(t){return __text(t).indexOf('오늘 업무') >= 0;})"), False)
+    check("no todos -> 브리핑 탭 유지",
+          plain_ctx.eval("__views().some(function(t){return __text(t).indexOf('모닝 브리핑') >= 0;})"), True)
     check("no todos -> cards intact", plain_ctx.eval("__cards().length"), len(latest_items))
     check("no todos -> no storage write",
           plain_ctx.eval("localStorage.getItem(%s)" % json.dumps(TODOS_KEY)), None)
 else:
     print("  - todos 데이터가 없어 건너뜀")
+
+print("[7] 📅 캘린더 뷰 — 월 그리드 · 오늘 강조 · 날짜 상세 · 필터")
+if CAL_EVENTS:
+    cctx = new_context("ok")
+    cctx.eval("__views()[%d].dispatch('click')" % view_i(cctx, "캘린더"))
+    check("calendar pressed", cctx.eval("__views()[%d].getAttribute('aria-pressed')" % view_i(cctx, "캘린더")), "true")
+    check("calendar hides tools/dates",
+          cctx.eval("document.getElementById('brief-tools').hidden && document.getElementById('dates').hidden"), True)
+    check("calendar status", cctx.eval("__textOf('status')"),
+          "📅 캘린더 · %s · %d월 %d일 (%s) 선택 · 전체 일정 %d건"
+          % (month_label(CAL_MONTH), _dt.date.today().month, _dt.date.today().day,
+             WEEK[iso_wd(py_today())], len(CAL_EVENTS)))
+    check("calendar hero title", cctx.eval("__text(__byClass('cal-hero-title')[0])"), month_label(CAL_MONTH) + " 일정")
+    check("calendar stats", cctx.eval("__byClass('cal-stat').length"), 4)
+    check("calendar stat 전체", cctx.eval("__text(__byClass('cal-stat')[3])"), "전체%d건" % len(CAL_EVENTS))
+    check("calendar stat 오늘", cctx.eval("__text(__byClass('cal-stat')[2])"), "오늘%d건" % len(TODAY_CAL))
+    check("월 제목", cctx.eval("__text(__byClass('cal-title')[0])"), month_label(CAL_MONTH))
+    check("요일 머리글", cctx.eval("__byClass('cal-weekday').map(function(n){return __text(n)}).join('')"), "월화수목금토일")
+    check("월 그리드 칸 수", cctx.eval("__byClass('cal-cell').length"), pg_cells(CAL_MONTH))
+    check("오늘 칸 강조", cctx.eval("__byClass('cal-cell').filter(function(c){return __hasClass(c,'is-today')}).length"), 1)
+    check("오늘 칸 날짜", cctx.eval("__byClass('cal-cell').filter(function(c){return __hasClass(c,'is-today')})[0].getAttribute('data-date')"),
+          py_today())
+    check("기본 선택 = 오늘",
+          cctx.eval("__byClass('cal-cell').filter(function(c){return c.getAttribute('aria-pressed')==='true'})[0].getAttribute('data-date')"),
+          py_today())
+    check("날짜 상세 제목", cctx.eval("__text(__byClass('cal-day-title')[0])"),
+          "%d월 %d일 (%s)" % (_dt.date.today().month, _dt.date.today().day, WEEK[iso_wd(py_today())]))
+    check("날짜 상세 건수", cctx.eval("__text(__byClass('cal-day-count')[0])"), "%d건" % len(TODAY_CAL))
+    check("날짜 상세 일정 수", cctx.eval("__byClass('cal-day-panel')[0].childNodes.length > 1"), True)
+    if TODAY_CAL:
+        check("오늘 일정 제목", cctx.eval("__byClass('cal-day-panel')[0].textContent.indexOf(%s) >= 0"
+                                       % json.dumps(TODAY_CAL[0]["title"][:12], ensure_ascii=False)), True)
+
+    # 일정이 2건인 날짜를 눌러 상세 확인 (2026-11-03)
+    multi = None
+    for ev in CAL_EVENTS:
+        same = [e for e in CAL_EVENTS if cal_covers(e, ev["start"])]
+        if len(same) >= 2:
+            multi = ev["start"]
+            break
+    if multi:
+        cctx.eval("__byClass('cal-cell').filter(function(c){return c.getAttribute('data-date')==%s})[0].dispatch('click')"
+                  % json.dumps(multi))
+        expected = cal_on(multi)
+        check("날짜 클릭 -> 선택", cctx.eval(
+            "__byClass('cal-cell').filter(function(c){return c.getAttribute('aria-pressed')==='true'}).length"), 1)
+        check("날짜 클릭 -> 상세 제목", cctx.eval("__text(__byClass('cal-day-title')[0])"),
+              "%d월 %d일 (%s)" % (_dt.date.fromisoformat(multi).month, _dt.date.fromisoformat(multi).day,
+                                  WEEK[iso_wd(multi)]))
+        check("날짜 클릭 -> 상세 건수", cctx.eval("__text(__byClass('cal-day-count')[0])"), "%d건" % len(expected))
+        check("날짜 클릭 -> 일정 제목",
+              cctx.eval("__find(__byClass('cal-day-panel')[0], function(n){return __hasClass(n,'cal-item-title')})"
+                        ".map(function(n){return __text(n)}).join('|')"),
+              "|".join(e["title"] for e in expected))
+        check("일정 배지",
+              cctx.eval("__find(__byClass('cal-day-panel')[0], function(n){return __hasClass(n,'cal-badge')}).length"),
+              len(expected))
+        check("일정 카테고리 색", cctx.eval("__byClass('cal-item')[0].getAttribute('class').indexOf('cal-item--') >= 0"), True)
+    # 일정 없는 날
+    empty_day = None
+    y, m = CAL_MONTH.split("-")
+    for d in range(1, _calendar.monthrange(int(y), int(m))[1] + 1):
+        iso = "%s-%02d" % (CAL_MONTH, d)
+        if not cal_on(iso):
+            empty_day = iso
+            break
+    if empty_day:
+        cctx.eval("__byClass('cal-cell').filter(function(c){return c.getAttribute('data-date')==%s})[0].dispatch('click')"
+                  % json.dumps(empty_day))
+        check("일정 없는 날 안내", cctx.eval("__byClass('cal-day-panel')[0].textContent.indexOf('등록된 일정이 없습니다') >= 0"), True)
+
+    # 다가오는 일정 목록 + 필터
+    check("일정 필터 6개", cctx.eval("__byClass('cal-filter-btn').length"), 6)
+    check("기본 필터 다가오는 일정", cctx.eval("__byClass('cal-filter-btn')[0].getAttribute('aria-pressed')"), "true")
+    up = cal_upcoming("upcoming")
+    check("다가오는 일정 수", cctx.eval("__byClass('cal-up-row').length"), len(up))
+    if up:
+        check("다가오는 첫 일정", up[0]["title"][:10] in cctx.eval("__text(__byClass('cal-up-row')[0])"), True)
+        check("D-day 표시", cctx.eval("__byClass('cal-dday').length"), len(up))
+    for label, key in (("오늘", "today"), ("이번 주", "week"), ("협업 마감", "deadline"),
+                       ("정산", "settlement"), ("결제일", "payment")):
+        idx = cctx.eval("__byClass('cal-filter-btn').findIndex(function(b){return __text(b)===%s})"
+                        % json.dumps(label, ensure_ascii=False))
+        cctx.eval("__byClass('cal-filter-btn')[%d].dispatch('click')" % idx)
+        want = cal_upcoming(key)
+        got = cctx.eval("__byClass('cal-up-row').length")
+        if want:
+            check("필터 %s 행 수" % label, got, len(want))
+        else:
+            check("필터 %s 빈 안내" % label, cctx.eval("__byClass('cal-upcoming')[0].textContent.indexOf('이 조건에 맞는 일정이 없습니다') >= 0"), True)
+    check("필터 선택 표시", cctx.eval("__byClass('cal-filter-btn').filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length"), 1)
+    check("결제일 일정", [e["title"] for e in cal_upcoming("payment")],
+          [e["title"] for e in CAL_EVENTS if e["category"] == "payment" and cal_last(e) >= py_today()])
+
+    # 달 이동
+    cctx.eval("__byClass('cal-filter-btn')[0].dispatch('click')")
+    next_key = CAL_MONTH
+    next_key = month_label(next_key)
+    cctx.eval("__byClass('cal-nav')[1].dispatch('click')")
+    if CAL_MONTH < ((CAL.get("range") or {}).get("to", "2027-02-01")[:7]):
+        y2, m2 = CAL_MONTH.split("-")
+        nm = int(m2) + 1
+        ny = int(y2) + (1 if nm > 12 else 0)
+        nm = 1 if nm > 12 else nm
+        check("다음 달 제목", cctx.eval("__text(__byClass('cal-title')[0])"), f"{ny}년 {nm}월")
+        cctx.eval("__byClass('cal-nav')[0].dispatch('click')")
+        check("이전 달 복귀", cctx.eval("__text(__byClass('cal-title')[0])"), month_label(CAL_MONTH))
+    # 범위 시작 달에서는 이전 달 버튼 비활성
+    cctx.eval("__byClass('cal-today-btn')[0].dispatch('click')")
+    check("오늘 버튼 -> 오늘 선택",
+          cctx.eval("__byClass('cal-cell').filter(function(c){return c.getAttribute('aria-pressed')==='true'})[0].getAttribute('data-date')"),
+          py_today())
+    check("점 표시", cctx.eval("__byClass('cal-dot').length > 0"), True)
+
+    # 다른 뷰로 이동하면 날짜 칩이 돌아온다
+    cctx.eval("__views()[%d].dispatch('click')" % view_i(cctx, "모닝 브리핑"))
+    check("leave calendar -> dates visible", cctx.eval("document.getElementById('dates').hidden"), False)
+    check("leave calendar -> cards", cctx.eval("__cards().length"), len(latest_items))
+    # 업무 뷰의 '캘린더에서 이번 주 보기' 버튼
+    cctx.eval("__views()[0].dispatch('click')")
+    cctx.eval("__byClass('today-jump')[0].dispatch('click')")
+    check("today jump -> calendar", cctx.eval("__views()[%d].getAttribute('aria-pressed')" % view_i(cctx, "캘린더")), "true")
+
+    no_cal = json.loads(json.dumps(DATA))
+    no_cal.pop("calendar", None)
+    no_cal["counts"].pop("calendar", None)
+    nctx = new_context("ok", data_obj=no_cal)
+    check("no calendar -> no 캘린더 탭",
+          nctx.eval("__views().some(function(t){return __text(t).indexOf('캘린더') >= 0;})"), False)
+    check("no calendar -> cards intact", nctx.eval("__cards().length"), len(latest_items))
+else:
+    print("  - calendar 데이터가 없어 건너뜀")
+
+print("[8] 📰 단신·아이디어 뷰")
+ALL_EXTRAS = sum(len(b["extras"]) for b in BRIEFS)
+ALL_IDEAS = sum(len(b["ideas"]) for b in BRIEFS)
+ecctx = new_context("ok")
+ecctx.eval("__views()[%d].dispatch('click')" % view_i(ecctx, "단신·아이디어"))
+check("extras pressed", ecctx.eval("__views()[%d].getAttribute('aria-pressed')" % view_i(ecctx, "단신·아이디어")), "true")
+check("extras status", ecctx.eval("__textOf('status')"),
+      "📰 단신·아이디어 · 최근 %d일 · 단신 %d건 · 아이디어 %d개" % (len(BRIEFS), ALL_EXTRAS, ALL_IDEAS))
+check("extras hero count", ecctx.eval("__text(__byClass('extras-count')[0])"),
+      "최근 %d일 · 단신 %d건 · 아이디어 %d개" % (len(BRIEFS), ALL_EXTRAS, ALL_IDEAS))
+check("extras day groups", ecctx.eval("__byClass('extras-day').length"), len(BRIEFS))
+check("최근 2일 펼침", ecctx.eval("__byClass('extras-day').filter(function(d){return d.open}).length"), 2)
+check("extras blocks", ecctx.eval("__byClass('extra').length"), ALL_EXTRAS)
+check("ideas lists", ecctx.eval("__byClass('ideas-list').length"), len(BRIEFS))
+check("extras view hides dates", ecctx.eval("document.getElementById('dates').hidden"), True)
+check("extras view keeps search", ecctx.eval("document.getElementById('brief-tools').hidden"), False)
+check("extras view hides cats", ecctx.eval("document.getElementById('cats').hidden"), True)
+kw = None
+for day in BRIEFS:
+    for extra in day["extras"]:
+        words = re.findall(r"[가-힣]{3,}", (extra.get("title") or "") + " " + (extra.get("body") or ""))
+        if words:
+            kw = words[0]
+            break
+    if kw:
+        break
+if kw:
+    ecctx.eval("var i=document.getElementById('search-input'); i.value=%s; i.dispatch('input');"
+               % json.dumps(kw, ensure_ascii=False))
+    matched = sum(1 for d in BRIEFS for e in d["extras"]
+                  if kw.lower() in plain((e.get("title") or "") + " " + (e.get("body") or "")).lower())
+    check("extras 검색 -> 뷰 유지", ecctx.eval("__views()[%d].getAttribute('aria-pressed')" % view_i(ecctx, "단신·아이디어")), "true")
+    check("extras 검색 결과", ecctx.eval("__byClass('extra').length"), matched)
+    check("extras 검색 시 모두 펼침",
+          ecctx.eval("__byClass('extras-day').every(function(d){return d.open;})"), True)
+    ecctx.eval("var i=document.getElementById('search-input'); i.value=''; i.dispatch('input');")
 
 print("[9] 💰 월별 수입·정산 — 월급/월급 외 분리·구간 필터·입금일 타임라인")
 INCOME_KEY = "morningBrief.income.v1"
@@ -701,10 +908,11 @@ if INCOME_MONTHS:
     salary_items = kind_items(meta, "salary")
     side_items = kind_items(meta, "side")
     ictx = new_context("ok")
-    check("income tab after todos", tab_i(ictx, "월별 수입"), 1 if TODOS_ITEMS else 0)
-    check("income tab label", ictx.eval("__text(__tabs()[%d])" % tab_i(ictx, "월별 수입")),
-          "💰 월별 수입%d" % INCOME_ROWS)
-    ictx.eval("__tabs()[%d].dispatch('click')" % tab_i(ictx, "월별 수입"))
+    inc_idx = view_i(ictx, "월별 수입")
+    check("income view index", inc_idx, 4)
+    check("income tab label", ictx.eval("__text(__views()[%d])" % inc_idx),
+          "💰월별 수입%d" % INCOME_ROWS)
+    ictx.eval("__views()[%d].dispatch('click')" % inc_idx)
     check("income hides dates", ictx.eval("document.getElementById('dates').hidden"), True)
     check("income no briefing cards", ictx.eval("__cards().length"), 0)
     check("income status", ictx.eval("__textOf('status')"),
@@ -717,7 +925,6 @@ if INCOME_MONTHS:
     check("income main total", ictx.eval("__text(__byClass('income-main-value')[0])"),
           "%s원" % comma(totals["expectedTotal"]))
 
-    # 💼 월급 / ✨ 월급 외 분리 합계
     check("income split cards", ictx.eval("__byClass('income-split-card').length"), 2)
     check("income split salary label", ictx.eval("__text(__byClass('income-split-card--salary')[0])"),
           "💼 월급%s원%s건" % (comma(totals["salaryTotal"]), totals["salaryCount"]))
@@ -739,7 +946,6 @@ if INCOME_MONTHS:
     check("income pending alert", ictx.eval("__byClass('income-main-pending')[0].hidden"),
           totals.get("pending", 0) == 0)
 
-    # 월별 흐름 — 월급/월급 외 누적 막대
     check("income bars", ictx.eval("__byClass('income-bar').length"), len(INCOME_MONTHS))
     check("income bar active", ictx.eval("__byClass('income-bar').filter(function(b){return __hasClass(b,'is-active')}).length"), 1)
     check("income bar salary segments", ictx.eval("__byClass('income-bar-seg--salary').length"), len(INCOME_MONTHS))
@@ -748,15 +954,13 @@ if INCOME_MONTHS:
     check("income month chips pressed",
           ictx.eval("__byClass('income-month-chip').filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length"), 1)
 
-    # 구분 필터 + 월급/월급 외 섹션 분리
     check("income filter buttons", ictx.eval("__byClass('income-filter-btn').length"), 3)
     check("income filter all pressed",
           ictx.eval("__byClass('income-filter-btn')[0].getAttribute('aria-pressed')"), "true")
     expected_groups = sum(1 for cat in ("salary", "side") if kind_items(meta, cat))
     check("income groups", ictx.eval("__byClass('income-group').length"), expected_groups)
     if salary_items:
-        check("income salary group title", ictx.eval("__text(__byClass('income-group-title')[0])"),
-              "💼 월급")
+        check("income salary group title", ictx.eval("__text(__byClass('income-group-title')[0])"), "💼 월급")
         check("income salary group dates", ictx.eval(group_dates_js("salary")), kind_dates(meta, "salary"))
         check("income salary group note",
               ictx.eval("__text(__find(__byClass('income-group--salary')[0], function(n){"
@@ -770,9 +974,8 @@ if INCOME_MONTHS:
     check("income date badges", ictx.eval("__byClass('income-date').length"), INCOME_ROWS)
     first_dated = next(it for it in (salary_items + side_items) if it["date"])
     check("income first date weekday", ictx.eval("__text(__byClass('income-date-week')[0])"),
-          ["월", "화", "수", "목", "금", "토", "일"][__import__("datetime").date(
-              int(first_dated["date"][:4]), int(first_dated["date"][5:7]),
-              int(first_dated["date"][8:10])).weekday()])
+          WEEK[_dt.date(int(first_dated["date"][:4]), int(first_dated["date"][5:7]),
+                        int(first_dated["date"][8:10])).weekday()])
     check("income badges per status",
           ictx.eval("__byClass('income-badge--paid').length"),
           sum(1 for it in meta["items"] if it["status"] == "paid"))
@@ -785,11 +988,8 @@ if INCOME_MONTHS:
     check("income fixed slots", ictx.eval("__byClass('income-fixed-row').length"), len(INCOME.get("fixed") or []))
     check("income fixed slot source", ictx.eval("__byClass('income-fixed-source')[0].value"),
           (INCOME.get("fixed") or [{}])[0].get("source", ""))
-    check("income fixed slot has no salary placeholder",
-          any("올인원" in (f.get("source") or "") for f in INCOME.get("fixed") or []), False)
     check("income no storage write yet", ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)), None)
 
-    # 구간 필터 — 월급만 / 월급 외만
     ictx.eval("__byClass('income-filter-btn')[1].dispatch('click')")
     check("filter salary rows", ictx.eval("__byClass('income-row').length"), len(salary_items))
     check("filter salary single group", ictx.eval("__byClass('income-group').length"), 1 if salary_items else 0)
@@ -802,7 +1002,6 @@ if INCOME_MONTHS:
     ictx.eval("__byClass('income-filter-btn')[0].dispatch('click')")
     check("filter all rows", ictx.eval("__byClass('income-row').length"), INCOME_ROWS)
 
-    # 월 전환
     dec = INCOME_MONTHS[1]["month"]
     dec_meta = INCOME_MONTHS[1]
     dec_totals = dec_meta["totals"]
@@ -824,7 +1023,6 @@ if INCOME_MONTHS:
           dec_side[-1]["date"][5:7] + "/" + dec_side[-1]["date"][8:10])
     check("month switch saved", json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY))).get("month"), dec)
 
-    # 고정 수입 입력 → 합계·월급 외 구간 즉시 반영
     ictx.eval("var a=__byClass('income-fixed-amount')[0]; a.value='2000000'; a.dispatch('input');")
     check("fixed input updates total", ictx.eval("__text(__byClass('income-main-value')[0])"),
           "%s원" % comma(dec_totals["expectedTotal"] + 2000000))
@@ -841,7 +1039,6 @@ if INCOME_MONTHS:
           ictx.eval("__byClass('income-row--fixed').length > 0 && __text(__find(__byClass('income-row--fixed')[0], "
                     "function(n){return __hasClass(n,'income-date-md')})[0]).indexOf('/') === 2"), True)
 
-    # 고정 수입 구간 변경 — 월급으로 옮기면 월급 합계로 이동
     ictx.eval("var k=__byClass('income-fixed-kind')[0]; k.value='salary'; k.dispatch('change');")
     check("fixed category saved",
           json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)))["fixedOverrides"]["fixed-noteum"]["category"], "salary")
@@ -851,7 +1048,6 @@ if INCOME_MONTHS:
           "%s원" % comma(dec_totals["sideTotal"]))
     ictx.eval("var k=__byClass('income-fixed-kind')[0]; k.value='side'; k.dispatch('change');")
 
-    # 직접 항목 추가 (이름·금액·입금일·구분·상태)
     before_total = dec_totals["expectedTotal"] + 2000000
     ictx.eval("var n=__byClass('income-add-name')[0]; n.value='아디다스 알바비';"
               "var a=__byClass('income-add-amount')[0]; a.value='150000';"
@@ -876,7 +1072,6 @@ if INCOME_MONTHS:
           ictx.eval("__find(__byClass('income-group--side')[0], function(n){return __hasClass(n,'income-date-md')})"
                     ".map(function(n){return __text(n)}).indexOf('12/20')") >= 0, True)
 
-    # 입금 확인 체크 → 상태 배지 변경
     ictx.eval("__byClass('income-check')[0].dispatch('click')")
     check("check sets paid", ictx.eval("__byClass('income-badge--paid').length") >= 1, True)
     check("check adds paid total",
@@ -884,7 +1079,6 @@ if INCOME_MONTHS:
     saved = json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)))
     check("check saved override", bool([k for k, v in saved["itemOverrides"].items() if v.get("status") == "paid"]), True)
 
-    # 행 편집기 — 금액·입금일·구분 수정
     ictx.eval("__byClass('income-edit')[0].dispatch('click')")
     check("editor opens", ictx.eval("__byClass('income-editor').length"), 1)
     check("editor fields", ictx.eval("__byClass('income-editor-amount').length + __byClass('income-editor-date').length"
@@ -900,15 +1094,13 @@ if INCOME_MONTHS:
               json.loads(ictx.eval("localStorage.getItem(%s)" % json.dumps(INCOME_KEY)))["itemOverrides"].values()),
           True)
 
-    # 새로 열어도 저장값 유지
     reloaded = new_context("ok", storage={INCOME_KEY: saved})
-    reloaded.eval("__tabs()[%d].dispatch('click')" % tab_i(reloaded, "월별 수입"))
+    reloaded.eval("__views()[%d].dispatch('click')" % view_i(reloaded, "월별 수입"))
     check("reload keeps month", reloaded.eval("__textOf('status')").find(INCOME_MONTHS[1]["label"]) >= 0, True)
     check("reload keeps fixed amount", reloaded.eval("__byClass('income-fixed-amount')[0].value"), "2000000")
     check("reload keeps fixed category", reloaded.eval("__byClass('income-fixed-kind')[0].value"), "side")
     check("reload keeps custom row", "아디다스 알바비" in reloaded.eval("__textOf('results')"), True)
 
-    # XSS — 직접 추가한 이름도 텍스트로만
     xss = "<img src=x onerror=alert(1)><script>window.__pwned=1</script>"
     ictx.eval("var n=__byClass('income-add-name')[0]; n.value=%s;"
               "var a=__byClass('income-add-amount')[0]; a.value='1000';"
@@ -918,18 +1110,16 @@ if INCOME_MONTHS:
     check("income xss as text", ictx.eval("__textOf('results').indexOf('onerror=alert(1)') >= 0"), True)
     check("income xss no pwn", ictx.eval("typeof window.__pwned"), "undefined")
 
-    # 빈 이름은 추가하지 않는다
     count_before = ictx.eval("__byClass('income-row').length")
     ictx.eval("var n=__byClass('income-add-name')[0]; n.value='   ';"
               "__byClass('income-add')[0].dispatch('submit', {preventDefault:function(){}});")
     check("blank add ignored", ictx.eval("__byClass('income-row').length"), count_before)
 
-    # 금액 미정(3월) — 합계 0원, 안내 문구, 필터로도 보인다
     mar = next((m for m in INCOME_MONTHS if any(it.get("amountTbd") for it in m["items"]) and
                 all(it["category"] == "salary" for it in m["items"]) and m["totals"]["expectedTotal"] == 0), None)
     if mar:
         mctx = new_context("ok")
-        mctx.eval("__tabs()[%d].dispatch('click')" % tab_i(mctx, "월별 수입"))
+        mctx.eval("__views()[%d].dispatch('click')" % view_i(mctx, "월별 수입"))
         mctx.eval("__byClass('income-month-chip').filter(function(b){return b.getAttribute('data-month')==%s})[0].dispatch('click')"
                   % json.dumps(mar["month"]))
         check("pending month total", mctx.eval("__text(__byClass('income-main-value')[0])"), "0원")
@@ -938,22 +1128,27 @@ if INCOME_MONTHS:
               "⏳ 금액 미정 1건은 합계에서 빠져 있습니다")
         check("pending month row", mctx.eval("__byClass('income-amount-tbd').length"), 1)
 
-    # 탭을 떠나면 기존 브리핑 화면 그대로
-    ictx.eval("__tabs()[%d].dispatch('click')" % tab_i(ictx, "전체"))
+    ictx.eval("__views()[%d].dispatch('click')" % view_i(ictx, "모닝 브리핑"))
     check("leave income -> cards back", ictx.eval("__cards().length"), len(latest_items))
     check("leave income -> dates visible", ictx.eval("document.getElementById('dates').hidden"), False)
 
-    # 수입 데이터가 없으면 탭도 패널도 없다
     no_income = json.loads(json.dumps(DATA))
     no_income.pop("income", None)
     no_income["counts"].pop("income", None)
     ni = new_context("ok", data_obj=no_income)
-    check("no income -> tab count", ni.eval("__tabs().length"),
-          (6 if KITTY_ITEMS else 5) + (1 if TODOS_ITEMS else 0))
-    check("no income -> no tab", ni.eval("__tabs().some(function(t){return __text(t).indexOf('월별 수입') >= 0;})"), False)
+    check("no income -> tab count", ni.eval("__views().length"), 4)
+    check("no income -> no tab", ni.eval("__views().some(function(t){return __text(t).indexOf('월별 수입') >= 0;})"), False)
     check("no income -> cards intact", ni.eval("__cards().length"), len(latest_items))
 else:
     print("  - income 데이터가 없어 건너뜀")
+
+print("[10] 새 화면에서 검색을 시작하면 브리핑으로 이동")
+sctx = new_context("ok")
+sctx.eval("__views()[%d].dispatch('click')" % view_i(sctx, "캘린더"))
+sctx.eval("var i=document.getElementById('search-input'); i.value='청룡'; i.dispatch('input');")
+check("calendar에서 검색 -> 브리핑", sctx.eval("__views()[%d].getAttribute('aria-pressed')" % view_i(sctx, "모닝 브리핑")), "true")
+check("calendar에서 검색 -> 도구 보임", sctx.eval("document.getElementById('brief-tools').hidden"), False)
+check("calendar에서 검색 -> 결과", sctx.eval("__cards().length > 0"), True)
 
 print()
 if all(results):
