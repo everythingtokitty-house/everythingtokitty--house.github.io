@@ -117,7 +117,7 @@
     var off = it.offline || {};
     var v = s(off.venue);
     if (!off.visitable || !v) return null;
-    if (/전국|지점별|매장별|온라인|취급점/.test(v) && !/플래그십|점$/.test(v)) return null;
+    if (/전국|지점별|매장별|온라인|취급점|양판점|편의점/.test(v)) return null;
     return off;
   }
 
@@ -183,7 +183,9 @@
     goods: "굿즈", cake_reservation: "케이크 예약", cake_pickup: "케이크 픽업", cake_store: "케이크 판매",
     kakao: "카카오 선물하기", oliveyoung: "올리브영", apply: "응모", apply_end: "응모 마감",
     announce: "발표", reservation: "예약", collab_start: "협업 시작", basket_reservation: "바구니 예약",
-    grand_open: "그랜드 오픈", hanbok_first_sale: "한복 1차", waitlist: "위시리스트", store_sale: "매장 판매"
+    grand_open: "그랜드 오픈", hanbok_first_sale: "한복 1차", waitlist: "위시리스트", store_sale: "매장 판매",
+    app_reservation: "앱 예약", bag_reservation: "가방 예약", bag_sale: "가방 판매",
+    pouch_reservation: "파우치 예약", pouch_pickup: "파우치 수령", event_end: "이벤트 종료"
   };
   function periodLabel(it) {
     var p = it.period || {};
@@ -232,8 +234,9 @@
 
   function productNames(it) {
     var prices = usablePrices(it).map(function (p) { return p.item; }).filter(Boolean);
-    if (prices.length) return prices;
-    return (it.lineup || []).map(function (x) { return s(x); }).filter(Boolean);
+    if (prices.length >= 2) return prices;
+    var lineup = (it.lineup || []).map(function (x) { return s(x); }).filter(Boolean);
+    return lineup.length ? lineup : prices;
   }
 
   function giftLines(it) {
@@ -366,9 +369,9 @@
     }
 
     /* 상품 블록 */
-    var products = usablePrices(it);
-    if (products.length) {
-      var shown = products.slice(0, 8);
+    var prices = usablePrices(it);
+    if (prices.length >= 2) {
+      var shown = prices.slice(0, 8);
       lines.push(DIV);
       lines.push("> 🛍️ 라인업 " + n + "종, 하나씩 볼까요?");
       lines.push("");
@@ -379,16 +382,25 @@
         productDesc(it, prod.item, i, shown.length - 1).forEach(function (d) { lines.push(d); });
         lines.push("");
       });
-      if (products.length > shown.length) { lines.push("… 그리고 " + (products.length - shown.length) + "종이 더 있어요."); lines.push(""); }
+      if (prices.length > shown.length) { lines.push("… 그리고 " + (prices.length - shown.length) + "종이 더 있어요."); lines.push(""); }
       lines.push("※ 가격·구성은 공식 공지 기준이고, 매장별 판매 여부는 달라질 수 있어요.");
       lines.push("");
     } else if ((it.lineup || []).length) {
       lines.push(DIV);
-      lines.push("> 🛍️ 현장에서 만나는 구성");
+      lines.push("> 🛍️ 라인업 " + n + "종");
       lines.push("");
-      (it.lineup || []).slice(0, 10).forEach(function (x) { lines.push("· " + x); });
+      if (prices.length === 1) lines.push("가격 : " + (prices[0].item ? prices[0].item + " " : "") + money(prices[0]));
+      (it.lineup || []).slice(0, 12).forEach(function (x) { lines.push("· " + x); });
       lines.push("");
-      lines.push("※ 상품 가격은 공식 공지에 아직 없어서, 현장 표기로 확인해 주세요.");
+      lines.push(prices.length === 1
+        ? "※ 가격은 1회 구매 기준이고, 구성별 가격은 공식 페이지에서 확인해 주세요."
+        : "※ 상품 가격은 공식 공지에 아직 없어서, 현장 표기로 확인해 주세요.");
+      lines.push("");
+    } else if (prices.length === 1) {
+      lines.push(DIV);
+      lines.push("> 🛍️ 가격");
+      lines.push("");
+      lines.push(priceLine(prices[0]));
       lines.push("");
     }
 
@@ -425,7 +437,7 @@
     if (it.region === "JP") {
       lines.push("일본에서만 만나는 한정 라인이라, 국내에서는 정보부터 챙겨야 하는 소식이에요.");
     }
-    var names3 = productNames(it).slice(0, 2).map(function (x) { return trim(x, 28); });
+    var names3 = productNames(it).slice(0, 2).map(function (x) { return trim(x, 34); });
     if (names3.length) {
       lines.push("라인업은 " + names3.join(", ") + (productNames(it).length > 2 ? " 등" : "") + " " + n + "종으로 구성되어 있어요.");
     }
@@ -446,7 +458,8 @@
     lines.push(DIV);
     lines.push("> 💗 예디터의 한마디");
     lines.push("");
-    var first = usablePrices(it)[0];
+    var priceRows = usablePrices(it);
+    var first = priceRows.length >= 2 ? priceRows[0] : null;
     if (first && first.item) {
       lines.push("저는 이번 라인업에서 " + trim(first.item, 34) + "(" + money(first) + ")을 가장 먼저 담고 싶어요.");
     } else if (productNames(it).length) {
@@ -471,8 +484,8 @@
     var urls = (it.official_urls || []).filter(Boolean);
     if (urls.length) lines.push("공식 링크 : " + urls[0]);
     if (urls.length > 1) lines.push("참고 링크 : " + urls[1]);
-    if (off.visitable) {
-      lines.push("방문 정보 : " + [visit && visit.venue, visit && visit.address, visit && visit.hours, visit && visit.reservation].filter(Boolean).join(" / "));
+    if (visit) {
+      lines.push("방문 정보 : " + [visit.venue, visit.address, visit.hours, visit.reservation].filter(Boolean).join(" / "));
     }
     lines.push("※ 가격·구성·기간·증정은 변동될 수 있어요. 구매 전에 공식 페이지에서 다시 확인해 주세요.");
     if (it.verification_note) lines.push("※ 확인 메모 : " + it.verification_note);
