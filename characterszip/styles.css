@@ -385,6 +385,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
   position: fixed; inset: 0; z-index: 60; background: rgba(25, 25, 34, 0.42);
   display: grid; place-items: center; padding: 14px;
 }
+.modal[hidden] { display: none; }
+.toast[hidden] { display: none; }
 .modal-card {
   width: 100%; max-width: 720px; max-height: 88vh; overflow: auto;
   background: var(--elev); border-radius: 18px; padding: 14px;

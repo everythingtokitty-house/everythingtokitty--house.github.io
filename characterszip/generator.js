@@ -39,7 +39,9 @@
   }
 
   function dateKo(v) {
-    return s(v).trim().replace(/(\d{4})-(\d{2})-(\d{2})/g, function (_, y, m, d) { return (+m) + "/" + (+d); });
+    return s(v).trim()
+      .replace(/(\d{4})-(\d{2})-(\d{2})T[\d:.+\-]+/g, function (_, y, m, d) { return (+m) + "/" + (+d); })
+      .replace(/(\d{4})-(\d{2})-(\d{2})/g, function (_, y, m, d) { return (+m) + "/" + (+d); });
   }
   // '2026-11-19 ~ 2026-12-31' 같은 범위 문자열도 11/19 ~ 12/31 로
   function dateKoRange(v) {
@@ -177,7 +179,11 @@
     promotion: "프로모션", phase1: "1차", phase2: "2차", camp_mug: "캠프컵",
     popup_gangnam: "강남 팝업", popup_busan: "부산 팝업", open: "오픈",
     release: "출시", presale: "사전예약", store: "매장", launch: "출시",
-    pickup: "픽업", first: "1차", second: "2차", jamsil: "잠실", seongsu: "성수", online: "온라인"
+    pickup: "픽업", first: "1차", second: "2차", jamsil: "잠실", seongsu: "성수", online: "온라인",
+    goods: "굿즈", cake_reservation: "케이크 예약", cake_pickup: "케이크 픽업", cake_store: "케이크 판매",
+    kakao: "카카오 선물하기", oliveyoung: "올리브영", apply: "응모", apply_end: "응모 마감",
+    announce: "발표", reservation: "예약", collab_start: "협업 시작", basket_reservation: "바구니 예약",
+    grand_open: "그랜드 오픈", hanbok_first_sale: "한복 1차", waitlist: "위시리스트", store_sale: "매장 판매"
   };
   function periodLabel(it) {
     var p = it.period || {};
