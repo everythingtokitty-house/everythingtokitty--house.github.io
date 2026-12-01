@@ -415,7 +415,7 @@ def view_text(counts, todos_open, income_count, cal_today):
     if TODOS:
         parts.append("✅오늘 업무%d" % todos_open)
     if CAL_EVENTS:
-        parts.append("📅캘린더%d" % cal_today)
+        parts.append("📅캘린더" + (str(cal_today) if cal_today else ""))
     parts.append("☀️모닝 브리핑")
     parts.append("📰단신·아이디어")
     if INCOME_MONTHS:
@@ -743,12 +743,14 @@ if CAL_EVENTS:
         check("오늘 일정 제목", cctx.eval("__byClass('cal-day-panel')[0].textContent.indexOf(%s) >= 0"
                                        % json.dumps(TODAY_CAL[0]["title"][:12], ensure_ascii=False)), True)
 
-    # 일정이 2건인 날짜를 눌러 상세 확인 (2026-11-03)
+    # 일정이 2건인 날짜를 눌러 상세 확인 (그리드에 그려진 달 안에서 고른다 — 달이 바뀌면
+    # 다른 달 날짜 셀이 없어 실패하므로 CAL_MONTH 범위로 제한한다)
     multi = None
-    for ev in CAL_EVENTS:
-        same = [e for e in CAL_EVENTS if cal_covers(e, ev["start"])]
-        if len(same) >= 2:
-            multi = ev["start"]
+    _my, _mm = CAL_MONTH.split("-")
+    for _d in range(1, _calendar.monthrange(int(_my), int(_mm))[1] + 1):
+        _iso = "%s-%02d" % (CAL_MONTH, _d)
+        if len(cal_on(_iso)) >= 2:
+            multi = _iso
             break
     if multi:
         cctx.eval("__byClass('cal-cell').filter(function(c){return c.getAttribute('data-date')==%s})[0].dispatch('click')"
@@ -1005,6 +1007,10 @@ if INCOME_MONTHS:
     dec = INCOME_MONTHS[1]["month"]
     dec_meta = INCOME_MONTHS[1]
     dec_totals = dec_meta["totals"]
+    # 기본 선택 달이 이미 두 번째 달이면(오늘이 INCOME_MONTHS[1]의 달일 때) 한 번 다른 달로
+    # 옮겼다가 돌아와서 실제 '달 전환 → 저장' 경로를 타게 한다.
+    if INCOME_MONTHS[1]["month"] == DEFAULT_MONTH:
+        ictx.eval("__byClass('income-month-chip')[0].dispatch('click')")
     ictx.eval("__byClass('income-month-chip')[1].dispatch('click')")
     check("month switch rows", ictx.eval("__byClass('income-row').length"), income_row_count(dec))
     check("month switch total", ictx.eval("__text(__byClass('income-main-value')[0])"),

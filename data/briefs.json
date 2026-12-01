@@ -4835,8 +4835,8 @@
   ]
  },
  "income": {
-  "asOf": "2026-11-30",
-  "source": "memory/topics/creator-work-settlements/docs/settlement-ledger.md · personal-finance/TOPIC.md · (주)올인원이엔씨 급여 자료(2026-11-29 사진) 확인 기준 · 2026-11-30 주간 정산 리포트(브랜드커넥트·쿠팡 파트너스 원문 조회)",
+  "asOf": "2026-12-01",
+  "source": "memory/topics/creator-work-settlements/docs/settlement-ledger.md · personal-finance/TOPIC.md · (주)올인원이엔씨 급여 자료(2026-11-29 사진) 확인 기준 · 2026-12-01 브랜드 커넥트 정산 관리(커넥트 정산·수익 리포트·지급 리포트)와 판매 실적 원문 조회(11월 마감)",
   "note": "받은 돈은 장부에서 빼고, 미수·지연은 따로 표시합니다. 금액은 플랫폼 정산 리포트 원문의 실입금(세후) 기준이고 세전 금액은 gross에 남겼습니다. category는 salary(월급) / side(월급 외 수익)로 나눕니다.",
   "statusLabels": {
    "paid": "입금 완료",
@@ -5054,7 +5054,7 @@
       "statusLabel": "확정·지급중",
       "date": "2026-12-15",
       "dateNote": "",
-      "note": "12/15 확정"
+      "note": "12/01 지급 리포트 확인 · 10월 정산분 원천 21,460원 → 세액 -708원 → 20,752원, 12/15 지급 예정(토스뱅크 자동정산)"
      },
      {
       "id": "coupang-partners-2026-12",
@@ -5137,19 +5137,19 @@
     "month": "2027-01",
     "label": "2027년 1월",
     "shortLabel": "1월",
-    "note": "월급 1건(수습 90%) · 정산 예정 2건 · 11월 실적분이 1/15에 들어옵니다",
+    "note": "월급 1건(수습 90%) · 정산 2건 · 11월 브랜드 커넥트 마감분 226,673원(세전)이 1/15에 들어옵니다",
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 0,
-     "scheduledTotal": 3001188,
+     "scheduledTotal": 3014258,
      "overdueTotal": 0,
      "salaryTotal": 2730000,
      "salaryCount": 1,
      "salaryPaidTotal": 0,
-     "sideTotal": 271188,
+     "sideTotal": 284258,
      "sideCount": 2,
      "sidePaidTotal": 0,
-     "expectedTotal": 3001188,
+     "expectedTotal": 3014258,
      "count": 3
     },
     "items": [
@@ -5171,17 +5171,17 @@
      {
       "id": "naver-brandconnect-2027-01",
       "source": "네이버 브랜드 커넥트",
-      "detail": "11월 구매확정분",
+      "detail": "11월 구매확정분 · 결제 4,161,210원(135건)",
       "category": "side",
       "categoryLabel": "월급 외",
-      "amount": 206123,
-      "gross": 213157,
+      "amount": 219193,
+      "gross": 226673,
       "amountTbd": false,
       "status": "scheduled",
       "statusLabel": "예정·대기",
       "date": "2027-01-15",
       "dateNote": "",
-      "note": "01/15 예정 · 12/22 확정 (11/29 기준 133건 집계 중 · 11/30 구매확정분 추가 반영)"
+      "note": "12/01 11월 마감 조회 · 수익 기준월 2026.11 집계 226,673원(세전, 평균 수수료율 5.4%) · 12/22 확정 예정 → 1/15 지급 예정 · 원천세 3.3%(-7,480원) 공제 시 219,193원 · 12/15까지 취소분 있으면 소폭 감소 가능"
      },
      {
       "id": "coupang-partners-2027-01",
@@ -5204,7 +5204,7 @@
     "month": "2027-02",
     "label": "2027년 2월",
     "shortLabel": "2월",
-    "note": "월급 1건(수습 종료 월) · 정산 예정 1건(카드지갑 등 12월 구매확정분)",
+    "note": "월급 1건(수습 종료 월) · 브랜드 커넥트 12월 구매확정분 1건(카드지갑 등, 금액 미정) — 12/31 마감 후 1/22 확정",
     "totals": {
      "paidTotal": 0,
      "confirmedTotal": 0,
@@ -5248,7 +5248,7 @@
       "statusLabel": "예정·대기",
       "date": "2027-02-15",
       "dateNote": "",
-      "note": "02/15 예정 · 1/22 확정 (최근 30일 예상 수익 약 235만 원 중 12월 구매확정분 반영 예정)"
+      "note": "12/01 조회 · 2026.12 수익 기준월 행은 아직 생성 전(12/01부터 집계 시작, 2027-01-22 확정 → 2/15 지급). 판매 실적은 11/30까지 반영: 11월 주문 778개·예상 수익 약 230만 원(카드지갑 618개·2,207,898원) 중 11월 확정 226,673원을 뺀 약 207만 원이 12월 이후 구매확정분으로 이월 예상(추정 — 12/31 마감·1/22 확정 후 확정)"
      }
     ]
    },
