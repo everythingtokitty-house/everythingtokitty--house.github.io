@@ -8,7 +8,7 @@
   "ideas": 44,
   "todos": 5,
   "income": 22,
-  "calendar": 39
+  "calendar": 40
  },
  "briefs": [
   {
@@ -4980,22 +4980,37 @@
     "month": "2026-12",
     "label": "2026년 12월",
     "shortLabel": "12월",
-    "note": "월급 1건(수습 90%) · 정산 확정 4건 · 예정 3건 · 회신·업로드 대기 1건",
+    "note": "월급 1건(수습 90%) · 정산 입금 1건(달리프 12/1) · 확정 3건 · 예정 4건",
     "totals": {
-     "paidTotal": 0,
+     "paidTotal": 290100,
      "confirmedTotal": 670402,
-     "scheduledTotal": 3689150,
+     "scheduledTotal": 3399050,
      "overdueTotal": 0,
      "salaryTotal": 2730000,
      "salaryCount": 1,
      "salaryPaidTotal": 0,
      "sideTotal": 1629552,
      "sideCount": 8,
-     "sidePaidTotal": 0,
+     "sidePaidTotal": 290100,
      "expectedTotal": 4359552,
      "count": 9
     },
     "items": [
+     {
+      "id": "dalief-reels-2026-12",
+      "source": "달리프 릴스 협업",
+      "detail": "헬로키티 콜라보 릴스 1회",
+      "category": "side",
+      "categoryLabel": "월급 외",
+      "amount": 290100,
+      "gross": 300000,
+      "amountTbd": false,
+      "status": "paid",
+      "statusLabel": "입금 완료",
+      "date": "2026-12-01",
+      "dateNote": "12/1 입금 완료",
+      "note": "11/20 업로드 완료 · 12/1 입금 확인 (3.3% 공제 기준 290,100원)"
+     },
      {
       "id": "musinsa-curator-2026-12",
       "source": "무신사 큐레이터",
@@ -5100,21 +5115,6 @@
       "date": "2026-12-31",
       "dateNote": "",
       "note": "12/31 확정 · 업로드일 기준 익월 말일 · 지원금 비과세 시 436,800원 가능"
-     },
-     {
-      "id": "dalief-reels-2026-12",
-      "source": "달리프 릴스 협업",
-      "detail": "헬로키티 콜라보 릴스 1회",
-      "category": "side",
-      "categoryLabel": "월급 외",
-      "amount": 290100,
-      "gross": 300000,
-      "amountTbd": false,
-      "status": "scheduled",
-      "statusLabel": "예정·대기",
-      "date": null,
-      "dateNote": "정산일 회신 대기",
-      "note": "11/20 업로드 완료 · 김준성 실장 회신 대기"
      },
      {
       "id": "medicube-boosterpro-2026-12",
@@ -5311,7 +5311,7 @@
   }
  },
  "calendar": {
-  "asOf": "2026-12-01T10:13:07+09:00",
+  "asOf": "2026-12-01T13:50:43+09:00",
   "source": "Google Calendar · everythingtokitty@gmail.com",
   "calendarId": "everythingtokitty@gmail.com",
   "range": {
@@ -5366,10 +5366,10 @@
    }
   ],
   "counts": {
-   "events": 39,
+   "events": 40,
    "byCategory": {
     "deadline": 7,
-    "settlement": 15,
+    "settlement": 16,
     "upload": 5,
     "collab": 4,
     "move": 3,
@@ -5748,6 +5748,22 @@
     "location": "",
     "description": "수급 지연으로 11/30(월)경 출고 예정. 담당: 이해인(lee.hi@apr-in.com)",
     "htmlLink": "https://www.google.com/calendar/event?eid=ZzR2dmZibHNhNm9jMWc4bHR1NHZkNnVwdmsgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
+   },
+   {
+    "id": "dd64f0udsb15b7q3tncr5f6170",
+    "title": "달리프×헬로키티 릴스 원고료 입금 (세전 30만 원)",
+    "rawTitle": "[정산완료] 달리프×헬로키티 릴스 원고료 입금 (세전 30만 원)",
+    "tag": "정산완료",
+    "category": "settlement",
+    "allDay": true,
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "startTime": "",
+    "endTime": "",
+    "timeLabel": "종일",
+    "location": "",
+    "description": "달리프(DALIEF)×헬로키티 콜라보 릴스 1회 원고료 세전 300,000원 · 3.3% 공제 후 290,100원 입금 확인. 업로드 11/20 완료.",
+    "htmlLink": "https://www.google.com/calendar/event?eid=ZGQ2NGYwdWRzYjE1YjdxM3RuY3I1ZjYxNzAgZXZlcnl0aGluZ3Rva2l0dHlAbQ"
    },
    {
     "id": "c24ohu31u0732ien69tpfq9oag",

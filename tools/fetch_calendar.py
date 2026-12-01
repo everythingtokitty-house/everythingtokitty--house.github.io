@@ -220,8 +220,16 @@ def main():
         n = out["counts"]["byCategory"][cat["key"]]
         if n:
             print(f"  {cat['emoji']} {cat['label']}: {n}건")
+    # 종일 일정의 end 는 배타적이지만, gog가 하루짜리 종일 일정을 start==end로 주기도 한다(app.js calEndDay와 같은 규칙).
+    def covers_today(ev):
+        start = ev["start"]
+        end = ev["end"]
+        last = start if (not end or end <= start) else (
+            dt.date.fromisoformat(end) - dt.timedelta(days=1)).isoformat()
+        return start <= today.isoformat() <= last
+
     print("오늘(" + today.isoformat() + ") 일정: " +
-          (", ".join(e["title"] for e in events if e["start"] <= today.isoformat() < max(e["end"], e["start"]))
+          (", ".join(e["title"] for e in events if covers_today(e))
            or "없음"))
 
 
