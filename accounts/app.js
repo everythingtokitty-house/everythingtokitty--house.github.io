@@ -623,7 +623,11 @@
     var box = $("gen-live"), g = genCfg();
     if (!box || !g || !window.CreatorGen) return;
     var u = $("gen-url"), m = $("gen-memo");
-    var b = window.CreatorGen.parse({ url: u ? u.value : "", memo: m ? m.value : "" }, g);
+    // 브랜드 규칙 줄(브랜드:·필수:·금지: 등)은 사실 파싱에서 뺀다 — 라이브 칩에 새지 않게
+    var memoForParse = String(m ? m.value : "").split(/\r?\n/).filter(function (line) {
+      return !/^(브랜드|제품|필수|금지|태그|마감|가이드)\s*[:：]/.test(line.trim());
+    }).join("\n");
+    var b = window.CreatorGen.parse({ url: u ? u.value : "", memo: memoForParse }, g);
     clear(box);
     if (b.empty) {
       box.appendChild(el("span", "gen-live-hint", "링크를 넣으면 도메인을, 메모를 넣으면 가격·기간·구성을 바로 읽습니다."));
