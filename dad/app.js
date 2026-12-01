@@ -530,9 +530,15 @@
 
     // 가격 3단계 밴드
     var band = el("div", "price-band");
+    var midPlan = ((re.strategy || {}).plans || [])[1];
+    var midHoa = "";
+    if (midPlan) {
+      (midPlan.rows || []).some(function (r) { if (r.k === "호가") { midHoa = r.v; return true; } return false; });
+    }
+    midHoa = (midHoa.split("→")[0] || "").trim();
     var items = [
       { cls: "pb--min", label: "최소 마지노선", value: fmtWon(h.minValue), note: "이 아래로는 내리지 않기" },
-      { cls: "pb--mid", label: "조정 구간", value: "3억 8,000~3억 8,500만", note: "2안 · 15일 시험 후" },
+      { cls: "pb--mid", label: "조정 구간", value: midHoa || "-", note: "2안 · 15일 시험 후" },
       { cls: "pb--target", label: "목표 매도가", value: fmtWon(h.target), note: "1안 · 유지 + 매물 리뉴얼" }
     ];
     items.forEach(function (it) {
@@ -561,19 +567,20 @@
     var t2 = el("div", "tile");
     t2.appendChild(el("span", "tile-label", "노출 성과"));
     t2.appendChild(el("span", "tile-value", "조회 " + (lis.perf.views || "-")));
-    t2.appendChild(el("span", "tile-note", "관심 " + (lis.perf.interests || "-") + " · 채팅 " + (lis.perf.chats || "-") + " · 관심 전환 1.1%"));
+    var conv = (lis.perf.views && lis.perf.interests) ? (lis.perf.interests / lis.perf.views * 100).toFixed(1) : "-";
+    t2.appendChild(el("span", "tile-note", "관심 " + (lis.perf.interests || "-") + " · 채팅 " + (lis.perf.chats || "-") + " · 관심 전환 " + conv + "%"));
     tiles.appendChild(t2);
 
     var t3 = el("div", "tile");
     t3.appendChild(el("span", "tile-label", "사진"));
     t3.appendChild(el("span", "tile-value", (lis.photos || "-") + "장"));
-    t3.appendChild(el("span", "tile-note", "전부 야간 촬영 + 동영상 " + (lis.videoSec || "-") + "초 · 오션뷰 증명 사진 없음"));
+    t3.appendChild(el("span", "tile-note", "전부 야간 촬영" + (lis.videoSec ? " + 동영상 " + lis.videoSec + "초" : "") + " · 오션뷰 증명 사진 없음"));
     tiles.appendChild(t3);
 
     var t4 = el("div", "tile");
     t4.appendChild(el("span", "tile-label", "가격 좌표"));
-    t4.appendChild(el("span", "tile-value", "+10.6%"));
-    t4.appendChild(el("span", "tile-note", "34평 12개월 중앙값 3억 5,250만 대비 · 시장 최상단 호가"));
+    t4.appendChild(el("span", "tile-value", (lis.gapPct == null ? "-" : (lis.gapPct >= 0 ? "+" : "") + lis.gapPct.toFixed(1) + "%")));
+    t4.appendChild(el("span", "tile-note", "34평 12개월 중앙값 " + (lis.marketMedianText || "-") + " 대비 · 시장 최상단 호가"));
     tiles.appendChild(t4);
     card.appendChild(tiles);
 

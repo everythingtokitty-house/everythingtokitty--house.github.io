@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02 08:40 KST",
+ "updatedAt": "2026-12-02 08:41 KST",
  "latestInvest": "2026-12-02",
  "latestRealestate": "2026-12-02",
  "counts": {
@@ -8830,7 +8830,10 @@
     "households34": 372,
     "ratio34": "26.1%",
     "listingsAll": 147,
-    "ratioAll": "30.6%"
+    "ratioAll": "30.6%",
+    "marketMedianText": "3억 5,500만 원",
+    "marketMedianValue": 35500,
+    "gapPct": 9.9
    },
    "compare": {
     "title": "경쟁단지 비교 — 명지 30평대 6곳",
@@ -12008,7 +12011,10 @@
     "households34": 372,
     "ratio34": "24.7%",
     "listingsAll": 142,
-    "ratioAll": "29.6%"
+    "ratioAll": "29.6%",
+    "marketMedianText": "3억 5,250만 원",
+    "marketMedianValue": 35250,
+    "gapPct": 10.6
    },
    "compare": {
     "title": "경쟁단지 비교 — 명지 30평대 6곳",
