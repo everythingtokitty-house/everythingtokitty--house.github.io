@@ -21,11 +21,11 @@ window.__COLLABS__ = {
    "JP": "🇯🇵 일본 한정"
   },
   "japan_sources_note": "일본 항목은 sanrio.co.jp·puroland.jp·h-kuji.com·monchhichi.co.jp·town.snoopy.co.jp·pokemon.co.jp 공식 페이지만 web_fetch로 확인",
-  "generated_from": "work/character-collabs-2026-12-01.json",
   "region_counts": {
    "JP": 17,
    "KR": 37
-  }
+  },
+  "generated_from": "work/character-collabs-2026-12-01.json"
  },
  "characters": [
   {

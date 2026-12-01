@@ -896,3 +896,17 @@ main:focus { outline: none; }
   .sources > summary { display: none; }
   .sources-body { display: block !important; }
 }
+
+/* 다른 사이트 바로가기 (공동 대시보드·계정 대시보드·아카이브) */
+.site-jump { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 0 6px; }
+.site-jump a {
+  font-size: 10.5px; font-weight: 800; text-decoration: none;
+  padding: 3px 8px; border-radius: 999px;
+  background: #fffdfc; border: 1px solid var(--line); color: var(--ink-2);
+}
+.site-jump a:hover { border-color: var(--line-strong); color: var(--ink); }
+@media (max-width: 420px) {
+  .site-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .site-jump::-webkit-scrollbar { display: none; }
+  .site-jump a { flex: none; }
+}
