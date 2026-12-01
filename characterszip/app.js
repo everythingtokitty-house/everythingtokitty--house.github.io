@@ -242,13 +242,25 @@
     return local;
   }
 
+  /* 시트에서 날짜가 Date 로 와 “Tue Dec 01 2026 …” 같은 문자열이 되어도 YYYY-MM-DD 로 맞춤 */
+  function normDate(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) {
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+    }
+    return s.slice(0, 10);
+  }
+
   function normalizeEntry(e) {
     return {
       id: String(e.id || ""),
       channel: e.channel === "insta" ? "insta" : "blog",
       collabId: String(e.collabId || ""),
       topic: String(e.topic || "").trim(),
-      date: String(e.date || "").slice(0, 10),
+      date: normDate(e.date),
       status: STATUSES.indexOf(e.status) >= 0 ? e.status : "예정",
       url: String(e.url || ""),
       memo: String(e.memo || ""),
@@ -1281,8 +1293,15 @@
     "}",
     "",
     "function fmt_(v) {",
-    "  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');",
-    "  return String(v == null ? '' : v);",
+    "  if (v === null || v === undefined) return '';",
+    "  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');",
+    "  var s = String(v).trim();",
+    "  if (!s) return '';",
+    "  var m = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);",
+    "  if (m) return m[1] + '-' + m[2] + '-' + m[3];",
+    "  var d = new Date(s);",
+    "  if (!isNaN(d.getTime())) return Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd');",
+    "  return s;",
     "}",
     "",
     "function readAll_() {",
