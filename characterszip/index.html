@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFBF9">
+<title>🤝 캐릭터모음집 공동 대시보드 · 블로그 글 + 인스타 대본 + 업로드 현황</title>
+<meta name="description" content="인스타 @characters_zip(은빈)과 블로그 '너의 최애는 누구야?'(예디터)를 함께 운영하는 공동 대시보드. 캐릭터 콜라보 54건에서 주제를 고르면 예디터 블로그 글 초안과 인스타 릴스 대본이 바로 나오고, 누가 언제 무엇을 올렸는지 한 화면에서 확인합니다.">
+<meta property="og:title" content="캐릭터모음집 공동 대시보드 · 블로그 글 생성 + 업로드 현황">
+<meta property="og:description" content="콜라보 54건 → 블로그 글 3안 + 인스타 대본 + AI 프롬프트. 은빈(인스타)·예디터(블로그) 업로드 현황 공유.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A4%9D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css?v=1796110166">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🤝</span>
+      <div class="brand-text">
+        <p class="brand-kicker">은빈 · 인스타 @characters_zip <span class="dot">·</span> 예디터 · 블로그</p>
+        <h1 class="brand-title">캐릭터모음집 공동 대시보드</h1>
+      </div>
+    </div>
+    <p class="asof" id="asof">기준일 확인 중…</p>
+  </div>
+  <div class="wrap">
+    <nav class="site-jump" aria-label="다른 사이트">
+      <a href="../characters/">🎀 캐릭터 콜라보</a>
+      <a href="../accounts/">🎛️ 계정 대시보드</a>
+      <a href="../">🗂️ 은빈 아카이브</a>
+      <a href="../berainbow/">🌈 비더레인보우</a>
+    </nav>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="공동 대시보드 탭">
+      <button type="button" class="tab" role="tab" id="tab-archive" data-tab="archive" aria-selected="true" aria-controls="view-archive">🧩 콜라보 54건</button>
+      <button type="button" class="tab" role="tab" id="tab-write" data-tab="write" aria-selected="false" aria-controls="view-write">✍️ 글 생성</button>
+      <button type="button" class="tab" role="tab" id="tab-board" data-tab="board" aria-selected="false" aria-controls="view-board">📒 업로드 현황</button>
+      <button type="button" class="tab" role="tab" id="tab-profile" data-tab="profile" aria-selected="false" aria-controls="view-profile">📊 블로그 분석</button>
+      <button type="button" class="tab" role="tab" id="tab-sync" data-tab="sync" aria-selected="false" aria-controls="view-sync">🔄 동기화</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- ① 아카이브 -->
+  <section class="view" id="view-archive" role="tabpanel" aria-labelledby="tab-archive">
+    <div class="panel panel--tight">
+      <div class="searchbar">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <label class="visually-hidden" for="q">콜라보 검색</label>
+        <input type="search" id="q" placeholder="콜라보명·브랜드·상품 검색 — 스타벅스, 포켓몬, 팝업…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="search-clear" id="q-clear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <nav class="chips chips--chars" id="char-chips" aria-label="캐릭터 필터"></nav>
+      <div class="chip-row">
+        <nav class="chips" id="region-chips" aria-label="지역 필터"></nav>
+        <button type="button" class="toggle" id="unwritten" aria-pressed="false">📝 미작성만 보기</button>
+      </div>
+      <p class="status" id="archive-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="archive-empty" hidden></p>
+  </section>
+
+  <!-- ② 글 생성 -->
+  <section class="view" id="view-write" role="tabpanel" aria-labelledby="tab-write" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">① 주제 고르기</p>
+          <h2 class="panel-title" id="write-title">아카이브에서 소식을 선택하세요</h2>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" id="pick-other">🧩 다른 주제 고르기</button>
+      </div>
+      <div class="topic" id="topic-card"></div>
+
+      <details class="free" id="free-box">
+        <summary>아카이브에 없는 소식은 직접 입력 (자유 주제)</summary>
+        <div class="free-grid">
+          <label>주제 / 제목 <input id="fb-topic" placeholder="예: 무인양품 × 미피 12월 신상"></label>
+          <label>브랜드 <input id="fb-brand" placeholder="예: 무인양품"></label>
+          <label>가격 <input id="fb-price" placeholder="예: 38,000원 또는 880엔"></label>
+          <label>기간 <input id="fb-period" placeholder="예: 12/5~12/25 (없으면 비워두기)"></label>
+          <label>판매처 <input id="fb-channel" placeholder="예: 전국 매장, 공식몰"></label>
+          <label>공식 링크 <input id="fb-url" type="url" placeholder="https://"></label>
+          <label class="span2">구성 (줄바꿈 또는 쉼표) <textarea id="fb-lineup" rows="3" placeholder="텀블러 355ml&#10;키링&#10;파우치"></textarea></label>
+          <label class="span2">특징 (줄바꿈) <textarea id="fb-feature" rows="3" placeholder="첫 문장이 분석·한마디에 쓰여요."></textarea></label>
+        </div>
+      </details>
+
+      <div class="panel-head panel-head--tight">
+        <p class="panel-kicker">② 만들기</p>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn--accent" id="gen-run">✍️ 블로그 글 + 인스타 대본 생성</button>
+        <button type="button" class="btn btn--ghost" id="gen-clear">비우기</button>
+      </div>
+      <p class="hint" id="gen-hint">주제를 고르면 예디터 블로그 글(제목 3안 포함)과 @characters_zip 릴스 대본·캡션이 함께 나옵니다. 클로드·GPT에 넣을 프롬프트도 같이 준비돼요.</p>
+    </div>
+
+    <div class="out" id="out" hidden>
+      <nav class="subtabs" id="out-tabs" role="tablist" aria-label="생성 결과 종류"></nav>
+      <div class="out-head">
+        <h2 class="out-title" id="out-title">결과</h2>
+        <div class="out-acts">
+          <button type="button" class="btn btn--ghost btn--sm" id="out-board">📒 현황에 추가</button>
+          <button type="button" class="btn btn--accent btn--sm" id="out-copy">📋 복사</button>
+        </div>
+      </div>
+      <textarea class="out-text" id="out-text" spellcheck="false" aria-label="생성 결과 (수정 가능)"></textarea>
+      <p class="out-meta" id="out-meta"></p>
+      <div class="out-extra" id="out-extra"></div>
+    </div>
+  </section>
+
+  <!-- ③ 업로드 현황 -->
+  <section class="view" id="view-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">은빈 · 인스타 ↔ 친구 · 블로그</p>
+          <h2 class="panel-title">공동 업로드 현황판</h2>
+        </div>
+        <p class="panel-note" id="board-note"></p>
+      </div>
+      <div class="tiles" id="board-tiles"></div>
+
+      <form class="form" id="entry-form" novalidate>
+        <input type="hidden" id="entry-id">
+        <div class="form-grid">
+          <label class="f-small">누가
+            <select id="f-channel">
+              <option value="insta">은빈 · 인스타</option>
+              <option value="blog">친구 · 블로그</option>
+            </select>
+          </label>
+          <label class="f-small">업로드일
+            <input type="date" id="f-date">
+          </label>
+          <label class="f-small">상태
+            <select id="f-status">
+              <option value="예정">예정</option>
+              <option value="작성중">작성중</option>
+              <option value="발행완료">발행완료</option>
+            </select>
+          </label>
+          <label class="f-wide">주제 · 콜라보
+            <input id="f-topic" list="topic-list" placeholder="예: 스타벅스×헬로키티 2차 그린 리본 12종" autocomplete="off">
+            <datalist id="topic-list"></datalist>
+          </label>
+          <label class="f-wide">게시물 URL (선택)
+            <input id="f-url" type="url" placeholder="https://blog.naver.com/… 또는 인스타 링크">
+          </label>
+          <label class="f-wide">메모 (선택)
+            <textarea id="f-memo" rows="2" placeholder="예: 12/2 2차 나오면 후속 글 후보"></textarea>
+          </label>
+        </div>
+        <div class="row">
+          <button type="submit" class="btn btn--accent" id="f-save">➕ 현황 등록</button>
+          <button type="button" class="btn btn--ghost" id="f-cancel" hidden>수정 취소</button>
+        </div>
+        <p class="hint" id="f-hint"></p>
+      </form>
+
+      <div class="board-filters">
+        <nav class="chips" id="board-who" aria-label="누가 올렸는지 필터"></nav>
+        <nav class="chips" id="board-status-chips" aria-label="상태 필터"></nav>
+      </div>
+      <div class="searchbar searchbar--slim">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <label class="visually-hidden" for="board-q">현황 검색</label>
+        <input type="search" id="board-q" placeholder="주제·메모 검색" autocomplete="off">
+      </div>
+    </div>
+    <div class="board-list" id="board-list"></div>
+    <p class="empty" id="board-empty" hidden>아직 등록된 현황이 없어요. 위에서 첫 소식을 추가해 보세요.</p>
+  </section>
+
+  <!-- ④ 블로그 분석 -->
+  <section class="view" id="view-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+    <div class="profile" id="profile-body"></div>
+  </section>
+
+  <!-- ⑤ 동기화 -->
+  <section class="view" id="view-sync" role="tabpanel" aria-labelledby="tab-sync" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">두 사람이 같은 현황을 보게</p>
+          <h2 class="panel-title">동기화</h2>
+        </div>
+        <p class="panel-note" id="sync-status">기기 저장 상태 확인 중…</p>
+      </div>
+      <p class="hint">
+        기본은 <strong>내 브라우저 저장(localStorage)</strong>이에요. 같은 기기에서는 자동 저장되고,
+        다른 기기와 맞추려면 아래 <strong>카톡 코드</strong>나 <strong>구글 시트</strong>를 쓰면 됩니다.
+      </p>
+
+      <div class="sync-block">
+        <h3 class="sync-title">① 카톡 공유용 현황 코드</h3>
+        <p class="hint">코드를 복사해 카톡으로 보내면, 상대는 아래에 붙여넣고 <strong>불러오기</strong>만 누르면 돼요. 로그인 필요 없음.</p>
+        <div class="row">
+          <button type="button" class="btn btn--accent btn--sm" id="export-code">현황 코드 만들기</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="export-copy">📋 코드 복사</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="export-download">⬇️ JSON 파일</button>
+        </div>
+        <textarea class="sync-text" id="export-out" rows="4" readonly placeholder="‘현황 코드 만들기’를 누르면 여기에 코드가 나와요."></textarea>
+      </div>
+
+      <div class="sync-block">
+        <h3 class="sync-title">② 받은 코드 불러오기</h3>
+        <textarea class="sync-text" id="import-in" rows="4" placeholder="카톡으로 받은 코드(또는 JSON)를 붙여넣으세요."></textarea>
+        <div class="row">
+          <button type="button" class="btn btn--accent btn--sm" id="import-merge">합치기 (권장)</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="import-replace">덮어쓰기</button>
+        </div>
+        <p class="hint" id="import-hint"></p>
+      </div>
+
+      <div class="sync-block">
+        <h3 class="sync-title">③ 구글 시트 실시간 동기화</h3>
+        <p class="hint">
+          구글 시트 하나를 만들고 아래 <strong>Apps Script 코드</strong>를 붙여넣은 뒤, 배포된 <strong>웹 앱 URL</strong>을 넣으면
+          두 사람 기기가 같은 시트를 보고 자동으로 맞춰집니다. (시트는 두 사람이 함께 편집 권한을 가진 계정으로 만드세요.)
+        </p>
+        <label class="f-wide">웹 앱 URL
+          <input id="sheets-url" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+        </label>
+        <div class="row">
+          <button type="button" class="btn btn--accent btn--sm" id="sheets-save">저장</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="sheets-pull">⬇️ 시트에서 가져오기</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="sheets-push">⬆️ 시트로 보내기</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="script-open">📜 Apps Script 코드</button>
+        </div>
+        <p class="hint" id="sheets-state"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer wrap">
+  <p class="footer-meta" id="footer-meta">불러오는 중…</p>
+  <p class="footer-note">
+    콜라보 데이터는 <a href="../characters/">캐릭터 콜라보 아카이브</a>의 <code>collabs.json</code>을 그대로 읽어요.
+    가격·기간은 원문 확인값이고, 생성된 글은 초안이니 발행 전에 공식 페이지에서 한 번 더 확인해 주세요.
+  </p>
+  <p class="footer-note footer-note--dim">
+    사람별 저장: 이 기기 브라우저(localStorage) · 공유: 카톡 코드 / 구글 시트.
+  </p>
+</footer>
+
+<div class="modal" id="script-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="script-title">
+    <div class="modal-head">
+      <h2 id="script-title">📜 구글 시트 Apps Script 코드</h2>
+      <button type="button" class="modal-close" id="script-close" aria-label="닫기">✕</button>
+    </div>
+    <ol class="steps">
+      <li>구글 시트를 새로 만들고 이름을 정해요.</li>
+      <li>메뉴 <strong>확장 프로그램 → Apps Script</strong>를 열어요.</li>
+      <li>아래 코드를 전부 붙여넣고 저장해요.</li>
+      <li><strong>배포 → 새 배포 → 웹 앱</strong>, 실행 계정 ‘나’, 액세스 ‘모든 사용자’로 배포해요.</li>
+      <li>나온 <strong>웹 앱 URL</strong>을 위 칸에 붙여넣고 저장하면 끝!</li>
+    </ol>
+    <pre class="code" id="script-code"></pre>
+    <div class="row">
+      <button type="button" class="btn btn--accent btn--sm" id="script-copy">📋 코드 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./generator.js?v=1796110166" defer></script>
+<script src="./app.js?v=1796110166" defer></script>
+</body>
+</html>

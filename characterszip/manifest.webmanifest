@@ -1,0 +1,11 @@
+{
+  "name": "캐릭터모음집 공동 대시보드",
+  "short_name": "캐릭터모음집",
+  "description": "은빈(인스타 @characters_zip) × 예디터(블로그) 공동 콘텐츠 대시보드 — 콜라보 54건에서 블로그 글·인스타 대본 생성, 업로드 현황 공유.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF9",
+  "theme_color": "#FFFBF9"
+}

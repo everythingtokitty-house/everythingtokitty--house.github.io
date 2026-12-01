@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "version": 1,
+    "title": "캐릭터모음집 공동 업로드 현황",
+    "updated": "2026-12-01T16:20:00+09:00",
+    "note": "초기 공유 데이터입니다. 사이트에서 처음 열면 이 목록이 브라우저(localStorage)로 복사되고, 그 뒤로는 각자 기기에서 고친 내용이 우선합니다."
+  },
+  "entries": [
+    {
+      "id": "init-blog-0725",
+      "channel": "blog",
+      "collabId": "disney-01",
+      "topic": "카카오프렌즈와 디즈니가 만났다고? 춘식이 굿즈 14종",
+      "date": "2026-11-25",
+      "status": "발행완료",
+      "url": "https://blog.naver.com/characterszip/224491434897",
+      "memo": "춘식이 미키 컬렉션 — 인형 35,000원부터. 인스타 카드뉴스로 재활용 후보",
+      "updated": "2026-12-01T16:20:00+09:00"
+    },
+    {
+      "id": "init-blog-0724",
+      "channel": "blog",
+      "collabId": "",
+      "topic": "2027 짱구 캘린더 출시, CGV 한정 굿즈 구매방법",
+      "date": "2026-11-24",
+      "status": "발행완료",
+      "url": "https://blog.naver.com/characterszip/224490124271",
+      "memo": "",
+      "updated": "2026-12-01T16:20:00+09:00"
+    },
+    {
+      "id": "init-blog-0723",
+      "channel": "blog",
+      "collabId": "",
+      "topic": "파파존스×한교동 굿즈 세트",
+      "date": "2026-11-23",
+      "status": "발행완료",
+      "url": "https://blog.naver.com/characterszip/224488525681",
+      "memo": "",
+      "updated": "2026-12-01T16:20:00+09:00"
+    },
+    {
+      "id": "init-blog-0719",
+      "channel": "blog",
+      "collabId": "sanrio-01",
+      "topic": "스타벅스×헬로키티 1차 MD 10종",
+      "date": "2026-11-19",
+      "status": "발행완료",
+      "url": "https://blog.naver.com/characterszip/224483060810",
+      "memo": "12/2 그린 리본 2차 12종 나오면 후속 글 후보",
+      "updated": "2026-12-01T16:20:00+09:00"
+    },
+    {
+      "id": "init-blog-0718",
+      "channel": "blog",
+      "collabId": "",
+      "topic": "다니엘웰링턴×헬로키티 시계 2종",
+      "date": "2026-11-18",
+      "status": "발행완료",
+      "url": "https://blog.naver.com/characterszip/224482189995",
+      "memo": "",
+      "updated": "2026-12-01T16:20:00+09:00"
+    },
+    {
+      "id": "init-blog-0717",
+      "channel": "blog",
+      "collabId": "miffy-02",
+      "topic": "뚜레쥬르 미피 수능선물세트 (2편)",
+      "date": "2026-11-17",
+      "status": "발행완료",
+      "url": "https://blog.naver.com/characterszip/224480744759",
+      "memo": "2편까지 발행 완료",
+      "updated": "2026-12-01T16:20:00+09:00"
+    },
+    {
+      "id": "init-blog-0716",
+      "channel": "blog",
+      "collabId": "miffy-02",
+      "topic": "뚜레쥬르 미피 수능선물세트 (1편)",
+      "date": "2026-11-16",
+      "status": "발행완료",
+      "url": "https://blog.naver.com/characterszip/224479224337",
+      "memo": "1편 — 세트 구성 소개",
+      "updated": "2026-12-01T16:20:00+09:00"
+    }
+  ]
+}

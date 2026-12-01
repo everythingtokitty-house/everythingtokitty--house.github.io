@@ -1,0 +1,50 @@
+# 🤝 캐릭터모음집 공동 대시보드 (`/characterszip/`)
+
+인스타그램 **@characters_zip (은빈)** 과 네이버 블로그 **'너의 최애는 누구야?' (예디터, 친구)** 를 함께 운영하기 위한 공동 콘텐츠 대시보드입니다.
+
+- 라이브: https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/characterszip/
+- 원본: `site/characterszip/`
+- 배포: `bash scripts/deploy-characterszip.sh`
+
+## 쓰는 순서
+
+1. **🧩 콜라보 54건** — `/characters/` 아카이브(`../characters/data/collabs.json`)를 그대로 읽어 캐릭터·지역·미작성·검색으로 좁힙니다. 카드에서 `✍️ 이 소식으로 글쓰기`를 누르면 바로 생성 화면으로 갑니다.
+2. **✍️ 글 생성** — 선택한 콜라보 값(제목·브랜드·가격·구성·기간·판매처·특징·링크)으로
+   - 예디터 블로그 글 초안: **제목 3안 + 도입부 + 기본 정보 + 라인업 포인트 + 상품 블록 + 하단 4단 섹션**
+   - 은빈 인스타: **릴스 대본(25~45초) + 캡션**(`싹- 정리했습니다` · 📣/📌/🛍️/💰/🎁/👉 · 기준 문구)
+   - **AI 프롬프트**: 클로드·GPT에 붙여 더 풍성하게 다시 쓰는 용도
+   - 글상자에서 바로 고쳐 쓰고 `📋 복사`. `📒 현황에 추가`로 현황판에 넘깁니다.
+3. **📒 업로드 현황** — 누가(은빈·인스타 / 친구·블로그) 무엇을 언제(업로드일) 어떤 상태(예정/작성중/발행완료)로 올렸는지, 게시물 URL·메모까지 등록·수정·필터. 각 콜라보 카드에는 블로그/인스타 `미작성·작성중·완료` 배지가 붙습니다.
+4. **📊 블로그 분석** — 예디터 블로그의 제목 공식·도입부·본문 호흡·상품 블록·하단 4단 섹션·금지사항과 최근 발행 글 7건(실제 URL).
+5. **🔄 동기화** — 기본은 브라우저 localStorage. 기기 간에는 ① 카톡 공유용 현황 코드(압축 base64) ② 구글 시트(Apps Script 웹 앱 URL) 실시간 동기화.
+
+## 데이터 파일
+
+| 파일 | 내용 |
+|---|---|
+| `data/board.json` | 초기 공유 현황(최근 블로그 발행 7건). 처음 열 때 localStorage로 복사되고, 이후에는 각자 기기 값이 우선합니다. 삭제한 초기 항목은 `deleted` 목록에 남겨 다시 살아나지 않습니다. |
+| `data/blog-profile.json` | 예디터 블로그 분석(제목 공식·도입부·본문·상품 블록·하단 4단·금지사항·최근 글). 생성기 프롬프트와 분석 탭이 이 파일을 읽습니다. |
+| `../characters/data/collabs.json` | 54건 콜라보 원본(캐릭터 콜라보 아카이브). 이 사이트는 복사본을 두지 않고 매번 읽습니다. |
+
+## 저장 키
+
+- 현황: `czip.board.v1` (localStorage)
+- 구글 시트 URL: `czip.sheets.url` (localStorage)
+
+## 구글 시트 동기화
+
+`동기화 → 📜 Apps Script 코드`의 코드를 구글 시트에 붙여넣고 **웹 앱(실행: 나 / 액세스: 모든 사용자)** 으로 배포한 뒤 URL을 넣습니다. 시트 탭 이름은 `board`, 열은 `id, channel, collabId, topic, date, status, url, memo, updated`입니다. 현황을 저장할 때마다 시트로 보내고(`doPost`), `⬇️ 시트에서 가져오기`로 `doPost({action:'pull'})`을 호출합니다.
+
+## 검수
+
+```bash
+python3 site/characterszip/tools/audit_site.py    # 데이터·문구·연결 검수
+python3 site/characterszip/tools/dom_smoke_test.py  # QuickJS DOM 스모크 테스트 (생성기 포함)
+python3 site/characterszip/tools/preview_gen.py sanrio-01 blog   # 생성 결과 눈으로 확인
+```
+
+## 갱신
+
+- 콜라보가 늘면 `/characters/` 아카이브만 갱신하면 이 사이트도 자동으로 따라갑니다(복사본 없음).
+- 블로그 스타일이 바뀌면 `data/blog-profile.json`을 고칩니다.
+- 문구·템플릿은 `generator.js`, 화면·동기화는 `app.js`에 있습니다.
