@@ -380,6 +380,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 /* ---------- sync ---------- */
 .sync-block { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .sync-title { margin: 0 0 4px; font-size: 13px; font-weight: 850; }
+.badge-live {
+  display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  background: var(--ok-soft); color: var(--ok); font-size: 11px; font-weight: 800; vertical-align: 1px;
+}
 .sync-text { margin-top: 6px; font-size: 11.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.55; }
 .modal {
   position: fixed; inset: 0; z-index: 60; background: rgba(25, 25, 34, 0.42);

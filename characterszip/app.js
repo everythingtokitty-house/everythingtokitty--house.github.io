@@ -31,6 +31,10 @@
   var PROFILE_URL = "./data/blog-profile.json";
   var STORE_KEY = "czip.board.v1";
   var SHEET_KEY = "czip.sheets.url";
+  /* 공동 보드 기본 연결 — 구글 시트 '캐릭터모음집 공동 업로드 현황'
+     (Apps Script 웹 앱, 실행: everythingtokitty@gmail.com / 액세스: 모든 사용자)
+     이 URL 은 개인정보가 아니라 공동 현황판용 주소라서 친구와 나눠 쓰는 데 문제가 없습니다. */
+  var DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwpLUHOVtXszGN5zlgWm-4wlUEJONMhgbWrrdVygQAFpQcc2ubmhVHlUatL9foOjygJog/exec";
 
   var collabs = [];
   var byId = {};
@@ -338,8 +342,12 @@
 
     els["f-date"].value = todayISO();
     els["sheets-url"].value = sheetUrl();
-    setText(els["sync-status"], "이 기기 저장(localStorage) 사용 중" + (sheetUrl() ? " · 시트 연결됨" : " · 시트 미연결"));
-    setText(els["sheets-state"], sheetUrl() ? "저장된 웹 앱 URL이 있어요. 현황을 저장할 때 자동으로 시트에도 보냅니다." : "아직 연결된 시트가 없어요.");
+    setText(els["sync-status"], sheetUrl()
+      ? "이 기기 저장 + 구글 시트 자동 동기화 중"
+      : "이 기기 저장(localStorage)만 사용 중");
+    setText(els["sheets-state"], sheetUrl()
+      ? "현황을 저장하면 바로 시트로 보내고, 화면을 열 때·현황 탭을 열 때·1분마다 시트에서 최신 내용을 가져옵니다."
+      : "아직 연결된 시트가 없어요. 위에 웹 앱 URL을 넣고 저장하면 자동으로 맞춰집니다.");
 
     renderArchive();
     renderTopic();
@@ -347,6 +355,25 @@
     renderProfile();
     renderDatalist();
     setTab("archive");
+    startAutoSync();
+  }
+
+  /* 자동 동기화: 첫 로드 · 현황 탭 진입 · 창 포커스 · 1분마다 시트에서 pull */
+  function startAutoSync() {
+    if (!sheetUrl() || !window.fetch) return;
+    pullFromSheet({ silent: true, minGap: 0 });
+    if (window.addEventListener) {
+      window.addEventListener("focus", function () { pullFromSheet({ silent: true, minGap: 30000 }); });
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) pullFromSheet({ silent: true, minGap: 30000 });
+      });
+    }
+    if (typeof setInterval === "function") {
+      setInterval(function () {
+        if (document.hidden) return;
+        pullFromSheet({ silent: true, minGap: 55000 });
+      }, 60000);
+    }
   }
 
   /* ---------- 탭 ---------- */
@@ -362,6 +389,7 @@
       if (node) node.hidden = k !== key;
     });
     if (window.scrollTo) window.scrollTo(0, 0);
+    if (key === "board") pullFromSheet({ silent: true, minGap: 8000 });
   }
 
   /* ---------- 아카이브 ---------- */
@@ -925,6 +953,7 @@
     renderArchive();
     setText(els["footer-meta"], "콜라보 " + collabs.length + "건 · 현황 " + store.entries.length + "건 · 기준일 " + meta.asof + " · 데이터 " + DATA_URL);
     toast("삭제했어요");
+    if (sheetUrl()) pushToSheet(true);
   }
 
   function renderDatalist() {
@@ -1140,12 +1169,16 @@
   }
 
   function sheetUrl() {
-    try { return String(window.localStorage.getItem(SHEET_KEY) || ""); } catch (e) { return ""; }
+    var saved = null;
+    try { saved = window.localStorage.getItem(SHEET_KEY); } catch (e) { saved = null; }
+    if (saved === null || typeof saved === "undefined") return DEFAULT_SHEET_URL;
+    saved = String(saved);
+    return saved === "off" ? "" : saved;
   }
   function setSheetUrl(url) {
     try {
       if (url) window.localStorage.setItem(SHEET_KEY, url);
-      else window.localStorage.removeItem(SHEET_KEY);
+      else window.localStorage.setItem(SHEET_KEY, "off");
     } catch (e) { /* ignore */ }
   }
 
@@ -1162,16 +1195,32 @@
     });
   }
 
+  /* 시트에서 온 항목 합치기 — 지운 항목(tombstone)은 되살리지 않음. 새로 더해진 건수를 돌려줌. */
+  function applyIncoming(incoming) {
+    var before = {};
+    store.entries.forEach(function (e) { before[e.id] = true; });
+    var clean = (incoming || []).map(normalizeEntry).filter(function (e) {
+      return e.id && e.topic && store.deleted.indexOf(e.id) < 0;
+    });
+    store.entries = mergeEntries(store.entries, clean).filter(function (e) {
+      return store.deleted.indexOf(e.id) < 0;
+    });
+    saveStore();
+    renderBoard();
+    renderArchive();
+    var added = 0;
+    store.entries.forEach(function (e) { if (!before[e.id]) added++; });
+    return added;
+  }
+
   function pushToSheet(auto) {
     var url = sheetUrl();
     if (!url) { if (!auto) toast("먼저 웹 앱 URL을 저장해 주세요"); return; }
+    if (!window.fetch) { if (!auto) toast("이 브라우저에서는 시트 동기화를 쓸 수 없어요"); return; }
     setText(els["sheets-state"], "시트로 보내는 중…");
-    fetchSheet({ action: "sync", entries: store.entries }).then(function (res) {
+    fetchSheet({ action: "sync", entries: store.entries, deleted: store.deleted }).then(function (res) {
       if (res && Array.isArray(res.entries)) {
-        store.entries = mergeEntries(store.entries, res.entries);
-        saveStore();
-        renderBoard();
-        renderArchive();
+        applyIncoming(res.entries);
       }
       setText(els["sheets-state"], "✅ 시트 동기화 완료 · " + new Date().toLocaleTimeString("ko-KR") + " · 현황 " + store.entries.length + "건");
       if (!auto) toast("시트에 보냈어요");
@@ -1181,19 +1230,34 @@
     });
   }
 
-  function pullFromSheet() {
-    if (!sheetUrl()) { setText(els["sheets-state"], "먼저 웹 앱 URL을 저장해 주세요."); return; }
-    setText(els["sheets-state"], "시트에서 가져오는 중…");
+  var lastPull = 0;
+  var pulling = false;
+
+  /* opts.silent: 자동 동기화(토스트·‘가져오는 중’ 표시 없이 반영)
+     opts.minGap: 이 간격 안에서 다시 부르면 건너뜀(자동 호출 남발 방지) */
+  function pullFromSheet(opts) {
+    var o = opts || {};
+    var silent = !!o.silent;
+    var gap = typeof o.minGap === "number" ? o.minGap : (silent ? 15000 : 0);
+    if (!sheetUrl()) { if (!silent) setText(els["sheets-state"], "먼저 웹 앱 URL을 저장해 주세요."); return; }
+    if (!window.fetch || pulling) return;
+    var now = new Date().getTime();
+    if (now - lastPull < gap) return;
+    pulling = true;
+    if (!silent) setText(els["sheets-state"], "시트에서 가져오는 중…");
     fetchSheet({ action: "pull" }).then(function (res) {
+      pulling = false;
+      lastPull = new Date().getTime();
       var incoming = (res && res.entries) || [];
-      store.entries = mergeEntries(store.entries, incoming);
-      saveStore();
-      renderBoard();
-      renderArchive();
-      setText(els["sheets-state"], "✅ 시트에서 " + incoming.length + "건을 확인했어요 · 현황 " + store.entries.length + "건");
-      toast("시트에서 가져왔어요");
+      var added = applyIncoming(incoming);
+      var stamp = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+      setText(els["sheets-state"], "✅ 시트 연결됨 · " + stamp + " 기준 시트 " + incoming.length + "건 · 이 기기 " +
+        store.entries.length + "건" + (added ? " (새 항목 " + added + "건 반영)" : ""));
+      if (!silent) toast("시트에서 가져왔어요");
     }).catch(function (err) {
-      setText(els["sheets-state"], "⚠️ 가져오기 실패: " + err.message);
+      pulling = false;
+      setText(els["sheets-state"], "⚠️ 가져오기 실패: " + err.message + " — 배포 설정(액세스: 모든 사용자)을 확인해 주세요.");
+      if (!silent) toast("시트 연결에 실패했어요");
     });
   }
 
@@ -1260,17 +1324,24 @@
     "  try { body = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (err) { body = {}; }",
     "  if (body.action === 'pull') return json_({ ok: true, entries: readAll_() });",
     "",
-    "  var map = {};",
-    "  readAll_().forEach(function (r) { map[r.id] = r; });",
-    "  (body.entries || []).forEach(function (e2) {",
-    "    if (!e2 || !e2.id) return;",
-    "    var cur = map[e2.id];",
-    "    if (!cur || String(e2.updated || '') >= String(cur.updated || '')) map[e2.id] = e2;",
-    "  });",
-    "  var merged = Object.keys(map).map(function (k) { return map[k]; });",
-    "  merged.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });",
-    "  writeAll_(merged);",
-    "  return json_({ ok: true, count: merged.length, entries: merged });",
+    "  var lock = LockService.getScriptLock();",
+    "  try { lock.waitLock(20000); } catch (err) { /* 잠금을 못 잡아도 이번 쓰기는 진행 */ }",
+    "  try {",
+    "    var map = {};",
+    "    readAll_().forEach(function (r) { map[r.id] = r; });",
+    "    (body.deleted || []).forEach(function (id) { if (id) delete map[String(id)]; });",
+    "    (body.entries || []).forEach(function (e2) {",
+    "      if (!e2 || !e2.id) return;",
+    "      var cur = map[e2.id];",
+    "      if (!cur || String(e2.updated || '') >= String(cur.updated || '')) map[e2.id] = e2;",
+    "    });",
+    "    var merged = Object.keys(map).map(function (k) { return map[k]; });",
+    "    merged.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });",
+    "    writeAll_(merged);",
+    "    return json_({ ok: true, count: merged.length, entries: merged });",
+    "  } finally {",
+    "    try { lock.releaseLock(); } catch (err2) { /* ignore */ }",
+    "  }",
     "}"
   ].join("\n");
 
@@ -1378,11 +1449,12 @@
         return;
       }
       setSheetUrl(url);
-      setText(els["sync-status"], "이 기기 저장(localStorage) 사용 중" + (url ? " · 시트 연결됨" : " · 시트 미연결"));
-      setText(els["sheets-state"], url ? "저장했어요. 이제 현황을 저장하면 시트로도 보냅니다." : "연결을 해제했어요.");
+      setText(els["sync-status"], url ? "이 기기 저장 + 구글 시트 자동 동기화 중" : "이 기기 저장(localStorage)만 사용 중");
+      setText(els["sheets-state"], url ? "저장했어요. 이제 현황을 저장하면 시트로도 보냅니다." : "연결을 해제했어요 — 이 기기에만 저장됩니다.");
       toast(url ? "시트 URL을 저장했어요" : "시트 연결을 해제했어요");
+      if (url) pullFromSheet({ silent: false, minGap: 0 });
     });
-    els["sheets-pull"].addEventListener("click", pullFromSheet);
+    els["sheets-pull"].addEventListener("click", function () { pullFromSheet({ minGap: 0 }); });
     els["sheets-push"].addEventListener("click", function () { pushToSheet(false); });
     els["script-open"].addEventListener("click", openScript);
     els["script-close"].addEventListener("click", function () { show(els["script-modal"], false); });

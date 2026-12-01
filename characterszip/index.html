@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A4%9D%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=1796112944">
+<link rel="stylesheet" href="./styles.css?v=1796114231">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -196,8 +196,9 @@
         <p class="panel-note" id="sync-status">기기 저장 상태 확인 중…</p>
       </div>
       <p class="hint">
-        기본은 <strong>내 브라우저 저장(localStorage)</strong>이에요. 같은 기기에서는 자동 저장되고,
-        다른 기기와 맞추려면 아래 <strong>카톡 코드</strong>나 <strong>구글 시트</strong>를 쓰면 됩니다.
+        기본은 <strong>내 브라우저 저장(localStorage)</strong>이에요. 두 사람이 같은 현황을 보려면
+        아래 <strong>구글 시트</strong>가 이미 연결되어 있어서, 따로 설정하지 않아도 자동으로 맞춰집니다.
+        (카톡 코드는 시트 없이 한 번만 주고받을 때 씁니다.)
       </p>
 
       <div class="sync-block">
@@ -222,12 +223,13 @@
       </div>
 
       <div class="sync-block">
-        <h3 class="sync-title">③ 구글 시트 실시간 동기화</h3>
+        <h3 class="sync-title">③ 구글 시트 자동 동기화 <span class="badge-live">연결됨</span></h3>
         <p class="hint">
-          구글 시트 하나를 만들고 아래 <strong>Apps Script 코드</strong>를 붙여넣은 뒤, 배포된 <strong>웹 앱 URL</strong>을 넣으면
-          두 사람 기기가 같은 시트를 보고 자동으로 맞춰집니다. (시트는 두 사람이 함께 편집 권한을 가진 계정으로 만드세요.)
+          공동 시트 <strong>‘캐릭터모음집 공동 업로드 현황’</strong>과 자동으로 맞춰집니다 — 한쪽이 현황을 등록·수정·삭제하면
+          <strong>바로 시트로 보내고</strong>, 화면을 열 때·현황 탭을 열 때·1분마다 시트에서 최신 내용을 가져옵니다.
+          다른 기기·친구 화면에서도 같은 목록을 봅니다. 시트를 직접 열어 고쳐도 아래 ‘시트에서 가져오기’로 반영돼요.
         </p>
-        <label class="f-wide">웹 앱 URL
+        <label class="f-wide">웹 앱 URL (기본값이 들어 있어요 · 바꿔야 할 때만 수정)
           <input id="sheets-url" type="url" placeholder="https://script.google.com/macros/s/…/exec">
         </label>
         <div class="row">
@@ -260,6 +262,7 @@
       <button type="button" class="modal-close" id="script-close" aria-label="닫기">✕</button>
     </div>
     <ol class="steps">
+      <li><strong>이미 배포해서 연결되어 있어요.</strong> 아래 코드는 백업·복구용입니다(시트를 새로 만들 때만 사용).</li>
       <li>구글 시트를 새로 만들고 이름을 정해요.</li>
       <li>메뉴 <strong>확장 프로그램 → Apps Script</strong>를 열어요.</li>
       <li>아래 코드를 전부 붙여넣고 저장해요.</li>
@@ -275,7 +278,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="./generator.js?v=1796112944" defer></script>
-<script src="./app.js?v=1796112944" defer></script>
+<script src="./generator.js?v=1796114231" defer></script>
+<script src="./app.js?v=1796114231" defer></script>
 </body>
 </html>

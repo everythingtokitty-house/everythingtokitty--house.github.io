@@ -19,7 +19,7 @@
    - 글상자에서 바로 고쳐 쓰고 `📋 복사`. `📒 현황에 추가`로 현황판에 넘깁니다.
 3. **📒 업로드 현황** — 누가(은빈·인스타 / 친구·블로그) 무엇을 언제(업로드일) 어떤 상태(예정/작성중/발행완료)로 올렸는지, 게시물 URL·메모까지 등록·수정·필터. 각 콜라보 카드에는 블로그/인스타 `미작성·작성중·완료` 배지가 붙습니다.
 4. **📊 블로그 분석** — 예디터 블로그의 제목 공식·도입부·본문 호흡·상품 블록·하단 4단 섹션·금지사항과 최근 발행 글 7건(실제 URL).
-5. **🔄 동기화** — 기본은 브라우저 localStorage. 기기 간에는 ① 카톡 공유용 현황 코드(압축 base64) ② 구글 시트(Apps Script 웹 앱 URL) 실시간 동기화.
+5. **🔄 동기화** — 브라우저 localStorage에 저장되고, **구글 시트 ‘캐릭터모음집 공동 업로드 현황’(웹 앱)에 기본 연결**되어 있어 따로 설정 없이 두 사람 화면이 자동으로 맞춰집니다. 화면을 열 때·현황 탭을 열 때·1분마다 시트에서 최신 내용을 가져오고, 등록·수정·삭제하면 바로 시트로 보냅니다. 카톡 공유용 현황 코드(압축 base64)는 시트 없이 한 번만 주고받을 때 씁니다.
 
 ## 데이터 파일
 
@@ -32,11 +32,15 @@
 ## 저장 키
 
 - 현황: `czip.board.v1` (localStorage)
-- 구글 시트 URL: `czip.sheets.url` (localStorage)
+- 구글 시트 URL: `czip.sheets.url` (localStorage, 비어 있으면 기본 웹 앱 URL 사용 / `off` 면 시트 연결 끔)
 
-## 구글 시트 동기화
+## 구글 시트 동기화 (기본 연결됨)
 
-`동기화 → 📜 Apps Script 코드`의 코드를 구글 시트에 붙여넣고 **웹 앱(실행: 나 / 액세스: 모든 사용자)** 으로 배포한 뒤 URL을 넣습니다. 시트 탭 이름은 `board`, 열은 `id, channel, collabId, topic, date, status, url, memo, updated`입니다. 현황을 저장할 때마다 시트로 보내고(`doPost`), `⬇️ 시트에서 가져오기`로 `doPost({action:'pull'})`을 호출합니다.
+- 시트: <https://docs.google.com/spreadsheets/d/1akZ9rXJO8vqJPQG7vMvOvhXiZLsM9PtkX1BwJtIwQtw/edit> — 탭 이름 `board`, 열 9개 `id, channel, collabId, topic, date, status, url, memo, updated`
+- 웹 앱(Apps Script): `site/characterszip/app.js`의 `DEFAULT_SHEET_URL`. 코드는 같은 파일의 `APPS_SCRIPT`(화면 `동기화 → 📜 Apps Script 코드`)가 원본입니다. 실행 계정 `everythingtokitty@gmail.com`, 액세스 `모든 사용자`.
+- 동작: `doGet`/`doPost({action:'pull'})` = 전체 읽기, `doPost({action:'sync', entries, deleted})` = id·`updated` 기준 병합 저장(지운 id는 `deleted`로 함께 보내 시트 행도 삭제, `LockService`로 동시 쓰기 직렬화).
+- 사이트 쪽: 첫 로드·현황 탭 진입·창 포커스·1분마다 자동 pull, 등록/수정/삭제 시 자동 push. 시트에서 온 항목 중 이 기기에서 지운 id(tombstone)는 되살리지 않습니다.
+- 연결을 끄려면 동기화 탭의 URL 칸을 비우고 저장(로컬 `czip.sheets.url` = `off`).
 
 ## 검수
 
