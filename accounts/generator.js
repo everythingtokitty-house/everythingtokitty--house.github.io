@@ -780,6 +780,7 @@
     var lines = ["■ 브랜드 필수 소구 (캡션에 그대로 넣기)"];
     pts.forEach(function (c) { lines.push(c); });
     evs.forEach(function (e) { lines.push("· " + e); });
+    if (kit.caption_caution) lines.push("※ " + kit.caption_caution);
     return lines.join("\n");
   }
 
