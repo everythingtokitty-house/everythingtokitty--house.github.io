@@ -584,7 +584,7 @@
 
   function isUpcoming(it) {
     if (isEnded(it)) return false;
-    if (/예정|예고|사전예약|선행예약/.test(s(it.status))) return true;
+    if (/예정|예고/.test(s(it.status))) return true;
     var m = /^(\d{4}-\d{2}-\d{2})/.exec(startDateOf(it));
     if (!m) return false;
     return m[1] > (s(it.asof) || "2026-12-01");
@@ -673,9 +673,24 @@
     var noParen = t.replace(/\s*\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
     if (noParen.length >= 4 && noParen !== t) {
       var keep = t.match(/\(([^)]{2,12})\)/);
-      t = keep ? noParen + " (" + keep[1] + ")" : noParen;
+      var cand = keep ? noParen + " (" + keep[1] + ")" : noParen;
+      t = cand.length <= 32 ? cand : noParen;
     }
-    return trim(t, 32);
+    if (t.length <= 32) return t;
+    var words = t.split(" "), out = "";
+    for (var i = 0; i < words.length; i++) {
+      var nx = out ? out + " " + words[i] : words[i];
+      if (nx.length > 30) break;
+      out = nx;
+    }
+    return out || t.slice(0, 30);
+  }
+  /* 라인업 목록에 설명문이 섞여 있으면 불릿에서 뺀다 */
+  function looksProse(v) {
+    var t = s(v);
+    if (/(디자인|필링|맛|구성|이미지|컨셉|스타일)$/.test(t)) return true;
+    if (/(하는|되는|쓴|담은|들어간)\s/.test(t)) return true;
+    return false;
   }
   /* 같은 상품이 불릿과 라인업에 두 번 들어가지 않도록 — 캐릭터·브랜드명은 빼고 낱말 겹침으로 본다 */
   function nameTokens(v, it) {
@@ -721,12 +736,19 @@
     });
     (it.lineup || []).forEach(function (x) {
       if (out.length >= 4) return;
+      if (looksProse(x)) return;
       var name = shortItemName(x);
       if (!name) return;
       if (out.some(function (line) { return sameItem(line, name, it); })) return;
       out.push(pickEmoji(name) + " " + name);
     });
-    if (generic && out.length) out.push("가격은 " + priceSummary(it) + "이에요.");
+    if (generic && out.length) {
+      var nums = priceNums(it, "krw").concat(priceNums(it, "jpy"));
+      var shown = nums.some(function (n) {
+        return out.some(function (line) { return line.indexOf(comma(n)) >= 0; });
+      });
+      if (!shown) out.push("가격은 " + priceSummary(it) + "이에요.");
+    }
     return out;
   }
 
@@ -754,9 +776,9 @@
     if (p.open) return dateKo(p.open) + " 오픈해요.";
     var keys = Object.keys(p).filter(function (k) { return k !== "note" && p[k]; });
     if (keys.length) {
-      return keys.slice(0, 2).map(function (k) {
+      return "일정은 " + keys.slice(0, 2).map(function (k) {
         return (PERIOD_LABELS[k] || k) + " " + dateKoRange(p[k]);
-      }).join(" · ") + " 일정이에요.";
+      }).join(" · ") + "이에요.";
     }
     return "";
   }
