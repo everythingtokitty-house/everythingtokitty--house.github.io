@@ -436,8 +436,17 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
   .panel { padding: 18px; }
   .card { padding: 14px 16px 13px; }
 }
+@media (max-width: 480px) {
+  .site-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .site-jump::-webkit-scrollbar { display: none; }
+  .site-jump a { flex: none; }
+  .asof { display: none; }
+  .tab { white-space: normal; font-size: 10.5px; line-height: 1.25; padding: 7px 2px; }
+  .tab-ico { display: block; font-size: 13px; line-height: 1.2; }
+}
 @media (max-width: 420px) {
   body { font-size: 14.5px; }
+  .brand-title { font-size: 16px; }
   .brand-kicker { font-size: 9.5px; }
   .brand-title { font-size: 16.5px; }
   .brand-mark { font-size: 24px; }
