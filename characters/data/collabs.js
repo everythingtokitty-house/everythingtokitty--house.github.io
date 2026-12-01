@@ -3,10 +3,10 @@
 window.__COLLABS__ = {
  "meta": {
   "title": "8대 캐릭터 국내·일본 콜라보 최신 소식",
-  "as_of": "2026-11-29",
+  "as_of": "2026-12-01",
   "timezone": "Asia/Seoul",
-  "scope": "2026년 국내 콜라보 34건 + 일본 한정 산리오 소식 11건 (2026-11-29 베리시 추가 업데이트)",
-  "total_items": 45,
+  "scope": "2026년 국내 콜라보 37건 + 일본 한정 17건 (2026-12-01 업데이트 — 11월 종료 5건 정리, 신규 14건 추가)",
+  "total_items": 54,
   "characters": 8,
   "verification_method": "web_fetch로 실제 페이지 확인 (검색 스니펫만으로 채운 값 없음)",
   "price_currency": "KRW(국내) + JPY(일본)",
@@ -20,12 +20,12 @@ window.__COLLABS__ = {
    "KR": "🇰🇷 국내",
    "JP": "🇯🇵 일본 한정"
   },
+  "japan_sources_note": "일본 항목은 sanrio.co.jp·puroland.jp·h-kuji.com·monchhichi.co.jp·town.snoopy.co.jp·pokemon.co.jp 공식 페이지만 web_fetch로 확인",
+  "generated_from": "work/character-collabs-2026-12-01.json",
   "region_counts": {
-   "JP": 11,
-   "KR": 34
-  },
-  "japan_sources_note": "일본 항목은 sanrio.co.jp·puroland.jp·h-kuji.com·lawson.co.jp 공식 페이지만 web_fetch로 확인 (work/sanrio-japan-2026-11-26.json)",
-  "generated_from": "work/character-collabs-2026-11-29.json"
+   "JP": 17,
+   "KR": 37
+  }
  },
  "characters": [
   {
@@ -196,7 +196,7 @@ window.__COLLABS__ = {
       "백화점 산리오 코너",
       "산리오 온라인숍"
      ],
-     "status": "출시 예정 (2026-11-27)",
+     "status": "판매중 (11/27 출시)",
      "period": {
       "start": "2026-11-27",
       "end": "재고 소진 시",
@@ -291,7 +291,7 @@ window.__COLLABS__ = {
      "sales_channels": [
       "일본 돈키호테 취급점"
      ],
-     "status": "출시 예정 (2026-11-28)",
+     "status": "판매중 (11/28 출시)",
      "period": {
       "start": "2026-11-28",
       "end": "재고 소진 시",
@@ -632,7 +632,7 @@ window.__COLLABS__ = {
     },
     {
      "id": "sanrio-01",
-     "collab_name": "스타벅스 코리아 × 헬로키티 '위드 헬로키티' 크리스마스 MD",
+     "collab_name": "스타벅스 코리아 × 헬로키티 '위드/스위트 헬로키티' 크리스마스 MD 22종",
      "brand": "스타벅스 코리아",
      "sales_channels": [
       "전국 스타벅스 매장(일부 미판매)",
@@ -645,20 +645,21 @@ window.__COLLABS__ = {
       "SSG.COM",
       "G마켓"
      ],
-     "status": "진행중",
+     "status": "진행중 (2차 12종 12/2 출시)",
      "period": {
       "promotion": "2026-11-19 ~ 2026-12-31",
-      "phase1": "2026-11-19 (10종)",
+      "phase1": "2026-11-19 (레드 리본 10종)",
       "camp_mug": "2026-11-23 (캠프컵 텀블러 3종)",
-      "phase2": "2026-12-02 예정 (12종)",
-      "note": "총 22종. 초코 캠프컵은 온라인 전용. 1인 1회 품목당 최대 2개 제한은 11/20까지"
+      "phase2": "2026-12-02 (그린 리본 12종)",
+      "note": "1·2차 합계 22종 · 12/2 헬로키티 '쿠키하우스' 스타벅스 카드 동시 출시 · 초코 캠프컵은 온라인 전용"
      },
      "official_urls": [
       "https://www.shinsegaegroupnewsroom.com/starbucks-x-hello-kitty-christmas-promotion/",
       "https://www.yna.co.kr/view/AKR20261119114800030"
      ],
      "image_urls": [
-      "https://img3.yna.co.kr/etc/inner/KR/2026/11/19/AKR20261119114800030_01_i_P4.jpg"
+      "https://cdn.kstyleseoul.co.kr/w1200/q100/f_jpg/article-images/2026-11-27/283133e6-42c9-4dfd-ab8f-03bc2b431602.jpg",
+      "https://pimg.mk.co.kr/news/cms/202611/26/20261126_01110202000003_M00.jpg"
      ],
      "prices": [
       {
@@ -693,6 +694,55 @@ window.__COLLABS__ = {
        "item": "위드 헬로키티 입체 머그 355ml",
        "krw": 38000,
        "note": "신세계몰 표시가 기준, 스타벅스 공지 가격표에는 미기재"
+      },
+      {
+       "item": "SS 스위트 홀리데이 엘마 텀블러 473ml",
+       "krw": 43000
+      },
+      {
+       "item": "SS 스위트 홀리데이 엔도르 텀블러 200ml",
+       "krw": 37000
+      },
+      {
+       "item": "SS 위드 헬로키티 단테 스트랩 텀블러 355ml",
+       "krw": 49000
+      },
+      {
+       "item": "SS 스위트 헬로키티 단테 텀블러 591ml",
+       "krw": 53000
+      },
+      {
+       "item": "SS 스위트 헬로키티 조이 콜드컵 710ml",
+       "krw": 52000
+      },
+      {
+       "item": "SS 스위트 헬로키티 코나 텀블러 237ml (카카오 선물하기 단독)",
+       "krw": 42000
+      },
+      {
+       "item": "스위트 헬로키티 세라믹 머그 355ml",
+       "krw": 30000
+      },
+      {
+       "item": "스위트 헬로키티 스노우볼 데미 머그 89ml",
+       "krw": null,
+       "note": "미확인(11/27 상품 목록에 금액 미표기). 작년 동형 상품은 3만 원대"
+      },
+      {
+       "item": "스위트 헬로키티 토트백 (토트·크로스 겸용+더스트백)",
+       "krw": 49000
+      },
+      {
+       "item": "스위트 그린리본 헬로키티 인형 (니트+산타 모자)",
+       "krw": 47000
+      },
+      {
+       "item": "스위트 헬로키티 미니 오너먼트 세트 3P",
+       "krw": 42000
+      },
+      {
+       "item": "스위트 헬로키티 키친크로스 세트 2P",
+       "krw": 25000
       }
      ],
      "lineup": [
@@ -701,13 +751,20 @@ window.__COLLABS__ = {
       "컬러체인지 글라스",
       "데일리 워크백",
       "마켓백 키체인",
-      "미니 트리&오너먼트 세트"
+      "미니 트리&오너먼트 세트",
+      "2차(그린 리본) 텀블러·콜드컵 6종",
+      "스위트 헬로키티 세라믹 머그·스노우볼 데미 머그",
+      "스위트 그린리본 헬로키티 인형·토트백",
+      "미니 오너먼트 세트·키친크로스 세트"
      ],
      "features": [
       "협업 음료 '헬로키티 토피 초콜릿'(휘핑 위 빨간 리본 초콜릿)",
       "헬로키티 마카롱, 헬로키티 애플시나몬 쿠키 틴 세트 동시 출시",
       "출시일 오전 7시 온라인 오픈과 동시에 대기열 발생, 강남 일부 매장 오전 중 품절",
-      "리셀: 워크백 59,000원 → 99,000원, 글라스 23,000원 → 50,000원 호가"
+      "리셀: 워크백 59,000원 → 99,000원, 글라스 23,000원 → 50,000원 호가",
+      "2차는 재입고가 아니라 '그린 리본' 신규 라인 — 1차 품절분(머그·워크백)은 다시 풀리지 않음",
+      "2차 가격대 25,000~53,000원, 텀블러 6종은 에코텀블러 음료 쿠폰 동봉",
+      "카카오 선물하기에서는 코나 텀블러 237ml 단독 판매"
      ],
      "offline": {
       "visitable": true,
@@ -722,19 +779,21 @@ window.__COLLABS__ = {
       "캐릭터모음집"
      ],
      "carousel": {
-      "cover_headline": "1분 만에 품절…스타벅스 헬로키티, 뭐가 그렇게 잘 팔렸나",
+      "cover_headline": "레드 리본 다음은 그린…스타벅스 헬로키티 2차 12종, 12/2",
       "body_points": [
-       "11/19 1차 10종 오픈런",
-       "워크백 59,000원·글라스 23,000원이 리셀 2배",
-       "12/2 2차 12종 예고, 캠프컵 52,000원"
+       "12/2 그린 리본 12종 추가 (총 22종)",
+       "인형 47,000원·토트백 49,000원·키친크로스 25,000원",
+       "12/2 헬로키티 쿠키하우스 카드도 동시 출시"
       ]
      },
      "sources": [
       "연합뉴스 2026-11-19",
       "신세계그룹 뉴스룸 2026-11-16",
-      "스타벅스 공지 '11월19일, 헬로키티 Ph1 MD 출시'(2차 매체 인용)"
+      "스타벅스 코리아 공식 X 2026-11-27 (2차 라인업)",
+      "매일경제 2026-11-25",
+      "즈니의 덕질수첩 2차 MD 정리 2026-11-27 (zeun-e.tistory.com/28)"
      ],
-     "verification_note": "기간·구성은 공식 발표로 확인. 가격은 공지 가격표를 인용한 2차 매체 3곳이 동일. 입체 머그만 신세계몰 기준",
+     "verification_note": "1차 기간·구성은 공식 발표, 2차 12종 품목·가격은 스타벅스 앱·온라인 스토어 상품 목록(11/27) 기준. 스노우볼 데미 머그만 가격 미표기",
      "region": "KR"
     },
     {
@@ -811,80 +870,6 @@ window.__COLLABS__ = {
      "region": "KR"
     },
     {
-     "id": "sanrio-03",
-     "collab_name": "CJ온스타일 × K리그 × 산리오캐릭터즈 '2026 태닝에디션' 온라인 팝업",
-     "brand": "CJ온스타일",
-     "sales_channels": [
-      "CJ온스타일 앱"
-     ],
-     "status": "종료",
-     "period": {
-      "start": "2026-11-12T10:00:00+09:00",
-      "end": "2026-11-18",
-      "note": "최근 종료 건. 7월 더현대 서울 팝업(약 4만 8천 명)의 온라인 버전"
-     },
-     "official_urls": [
-      "https://corp.cjonstyle.com/ko/newsroom/press/180",
-      "https://cjnews.cj.net/cj%EC%98%A8%EC%8A%A4%ED%83%80%EC%9D%BC-k%EB%A6%AC%EA%B7%B8x%EC%82%B0%EB%A6%AC%EC%98%A4%EC%BA%90%EB%A6%AD%ED%84%B0%EC%A6%88-%EC%98%A8%EB%9D%BC%EC%9D%B8-%ED%8C%9D%EC%97%85/"
-     ],
-     "image_urls": [
-      "https://www.tpick.co.kr/storage/uploads/posts/2026/11/12/1794457245_6af53e9dc4c36.png"
-     ],
-     "prices": [
-      {
-       "item": "인형 키링 (무신사 정가 기준)",
-       "krw": 20000,
-       "sale_krw": 14000
-      },
-      {
-       "item": "인형 키링 (인천유나이티드 공식몰 사례)",
-       "krw": 25000
-      }
-     ],
-     "lineup": [
-      "인형 키링",
-      "투명 파우치",
-      "짐색",
-      "머플러",
-      "레디백",
-      "우양산",
-      "4단 방석",
-      "K리그1·2 랜덤 부적 키링"
-     ],
-     "features": [
-      "K리그1·2 29개 구단 전원 참여 153종",
-      "구단별 대표 캐릭터 배정: FC서울=헬로키티, 대구FC=마이멜로디, 포항=쿠로미 등",
-      "상품·구단별 수량 한정, 조기 품절"
-     ],
-     "offline": {
-      "visitable": false,
-      "venue": "온라인 단독(오프라인 팝업은 7월 더현대 서울·수원 타임빌라스·여의도 서울크루즈에서 종료)",
-      "address": null,
-      "period": null,
-      "hours": null,
-      "reservation": null
-     },
-     "recommended_accounts": [
-      "방구석키티",
-      "캐릭터모음집"
-     ],
-     "carousel": {
-      "cover_headline": "헬로키티가 FC서울 유니폼을 입었다 — 29개 구단 153종",
-      "body_points": [
-       "CJ온스타일 앱 7일 한정",
-       "인형 키링 20,000원",
-       "구단별 캐릭터 배정표가 구매 포인트"
-      ]
-     },
-     "sources": [
-      "CJ온스타일 보도자료 2026-11-12",
-      "무신사 상품 페이지",
-      "인천유나이티드 공식몰"
-     ],
-     "verification_note": "기간·규모는 공식 보도자료 확인. 153종 전체 가격표는 미공개로 개별 사례만 확인",
-     "region": "KR"
-    },
-    {
      "id": "sanrio-04",
      "collab_name": "젤라또 피케 × 산리오캐릭터즈 2탄 'BABY MOCO' 컬렉션 (+부산 팝업)",
      "brand": "젤라또 피케",
@@ -896,11 +881,12 @@ window.__COLLABS__ = {
       "갤러리아백화점 명품관 WEST",
       "롯데백화점 잠실점"
      ],
-     "status": "판매중 / 팝업 예정",
+     "status": "판매중 / 부산 팝업 12/4 개막",
      "period": {
       "start": "2026-11-12",
       "popup_gangnam": "2026-11-12 ~ 2026-11-22 (종료)",
-      "popup_busan": "2026-12-04 ~ 2026-12-17 (예정)"
+      "popup_busan": "2026-12-04 ~ 2026-12-17 (예정)",
+      "note": "신세계 센텀시티점 팝업 12/4 개막 · 강남 팝업은 종료"
      },
      "official_urls": [
       "https://www.diarypoint.com/news/articleView.html?idxno=7100"
@@ -989,7 +975,7 @@ window.__COLLABS__ = {
       "https://popply.co.kr/popup/6666"
      ],
      "image_urls": [
-      "https://img0.yna.co.kr/etc/inner/KR/2026/11/13/AKR20261113031300030_01_i_P4.jpg"
+      "https://d8nffddmkwqeq.cloudfront.net/store/246ff7c6%2C2de0%2C46dc%2C9df9%2C1c3f936d7c9c"
      ],
      "prices": [
       {
@@ -1002,13 +988,15 @@ window.__COLLABS__ = {
       "산리오캐릭터즈 상품",
       "4컷 사진 부스",
       "포토부스",
-      "크리스마스 트리·솔나무길"
+      "크리스마스 트리·솔나무길",
+      "아드바크 크리스마스 DIY 티코스터 패키지 3종(헬로키티·포차코·한교동)"
      ],
      "features": [
       "4층 더 가든 대형 헬로키티 에어벌룬, 5층 연결통로 '솔나무길' 트리 장식",
       "위시 온 더 스크린(새해 소망), 산리오 포토부스, 포토존 SNS 인증 추첨",
       "10만 원 이상 구매 시 미니 파우치 키링 랜덤 증정(선착순 500명, 11/13~29), 매일 룰렛 이벤트",
-      "스탬프 6개 챌린지 12/11~27"
+      "스탬프 6개 챌린지 12/11~27",
+      "아드바크(뜨개실 브랜드)와 산리오코리아 첫 공식 라이선스 콜라보 — 팝업 현장 단독 선공개(11/25~12/27), 이후 아드바크 채널 순차 판매"
      ],
      "offline": {
       "visitable": true,
@@ -1033,9 +1021,10 @@ window.__COLLABS__ = {
      "sources": [
       "연합뉴스 2026-11-13",
       "서울경제 2026-11-13",
-      "팝플리 팝업 상세"
+      "팝플리 팝업 상세",
+      "즈니/노778 정리 2026-11-21 (no778.tistory.com/16) · 아드바크 공식 X 2026-11-20"
      ],
-     "verification_note": "기간 표기가 매체별로 달라 몰 연출(11/13)과 기프트숍(11/25)을 병기",
+     "verification_note": "기간 표기가 매체별로 달라 몰 연출(11/13)과 기프트숍(11/25)을 병기 · 아드바크 콜라보는 공식 공지 인용 정리글 기준(현장 가격 미공개)",
      "region": "KR"
     },
     {
@@ -1047,7 +1036,7 @@ window.__COLLABS__ = {
       "올리브영 온라인몰 (11/29~)",
       "올리브영 컬러그라운드 홍대점 단독 (11/20~)"
      ],
-     "status": "판매 중 (11/29 온라인 오픈)",
+     "status": "판매중 (올리브영 온라인 11/29~)",
      "period": {
       "start": "2026-11-20",
       "end": "재고 소진 시",
@@ -1115,11 +1104,11 @@ window.__COLLABS__ = {
      "sales_channels": [
       "전국 GS25 편의점"
      ],
-     "status": "출시 예정 (2026-11-30)",
+     "status": "판매중 (11/30 GS25 출시)",
      "period": {
       "start": "2026-11-30",
       "end": "재고 소진 시",
-      "note": "11월 30일부터 전국 GS25 순차 입고"
+      "note": "11월 30일부터 전국 GS25 순차 입고 · 점포별 재고 상이"
      },
      "official_urls": [
       "https://www.newspim.com/news/view/20261118001157"
@@ -1179,7 +1168,7 @@ window.__COLLABS__ = {
      "sales_channels": [
       "KREAM 앱·웹 단독 선발매"
      ],
-     "status": "진행 중 (11/27 11:00 ~ 12/4 11:00 10% 할인)",
+     "status": "진행중 (12/4 11:00까지 10% 할인)",
      "period": {
       "start": "2026-11-27",
       "end": "2026-12-04",
@@ -1464,6 +1453,318 @@ window.__COLLABS__ = {
       "산리오 공식 뉴스 2026-11-27 (kt-black-label-crestbridge-20261127)"
      ],
      "verification_note": "산리오 공식 뉴스 2026-11-27 페이지에서 가격·일정·이미지 URL 확인 완료"
+    },
+    {
+     "id": "sanrio-09",
+     "region": "KR",
+     "collab_name": "세븐일레븐 × 헬로키티 크리스마스 굿즈 & 하트티라미수 (12/1 다이어리 9,900원)",
+     "brand": "코리아세븐(세븐일레븐)",
+     "sales_channels": [
+      "전국 세븐일레븐 매장(점포별 입고 상이)",
+      "세븐앱 사전예약(케이크)"
+     ],
+     "status": "판매중 (12/1 굿즈 · 케이크는 예약 판매)",
+     "period": {
+      "goods": "2026-12-01",
+      "cake_reservation": "2026-11-23 ~ 2026-12-07",
+      "cake_pickup": "2026-12-23 ~ 2026-12-24",
+      "cake_store": "2026-12-09 ~",
+      "note": "굿즈는 12/1부터 점포별 입고 · 케이크는 세븐앱 예약 시 10% 할인 + 헬로키티 보냉백 2만 개 · 12/9 산리오 신상 2종 추가 예고"
+     },
+     "official_urls": [
+      "https://www.newsis.com/view/NISX20261123_0003878692",
+      "https://zeun-e.tistory.com/24"
+     ],
+     "image_urls": [
+      "https://img1.newsis.com/2026/11/23/NISI20261123_0002299257_web.jpg"
+     ],
+     "prices": [
+      {
+       "item": "산리오캐릭터즈 헬로키티 만년형 다이어리 (A5·96매)",
+       "krw": 9900,
+       "note": "표지 스노우화이트 150g · 투명 PET 스티커 1장 포함"
+      },
+      {
+       "item": "헬로키티 하트티라미수 2종 (오리지널·딸기우유)",
+       "krw": 16500,
+       "sale_krw": 14900,
+       "note": "세븐앱 사전예약가 14,900원(11/23~12/7), 수령 12/23~24"
+      }
+     ],
+     "lineup": [
+      "헬로키티 만년형 다이어리 9,900원",
+      "헬로키티 하트티라미수 오리지널",
+      "헬로키티 하트티라미수 딸기우유",
+      "사전예약 한정 헬로키티 보냉백(2만 개)"
+     ],
+     "features": [
+      "다이어리는 인트로 1P·먼슬리 26P·위클리 126P·노트 38P 구성의 만년형 A5",
+      "케이크는 '깨 먹는 티라미수'에 헬로키티 패키지를 입힌 2종 — 하트 숟가락으로 초콜릿 코팅을 깨서 먹는 방식",
+      "보냉백은 사전예약자에게만, 현장 구매는 12/9부터 순차 입고",
+      "12/9 산리오 신상 2종 추가 출시 예고(품목·가격 미공개)"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "전국 세븐일레븐 매장",
+      "address": "전국 점포별 상이",
+      "period": "2026-12-01 ~ 재고 소진 시",
+      "hours": "24시간(점포별 상이)",
+      "reservation": "굿즈는 없음 · 케이크는 세븐앱 사전예약(11/23~12/7)"
+     },
+     "recommended_accounts": [
+      "방구석키티",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "9,900원 다이어리부터 하트티라미수까지…세븐일레븐 헬로키티 12/1",
+      "body_points": [
+       "12/1 헬로키티 만년형 다이어리 9,900원",
+       "하트티라미수 2종 16,500원 · 예약가 14,900원",
+       "예약자에게 키티 보냉백 2만 개"
+      ]
+     },
+     "sources": [
+      "뉴시스 2026-11-23 (코리아세븐 발표)",
+      "즈니의 덕질수첩 2026-12-01 (zeun-e.tistory.com/24)"
+     ],
+     "verification_note": "케이크 가격·일정은 코리아세븐 발표 인용 보도로, 다이어리 가격·규격은 12/1 정리글 기준. 12/9 신상 2종은 미공개"
+    },
+    {
+     "id": "sanrio-10",
+     "region": "KR",
+     "collab_name": "스타벅스 × 조선델리 '헬로키티 굴뚝쿠헨' 크리스마스 홀케이크",
+     "brand": "스타벅스 코리아",
+     "sales_channels": [
+      "스타벅스 앱 사이렌 오더(사전예약)",
+      "예약 지정 스타벅스 매장(수령)"
+     ],
+     "status": "진행중 (사이렌 오더 사전예약 · 수령 12/19~27)",
+     "period": {
+      "reservation": "2026-11-13 ~ 2026-12-11",
+      "pickup": "2026-12-19 ~ 2026-12-27",
+      "note": "리워드 회원 11/26까지 예약 시 10% 할인 · 수령 시 산타 베어리스타 캔들 증정(한정 수량)"
+     },
+     "official_urls": [
+      "https://www.diarypoint.com/news/articleView.html?idxno=7194",
+      "https://www.ajunews.com/view/20261115151217258"
+     ],
+     "image_urls": [
+      "https://www.diarypoint.com/media/afb1a48c-16ed-4d4e-bfef-c98ab7c16d1e.jpg"
+     ],
+     "prices": [
+      {
+       "item": "헬로키티 굴뚝쿠헨 (608g)",
+       "krw": 49000,
+       "sale_krw": 44100,
+       "note": "10% 할인은 11/26까지 예약분"
+      }
+     ],
+     "lineup": [
+      "헬로키티 굴뚝쿠헨 49,000원(608g)",
+      "산타 모자 쓴 헬로키티가 선물을 배달하는 디자인",
+      "바움쿠헨 안에 슈크림·딸기 필링"
+     ],
+     "features": [
+      "크리스마스 홀케이크 5종 중 캐릭터 협업은 헬로키티 굴뚝쿠헨 1종",
+      "수령 시 산타 베어리스타 캔들 증정(한정 수량, 소진 시 조기 종료)",
+      "신한·우리카드 결제 시 10% 청구할인 + 아메리카노 1+1 쿠폰",
+      "중량이 같은 값의 트리 베어리 오너먼트(460g)보다 많아 가성비로 비교되는 상품"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "전국 스타벅스 매장(예약 시 지정 매장)",
+      "address": "지점별 상이",
+      "period": "수령 2026-12-19 ~ 2026-12-27",
+      "hours": "매장별 상이",
+      "reservation": "스타벅스 앱 사이렌 오더 사전예약(11/13~12/11)"
+     },
+     "recommended_accounts": [
+      "방구석키티",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "49,000원 헬로키티 케이크…스타벅스 크리스마스 홀케이크 예약",
+      "body_points": [
+       "12/11까지 사이렌 오더 예약",
+       "12/19~27 매장 수령",
+       "11/26까지 예약하면 10% → 44,100원"
+      ]
+     },
+     "sources": [
+      "다이어리포인트 2026-11-15",
+      "아주경제 2026-11-15",
+      "Teller 케이크 정리 2026-11-15"
+     ],
+     "verification_note": "가격·중량·수령 기간·증정은 스타벅스 발표를 인용한 보도 3곳에서 동일하게 확인"
+    },
+    {
+     "id": "sanrio-jp-12",
+     "region": "JP",
+     "collab_name": "산리오 'I ♡ Hello Kitty' 코스메 8종 — 일본 산리오 직영점 12/4 발매",
+     "brand": "산리오 오리지널(I ♡ Hello Kitty)",
+     "sales_channels": [
+      "일본 산리오 직영점",
+      "백화점 산리오 코너",
+      "산리오 온라인숍(10:00~)"
+     ],
+     "status": "출시 예정 (2026-12-04)",
+     "period": {
+      "start": "2026-12-04",
+      "end": "재고 소진 시",
+      "note": "MR. MEN LITTLE MISS MARKET 하라주쿠점·아울렛·산리오 카페 점포는 미취급 · 온라인은 9:30부터 확인 가능"
+     },
+     "official_urls": [
+      "https://www.sanrio.co.jp/news/goods/kt-i-love-hellokitty-202612/"
+     ],
+     "image_urls": [
+      "https://www.sanrio.co.jp/wp-content/uploads/2026/11/kv-goods-kt-i-love-hellokitty-202612-1120x630.jpg"
+     ],
+     "prices": [
+      {
+       "item": "네일 컬러 (전5종)",
+       "jpy": 990,
+       "note": "피오프 가능한 수성 타입"
+      },
+      {
+       "item": "네일 오일",
+       "jpy": 990,
+       "note": "아르간 오일·로즈 향"
+      },
+      {
+       "item": "컴팩트 파우더",
+       "jpy": 3300
+      },
+      {
+       "item": "컴팩트 치크",
+       "jpy": 3300,
+       "note": "치크 브러시 포함"
+      },
+      {
+       "item": "컬러 립 (전2종)",
+       "jpy": 1595,
+       "note": "페이스형 마스코트 장식"
+      },
+      {
+       "item": "코스메 세트",
+       "jpy": 3696,
+       "note": "벨벳 파우치+컬러 립+미니 섀도"
+      },
+      {
+       "item": "네일 칩 (전2종)",
+       "jpy": 1397
+      },
+      {
+       "item": "퍼프 세트 (전2종)",
+       "jpy": 1100,
+       "note": "파우더용·리퀴드용 2개 세트"
+      }
+     ],
+     "lineup": [
+      "네일 컬러·네일 오일",
+      "컴팩트 파우더·컴팩트 치크",
+      "컬러 립",
+      "코스메 세트",
+      "네일 칩",
+      "퍼프 세트"
+     ],
+     "features": [
+      "키티 얼굴 모양 보틀·컴팩트로 통일한 '내 키티' 화장품 라인",
+      "1,000~3,700엔대라 12월 선물·교환용으로 부담이 적은 가격대",
+      "컴팩트 파우더와 퍼프 세트는 호환 구성"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "일본 산리오 직영점·백화점 산리오 코너",
+      "address": "일본 전국(점포별 취급)",
+      "period": "2026-12-04 ~ 재고 소진 시",
+      "hours": "점포별 상이(온라인 10:00~)",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "캐릭터모음집",
+      "방구석키티"
+     ],
+     "carousel": {
+      "cover_headline": "990엔 네일부터 3,696엔 세트까지…산리오 키티 코스메 12/4",
+      "body_points": [
+       "12/4 산리오 직영점·온라인숍 발매",
+       "페이스형 컴팩트 파우더·치크 3,300엔",
+       "코스메 세트 3,696엔"
+      ]
+     },
+     "sources": [
+      "산리오 공식 뉴스 2026-11-25 (kt-i-love-hellokitty-202612)"
+     ],
+     "verification_note": "산리오 공식 페이지에서 품목·가격·발매일·미취급 점포 확인"
+    },
+    {
+     "id": "sanrio-jp-13",
+     "region": "JP",
+     "collab_name": "Green Parks × 헬로키티 홀리데이 컬렉션 7형 — 12/9 발매",
+     "brand": "스트라이프인터내셔널 Green Parks",
+     "sales_channels": [
+      "일본 전국 Green Parks 매장",
+      "공식 WEB스토어 STRIPE CLUB",
+      "ZOZOTOWN"
+     ],
+     "status": "출시 예정 (2026-12-09 · 12/1 10:00 EC 선행예약)",
+     "period": {
+      "ec_reservation": "2026-12-01",
+      "start": "2026-12-09",
+      "end": "재고 소진 시",
+      "note": "EC는 12/9 10:00 오픈 · 12/1 10:00부터 선행예약"
+     },
+     "official_urls": [
+      "https://prtimes.jp/main/html/rd/p/000001390.000036659.html"
+     ],
+     "image_urls": [
+      "https://prcdn.freetls.fastly.net/release_image/36659/1390/36659-1390-47f908dbeb7d7b1e98ec2fee0d87fe2f-1280x668.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+     ],
+     "prices": [
+      {
+       "item": "Hello Kitty Ribbon 립 참 (은색·블랙·레드)",
+       "jpy": 2990,
+       "note": "나머지 6형 가격은 미공개(발매 시 공개)"
+      }
+     ],
+     "lineup": [
+      "스웨트 (블랙·오프화이트·그레이 믹스처)",
+      "메탈릭 토트백",
+      "페이스형 파우치",
+      "프래그먼트 케이스",
+      "립 참 (3색)",
+      "누이구루미 참",
+      "리본 모티프 참"
+     ],
+     "features": [
+      "블랙 베이스에 펄·스팽글·메탈릭 컬러를 얹은 홀리데이 무드",
+      "스웨트·토트백은 Green Parks를 위해 새로 그린 오리지널 아트, 스웨트엔 라메사 자수",
+      "전 7형 중 소품 3형은 선물용으로 가격대가 낮음"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "일본 전국 Green Parks 매장",
+      "address": "일본 전국(점포별 취급)",
+      "period": "2026-12-09 ~ 재고 소진 시",
+      "hours": "점포별 상이",
+      "reservation": "불필요(EC 선행예약 12/1 10:00~)"
+     },
+     "recommended_accounts": [
+      "방구석키티",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "블랙에 펄·스팽글…Green Parks 헬로키티 12/9",
+      "body_points": [
+       "12/9 전국 매장·STRIPE CLUB",
+       "립 참 2,990엔",
+       "EC 선행예약 12/1 10:00"
+      ]
+     },
+     "sources": [
+      "스트라이프인터내셔널 보도자료 2026-12-01 (PR TIMES)"
+     ],
+     "verification_note": "보도자료에서 발매일·판매처·7형 구성·립 참 가격 확인, 나머지 6형 가격은 미공개"
     }
    ]
   },
@@ -1482,10 +1783,10 @@ window.__COLLABS__ = {
       "29CM",
       "전국 카카오프렌즈 오프라인 스토어"
      ],
-     "status": "진행중",
+     "status": "진행 중 (카카오맵 협업 아트워크 12월 적용)",
      "period": {
       "start": "2026-11-20",
-      "note": "도킹형 보조배터리는 11/20~22 카카오톡 선물하기 단독 선판매"
+      "note": "도킹형 보조배터리는 11/20~22 카카오톡 선물하기 단독 선판매 · 12월 카카오맵 장소 상세·길찾기·지도에 협업 아트워크 적용 예정"
      },
      "official_urls": [
       "https://www.kakaocorp.com/page/detail/12201"
@@ -1691,6 +1992,69 @@ window.__COLLABS__ = {
      ],
      "verification_note": "기간·주소·운영시간·입장방식 확인. 요금·상품가 미확인",
      "region": "KR"
+    },
+    {
+     "id": "disney-04",
+     "region": "KR",
+     "collab_name": "디즈니 스타라이트 빌리지(Disney Starlight Village) 성수 팝업",
+     "brand": "월트디즈니 컴퍼니 코리아",
+     "sales_channels": [
+      "현장 방문(사전예약)"
+     ],
+     "status": "오픈 예정 (2026-12-08)",
+     "period": {
+      "start": "2026-12-08",
+      "end": "2027-01-31",
+      "note": "운영시간·이벤트는 공식 인스타그램(@disneykorea)에서 순차 공개 · 예약 필수로 안내"
+     },
+     "official_urls": [
+      "https://kpopupmap.com/ko/popup/disney-starlight-village-seongsu/",
+      "https://popga.co.kr/popup/19284"
+     ],
+     "image_urls": [
+      "https://kpopupmap.com/img/p/d575fe44510e1556-og.jpg"
+     ],
+     "prices": [
+      {
+       "item": "입장",
+       "krw": null,
+       "note": "미확인(입장료·예약 방식 추후 공지)"
+      }
+     ],
+     "lineup": [
+      "겨울 디즈니 마을 콘셉트 포토존",
+      "디즈니 캐릭터 굿즈(라인업 미공개)"
+     ],
+     "features": [
+      "연말 겨울 시즌 디즈니 테마 빌리지형 팝업 — 2027년 1월까지 이어지는 장기 운영",
+      "성수역 3번 출구 도보 5분, 에스팩토리 D동 1층",
+      "세부 운영시간·이벤트는 @disneykorea 순차 공개, 예약 필수 안내"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "에스팩토리 D동 1층",
+      "address": "서울 성동구 연무장15길 11",
+      "period": "2026-12-08 ~ 2027-01-31",
+      "hours": "09:00-20:00(추후 공지)",
+      "reservation": "사전예약 필수(공식 인스타 안내)"
+     },
+     "recommended_accounts": [
+      "애플트립",
+      "방구석키티"
+     ],
+     "carousel": {
+      "cover_headline": "성수에 디즈니 겨울 마을…12/8 오픈",
+      "body_points": [
+       "12/8~2027.1.31 성수 에스팩토리",
+       "09:00~20:00",
+       "예약 필수 · 세부 일정은 디즈니코리아 공지"
+      ]
+     },
+     "sources": [
+      "K-Popup Map 팝업 상세",
+      "팝가(Popga) 팝업 상세 — 출처 @disneykorea"
+     ],
+     "verification_note": "기간·장소는 팝업 정보 사이트 2곳 일치(원출처 디즈니코리아 인스타). 입장료·운영시간은 공식 공지 전으로 미확인"
     }
    ]
   },
@@ -1707,11 +2071,11 @@ window.__COLLABS__ = {
       "CASETiFY Co-Lab 앱",
       "국내 15개 오프라인 매장(도산 포함)"
      ],
-     "status": "출시 예정",
+     "status": "진행중 (12/1 17:00 글로벌 동시 출시)",
      "period": {
       "waitlist": "2026-11-24",
       "release": "2026-12-01T17:00:00+09:00",
-      "note": "글로벌 동시 출시"
+      "note": "한국 시간 기준 12/1 17:00 글로벌 동시 출시(일본 기준 17:00) · 웨이팅리스트 등록자는 알림 수신"
      },
      "official_urls": [
       "https://www.etnews.com/20261125000301",
@@ -1722,9 +2086,14 @@ window.__COLLABS__ = {
      ],
      "prices": [
       {
-       "item": "전 제품",
-       "krw": null,
-       "note": "미확인(국내 판매가 미공개). 일본 기준 케이스 7,150엔·액세서리 5,610엔부터"
+       "item": "스마트폰 케이스 (일본 표시가)",
+       "jpy": 7150,
+       "note": "7,150엔부터 · 국내 판매가는 미공개"
+      },
+      {
+       "item": "테크 액세서리 (일본 표시가)",
+       "jpy": 5610,
+       "note": "5,610엔부터 · 이어버드 케이스·플래시 참·폰 스트랩"
       }
      ],
      "lineup": [
@@ -1763,7 +2132,7 @@ window.__COLLABS__ = {
       "이데일리 2026-11-25",
       "위키트리 2026-11-25"
      ],
-     "verification_note": "출시일·구성 3개 매체 일치. 국내 가격 미공개로 미확인 처리",
+     "verification_note": "출시일·구성 4개 매체 일치, 가격은 CASETiFY 일본 보도자료 기준(7,150엔·5,610엔부터). 국내 원화 가격 미공개",
      "region": "KR"
     },
     {
@@ -1977,6 +2346,184 @@ window.__COLLABS__ = {
      ],
      "verification_note": "2개 플랫폼에서 기간·주소·운영시간 일치",
      "region": "KR"
+    },
+    {
+     "id": "pokemon-05",
+     "region": "KR",
+     "collab_name": "포켓몬 카드 30th CELEBRATION 프리미엄 덱 세트 「에브이·블래키」 구매권 추첨",
+     "brand": "포켓몬코리아",
+     "sales_channels": [
+      "포켓몬 스토어 온라인(구매권 추첨)"
+     ],
+     "status": "응모 예정 (12/2 10:00 ~ 12/7 23:59)",
+     "period": {
+      "apply": "2026-12-02T10:00:00+09:00",
+      "apply_end": "2026-12-07T23:59:00+09:00",
+      "announce": "2026-12-09",
+      "pay": "2026-12-09 ~ 2026-12-14",
+      "ship": "2026-12-16 ~",
+      "note": "1인 1계정 1회 응모 · 쿠폰·적립금 사용 불가 · 당첨 권한 양도 시 취소"
+     },
+     "official_urls": [
+      "https://www.pokemonstore.co.kr/pages/pokemoncardgame30th/product/mf/index.html",
+      "https://collectpick.kr/espeon-umbreon-premium-deck-set-korea/"
+     ],
+     "image_urls": [
+      "https://collectpick.kr/wp-content/uploads/2026/11/espeon-umbreon-premium-deck-set-korea.webp"
+     ],
+     "prices": [
+      {
+       "item": "프리미엄 덱 세트 (덱 2개 + 대전 도구)",
+       "krw": 62000,
+       "note": "무료배송 · 일본판은 2026-09-16 6,200엔"
+      }
+     ],
+     "lineup": [
+      "에브이 ex 덱 60장",
+      "블래키 ex 덱 60장",
+      "데미지 카운터·마커 2세트",
+      "포켓몬 코인 2개",
+      "플레이매트",
+      "금속 더블 덱 케이스",
+      "플레이 가이드"
+     ],
+     "features": [
+      "확장팩이 아니라 구축덱 2개 + 대전 도구를 담아 상자를 열면 바로 2인 대전이 되는 구성",
+      "풀 일러스트 에브이 ex·블래키 ex 수록",
+      "한글판은 일본판(9/16)보다 84일 늦은 12/9 발매 — 원화 62,000원은 일본판보다 약 18% 높지만 무료배송"
+     ],
+     "offline": {
+      "visitable": false,
+      "venue": "온라인 추첨 판매(현장 판매 없음)",
+      "address": "온라인 (pokemonstore.co.kr)",
+      "period": "응모 2026-12-02 ~ 2026-12-07",
+      "hours": "상시",
+      "reservation": "포켓몬 스토어 온라인 회원 응모(1인 1회)"
+     },
+     "recommended_accounts": [
+      "캐릭터모음집",
+      "방구석키티"
+     ],
+     "carousel": {
+      "cover_headline": "62,000원·12/2 응모…포켓몬 30주년 에브이·블래키 덱",
+      "body_points": [
+       "응모 12/2 10:00~12/7 23:59",
+       "62,000원 무료배송",
+       "발표 12/9 · 결제 12/14까지 · 배송 12/16~"
+      ]
+     },
+     "sources": [
+      "포켓몬 스토어 공식 상품 페이지",
+      "콜렉터픽 2026-11-28",
+      "Pokémon Card Pulse 2026-11-27"
+     ],
+     "verification_note": "가격·응모/발표/결제/배송 일정·구성품을 공식 상품 페이지와 정리글 2곳에서 동일하게 확인"
+    },
+    {
+     "id": "pokemon-06",
+     "region": "JP",
+     "collab_name": "포켓몬 센터 'Pokémon Timeless Adventure : CONTINUE' — 30주년 피날레 굿즈 (12/5)",
+     "brand": "포켓몬 센터(포켓몬 주식회사)",
+     "sales_channels": [
+      "일본 포켓몬 센터·포켓몬 스토어",
+      "포켓몬 센터 온라인(12/3 10:00~)"
+     ],
+     "status": "출시 예정 (2026-12-05)",
+     "period": {
+      "online": "2026-12-03T10:00:00+09:00",
+      "start": "2026-12-05",
+      "end": "재고 소진 시",
+      "note": "요코하마 새틀라이트 취급 미정 · 온라인은 12/3 10:00부터"
+     },
+     "official_urls": [
+      "https://www.pokemon.co.jp/goods/2026/11/261127_to02.html"
+     ],
+     "image_urls": [
+      "https://www.pokemon.co.jp/PostImages/00fa0f256bb1fe2f023cafcdd5dd4edfe707f1b4.jpg"
+     ],
+     "prices": [
+      {
+       "item": "액자 아트 (엠보싱 가공)",
+       "jpy": 13200
+      },
+      {
+       "item": "아크릴 블록",
+       "jpy": 3960
+      },
+      {
+       "item": "멀티 파우치",
+       "jpy": 3300
+      },
+      {
+       "item": "피낭시에",
+       "jpy": 2750
+      },
+      {
+       "item": "클리어파일 홀더 (12장 리필)",
+       "jpy": 2420
+      },
+      {
+       "item": "컬렉션 핀즈 세트",
+       "jpy": 2420
+      },
+      {
+       "item": "아크릴 키홀더",
+       "jpy": 1320
+      },
+      {
+       "item": "쇼핑백",
+       "jpy": 1210
+      },
+      {
+       "item": "스티커 세트",
+       "jpy": 990
+      },
+      {
+       "item": "A4 클리어파일",
+       "jpy": 550
+      }
+     ],
+     "lineup": [
+      "액자 아트",
+      "아크릴 블록",
+      "멀티 파우치",
+      "클리어파일 홀더",
+      "컬렉션 핀즈 세트",
+      "아크릴 키홀더",
+      "스티커 세트",
+      "A4 클리어파일",
+      "쇼핑백",
+      "피낭시에"
+     ],
+     "features": [
+      "30주년 마지막 테마 'つづく(계속)' 일러스트 — 게임프리크가 새로 그린 아트",
+      "2027년 발매 예정 '포켓몬 윈드·웨이브'의 새 파트너 하블로우·폼켄·미오리가 처음 등장",
+      "액자 아트는 각도에 따라 빛이 바뀌는 엠보싱 가공, 클리어파일 홀더는 12장 리필 포함"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "일본 포켓몬 센터·포켓몬 스토어",
+      "address": "일본 전국(점포별 상이)",
+      "period": "2026-12-05 ~ 재고 소진 시",
+      "hours": "점포별 상이",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "캐릭터모음집",
+      "애플트립"
+     ],
+     "carousel": {
+      "cover_headline": "30주년 피날레…포켓몬 센터 12/5 굿즈",
+      "body_points": [
+       "12/5 포켓몬 센터, 온라인 12/3 10:00",
+       "액자 아트 13,200엔~클리어파일 550엔",
+       "2027년 신작 파트너 3종 첫 공개"
+      ]
+     },
+     "sources": [
+      "포켓몬 공식 사이트 2026-11-27 (261127_to02)"
+     ],
+     "verification_note": "공식 상품 페이지에서 발매일·품목별 가격·판매처·온라인 시작 시각 확인"
     }
    ]
   },
@@ -2058,7 +2605,7 @@ window.__COLLABS__ = {
       "전국 주요 매장",
       "뚜레쥬르 공식 앱"
      ],
-     "status": "진행중",
+     "status": "종료 (11/21 픽업 종료)",
      "period": {
       "launch": "2026-10-20",
       "app_reservation": "2026-10-20 ~ 2026-10-31",
@@ -2262,6 +2809,140 @@ window.__COLLABS__ = {
      ],
      "verification_note": "상품 구성 확인. 매장·가격 미기재",
      "region": "KR"
+    },
+    {
+     "id": "miffy-05",
+     "region": "KR",
+     "collab_name": "미피스토어 명동점 오픈 (12/3) — 명동 한정 에디션 예고",
+     "brand": "서울머천다이징컴퍼니(SMC) × 미피",
+     "sales_channels": [
+      "미피스토어 명동점(오프라인)"
+     ],
+     "status": "오픈 예정 (2026-12-03)",
+     "period": {
+      "start": "2026-12-03",
+      "end": "상시 운영",
+      "note": "명동 한정 에디션 출시 예고 · 상품 라인업·가격 추후 공개"
+     },
+     "official_urls": [
+      "https://www.k-trendtimes.com/articles/261120-6a0h"
+     ],
+     "image_urls": [
+      "https://cdn.sanity.io/images/3pe6cvt2/production/64faeab15892b359fc3c2fde852e57e192e5ea03-1320x1650.jpg?rect=0,479,1320,693&w=1200&h=630&q=80&auto=format"
+     ],
+     "prices": [
+      {
+       "item": "명동 한정 에디션",
+       "krw": null,
+       "note": "미확인(오픈 시 공개). 성수 서울점 데님 에디션은 30여 종 구성"
+      }
+     ],
+     "lineup": [
+      "명동 한정 에디션(디자인 미공개)",
+      "미피 인형·키링·문구 등 기존 라인업"
+     ],
+     "features": [
+      "거제·부산·경주·성수에 이은 지역 한정 매장 — 명동은 외국인 관광 동선의 핵심",
+      "블루·화이트 스트라이프 차양과 미피 실루엣의 외관",
+      "지역별 한정 시리즈를 내는 브랜드라 명동판 디자인이 관전 포인트"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "미피스토어 명동점",
+      "address": "서울 중구 명동(상세 주소 오픈 시 공개)",
+      "period": "2026-12-03 ~ 상시 운영",
+      "hours": "미확인(오픈 시 공개)",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "애플트립",
+      "방구석키티"
+     ],
+     "carousel": {
+      "cover_headline": "명동에 미피스토어…12/3 오픈",
+      "body_points": [
+       "12/3 명동점 오픈",
+       "명동 한정 에디션 예고",
+       "성수·부산·경주·거제 이은 매장"
+      ]
+     },
+     "sources": [
+      "K-TREND TIMES 2026-11-20 (미피스토어 코리아 공식 인스타 인용)",
+      "서울인(SEOULIN) 미피 상설점 정리"
+     ],
+     "verification_note": "오픈일·지역은 공식 인스타를 인용한 보도로 확인. 주소·영업시간·한정 상품 가격은 미공개"
+    },
+    {
+     "id": "miffy-06",
+     "region": "JP",
+     "collab_name": "miffy style 매장 한정 '쵸코리산 키참' 6종 + 교토 한정 무녀 미피 (12/5)",
+     "brand": "miffy style (미피 공식숍)",
+     "sales_channels": [
+      "일본 miffy style 각 점포(종류별 취급점 다름)",
+      "miffy style 교토 시조카와라마치점(무녀 미피 한정)"
+     ],
+     "status": "출시 예정 (2026-12-05)",
+     "period": {
+      "start": "2026-12-05",
+      "end": "재고 소진 시",
+      "note": "키참은 발매 첫날 1회 결제당 각 2개까지 · 무녀 미피는 당분간 2개까지"
+     },
+     "official_urls": [
+      "https://media.on-gacha.com/miffy-style-chokkorisan-key-charm-miko-mascot/"
+     ],
+     "image_urls": [
+      "https://media.on-gacha.com/wp-content/uploads/2026/11/miffy-style-chokkorisan-key-charm-miko-mascot-top.webp"
+     ],
+     "prices": [
+      {
+       "item": "쵸코리산 키참 (6종)",
+       "jpy": 2640,
+       "note": "오스시·타코야키·이치고·텐무스·슈마이·오단고 각 2,640엔"
+      },
+      {
+       "item": "무녀 미피 마스코트 (교토 한정)",
+       "jpy": 2970,
+       "note": "여우 가면 소지"
+      }
+     ],
+     "lineup": [
+      "쵸코리산 키참 오스시(이쿠라) — 도쿄역·기치조지·신주쿠·스카이츠리타운",
+      "쵸코리산 키참 타코야키 — 오사카 우메다·라라포트 EXPOCITY·신사이바시 파르코",
+      "쵸코리산 키참 이치고 — 후쿠오카 파르코·아뮤플라자 구마모토·다카마쓰·고시가야",
+      "쵸코리산 키참 텐무스 — 나고야 게이트타워·나고야 파르코",
+      "쵸코리산 키참 슈마이 — 고베·산노미야·요코하마",
+      "쵸코리산 키참 오단고 — 하라주쿠·교토 시조카와라마치·피오레 히메지",
+      "무녀 미피 마스코트 — 교토 시조카와라마치 한정"
+     ],
+     "features": [
+      "음식을 든 미피 키참 6종 — 맛별로 판매 점포가 달라 여행 동선과 맞춰야 함",
+      "교토 한정 무녀 미피는 여우 가면이 포인트",
+      "도쿄역·하라주쿠·오사카 우메다 등 여행 동선과 겹치는 매장이 다수"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "일본 miffy style 점포",
+      "address": "도쿄역·하라주쿠·오사카 우메다·교토 시조카와라마치 등",
+      "period": "2026-12-05 ~ 재고 소진 시",
+      "hours": "점포별 상이",
+      "reservation": "불필요"
+     },
+     "recommended_accounts": [
+      "애플트립",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "2,640엔 미피 키참…먹방 미피 12/5",
+      "body_points": [
+       "12/5 miffy style 점포 한정",
+       "오스시·타코야키 등 6종 각 2,640엔",
+       "교토 한정 무녀 미피 2,970엔"
+      ]
+     },
+     "sources": [
+      "온가챠 뉴스 2026-11-20 (miffy style 공지 인용)"
+     ],
+     "verification_note": "가격·발매일·취급점 규칙을 공식 공지를 인용한 단일 매체에서 확인"
     }
    ]
   },
@@ -2463,6 +3144,70 @@ window.__COLLABS__ = {
      ],
      "verification_note": "기간·장소·운영시간 확인. 상품 가격 미공개, 이미지 미확보",
      "region": "KR"
+    },
+    {
+     "id": "shinchan-04",
+     "region": "KR",
+     "collab_name": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스 개봉 & 1주차 극장 특전 (12/3)",
+     "brand": "CJ ENM(투니무비) × 짱구는 못말려",
+     "sales_channels": [
+      "CGV·롯데시네마·메가박스·씨네Q 특전 참여 극장"
+     ],
+     "status": "개봉 예정 (2026-12-03)",
+     "period": {
+      "start": "2026-12-03",
+      "end": "상영 기간",
+      "note": "1주차 관람 특전은 론칭 포스터(A3·홀로그램 후가공) 선착순 · 12/5~6 코스튬 무대인사에서 초코비 증정"
+     },
+     "official_urls": [
+      "https://www.topstarnews.net/news/articleView.html?idxno=16289675",
+      "https://www.cineplay.co.kr/ko-kr/articles/30898"
+     ],
+     "image_urls": [
+      "https://cdn.www.cineplay.co.kr/w1200/q100/f_jpg/article-images/2026-11-20/d2357ff0-c5d7-493d-933f-5d2970578c3a.jpg"
+     ],
+     "prices": [
+      {
+       "item": "관람권",
+       "krw": null,
+       "note": "극장별 상이 — 1주차 포스터는 관람 시 무료 증정"
+      }
+     ],
+     "lineup": [
+      "1주차 론칭 포스터 A3(홀로그램)",
+      "프리미어 상영회 아크릴 키링(11/28~29)",
+      "코스튬 무대인사(12/5·6, 초코비 증정)"
+     ],
+     "features": [
+      "시리즈 33번째 극장판, 일본에서는 7/31 개봉",
+      "101분·전체관람가 — 방학에 할아버지 댁에 간 짱구 가족의 요괴 촌캉스",
+      "특전 참여 지점이 CGV·롯데시네마·메가박스·씨네Q 일부로 한정돼 지점 확인이 필요"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "CGV·롯데시네마·메가박스·씨네Q 특전 참여 극장",
+      "address": "극장별 상이(특전 지점 공지 확인)",
+      "period": "2026-12-03 ~ 상영 기간",
+      "hours": "극장별 상이",
+      "reservation": "예매 순차 오픈(각 극장 앱·홈페이지)"
+     },
+     "recommended_accounts": [
+      "방구석키티",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "짱구 33번째 극장판 12/3 개봉…1주차는 홀로그램 포스터",
+      "body_points": [
+       "12/3 개봉, 101분 전체관람가",
+       "1주차 관람 시 A3 포스터",
+       "12/5~6 짱구 코스튬 무대인사"
+      ]
+     },
+     "sources": [
+      "톱스타뉴스 2026-11-30",
+      "씨네플레이 2026-11-20"
+     ],
+     "verification_note": "개봉일·특전·무대인사 일정을 보도 2곳에서 확인. 특전 지점 전체 목록은 각 극장 공지"
     }
    ]
   },
@@ -2470,74 +3215,6 @@ window.__COLLABS__ = {
    "id": "monchhichi",
    "name_ko": "몬치치 (Monchhichi)",
    "items": [
-    {
-     "id": "monchhichi-01",
-     "collab_name": "배스킨라빈스 × 몬치치 — 랜덤 파우치 키링 & 말랑 크로스백",
-     "brand": "배스킨라빈스",
-     "sales_channels": [
-      "전국 배스킨라빈스 매장",
-      "배라앱",
-      "해피오더",
-      "카카오톡 예약하기"
-     ],
-     "status": "종료(한정)",
-     "period": {
-      "pouch_reservation": "2026-09-28 ~ 2026-09-29",
-      "pouch_pickup": "2026-09-30 ~ 2026-10-02",
-      "bag_reservation": "2026-10-13 ~ 2026-10-15",
-      "bag_sale": "2026-10-16 ~ 2026-10-18"
-     },
-     "official_urls": [
-      "https://www.baskinrobbins.co.kr/information-center/press/view.php?findword=&page=1&seq=1488"
-     ],
-     "image_urls": [],
-     "prices": [
-      {
-       "item": "몬치치 랜덤 파우치 키링(4종 랜덤)",
-       "krw": 5900,
-       "note": "쿼터 이상 아이스크림 구매 시"
-      },
-      {
-       "item": "몬치치 말랑 크로스백(2종)",
-       "krw": 8900,
-       "note": "쿼터 이상 아이스크림 구매 시"
-      }
-     ],
-     "lineup": [
-      "랜덤 파우치 키링 4종",
-      "말랑 크로스백 2종(몬치치·치무탄)"
-     ],
-     "features": [
-      "파우치+키링 겸용 설계",
-      "실리콘 소재 크로스백 + 도트 패턴 스트랩",
-      "아이스크림 구매 조건형 굿즈, 한정 수량"
-     ],
-     "offline": {
-      "visitable": true,
-      "venue": "전국 배스킨라빈스 매장",
-      "address": "지점별 상이",
-      "period": "종료(2026-10-18)",
-      "hours": "매장별 상이",
-      "reservation": "사전예약 후 지정 매장 픽업(종료)"
-     },
-     "recommended_accounts": [
-      "캐릭터모음집",
-      "방구석키티"
-     ],
-     "carousel": {
-      "cover_headline": "아이스크림 사면 5,900원…배스킨 몬치치 굿즈",
-      "body_points": [
-       "파우치 키링 5,900원",
-       "크로스백 8,900원",
-       "쿼터 이상 구매 조건"
-      ]
-     },
-     "sources": [
-      "배스킨라빈스 보도자료 2026-09-28, 2026-10-13"
-     ],
-     "verification_note": "공식 보도자료 2건에서 가격·일정 확인. 이미지는 공식 페이지가 공용 공유 이미지만 제공해 미확보",
-     "region": "KR"
-    },
     {
      "id": "monchhichi-02",
      "collab_name": "디자인스킨 × 몬치치 스마트폰 액세서리 12종",
@@ -2610,7 +3287,7 @@ window.__COLLABS__ = {
      "sales_channels": [
       "CJ올리브영 온·오프라인"
      ],
-     "status": "진행중",
+     "status": "종료 (11월 한정 · 2차는 '헉슬리 홀리데이 에디션 2차' 참고)",
      "period": {
       "start": "2026-11-01",
       "end": "2026-11-30",
@@ -2669,57 +3346,118 @@ window.__COLLABS__ = {
      "region": "KR"
     },
     {
-     "id": "monchhichi-04",
-     "collab_name": "애프터블로우 × 몬치치 스페셜 퍼퓸 기획세트 6종",
-     "brand": "애프터블로우",
+     "id": "monchhichi-05",
+     "region": "JP",
+     "collab_name": "몬치치 × 폼폼푸린 30주년 콜라보 키체인 (12/11~)",
+     "brand": "세키구치(몬치치) × 산리오",
      "sales_channels": [
-      "CJ올리브영 온·오프라인"
+      "일본 몬치치 오피셜 숍",
+      "EC·전문점"
      ],
-     "status": "진행중",
+     "status": "출시 예정 (2026-12-11)",
      "period": {
-      "start": "2026-11-01",
-      "end": "2026-11-30",
-      "note": "11/1~7 블랙프라이데이 프로모션"
+      "reservation": "2026-12-04",
+      "start": "2026-12-11",
+      "end": "재고 소진 시",
+      "note": "예약 판매 시행 점포는 12/4부터 · 점포별 시행 여부 상이"
      },
      "official_urls": [
-      "http://www.e2news.com/news/articleView.html?idxno=335653",
-      "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?dispCatNo=100000100050013&goodsNo=A000000263474"
+      "https://www.monchhichi.co.jp/news/detail.php?id=1853"
      ],
      "image_urls": [
-      "https://cdn.e2news.com/news/thumbnail/202610/335653_233872_1648_v150.jpg"
+      "https://www.monchhichi.co.jp/files/news/goods/2026/227044i-%281%29re.jpg"
      ],
      "prices": [
       {
-       "item": "헤어 퍼퓸 미스트 80ml 2종 택1",
-       "krw": 24000,
-       "sale_krw": 16300
+       "item": "몬치치 × 폼폼푸린 키체인 (H15.5cm)",
+       "jpy": 4620
       },
       {
-       "item": "오 드 퍼퓸 15종 택1",
-       "krw": 42000,
-       "sale_krw": 31760,
-       "note": "33,500원 표시 옵션 다수"
-      },
-      {
-       "item": "솔리드 퍼퓸 9종 택1",
-       "krw": 26900
+       "item": "베비치치 × 폼폼푸린 키체인 (H12cm)",
+       "jpy": 3520
       }
      ],
      "lineup": [
-      "오 드 퍼퓸 + 베비치치 캡 커버",
-      "솔리드 퍼퓸 + 몬치치 얼굴 파우치",
-      "헤어 퍼퓸 미스트 + 치무탄/챠무 헤어 빗 키링"
+      "몬치치 × 폼폼푸린 키체인",
+      "베비치치 × 폼폼푸린 키체인"
      ],
      "features": [
-      "라인 3종 × 향 2종 = 기획세트 6종",
-      "캐릭터별 굿즈가 다름(베비치치·몬치치·치무탄·챠무)",
-      "일부 옵션 품절·품절 임박"
+      "폼폼푸린 30주년을 맞아 성사된 산리오 캐릭터와의 스페셜 콜라보",
+      "몬치치는 폼폼푸린 모자에 쿠션을 안고 호박바지를 입은 디자인",
+      "베비치치는 폼폼푸린 인형옷에 감싸인 모습 — 모찌모찌 원단"
      ],
      "offline": {
       "visitable": true,
-      "venue": "전국 올리브영 매장",
+      "venue": "일본 몬치치 오피셜 숍·전문점",
+      "address": "일본 전국(점포별 취급)",
+      "period": "2026-12-11 ~ 재고 소진 시",
+      "hours": "점포별 상이",
+      "reservation": "점포별 재량(예약 12/4~)"
+     },
+     "recommended_accounts": [
+      "캐릭터모음집",
+      "방구석키티"
+     ],
+     "carousel": {
+      "cover_headline": "4,620엔 몬치치×폼폼푸린…12/11 발매",
+      "body_points": [
+       "12/11 순차 발매",
+       "몬치치 4,620엔 · 베비치치 3,520엔",
+       "폼폼푸린 30주년 기념 콜라보"
+      ]
+     },
+     "sources": [
+      "몬치치 공식 뉴스 2026-11-30"
+     ],
+     "verification_note": "공식 페이지에서 발매일·가격·사이즈·예약 조건 확인"
+    },
+    {
+     "id": "monchhichi-06",
+     "region": "KR",
+     "collab_name": "헉슬리 × 몬치치 홀리데이 에디션 2차 — 카카오 선물하기 단독 세트 (12/1)",
+     "brand": "헉슬리(Huxley)",
+     "sales_channels": [
+      "카카오톡 선물하기(신규 세트 단독)",
+      "전국 올리브영(12월 올영세일)"
+     ],
+     "status": "판매중 (12/1 카카오 선물하기 출시)",
+     "period": {
+      "kakao": "2026-12-01",
+      "oliveyoung": "2026-12-01 ~ 2026-12-31",
+      "note": "카카오 선물하기 단독 세트는 12/1 출시 · 5만 원 이상 구매 시 2027 몬치치 캘린더 증정"
+     },
+     "official_urls": [
+      "https://economist.co.kr/article/view/ecn202611250021",
+      "https://www.dt.co.kr/article/12097246"
+     ],
+     "image_urls": [
+      "https://wimg.dt.co.kr/news/cms/2026/11/27/news-p.v1.20261125.f2d7b217ec2143d1a2154b4e000f5932_R.png"
+     ],
+     "prices": [
+      {
+       "item": "몬치치 핸드크림 듀오 (핸드크림 2종 + 얼굴 파우치 키링)",
+       "krw": null,
+       "note": "미확인(카카오 선물하기 구성가 미공개)"
+      }
+     ],
+     "lineup": [
+      "몬치치 핸드크림 듀오 (모로칸 가드너·코튼 헤이즈 + 몬치치 얼굴 파우치 키링)",
+      "핸드워시 + 몬치치 핸드타올 세트",
+      "미니캔들 + 스트링 파우치 세트",
+      "몬치치 퍼퓸 핸드워시 기획세트 (올리브영)",
+      "몬치치 퍼퓸태그 2종 (모로칸 가드너·코튼 헤이즈)"
+     ],
+     "features": [
+      "11월 올리브영 1차와는 다른 카카오 선물하기 전용 구성",
+      "2차는 핸드워시·퍼퓸태그로 라인업을 넓히고 12월 올영세일과 동시 진행",
+      "카카오 선물하기 5만 원 이상 구매 시 2027 몬치치 캘린더 증정",
+      "퍼퓸태그는 옷장·서랍·차 안 등에 걸어 쓰는 향 패브릭 태그"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "전국 올리브영 매장(취급 매장 상이)",
       "address": "지점별 상이",
-      "period": "2026-11-01 ~ 2026-11-30",
+      "period": "2026-12-01 ~ 2026-12-31",
       "hours": "매장별 상이",
       "reservation": "없음"
      },
@@ -2728,20 +3466,18 @@ window.__COLLABS__ = {
       "캐릭터모음집"
      ],
      "carousel": {
-      "cover_headline": "몬치치 얼굴 파우치에 향수까지 — 올영 11월 한정",
+      "cover_headline": "카카오 선물하기 단독…헉슬리×몬치치 2차 12/1",
       "body_points": [
-       "미스트 16,300원",
-       "솔리드 26,900원",
-       "오드 31,760원부터"
+       "12/1 카카오 선물하기 단독 출시",
+       "5만 원 이상 사면 2027 몬치치 캘린더",
+       "퍼퓸 핸드워시·퍼퓸태그로 확대"
       ]
      },
      "sources": [
-      "이투뉴스 2026-11-01",
-      "올리브영 상품 페이지",
-      "넥스트유니온 가격 정리"
+      "이코노미스트 2026-12-01",
+      "디지털타임스 2026-11-27"
      ],
-     "verification_note": "구성 공식 확인, 가격은 올리브영 표시가 + 2차 정리 교차",
-     "region": "KR"
+     "verification_note": "출시일·구성·증정 조건을 보도 2곳에서 확인. 세트 판매가는 미공개"
     }
    ]
   },
@@ -2817,132 +3553,107 @@ window.__COLLABS__ = {
     },
     {
      "id": "rilakkuma-02",
-     "collab_name": "리락쿠마 × 하이큐!! 콜라보 상품 판매 (서울 SMG CAFE)",
-     "brand": "Production I.G / 산엑스",
+     "collab_name": "리락쿠마 × 하이큐!! 팝업스토어 (AK플라자 홍대 3층, 12/3~1/13)",
+     "brand": "SMG STORE × 산엑스(SAN-X) × 하이큐!!",
      "sales_channels": [
-      "SMG AK플라자 홍대 3층 SMG CAFE 물판 코너"
+      "AK플라자 홍대 3층 SMG CAFE MD 존 (현장 한정)",
+      "SMG STORE 자사몰 (카페 MD 온라인 예약 12/11 10:00~)"
      ],
-     "status": "출시 예정",
+     "status": "오픈 예정 (2026-12-03)",
      "period": {
       "start": "2026-12-03",
-      "end": "2027-01-13"
+      "end": "2027-01-13",
+      "note": "12/3~6 카페 사전예약제(11/30 18:00 네이버 예약 오픈), 12/7부터 자율 입장 · 리락쿠마 MD 9종은 현장 한정(온라인 미판매)"
      },
      "official_urls": [
       "https://www.igport-onlinestore.com/pages/rilakkuma-haikyu",
-      "https://www.san-x.co.jp/ko/blog/2026-10-post-0720240/"
+      "https://www.san-x.co.jp/ko/blog/2026-10-post-0720240/",
+      "https://zeun-e.tistory.com/32",
+      "https://www.howbuzzy.com/ko/popups/rilakkuma-hongdae-1203/"
      ],
      "image_urls": [
       "https://www.san-x.co.jp/uploads/1793258423538-hk573gsv1m/gazo01.webp"
      ],
      "prices": [
       {
-       "item": "한국 판매가",
-       "krw": null,
-       "note": "미확인. 일본 기준 행잉 봉제인형 21종 각 3,200엔"
+       "item": "아크릴 스탠드 (12종)",
+       "krw": 23000
+      },
+      {
+       "item": "니트백 (4종)",
+       "krw": 44000
+      },
+      {
+       "item": "파우치 (2종)",
+       "krw": 30000
+      },
+      {
+       "item": "연결 아크릴 키홀더 (12종)",
+       "krw": 15000
+      },
+      {
+       "item": "스트링 파우치 (5종)",
+       "krw": 11000
+      },
+      {
+       "item": "랜덤 캔뱃지·마스킹테이프",
+       "krw": 7000,
+       "note": "캔뱃지 12종 랜덤 / 마스킹테이프 2종"
+      },
+      {
+       "item": "클리어 파일 (12종)",
+       "krw": 6000
+      },
+      {
+       "item": "랜덤 다이컷 스티커 (12종)",
+       "krw": 5000
       }
      ],
      "lineup": [
-      "리락쿠마·코리락쿠마·키이로이토리·차이로이코구마 유니폼 디자인",
-      "행잉 봉제인형 21종(해외 매장 미판매)",
-      "기타 콜라보 상품"
+      "아크릴 스탠드 12종",
+      "연결 아크릴 키홀더 12종",
+      "니트백 4종",
+      "파우치 2종",
+      "스트링 파우치 5종",
+      "클리어 파일 12종",
+      "랜덤 캔뱃지 12종",
+      "랜덤 다이컷 스티커 12종",
+      "마스킹 테이프 2종"
      ],
      "features": [
-      "카라스노·아오바죠사이·네코마·후쿠로다니·이나리자키 5개 학교 유니폼",
-      "행잉 봉제인형 21종은 일본 외 매장에서 판매하지 않음 → 서울은 다른 라인업 중심",
-      "일본 팝업 구매 특전은 3,300엔당 엽서 13종 랜덤 1장(한국 특전 미확인)"
+      "카라스노·아오바조사이·네코마·후쿠로다니·이나리자키 5개 학교 유니폼 디자인",
+      "콜라보 상품 9종 5,000~44,000원 — 이번 팝업에서는 인형 상품을 판매하지 않음",
+      "하이큐!! MD 3만 원 이상 단일 결제 시 리락쿠마 포스트카드 13종 중 1장 + 카페 포토카드 12종 중 1장 동시 증정",
+      "일본 팝업에서 나온 리락쿠마 유니폼 봉제인형은 국내 미판매",
+      "같은 층 SMG CAFE에서 하이큐!! '간식시간' 콜라보 카페 동시 운영"
      ],
      "offline": {
       "visitable": true,
-      "venue": "SMG AK플라자 홍대 3층 SMG CAFE 물판 코너",
-      "address": "서울 마포구 양화로 188 (AK플라자 홍대)",
+      "venue": "AK플라자 홍대 3층 SMG CAFE MD 존",
+      "address": "서울 마포구 양화로 188 (홍대입구역 4·5번 출구 직결)",
       "period": "2026-12-03 ~ 2027-01-13",
-      "hours": "미확인(AK플라자 영업시간 기준 예상)",
-      "reservation": "미확인"
+      "hours": "11:00-22:00",
+      "reservation": "12/3~6 카페 사전예약(11/30 18:00), 12/7부터 자율 입장"
      },
      "recommended_accounts": [
       "애플트립",
       "캐릭터모음집"
      ],
      "carousel": {
-      "cover_headline": "리락쿠마가 배구 유니폼을 입었다 — 12/3 홍대",
+      "cover_headline": "리락쿠마가 배구 유니폼을 입었다 — 12/3 홍대, 5,000원부터",
       "body_points": [
-       "12/3~2027.1.13",
-       "AK플라자 홍대 3층",
-       "5개 학교 유니폼 한정 디자인"
+       "12/3~2027.1.13 AK플라자 홍대 3층",
+       "콜라보 9종 5,000~44,000원, 인형은 없음",
+       "3만 원 이상 사면 포스트카드+포토카드 동시 증정"
       ]
      },
      "sources": [
       "산엑스 공식 블로그 2026-10-30",
-      "IG Port 공식 콜라보 페이지"
+      "SMG STORE 공식 X 2026-11-26~27",
+      "즈니의 덕질수첩 정리 2026-11-28 (zeun-e.tistory.com/32)",
+      "하우버지 팝업 상세"
      ],
-     "verification_note": "서울 일정·장소 공식 확인. 한국 가격·특전 미확인",
-     "region": "KR"
-    },
-    {
-     "id": "rilakkuma-03",
-     "collab_name": "CGV × 리락쿠마 '리락쿠마 식빵 랜덤 키링'",
-     "brand": "CGV",
-     "sales_channels": [
-      "전국 CGV 62개 지정 지점 매점",
-      "네이버 CGV 브랜드스토어"
-     ],
-     "status": "재고 소진 시까지(1차·2차 대부분 소진 추정)",
-     "period": {
-      "first": "2026-09-03",
-      "second": "2026-09-09"
-     },
-     "official_urls": [
-      "https://fanplus.co.kr/community/misc/135078506",
-      "https://theqoo.net/square/4332640040"
-     ],
-     "image_urls": [],
-     "prices": [
-      {
-       "item": "식빵 랜덤 키링 단품",
-       "krw": 5500
-      },
-      {
-       "item": "콤보(팝콘M+탄산M+키링 1개)",
-       "krw": 11000
-      }
-     ],
-     "lineup": [
-      "리락쿠마 A·B",
-      "코리락쿠마",
-      "키이로이토리 A·B",
-      "리락쿠마&키이로이토리"
-     ],
-     "features": [
-      "약 50mm 미니 키링 6종 랜덤",
-      "1인 최대 8개(단품·세트 합산), 통신사 할인·쿠폰 불가",
-      "영화 미관람도 구매 가능, 포장 개봉 후 랜덤 특성상 교환·환불 불가"
-     ],
-     "offline": {
-      "visitable": true,
-      "venue": "전국 CGV 62개 지정 지점(서울 14·경기 16·인천 3·대전충청 8·대구경북 5·부산울산경남 7·광주전라강원제주 9)",
-      "address": "지점별 상이",
-      "period": "2026-09-03 ~ 재고 소진 시",
-      "hours": "지점별 상이",
-      "reservation": "없음"
-     },
-     "recommended_accounts": [
-      "캐릭터모음집",
-      "방구석키티"
-     ],
-     "carousel": {
-      "cover_headline": "5,500원 식빵 키링 — CGV 62개 지점만 판다",
-      "body_points": [
-       "6종 랜덤",
-       "콤보 11,000원",
-       "1인 8개 제한, 소진 시 종료"
-      ]
-     },
-     "sources": [
-      "더쿠 공지 캡처 2026-09-02",
-      "팬플러스 정리",
-      "인포나눔(2차 판매)"
-     ],
-     "verification_note": "CGV 공식 페이지가 동적이라 직접 확인 불가 → 공지 캡처·2차 정리 교차. 이미지 미확보",
+     "verification_note": "기간·장소·운영시간·MD 9종 가격·특전 조건을 공식 공지 인용 정리글 2곳에서 확인",
      "region": "KR"
     },
     {
@@ -3003,66 +3714,6 @@ window.__COLLABS__ = {
      ],
      "verification_note": "기획전 존재·테마 확인, 가격 미표기",
      "region": "KR"
-    },
-    {
-     "id": "rilakkuma-05",
-     "region": "KR",
-     "collab_name": "하이큐 × 리락쿠마 홍대 팝업스토어 (AK플라자 홍대 3층, 12/3~1/13)",
-     "brand": "SMG STORE × 리락쿠마 × 하이큐",
-     "sales_channels": [
-      "AK PLAZA 홍대 3층 SMG CAFE MD 존 (현장 한정)"
-     ],
-     "status": "오픈 예정 (11/30 예약 · 12/3 오픈)",
-     "period": {
-      "start": "2026-12-03",
-      "end": "2027-01-13",
-      "note": "11/30(월) 18:00 카페 네이버 사전예약 오픈 · 12/7부터 자율 입장"
-     },
-     "official_urls": [
-      "https://culture-infolab.tistory.com/43"
-     ],
-     "image_urls": [
-      "https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FbY786o%2FdJMcadqRj7W%2FAAAAAAAAAAAAAAAAAAAAABQ7YG5NWwXcOVBvxP0My-NcPhHRrBXGcw1fe_RdKg6e%2Fimg.jpg%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1796050799%26allow_ip%3D%26allow_referer%3D%26signature%3Dnb8UOADcQqE9z8HP6g8jQQKtngI%253D"
-     ],
-     "prices": [
-      {
-       "item": "특전 기준 MD 3만 원 이상 구매",
-       "krw": 30000,
-       "note": "리락쿠마 콜라보 MD 9종 현장 한정 (온라인 미판매)"
-      }
-     ],
-     "lineup": [
-      "리락쿠마 × 하이큐 콜라보 MD 9종 (홍대 현장 한정)",
-      "3만 원 이상 단일 결제 시 리락쿠마 포스트카드 13종 중 1장 + 하이큐 STAFF ID 포토카드 12종 중 1장 동시 증정"
-     ],
-     "features": [
-      "하이큐 간식시간 콜라보 카페와 동시에 AK플라자 홍대 3층에서 진행",
-      "리락쿠마 콜라보 MD 9종은 온라인 미판매로 홍대 현장에서만 구매 가능"
-     ],
-     "offline": {
-      "visitable": true,
-      "venue": "AK PLAZA 홍대 3층 SMG CAFE MD 존",
-      "address": "서울 마포구 양화로 188 (홍대입구역 4·8번 출구)",
-      "period": "2026-12-03 ~ 2027-01-13",
-      "hours": "11:00~21:20 (회차 운영)",
-      "reservation": "12/3~12/6 카페 사전예약 (11/30 18:00 오픈)"
-     },
-     "recommended_accounts": [
-      "애플트립",
-      "캐릭터모음집"
-     ],
-     "carousel": {
-      "cover_headline": "12/3 홍대 AK플라자 오픈…하이큐 × 리락쿠마 현장 한정 9종 팝업",
-      "body_points": [
-       "12/3~1/13 AK플라자 홍대 3층 진행",
-       "리락쿠마 콜라보 9종 온라인 미판매 현장 한정",
-       "3만 원 이상 구매 시 리락쿠마 엽서+하이큐 특전 동시 증정"
-      ]
-     },
-     "sources": [
-      "SMG STORE 공식 안내 / 티스토리 정리 2026-11-27 (culture-infolab.tistory.com/43)"
-     ],
-     "verification_note": "기간·장소·예약 오픈일·특전 조건·이미지 URL 확인 완료"
     }
    ]
   },
@@ -3079,7 +3730,7 @@ window.__COLLABS__ = {
       "올리브영N 성수 2층 팝업(종료)",
       "엠넷플러스머치 온라인(~11/29)"
      ],
-     "status": "팝업 종료 / 온라인 2026-11-29까지",
+     "status": "종료 (팝업 11/23 · 온라인 11/29 판매 종료)",
      "period": {
       "jamsil": "2026-11-14 ~ 2026-11-22",
       "seongsu": "2026-11-14 ~ 2026-11-23",
@@ -3207,7 +3858,7 @@ window.__COLLABS__ = {
       "CASETiFY Co-Lab 앱",
       "국내 15개 오프라인 매장(도산 포함)"
      ],
-     "status": "진행중",
+     "status": "종료 (핑크 디자인 11월 한정 종료)",
      "period": {
       "start": "2026-11-12",
       "note": "'HAPPINESS IS MUSIC' 핑크 디자인은 11월 한정으로 케이스티파이 잠실점·성수점·오사카·LUCUA 오사카 4곳 단독"
@@ -3334,20 +3985,182 @@ window.__COLLABS__ = {
      ],
      "verification_note": "주소·전화·요일별 운영시간 확인. 굿즈 가격 미확인",
      "region": "KR"
+    },
+    {
+     "id": "snoopy-04",
+     "region": "JP",
+     "collab_name": "스누피 크리스마스 POP UP STORE 유라쿠초 마루이 (12/3~12/21)",
+     "brand": "스누피 타운 숍(피너츠)",
+     "sales_channels": [
+      "유라쿠초 마루이 1F 칼렌다리움(기간 한정)",
+      "스누피 타운 숍 전국 점포(블랙 리본 시리즈 선행)"
+     ],
+     "status": "오픈 예정 (2026-12-03)",
+     "period": {
+      "start": "2026-12-03",
+      "end": "2026-12-21",
+      "note": "혼잡 예상일은 Air웨이트 사전예약제(12/3·4·5·12) · 최종일은 19:00까지"
+     },
+     "official_urls": [
+      "https://town.snoopy.co.jp/item/original/yuraku2026.html",
+      "https://town.snoopy.co.jp/item/other/261127.html"
+     ],
+     "image_urls": [
+      "https://town.snoopy.co.jp/wp-content/uploads/2026/11/yuraku2026_top-1024x602.jpg"
+     ],
+     "prices": [
+      {
+       "item": "유라쿠초 한정 블랙 리본 누이구루미",
+       "jpy": 3850
+      },
+      {
+       "item": "블랙 리본 누이구루미 마스코트",
+       "jpy": 2750
+      },
+      {
+       "item": "백 참",
+       "jpy": 2860
+      },
+      {
+       "item": "핀배지 2개 세트",
+       "jpy": 1980
+      },
+      {
+       "item": "컬렉션 미니 클립",
+       "jpy": 1980
+      },
+      {
+       "item": "3연 키홀더",
+       "jpy": 1320
+      },
+      {
+       "item": "토트백",
+       "jpy": 1210
+      },
+      {
+       "item": "티롤초코 9개입",
+       "jpy": 972
+      },
+      {
+       "item": "스티커 / 클리어파일 / 블록메모",
+       "jpy": 330,
+       "note": "각 330엔(클리어파일 330·아트카드 2매 330)"
+      }
+     ],
+     "lineup": [
+      "유라쿠초 한정 'Holiday Gifts for Someone Special!' 굿즈",
+      "블랙 리본 시리즈 선행 판매(12/3~)",
+      "12/12 선행: 브라더 페어 2027·하트 시리즈"
+     ],
+     "features": [
+      "산타 모자와 겨울 의상으로 꾸민 스누피·루시·샐리 아트",
+      "3,300엔 이상 구매 시 종이 쇼퍼(선착 1,200명), 5,500엔 이상은 치비 글라스·페이스타월·에코백 순차 증정",
+      "혼잡 예상일은 Air웨이트 예약 필수, 발매 첫날은 1회 결제당 2개 제한"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "유라쿠초 마루이 1F 칼렌다리움",
+      "address": "도쿄도 지요다구 유라쿠초 2-7-1",
+      "period": "2026-12-03 ~ 2026-12-21",
+      "hours": "11:00-20:00 (최종일 19:00까지)",
+      "reservation": "혼잡 예상일 Air웨이트 사전예약(전날 21:00 오픈)"
+     },
+     "recommended_accounts": [
+      "애플트립",
+      "캐릭터모음집"
+     ],
+     "carousel": {
+      "cover_headline": "도쿄 유라쿠초 스누피 크리스마스…12/3~21",
+      "body_points": [
+       "12/3~12/21 유라쿠초 마루이 1F",
+       "330엔 클리어파일부터 2,970엔 손수건까지",
+       "3,300엔 이상 쇼퍼·5,500엔 이상 글라스 증정"
+      ]
+     },
+     "sources": [
+      "스누피 타운 숍 공식 팝업 페이지 (yuraku2026)",
+      "스누피 타운 숍 공식 블랙 리본 시리즈 2026-11-27"
+     ],
+     "verification_note": "공식 페이지에서 기간·장소·한정 상품 가격·증정 조건·예약 방식을 확인"
+    },
+    {
+     "id": "snoopy-05",
+     "region": "KR",
+     "collab_name": "제이닷트리 크리스마스 팝업 'Magical Christmas' — 스누피 하우스 포토존 (종로)",
+     "brand": "제이닷트리 × 피너츠",
+     "sales_channels": [
+      "네이버 사전예약 후 현장 방문"
+     ],
+     "status": "진행중 (12/31까지)",
+     "period": {
+      "start": "2026-10-24",
+      "end": "2026-12-31",
+      "note": "월 휴무 · 화~금 17:00-21:30, 토~일 14:00-21:30 · 네이버 사전예약 필수 · 우천 시 미운영"
+     },
+     "official_urls": [
+      "https://popga.co.kr/popup/15925",
+      "https://www.thewklyn.com/schedule/?bmode=view&idx=175510313"
+     ],
+     "image_urls": [
+      "https://cdn.popga.co.kr/spot/15925/main/d5485064-8ec4-4972-abbe-fdd3ff77e698_1793623185691_thumbnail_MAIN_W480.webp"
+     ],
+     "prices": [
+      {
+       "item": "입장료",
+       "krw": 3000,
+       "note": "10/30~11/15은 100원 이벤트였음"
+      }
+     ],
+     "lineup": [
+      "해리포터 존·스누피 하우스 포토존",
+      "크리스마스 트리·오너먼트 전시",
+      "방문 특전: 스누피·해리포터 티켓 겸 투명 포토필름(2종 중 1종 랜덤)"
+     ],
+     "features": [
+      "야외 공간이라 비가 오면 운영하지 않음 — 방문 전 예약 확인 필수",
+      "독립문역 3번 출구 도보 8분, 서대문역 사이",
+      "유료 입장형 포토 팝업으로 아이 동반 연말 나들이 코스로 인기"
+     ],
+     "offline": {
+      "visitable": true,
+      "venue": "제이닷트리 (Magical Christmas)",
+      "address": "서울 종로구 사직로2길 12",
+      "period": "2026-10-24 ~ 2026-12-31",
+      "hours": "화~금 17:00-21:30 / 토~일 14:00-21:30 (월 휴무)",
+      "reservation": "네이버 사전예약 필수"
+     },
+     "recommended_accounts": [
+      "애플트립",
+      "방구석키티"
+     ],
+     "carousel": {
+      "cover_headline": "3,000원 스누피 크리스마스 포토존…종로 12/31까지",
+      "body_points": [
+       "10/24~12/31 종로 사직로2길",
+       "입장료 3,000원 · 네이버 예약 필수",
+       "해리포터 존 + 스누피 하우스"
+      ]
+     },
+     "sources": [
+      "팝가(Popga) 팝업 상세",
+      "더위클리 스케줄 정리",
+      "맘맘 장소·요금 정보"
+     ],
+     "verification_note": "기간·운영시간·입장료·예약 방식을 3곳에서 동일하게 확인"
     }
    ]
   }
  ],
  "summary": {
   "counts_by_character": {
-   "산리오 (헬로키티 중심)": 19,
-   "디즈니": 3,
-   "포켓몬": 4,
-   "미피 (Miffy)": 4,
-   "짱구 (크레용신짱)": 3,
+   "산리오 (헬로키티 중심)": 22,
+   "디즈니": 4,
+   "포켓몬": 6,
+   "미피 (Miffy)": 6,
+   "짱구 (크레용신짱)": 4,
    "몬치치 (Monchhichi)": 4,
-   "리락쿠마 (Rilakkuma)": 5,
-   "스누피 (피너츠 / Peanuts)": 3
+   "리락쿠마 (Rilakkuma)": 3,
+   "스누피 (피너츠 / Peanuts)": 5
   },
   "visitable_items": [
    "sanrio-jp-01",
@@ -3367,71 +4180,80 @@ window.__COLLABS__ = {
    "sanrio-jp-09",
    "sanrio-jp-10",
    "sanrio-jp-11",
+   "sanrio-09",
+   "sanrio-10",
+   "sanrio-jp-12",
+   "sanrio-jp-13",
    "disney-01",
    "disney-02",
    "disney-03",
+   "disney-04",
    "pokemon-01",
    "pokemon-02",
    "pokemon-03",
    "pokemon-04",
+   "pokemon-06",
    "miffy-01",
    "miffy-02",
    "miffy-04",
+   "miffy-05",
+   "miffy-06",
    "shinchan-01",
    "shinchan-02",
    "shinchan-03",
-   "monchhichi-01",
+   "shinchan-04",
    "monchhichi-03",
-   "monchhichi-04",
+   "monchhichi-05",
+   "monchhichi-06",
    "rilakkuma-01",
    "rilakkuma-02",
-   "rilakkuma-03",
    "rilakkuma-04",
-   "rilakkuma-05",
    "snoopy-01",
    "snoopy-02",
-   "snoopy-03"
+   "snoopy-03",
+   "snoopy-04",
+   "snoopy-05"
   ],
   "upcoming_december": [
    {
     "date": "2026-12-01",
-    "item": "케이스티파이 × 포켓몬 30주년 (17:00 KST)",
-    "item_id": "pokemon-01"
+    "item": "세븐일레븐 × 헬로키티 크리스마스 굿즈 (다이어리 9,900원)",
+    "item_id": "sanrio-09"
    },
    {
     "date": "2026-12-02",
-    "item": "스타벅스 × 헬로키티 2차 MD 12종",
+    "item": "스타벅스 × 헬로키티 2차 MD 12종 (그린 리본)",
     "item_id": "sanrio-01"
    },
    {
     "date": "2026-12-03",
-    "item": "리락쿠마 × 하이큐!! (AK플라자 홍대 SMG CAFE)",
+    "item": "리락쿠마 × 하이큐!! 팝업 (AK플라자 홍대)",
     "item_id": "rilakkuma-02"
    },
    {
     "date": "2026-12-04",
-    "item": "젤라또 피케 × 산리오 팝업 (신세계 센텀시티)",
-    "item_id": "sanrio-04"
+    "item": "Happyくじ 산리오 홀리데이 컬렉션 2026 (일본 편의점)",
+    "item_id": "sanrio-jp-01"
    }
   ],
   "image_url_coverage": {
-   "confirmed": 42,
-   "total": 45,
+   "confirmed": 53,
+   "total": 54,
    "missing": [
-    "shinchan-03",
-    "monchhichi-01",
-    "rilakkuma-03"
+    "shinchan-03"
    ]
   },
   "notes": [
-   "산리오 아이파크몰 팝업은 매체별 기간 표기가 달라 몰 연출(11/13)과 기프트숍(11/25)을 병기",
-   "스타벅스 헬로키티 입체 머그 가격은 공식 공지에 없어 신세계몰 기준으로 표기",
-   "뚜레쥬르 미피 제품은 가맹점 재량 가격이라 범위로 표기",
+   "11/30~12/1 기준으로 끝난 항목(CJ온스타일 K리그, 배스킨라빈스 몬치치, 애프터블로우 몬치치, CGV 리락쿠마, 하이큐 팝업 중복 항목)은 정리했다",
+   "산리오 아이파크몰 팝업은 몰 연출(11/13)과 크리스마스 기프트 숍(11/25)을 병기",
+   "스타벅스 헬로키티는 1차 10종 + 2차 12종을 한 항목으로 합치고, 스노우볼 데미 머그만 가격 미표기로 남겼다",
+   "리락쿠마×하이큐는 팝업 항목 2건이 중복돼 하나로 병합하고 MD 9종 가격·특전을 채웠다",
+   "스누피 MAMA 팝업·케이스티파이 핑크 디자인은 11월 종료로 표기만 남겼다",
    "연합뉴스 등 '재판매 및 DB금지' 이미지는 카드 제작 시 브랜드 공식 이미지로 대체 권장"
   ],
   "counts_by_region": {
-   "JP": 11,
-   "KR": 34
+   "JP": 17,
+   "KR": 37
   }
  }
 };
