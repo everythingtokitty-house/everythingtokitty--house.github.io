@@ -923,6 +923,7 @@
     if (state.editing === id) resetForm();
     renderBoard();
     renderArchive();
+    setText(els["footer-meta"], "콜라보 " + collabs.length + "건 · 현황 " + store.entries.length + "건 · 기준일 " + meta.asof + " · 데이터 " + DATA_URL);
     toast("삭제했어요");
   }
 
@@ -1129,6 +1130,7 @@
       renderArchive();
       renderTopic();
       setText(els["import-hint"], (mode === "replace" ? "덮어쓰기" : "합치기") + " 완료 — 현황 " + store.entries.length + "건");
+      setText(els["footer-meta"], "콜라보 " + collabs.length + "건 · 현황 " + store.entries.length + "건 · 기준일 " + meta.asof + " · 데이터 " + DATA_URL);
       toast("현황을 불러왔어요 (" + store.entries.length + "건)");
       if (sheetUrl() && mode !== "replace") pushToSheet(true);
     }).catch(function (err) {

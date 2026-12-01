@@ -51,7 +51,9 @@
   }
   function startDateOf(it) {
     var p = it.period || {};
-    return p.start || p.promotion || p.phase1 || p.release || p.open || p.presale || "";
+    var v = p.start || p.promotion || p.phase1 || p.release || p.open || p.presale || "";
+    var m = /(\d{4}-\d{2}-\d{2})/.exec(String(v));
+    return m ? m[1] : String(v);
   }
 
   function money(p) {
