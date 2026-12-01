@@ -41,7 +41,8 @@
   function dateKo(v) {
     return s(v).trim()
       .replace(/(\d{4})-(\d{2})-(\d{2})T[\d:.+\-]+/g, function (_, y, m, d) { return (+m) + "/" + (+d); })
-      .replace(/(\d{4})-(\d{2})-(\d{2})/g, function (_, y, m, d) { return (+m) + "/" + (+d); });
+      .replace(/(\d{4})-(\d{2})-(\d{2})/g, function (_, y, m, d) { return (+m) + "/" + (+d); })
+      .replace(/(\d{4})-(\d{2})(?!-?\d)/g, function (_, y, m) { return (+m) + "월"; });
   }
   // '2026-11-19 ~ 2026-12-31' 같은 범위 문자열도 11/19 ~ 12/31 로
   function dateKoRange(v) {
@@ -137,8 +138,11 @@
   function charName(it) { return it.charName || CHAR_LABEL[it.charId] || "캐릭터"; }
   function charFocus(it) {
     var name = s(it.collab_name) + " " + s(it.brand);
+    var b = s(it.brand);
     for (var i = 0; i < FOCUS_NAMES.length; i++) {
-      if (name.indexOf(FOCUS_NAMES[i]) >= 0) return FOCUS_NAMES[i];
+      if (name.indexOf(FOCUS_NAMES[i]) < 0) continue;
+      if (b && b.indexOf(FOCUS_NAMES[i]) >= 0) continue; // 브랜드명 안의 낱말은 캐릭터로 안 본다
+      return FOCUS_NAMES[i];
     }
     return charName(it);
   }
@@ -504,33 +508,86 @@
   }
 
   /* ---------- 인스타그램 (@characters_zip) ---------- */
+  /* 2026-12-01 실제 @characters_zip 피드(베리시·케이스티파이·스타벅스·세븐일레븐) 기준 공식
+     ① 훅 1줄 — 이모지 + '?!' + 브랜드 X 캐릭터
+     ② 덕후 공감 2줄 ("~덕후들이라면 눈여겨봐야 할")
+     ③ 라인업 불릿 + 일정 + "... 싹- 정리했습니다!"
+     ④ "마지막 장까지 넘겨보세요!"
+     ⑤ 원픽 질문 + 팔로우·댓글 CTA
+     ⑥ 저장 유도 + 핵심 해시태그 5개
+     데이터에 없는 가격·기간·증정은 만들지 않는다. */
+  var BRAND_DISPLAY = {
+    "코리아세븐": "세븐일레븐",
+    "아성다이소": "다이소",
+    "월트디즈니 컴퍼니 코리아": "디즈니",
+    "서울머천다이징컴퍼니": "미피스토어",
+    "CJ푸드빌 뚜레쥬르": "뚜레쥬르",
+    "스트라이프인터내셔널 Green Parks": "그린파크스",
+    "세키구치": "몬치치",
+    "SMG STORE": "산엑스",
+    "CJ ENM": "Mnet",
+    "CASETiFY": "케이스티파이",
+    "miffy style": "미피스타일"
+  };
+  var CHAR_TAIL = {
+    sanrio: "사랑스러운 콜라보!", miffy: "사랑스러운 콜라보!", monchhichi: "사랑스러운 콜라보!",
+    rilakkuma: "포근한 콜라보!", pokemon: "역대급 콜라보!", shinchan: "웃음 나는 콜라보!",
+    disney: "기다리던 콜라보!", snoopy: "기다리던 콜라보!"
+  };
+  var ITEM_EMOJI = [
+    [/텀블러|머그|글라스|보틀|콜드컵|캠프컵|데미|컵/, "☕️"],
+    [/인형|봉제|마스코트|로브/, "🧸"],
+    [/키링|키체인|키참|스트랩|참/, "🔑"],
+    [/파우치|가방|토트|백팩|슬링|워크백|백/, "👜"],
+    [/케이스|이어버드|폰|충전|테크/, "📱"],
+    [/다이어리|노트|스티커|문구|파일|씰|테이프|펜/, "✏️"],
+    [/케이크|티라미수|디저트|쿠키|마카롱|빵|초콜릿|음료|라떼/, "🍰"],
+    [/브라|팬티|파자마|슬립|라운지|쇼츠|언더웨어/, "🎀"],
+    [/원피스|셋업|플리스|니트|머플러|아우터|의류|후드/, "👕"],
+    [/교통카드|티머니/, "💳"],
+    [/오너먼트|트리|스노우볼|굿즈/, "🎁"]
+  ];
+
+  /* 회사명이 아니라 소비자가 부르는 이름으로 (예: 코리아세븐 → 세븐일레븐) */
+  function brandName(it) {
+    var raw = s(it.brand).split(/\s*×\s*/)[0] || "";
+    var key = raw.replace(/\s*\([^)]*\)\s*/g, " ").replace(/[#@]/g, "").replace(/\s+/g, " ").trim();
+    if (BRAND_DISPLAY[key]) return BRAND_DISPLAY[key];
+    var out = key.replace(/\s*코리아$/, "").trim();
+    return trim(out || brandShort(it), 16);
+  }
+  function hashToken(v) { return s(v).replace(/[^0-9A-Za-z가-힣]/g, ""); }
+
   function ctaKeyword(it) {
     var focus = charFocus(it);
     if (focus && focus !== charName(it)) return focus;
     var map = { sanrio: "산리오", disney: "디즈니", pokemon: "포켓몬", miffy: "미피", shinchan: "짱구", monchhichi: "몬치치", rilakkuma: "리락쿠마", snoopy: "스누피" };
     return map[it.charId] || "캐릭터";
   }
+
+  /* 해시태그 5개 — 브랜드 / 브랜드+캐릭터 / 캐릭터 / 브랜드콜라보 / 캐릭터콜라보 */
   function tagsOf(it) {
-    var tags = ["#캐릭터모음집"];
-    var c = charFocus(it);
-    if (c) tags.push("#" + c.replace(/\s.*$/, ""));
-    var b = brandShort(it).replace(/\s*\(.*$/, "").replace(/\s.*$/, "");
-    if (b && tags.indexOf("#" + b) < 0) tags.push("#" + b);
-    ["#콜라보", "#캐릭터굿즈", "#신상"].forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); });
-    return tags.slice(0, 6).join(" ");
+    var b = hashToken(brandName(it));
+    var c = hashToken(charFocus(it));
+    var tags = [];
+    function add(t) { if (t && t !== "#" && tags.indexOf(t) < 0) tags.push(t); }
+    add("#" + b);
+    if (c && c !== b) add("#" + b + c);
+    if (c && c !== b) add("#" + c);
+    add("#" + b + "콜라보");
+    if (c && c !== b) add("#" + c + "콜라보");
+    ["#캐릭터모음집", "#캐릭터굿즈", "#캐릭터콜라보", "#신상소식"].forEach(function (t) {
+      if (tags.length < 5) add(t);
+    });
+    return tags.slice(0, 5).join(" ");
   }
 
-  function igList(it) {
-    var out = [];
-    var prices = usablePrices(it);
-    if (prices.length) {
-      prices.slice(0, 8).forEach(function (p) { out.push("· " + trim(p.item, 40) + " — " + money(p)); });
-      if (prices.length > 8) out.push("· …외 " + (prices.length - 8) + "종");
-    } else {
-      (it.lineup || []).slice(0, 8).forEach(function (x) { out.push("· " + trim(x, 40)); });
-      if (!out.length && it.collab_name) out.push("· " + trim(it.collab_name, 40));
-    }
-    return out;
+  function isUpcoming(it) {
+    if (isEnded(it)) return false;
+    if (/예정|예고|사전예약|선행예약/.test(s(it.status))) return true;
+    var m = /^(\d{4}-\d{2}-\d{2})/.exec(startDateOf(it));
+    if (!m) return false;
+    return m[1] > (s(it.asof) || "2026-12-01");
   }
 
   function coverHeadline(it) {
@@ -539,33 +596,221 @@
     return trim(keywordOf(it, 26) + " " + countOf(it) + "종", 60);
   }
 
+  /* ① 훅 1줄 */
+  function sameParty(it) {
+    var b = brandName(it), c = charFocus(it);
+    return !!b && !!c && (b === c || b.indexOf(c) >= 0);
+  }
+  function meetPhrase(b, c) {
+    if (/[A-Za-z0-9]$/.test(b)) return b + " X " + c + "의 만남?!";
+    return b + josa(b, "과", "와") + " " + c + "의 만남?!";
+  }
+  function hookLine(it) {
+    var em = emojiOf(it), b = brandName(it), c = charFocus(it), n = countOf(it);
+    var tail = CHAR_TAIL[it.charId] || "새로운 콜라보!";
+    if (sameParty(it)) return em + " " + b + "의 새 소식이 왔다?! " + n + "가지로 준비된 라인업!";
+    if (isEnded(it)) return em + " " + meetPhrase(b, c) + " 지금은 종료된 " + n + "종 콜라보!";
+    if (it.region === "JP") return em + " 일본에서만 만날 수 있다?! " + b + " X " + c + " " + n + "종 라인업!";
+    if (isUpcoming(it)) return em + " " + meetPhrase(b, c) + " 곧 공개되는 " + n + "종 라인업!";
+    return em + " " + meetPhrase(b, c) + " " + n + "종 라인업으로 찾아온 " + tail;
+  }
+
+  /* ② 덕후 공감 2줄 */
+  function eventLabel(it) {
+    var k = keywordOf(it, 60).replace(/\s*\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    if (k.length <= 34) return k;
+    var words = k.split(" "), out = "";
+    for (var i = 0; i < words.length; i++) {
+      var nx = out ? out + " " + words[i] : words[i];
+      if (nx.length > 34) break;
+      out = nx;
+    }
+    return out || k.slice(0, 34);
+  }
+  function appetiteLine(it) {
+    var c = charFocus(it), ro = josa(c, "으로", "로");
+    var text = productNames(it).join(" ") + " " + s(it.collab_name);
+    if (/브라|팬티|파자마|슬립|로브|라운지|쇼츠|언더웨어/.test(text)) return "속옷부터 잠옷까지 " + c + ro + " 맞추고 싶은 분들의 소장 욕구를 제대로 자극하는데요!";
+    if (/텀블러|머그|글라스|보틀|콜드컵/.test(text)) return "매일 드는 컵까지 " + c + ro + " 채우고 싶은 분들께 딱이에요!";
+    if (/케이스|이어버드|폰|키링|키체인|스트랩/.test(text)) return "폰부터 가방까지 " + c + ro + " 맞추고 싶은 분들의 마음을 제대로 저격하는데요!";
+    if (/케이크|티라미수|디저트|쿠키|마카롱|빵|음료/.test(text)) return "이번 시즌에만 만날 수 있는 구성이라 더 반가운데요!";
+    if (/파우치|가방|토트|백팩|워크백/.test(text)) return "가방에 하나쯤 달아 두고 싶은 구성들로 가득한데요!";
+    return "이번 콜라보는 " + c + " 덕후들의 소장 욕구를 제대로 자극하는데요!";
+  }
+  function empathyLines(it) {
+    var b = brandName(it), c = charFocus(it);
+    var name = b + " X " + c;
+    if (sameParty(it)) return [
+      c + " 덕후들이라면 눈여겨봐야 할 " + eventLabel(it) + " 소식이 찾아왔어요.",
+      appetiteLine(it)
+    ];
+    if (isEnded(it)) return [
+      c + " 덕후들이라면 눈여겨봤을 " + name + " 콜라보, 아쉽지만 지금은 종료됐어요.",
+      "그래도 라인업은 기록으로 남겨 둘게요!"
+    ];
+    if (isUpcoming(it)) return [
+      c + " 덕후들이라면 눈여겨봐야 할 " + name + " 컬렉션이 곧 찾아와요.",
+      appetiteLine(it)
+    ];
+    return [
+      c + " 덕후들이라면 눈여겨봐야 할 " + name + " 컬렉션이 찾아왔어요.",
+      appetiteLine(it)
+    ];
+  }
+
+  /* ③ 라인업 불릿 — 가격이 있으면 '— 00,000원', 없으면 만들지 않는다 */
+  function bulletEmojiFor(name, fallback) {
+    var t = s(name);
+    for (var i = 0; i < ITEM_EMOJI.length; i++) if (ITEM_EMOJI[i][0].test(t)) return ITEM_EMOJI[i][1];
+    return fallback;
+  }
+  function cleanItemName(v) {
+    return s(v).replace(/\s*\((?:10% 할인가|10% 할인|일본 표시가|국내 표시가)\)\s*$/, "").trim();
+  }
+  /* 불릿용 짧은 이름 — 긴 괄호 설명은 떼고, 12자 이하 괄호(색·맛)만 남긴다 */
+  function shortItemName(v) {
+    var t = cleanItemName(v);
+    var noParen = t.replace(/\s*\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    if (noParen.length >= 4 && noParen !== t) {
+      var keep = t.match(/\(([^)]{2,12})\)/);
+      t = keep ? noParen + " (" + keep[1] + ")" : noParen;
+    }
+    return trim(t, 32);
+  }
+  /* 같은 상품이 불릿과 라인업에 두 번 들어가지 않도록 — 캐릭터·브랜드명은 빼고 낱말 겹침으로 본다 */
+  function nameTokens(v, it) {
+    var stop = {};
+    [charFocus(it), charName(it), brandName(it), hashToken(charFocus(it))].forEach(function (x) { if (x) stop[x] = 1; });
+    return s(v).replace(/[()]/g, " ").replace(/[0-9,]+원|[0-9,]+엔/g, " ")
+      .split(/[\s/·,+.()\-—]+/).filter(function (t) { return t.length >= 2 && !stop[t]; });
+  }
+  function sameItem(a, b, it) {
+    var ta = nameTokens(a, it), tb = nameTokens(b, it), hit = 0;
+    ta.forEach(function (t) { if (tb.indexOf(t) >= 0) hit += 1; });
+    return hit >= 2;
+  }
+  function priceSuffix(p) {
+    var out = "";
+    if (typeof p.krw === "number" && isFinite(p.krw)) out = comma(p.krw) + "원";
+    else if (typeof p.jpy === "number" && isFinite(p.jpy)) out = comma(p.jpy) + "엔";
+    if (typeof p.sale_krw === "number" && isFinite(p.sale_krw)) out += " (예약 " + comma(p.sale_krw) + "원)";
+    return out ? " — " + out : "";
+  }
+  function igLineup(it) {
+    var out = [], used = {}, acc = ["✨", "🫧", "🩷", "🎀"], accAt = 0, generic = 0;
+    var fallback = emojiOf(it);
+    function pickEmoji(name) {
+      var e = bulletEmojiFor(name, fallback);
+      if ((used[e] || 0) >= 2) {
+        while (accAt < acc.length && used[acc[accAt]]) accAt += 1;
+        if (accAt < acc.length) e = acc[accAt];
+      }
+      used[e] = (used[e] || 0) + 1;
+      return e;
+    }
+    /* 가격표에 광범위 분류('스마트폰 케이스', '테크 액세서리')만 있으면 불릿으로 쓰지 않고 가격대 한 줄로 */
+    function isGeneric(v) {
+      var t = cleanItemName(v).replace(/[\s(].*$/, "").trim();
+      return /^(스마트폰|테크|상품|제품|전체|기타|액세서리|입장)$/.test(t) || isPlaceholderPrice({ item: cleanItemName(v) });
+    }
+    usablePrices(it).slice(0, 4).forEach(function (p) {
+      if (isGeneric(p.item) || usablePrices(it).length < 2) { generic += 1; return; }
+      var name = shortItemName(p.item);
+      if (!name) return;
+      out.push(pickEmoji(p.item) + " " + name + priceSuffix(p));
+    });
+    (it.lineup || []).forEach(function (x) {
+      if (out.length >= 4) return;
+      var name = shortItemName(x);
+      if (!name) return;
+      if (out.some(function (line) { return sameItem(line, name, it); })) return;
+      out.push(pickEmoji(name) + " " + name);
+    });
+    if (generic && out.length) out.push("가격은 " + priceSummary(it) + "이에요.");
+    return out;
+  }
+
+  /* 출시·진행 일정 한 줄 (알려진 경우만) */
+  function scheduleLine(it) {
+    var p = it.period || {};
+    if (isEnded(it)) return "";
+    if (p.start && p.end) {
+      var e = dateKo(p.end);
+      if (/상시/.test(e)) return dateKo(p.start) + "부터 상시 만나볼 수 있어요.";
+      return dateKo(p.start) + "부터 " + e + "까지 만나볼 수 있어요.";
+    }
+    if (p.start) return dateKo(p.start) + "부터 만나볼 수 있어요.";
+    if (p.promotion) {
+      var tail = p.phase2 ? " 2차는 " + dateKo(p.phase2) + "에 추가돼요." : "";
+      return dateKoRange(p.promotion) + " 진행돼요." + tail;
+    }
+    if (p.goods && (p.cake_reservation || p.cake_pickup)) {
+      var cake = [];
+      if (p.cake_reservation) cake.push(dateKoRange(p.cake_reservation) + " 예약");
+      if (p.cake_pickup) cake.push(dateKoRange(p.cake_pickup) + " 수령");
+      return dateKo(p.goods) + " 굿즈 출시 · 케이크는 " + cake.join(", ") + "이에요.";
+    }
+    if (p.release) return dateKo(p.release) + " 출시돼요.";
+    if (p.open) return dateKo(p.open) + " 오픈해요.";
+    var keys = Object.keys(p).filter(function (k) { return k !== "note" && p[k]; });
+    if (keys.length) {
+      return keys.slice(0, 2).map(function (k) {
+        return (PERIOD_LABELS[k] || k) + " " + dateKoRange(p[k]);
+      }).join(" · ") + " 일정이에요.";
+    }
+    return "";
+  }
+  function hasBenefit(it) {
+    return (it.features || []).some(function (f) { return /할인|증정|쿠폰|사은|무료/.test(s(f)); });
+  }
+  function summaryLine(it) {
+    if (usablePrices(it).length) {
+      return hasBenefit(it)
+        ? "콜라보 라인업부터 제품별 금액, 구매 혜택까지 싹- 정리했습니다!"
+        : "콜라보 라인업부터 제품별 금액까지 싹- 정리했습니다!";
+    }
+    if (scheduleLine(it)) return "콜라보 라인업과 일정까지 싹- 정리했습니다!";
+    return "콜라보 라인업까지 싹- 정리했습니다!";
+  }
+
+  /* ⑤ CTA · ⑥ 저장 유도 */
+  function ctaLine(it, kw) {
+    var ro = josa(kw, "을", "를");
+    var visit = !!visitDetails(it);
+    var head = "@characters_zip 팔로우 후 댓글에 ‘" + kw + "’" + ro + " 남겨주시면 ";
+    if (isEnded(it)) return head + "다음 캐릭터 콜라보 소식을 가장 먼저 전달드리겠습니다!";
+    if (isUpcoming(it)) return head + "출시 일정에 맞춰 " + (visit ? "방문·구매 정보" : "구매 링크") + "를 전달드리겠습니다! 💛";
+    return head + "콜라보 " + (visit ? "구매 페이지와 방문 정보" : "구매 페이지") + "를 전달드리겠습니다!";
+  }
+  function saveLine(it) {
+    return isUpcoming(it)
+      ? "좋아하는 친구에게 공유하고, 출시일을 놓치지 않도록 저장해 두세요!"
+      : "놓치고 싶지 않은 캐릭터 콜라보 소식은 저장해 두세요!";
+  }
+
   function instaOf(it) {
     var k = keywordOf(it, 24);
-    var c = charFocus(it), em = emojiOf(it), n = countOf(it);
-    var hook = coverHeadline(it);
-    var range = priceSummary(it);
+    var c = charFocus(it), n = countOf(it);
+    var cover = coverHeadline(it);
     var cta = ctaKeyword(it);
-    var p = it.period || {};
+    var range = priceSummary(it);
 
     var caption = [];
-    caption.push(em + " " + hook);
+    caption.push(hookLine(it));
     caption.push("");
-    caption.push("콜라보 라인업과 제품별 특징까지 싹- 정리했습니다!");
-    caption.push("마지막 장까지 넘겨보세요!");
+    empathyLines(it).forEach(function (l) { caption.push(l); });
     caption.push("");
-    var list = igList(it);
-    list.forEach(function (x) { caption.push(x); });
+    igLineup(it).forEach(function (l) { caption.push(l); });
+    var sched = scheduleLine(it);
+    if (sched) caption.push(sched);
+    caption.push(summaryLine(it));
     caption.push("");
-    caption.push("📣 콜라보 정보");
-    caption.push("📌 " + trim(s(it.collab_name), 70));
-    caption.push("🛍️ 구매처 — " + channelText(it, 2));
-    caption.push("💰 금액·구성 — " + range + " · " + n + "종");
-    var feats = it.features || [];
-    if (feats.length) caption.push("🎁 포인트 — " + trim(feats[0], 52));
-    caption.push("📅 기간 — " + periodLabel(it));
-    caption.push("👉 @characters_zip 팔로우 후 댓글에 「" + cta + "」 남겨주시면 구매 링크를 전달드릴게요! 💌");
+    caption.push("어떤 아이템이 있는지 궁금하다면 마지막 장까지 넘겨보세요!");
     caption.push("");
-    caption.push("※ 가격과 출시 일정은 보내주신 자료 기준이며, 매장별 재고와 판매 여부는 달라질 수 있어요.");
+    caption.push("여러분의 원픽은 어떤 아이템인가요? 💗");
+    caption.push(ctaLine(it, cta));
+    caption.push("");
+    caption.push(saveLine(it));
     caption.push("");
     caption.push(tagsOf(it));
 
@@ -576,8 +821,8 @@
     script.push("■ 릴스 대본 (25~45초)");
     script.push("");
     script.push("[0~3초] 표지 · 훅");
-    script.push("화면 : " + hook + " / 기준일 " + (it.asof || "2026-12-01"));
-    script.push("자막 : " + trim(hook, 34));
+    script.push("화면 : " + cover + " / 기준일 " + (it.asof || "2026-12-01"));
+    script.push("자막 : " + trim(cover, 34));
     script.push("나레이션 : \"" + c + " 좋아하시는 분들, 이건 그냥 지나칠 수 없어요!\"");
     script.push("");
     script.push("[3~8초] 정리 선언");
@@ -586,11 +831,11 @@
     script.push("나레이션 : \"" + n + "종 구성과 가격까지 한 번에 정리했어요.\"");
     script.push("");
     script.push("[8~18초] 라인업 ①");
-    var first = p1 || (lineNames[0] ? { item: lineNames[0] } : null);
+    var first = p1 ? { item: shortItemName(p1.item) } : (lineNames[0] ? { item: shortItemName(lineNames[0]) } : null);
     if (first) {
-      script.push("화면 : " + trim(first.item, 30) + " 클로즈업");
-      script.push("자막 : \"" + trim(first.item, 30) + (p1 ? " — " + money(p1) : "") + "\"");
-      script.push("나레이션 : \"먼저 " + trim(first.item, 26) + (p1 ? ", " + money(p1) : "") + "예요.\"");
+      script.push("화면 : " + first.item + " 클로즈업");
+      script.push("자막 : \"" + first.item + (p1 ? " — " + money(p1) : "") + "\"");
+      script.push("나레이션 : \"먼저 " + first.item + (p1 ? ", " + money(p1) : "") + "예요.\"");
     } else {
       script.push("화면 : 대표 구성 컷");
       script.push("자막 : \"" + trim(k, 30) + "\"");
@@ -598,35 +843,40 @@
     script.push("");
     script.push("[18~28초] 라인업 ②");
     if (p2) {
-      script.push("화면 : " + trim(p2.item, 30) + " 컷 + 가격 자막");
-      script.push("자막 : \"" + trim(p2.item, 30) + " — " + money(p2) + "\"");
+      script.push("화면 : " + shortItemName(p2.item) + " 컷 + 가격 자막");
+      script.push("자막 : \"" + shortItemName(p2.item) + " — " + money(p2) + "\"");
     } else if (lineNames[1]) {
-      script.push("화면 : " + trim(lineNames[1], 30) + " 컷");
-      script.push("자막 : \"" + trim(lineNames[1], 30) + "\"");
+      script.push("화면 : " + shortItemName(lineNames[1]) + " 컷");
+      script.push("자막 : \"" + shortItemName(lineNames[1]) + "\"");
     } else {
       script.push("화면 : 라인업 전체 그리드");
       script.push("자막 : \"" + n + "종 한눈에 보기\"");
     }
-    script.push("나레이션 : \"" + (p3 ? trim(p3.item, 24) + "까지, 취향대로 고르는 재미가 있어요." : "취향대로 골라 담는 재미가 있어요.") + "\"");
+    script.push("나레이션 : \"" + (p3 ? shortItemName(p3.item) + "까지, 취향대로 고르는 재미가 있어요." : "취향대로 골라 담는 재미가 있어요.") + "\"");
     script.push("");
     script.push("[28~36초] 정보 블록");
-    script.push("화면 : 📣 정보 카드 (구매처·가격대·기간)");
+    script.push("화면 : 정보 카드 (구매처·가격대·기간)");
     script.push("자막 : \"" + range + " · " + channelText(it, 1) + "\"");
     script.push("나레이션 : \"" + periodSentence(it).replace(/\.$/, "") + "\"");
     script.push("");
     script.push("[36~42초] CTA");
     script.push("화면 : 댓글 키워드 + 팔로우 버튼");
-    script.push("자막 : \"댓글에 「" + cta + "」 남겨주세요\"");
+    script.push("자막 : \"댓글에 ‘" + cta + "’ 남겨주세요\"");
     script.push("나레이션 : \"댓글에 키워드 남겨주시면 구매 링크 보내드릴게요!\"");
     script.push("");
     script.push("BGM : 밝은 벨·신스 계열 · 정보 카드는 3초 이상 고정 · 사진은 1.08배 느린 줌만");
 
+    var captionText = caption.map(function (l) { return s(l).replace(/[ \t]{2,}/g, " ").trim(); })
+      .join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    var scriptText = script.map(function (l) { return s(l).replace(/[ \t]{2,}/g, " ").trim(); })
+      .join("\n").replace(/\n{3,}/g, "\n\n").trim();
+
     return {
-      caption: caption.join("\n").replace(/[ \t]{2,}/g, " ").trim(),
-      script: script.join("\n").replace(/[ \t]{2,}/g, " ").trim(),
+      caption: captionText,
+      script: scriptText,
       hashtags: tagsOf(it),
-      cover: hook,
-      chars: caption.join("\n").length
+      cover: cover,
+      chars: captionText.length
     };
   }
 
@@ -676,6 +926,15 @@
     out.push("[금지]");
     out.push("- 종료된 팝업·판매를 '진행 중'으로 쓰기, 출처 없는 소문, '품절 임박·오늘만' 같은 희소성 표현");
     out.push("- 인스타 캡션 말투('싹- 정리했습니다')를 블로그에 그대로 쓰기");
+    out.push("");
+    out.push("[인스타 @characters_zip 캡션 — 릴스·카드뉴스에 올릴 때는 이 6단 그대로]");
+    out.push("1) 훅 1줄 — 이모지 + '?!' + 브랜드 X 캐릭터. 예: \"🎀 베리시와 헬로키티의 만남?! 속옷까지 키티로 맞출 수 있는 사랑스러운 콜라보!\"");
+    out.push("2) 공감 2줄 — \"헬로키티 덕후들이라면 눈여겨봐야 할 베리시(Verish) X 헬로키티 컬렉션이 찾아왔어요.\" / \"이번 콜라보는 포켓몬 덕후들의 소장 욕구를 제대로 자극하는데요!\"");
+    out.push("3) 라인업 불릿 3~4줄(이모지 + 제품명, 가격이 있으면 ' — 29,900원') + 알려진 일정 한 줄 + \"콜라보 라인업부터 제품별 금액, 구매 혜택까지 싹- 정리했습니다!\" (가격이 없으면 '금액'을 빼고 '콜라보 라인업과 일정까지 싹- 정리했습니다!')");
+    out.push("4) \"어떤 아이템이 있는지 궁금하다면 마지막 장까지 넘겨보세요!\" + \"여러분의 원픽은 어떤 아이템인가요? 💗\"");
+    out.push("5) CTA — \"@characters_zip 팔로우 후 댓글에 ‘베리시’를 남겨주시면 콜라보 구매 페이지를 전달드리겠습니다!\" (출시 예정이면 '출시 일정에 맞춰 구매 링크를 전달드리겠습니다! 💛')");
+    out.push("6) 저장 유도 — \"놓치고 싶지 않은 캐릭터 콜라보 소식은 저장해 두세요!\" + 해시태그 5개(#{브랜드} #{브랜드}{캐릭터} #{캐릭터} #{브랜드}콜라보 #{캐릭터}콜라보). 예: #스타벅스 #스타벅스헬로키티 #헬로키티 #스타벅스콜라보 #헬로키티콜라보");
+    out.push("- 블록 사이는 빈 줄 하나. 인스타 캡션에는 📣 📌 🛍️ 💰 🎁 👉 정보표 나열(10월 구버전 포맷)을 쓰지 않는다.");
     out.push("");
     out.push("[자료]");
     out.push(facts.join("\n"));
