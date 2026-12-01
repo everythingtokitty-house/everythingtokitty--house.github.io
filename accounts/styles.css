@@ -721,6 +721,33 @@ main { padding-bottom: 24px; }
   border: 1px dashed var(--line-strong); background: #fffdfc; color: var(--ink-2); cursor: pointer;
 }
 .preset-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.preset-btn--kit { border-style: solid; border-color: var(--tab-acc, var(--accent)); color: var(--accent-ink); background: var(--acc-soft, #fff0ea); font-weight: 800; }
+.preset-btn--kit.is-on { background: var(--accent); color: #fff; }
+
+.gen-kits { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 2px 0 8px; }
+.kit-card {
+  border: 1px solid var(--line-strong); border-radius: 14px; background: #fffdfc;
+  padding: 11px 12px; margin: 0 0 10px; display: grid; gap: 8px;
+}
+.kit-head { display: grid; gap: 1px; }
+.kit-kicker { margin: 0; font-size: 10px; font-weight: 800; color: var(--ink-3); letter-spacing: .02em; }
+.kit-title { margin: 0; font-size: 13.5px; font-weight: 850; color: var(--ink); letter-spacing: -.02em; }
+.kit-sub { margin: 0; font-size: 10.5px; color: var(--ink-3); }
+.kit-sched { display: grid; gap: 3px; }
+.kit-sched-row { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 11px; }
+.kit-sched-label { font-weight: 800; color: var(--ink-2); min-width: 96px; }
+.kit-sched-val { color: var(--ink); font-weight: 750; }
+.kit-sched-note { color: var(--ink-3); font-size: 10px; }
+.kit-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.kit-tags-label { font-size: 10px; font-weight: 800; color: var(--ink-3); margin-right: 2px; }
+.kit-chip { font-size: 10.5px; font-weight: 700; color: var(--ink-2); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 7px; }
+.kit-chip--acct { border-color: var(--tab-acc, var(--accent)); color: var(--accent-ink); }
+.kit-rows { display: grid; gap: 3px; }
+.kit-row { display: flex; gap: 6px; font-size: 10.5px; line-height: 1.5; color: var(--ink-2); }
+.kit-row b { flex: 0 0 auto; font-size: 10px; color: var(--ink-3); font-weight: 800; padding-top: 1px; }
+.kit-foot { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; border-top: 1px dashed var(--line); padding-top: 7px; }
+.kit-link { font-size: 11px; font-weight: 800; color: var(--accent-ink); text-decoration: underline; }
+.kit-note { margin: 0; font-size: 10px; color: var(--ink-3); line-height: 1.5; flex: 1 1 220px; }
 
 .gen-field { display: block; margin-top: 8px; }
 .gen-field-label { display: block; font-size: 11px; font-weight: 750; color: var(--ink-2); margin-bottom: 4px; }

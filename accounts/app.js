@@ -7,7 +7,7 @@
   var META = null;
   var current = null;
   var toastTimer = null;
-  var genState = { account: "kitty", platform: "reels", mode: "content" };
+  var genState = { account: "kitty", platform: "reels", mode: "content", kit: null };
   var genResult = null;
 
   function $(id) { return document.getElementById(id); }
@@ -428,9 +428,10 @@
       b.addEventListener("click", function () {
         genState.mode = m[0];
         renderGenMode();
+        renderGenKits();
         var note = $("gen-note");
         if (note) note.textContent = genState.mode === "collab"
-          ? "브랜드·제품·필수 문구·금지어·마감을 한 번에 붙여넣으면 기획 3안이 나옵니다. 고른 안으로 대본·캡션을 만듭니다."
+          ? "브랜드·제품·필수 문구·금지어·마감을 한 번에 붙여넣으면 기획 3안이 나옵니다. 가이드라인 프리셋을 누르면 등록된 브랜드 가이드가 그대로 들어갑니다."
           : (genCfg() ? genCfg().note : "");
       });
       box.appendChild(b);
@@ -484,6 +485,112 @@
     });
   }
 
+  function kitById(id) {
+    var g = genCfg();
+    var list = (g && g.brandkits) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  /* 브랜드 협업 모드: 등록된 브랜드 가이드라인 프리셋 버튼 + 선택한 가이드 요약 카드 */
+  function renderGenKits() {
+    var g = genCfg(), box = $("gen-kits");
+    if (!g || !box) return;
+    clear(box);
+    var kits = g.brandkits || [];
+    var show = genState.mode === "collab" && kits.length > 0;
+    box.hidden = !show;
+    if (!show) {
+      var empty = $("gen-kitcard");
+      if (empty) { clear(empty); empty.hidden = true; }
+      return;
+    }
+    box.appendChild(el("span", "gen-presets-label", "가이드라인 불러오기"));
+    kits.forEach(function (k) {
+      var b = el("button", "preset-btn preset-btn--kit" + (genState.kit === k.id ? " is-on" : ""));
+      b.type = "button";
+      b.setAttribute("data-kit", k.id);
+      b.setAttribute("aria-pressed", genState.kit === k.id ? "true" : "false");
+      b.textContent = "📋 " + k.label;
+      b.addEventListener("click", function () { applyKit(k); });
+      box.appendChild(b);
+    });
+    renderKitCard();
+  }
+
+  function renderKitCard() {
+    var box = $("gen-kitcard");
+    if (!box) return;
+    clear(box);
+    var k = genState.kit ? kitById(genState.kit) : null;
+    if (!k) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var head = el("div", "kit-head");
+    head.appendChild(el("p", "kit-kicker", "📋 등록된 브랜드 가이드라인 · " + (k.asof || "")));
+    head.appendChild(el("h4", "kit-title", k.brand + " · " + (k.product || "")));
+    if (k.fee) head.appendChild(el("p", "kit-sub", k.fee));
+    box.appendChild(head);
+
+    var sched = el("div", "kit-sched");
+    (k.schedule || []).forEach(function (s) {
+      var row = el("div", "kit-sched-row");
+      row.appendChild(el("span", "kit-sched-label", s.label));
+      row.appendChild(el("span", "kit-sched-val", "피드 " + (s.feed || "—") + " · 릴스 " + (s.reels || "—")));
+      if (s.note) row.appendChild(el("span", "kit-sched-note", s.note));
+      sched.appendChild(row);
+    });
+    box.appendChild(sched);
+
+    var tags = el("div", "kit-tags");
+    tags.appendChild(el("span", "kit-tags-label", "필수 태그"));
+    (k.required_hashtags || []).forEach(function (t) { tags.appendChild(el("span", "kit-chip", t)); });
+    (k.required_mentions || []).forEach(function (t) { tags.appendChild(el("span", "kit-chip kit-chip--acct", t)); });
+    box.appendChild(tags);
+
+    var rows = el("div", "kit-rows");
+    var addRow = function (label, text) {
+      if (!text) return;
+      var r = el("div", "kit-row");
+      r.appendChild(el("b", null, label));
+      r.appendChild(el("span", null, text));
+      rows.appendChild(r);
+    };
+    addRow("금지", (k.forbidden || []).join(" · "));
+    addRow("필수 앵글", (k.must_include || []).slice(0, 3).join(" / "));
+    addRow("체크리스트", (k.checklist || []).length + "개 — 생성 결과 캡션 아래 '가이드 점검'에서 ✓/✗로 확인");
+    box.appendChild(rows);
+
+    var foot = el("div", "kit-foot");
+    if (k.guide_md) {
+      var a = el("a", "kit-link", "가이드 전문 보기");
+      a.setAttribute("href", "./guides/" + k.guide_md);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+      foot.appendChild(a);
+    }
+    if (k.collab_note) foot.appendChild(el("p", "kit-note", k.collab_note));
+    box.appendChild(foot);
+  }
+
+  function applyKit(k) {
+    genState.kit = k.id;
+    if (k.account) genSetAccount(k.account);
+    if (k.default_platform) {
+      var a = genAccountCfg();
+      if (!a || (a.platforms || []).indexOf(k.default_platform) >= 0) {
+        genState.platform = k.default_platform;
+        renderGenPlatforms();
+      }
+    }
+    var u = $("gen-url"), m = $("gen-memo");
+    if (u) u.value = k.url || "";
+    if (m) m.value = k.brief_memo || "";
+    renderGenKits();
+    updateGenLive();
+    toast(k.label + " 가이드라인을 불러왔어요");
+  }
+
   function renderGenPresets() {
     var g = genCfg(), box = $("gen-presets");
     if (!g || !box) return;
@@ -500,12 +607,14 @@
   }
 
   function applyPreset(p) {
+    genState.kit = null;
     genSetAccount(p.account);
     genState.platform = p.platform;
     renderGenPlatforms();
     var u = $("gen-url"), m = $("gen-memo");
     if (u) u.value = p.url;
     if (m) m.value = p.memo;
+    renderGenKits();
     updateGenLive();
     toast(p.label + " 예시를 채웠어요");
   }
@@ -602,7 +711,10 @@
       if (u && u.focus) u.focus();
       return;
     }
-    var payload = { account: genState.account, platform: genState.platform, url: url, memo: memo };
+    var payload = {
+      account: genState.account, platform: genState.platform, url: url, memo: memo,
+      brandkit: genState.mode === "collab" ? genState.kit : null
+    };
     genResult = genState.mode === "collab" && window.CreatorGen.generateCollab
       ? window.CreatorGen.generateCollab(payload, DATA)
       : window.CreatorGen.generate(payload, DATA);
@@ -637,6 +749,7 @@
     renderGenAccounts();
     renderGenPlatforms();
     renderGenPresets();
+    renderGenKits();
     renderHistory();
     updateGenLive();
 
@@ -1315,11 +1428,13 @@
   window.__ACCOUNTS_HUB_APP__ = {
     init: init,
     select: select,
-    getState: function () { return { track: current, gen: { account: genState.account, platform: genState.platform }, result: genResult ? genResult.results : null }; },
+    getState: function () { return { track: current, gen: { account: genState.account, platform: genState.platform, mode: genState.mode, kit: genState.kit }, result: genResult ? genResult.results : null }; },
     getData: function () { return DATA; },
     getGenResult: function () { return genResult; },
     setGenAccount: genSetAccount,
     setGenPlatform: function (id) { genState.platform = id; renderGenPlatforms(); },
+    setGenMode: function (id) { genState.mode = id; renderGenMode(); renderGenKits(); },
+    applyKitIndex: function (i) { var g = genCfg(); if (g && g.brandkits && g.brandkits[i]) applyKit(g.brandkits[i]); },
     applyPresetIndex: function (i) { var g = genCfg(); if (g && g.presets[i]) applyPreset(g.presets[i]); },
     setInput: function (url, memo) {
       var u = $("gen-url"), m = $("gen-memo");

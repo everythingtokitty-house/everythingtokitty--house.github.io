@@ -746,6 +746,92 @@
 
   /* ---------------- 브랜드 협업 모드 ---------------- */
 
+  function brandkitOf(g, id) {
+    var ks = (g && g.brandkits) || [];
+    for (var i = 0; i < ks.length; i++) if (ks[i].id === id) return ks[i];
+    return null;
+  }
+
+  function kitScheduleText(kit) {
+    return (kit.schedule || []).map(function (s) {
+      var parts = [];
+      if (s.feed) parts.push("피드 " + s.feed);
+      if (s.reels) parts.push("릴스 " + s.reels);
+      return s.label + " " + parts.join("·");
+    }).join(" / ");
+  }
+
+  function mergeKitRules(kit, rules) {
+    if (!rules.brand) rules.brand = kit.brand || "";
+    if (!rules.product) rules.product = kit.product || "";
+    if (!rules.deadline) rules.deadline = kitScheduleText(kit);
+    if (!rules.tags.length) rules.tags = (kit.required_hashtags || []).concat(kit.required_mentions || []);
+    if (!rules.required.length) rules.required = (kit.required_hashtags || []).slice(0, 1).concat([kit.product || ""]).filter(Boolean);
+    if (!rules.forbidden.length) rules.forbidden = (kit.forbidden || []).slice();
+    rules.kit = kit.id;
+    return rules;
+  }
+
+  /* 브랜드가 캡션에 그대로 넣으라고 한 소구문·이벤트 블록 */
+  function kitCaptionBlock(kit) {
+    var pts = (kit.caption_points || []).slice();
+    var evs = (kit.events || []).slice();
+    if (!pts.length && !evs.length) return "";
+    var lines = ["■ 브랜드 필수 소구 (캡션에 그대로 넣기)"];
+    pts.forEach(function (c) { lines.push(c); });
+    evs.forEach(function (e) { lines.push("· " + e); });
+    return lines.join("\n");
+  }
+
+  /* 브랜드 필수 태그·계정 태그로 캡션 태그 줄을 바꾸고 광고 표기를 보장한다. */
+  function applyKitTags(text, caption, kit) {
+    if (!kit) return text;
+    var tags = (kit.required_hashtags || []).join(" ");
+    var ment = (kit.required_mentions || []).join(" ");
+    var line = (tags + (ment ? " " + ment : "")).trim();
+    var block = kitCaptionBlock(kit);
+    if (line) {
+      var rep = (block ? "\n" + block + "\n" : "") + line;
+      if (caption.tags && text.indexOf(caption.tags) >= 0) text = text.replace(caption.tags, rep);
+      else text += "\n" + rep;
+      caption.tags = line;
+    }
+    var ad = kit.ad_disclosure || "#광고";
+    if (ad && text.indexOf(ad) < 0) {
+      if (line && text.indexOf(line) >= 0) text = text.replace(line, ad + "\n" + line);
+      else text += "\n" + ad;
+    }
+    return text;
+  }
+
+  function collabPrompt(kit, acc, pf, rules, b, g) {
+    var out = [];
+    out.push("[브랜드 협업 — /collab] " + kit.brand + " · " + kit.product);
+    out.push("계정: " + acc.name + " " + acc.handle + " · " + pf.label + " " + platformFor(acc, g, pf.id).ratio);
+    out.push("가이드 원문: _shared/브랜드/" + (kit.guide_md || kit.id + ".md"));
+    out.push("일정: " + kitScheduleText(kit));
+    if (kit.fee) out.push("총 협업비: " + kit.fee);
+    out.push("");
+    out.push("■ 필수 해시태그: " + (kit.required_hashtags || []).join(" "));
+    out.push("■ 공식 계정 태그(마지막 캡션): " + (kit.required_mentions || []).join(" "));
+    out.push("■ 광고 표기: " + (kit.ad_disclosure || "#광고") + " + 메디큐브 협찬 광고 레이블");
+    out.push("■ 캡션 필수 소구: ");
+    (kit.caption_points || []).forEach(function (c) { out.push("  - " + c); });
+    out.push("■ 필수 앵글: ");
+    (kit.must_include || []).forEach(function (c) { out.push("  - " + c); });
+    out.push("■ 금지: " + (kit.forbidden || []).join(", "));
+    (kit.forbidden_notes || []).forEach(function (c) { out.push("  - " + c); });
+    out.push("■ 촬영: ");
+    (kit.shooting_rules || []).slice(0, 4).forEach(function (c) { out.push("  - " + c); });
+    out.push("■ 편집: ");
+    (kit.edit_rules || []).forEach(function (c) { out.push("  - " + c); });
+    out.push("");
+    out.push("지시: 이 가이드를 그대로 적용해 ①기획 3안(택 1) ②컷별 대본 ③1차 스토리보드(A/B·'선택 결과 복사') 순서로 진행해줘. "
+      + "승인 전에는 캡컷 드래프트를 만들지 말고, 캡션은 필수 태그·광고 표기를 넣어 1차본과 함께 사전 컨펌용으로 내줘. "
+      + "무편집 원본도 같이 준비해줘(BCA 대비). 가이드에 없는 값은 '미확인'으로 표시해.");
+    return out.join("\n");
+  }
+
   function parseBrandRules(memo) {
     var r = { brand: "", product: "", required: [], forbidden: [], tags: [], deadline: "", lines: [] };
     String(memo || "").split(/\r?\n/).forEach(function (line) {
@@ -832,19 +918,26 @@
     var pfId = input.platform || (acc.platforms || [])[0] || "reels";
     if ((acc.platforms || []).indexOf(pfId) < 0) pfId = (acc.platforms || [])[0];
     var pf = { id: pfId, label: platformFor(acc, g, pfId).label };
+    var kit = brandkitOf(g, input.brandkit || "");
     var rules = parseBrandRules(input.memo);
+    if (kit) rules = mergeKitRules(kit, rules);
     // 브랜드 규칙 줄(브랜드:·필수: 등)은 본문 파싱에서 제외 — 제목·훅에 새지 않게
     var cleaned = String(input.memo || "").split(/\r?\n/).filter(function (line) {
       return !/^(브랜드|제품|필수|금지|태그|마감|가이드)\s*[:：]/.test(line.trim());
     }).join("\n");
     var b = parse({ url: input.url, memo: cleaned }, g);
     if (rules.product) b.title = rules.product;
+    if (kit && kit.ad_disclosure) b.flags.sponsor = true;
 
     var cs = concepts(b, acc, pf, rules);
     var planLines = [];
     var brand = rules.brand || "브랜드";
     planLines.push("[브랜드 협업 기획안] " + brand + (rules.product ? " · " + rules.product : "") + " — " + acc.name + " " + pf.label);
     planLines.push("마감: " + (rules.deadline || "미확인"));
+    if (kit) {
+      planLines.push("필수 태그: " + (kit.required_hashtags || []).join(" ") + " · " + (kit.required_mentions || []).join(" "));
+      planLines.push("금지: " + (kit.forbidden || []).slice(0, 8).join(", "));
+    }
     planLines.push("");
     cs.forEach(function (c) {
       planLines.push("■ " + c.no + " · " + c.name);
@@ -860,8 +953,8 @@
 
     var script = buildScript(b, acc, pf, g);
     var caption = buildCaption(b, acc, pf, g);
-    var chk = brandCheck(rules, caption.text + "\n" + script.text);
-    var capText = caption.text;
+    var capText = applyKitTags(caption.text, caption, kit);
+    var chk = brandCheck(rules, capText + "\n" + script.text);
     capText += "\n\n■ 가이드 점검 (" + (chk.fail.length ? chk.fail.length + "건 위반" : "통과") + ")";
     chk.pass.forEach(function (x) { capText += "\n✓ " + x; });
     chk.fail.forEach(function (x) { capText += "\n✗ " + x; });
@@ -873,11 +966,17 @@
       platform: { id: pfId, label: pf.label, ratio: platformFor(acc, g, pfId).ratio, length: platformFor(acc, g, pfId).length },
       brandRules: rules,
       brief: b,
-      results: [
-        { key: "concept", kicker: "🧭 기획안 3안", title: brand + " × " + acc.name + " · " + pf.label, text: planLines.join("\n") },
-        { key: "script", kicker: "🎬 대본 & 컷 구성", title: acc.name + " · " + pf.label, text: script.text, blocks: script.blocks, rows: script.rows },
-        { key: "caption", kicker: "✍️ 캡션·해시태그 + 가이드 점검", title: acc.handle, text: capText }
-      ]
+      results: (function () {
+        var list = [
+          { key: "concept", kicker: "🧭 기획안 3안", title: brand + " × " + acc.name + " · " + pf.label, text: planLines.join("\n") }
+        ];
+        if (kit) {
+          list.push({ key: "collab", kicker: "📋 /collab 프롬프트", title: kit.brand + " · " + kit.product, text: collabPrompt(kit, acc, pf, rules, b, g) });
+        }
+        list.push({ key: "script", kicker: "🎬 대본 & 컷 구성", title: acc.name + " · " + pf.label, text: script.text, blocks: script.blocks, rows: script.rows });
+        list.push({ key: "caption", kicker: "✍️ 캡션·해시태그 + 가이드 점검", title: acc.handle, text: capText });
+        return list;
+      })()
     };
   }
 
@@ -886,6 +985,7 @@
     generate: generate,
     generateCollab: generateCollab,
     parseBrandRules: parseBrandRules,
+    brandkitOf: brandkitOf,
     hookLines: hookLines,
     cutRows: cutRows,
     platformOf: platformOf,
