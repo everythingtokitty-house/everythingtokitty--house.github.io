@@ -161,7 +161,8 @@
     var r = /댓글[^\n]{0,16}?([가-힣]{2,6})\s*(?:남겨|라고|을|를)/.exec(memo);
     if (r) return r[1];
     if (hashtags.length) return hashtags[0].replace(/^#/, "").slice(0, 10);
-    var words = String(title || "").replace(/[\[\](){}·,.\/]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 2; });
+    var words = String(title || "").replace(/[\[\](){}·,.\/]/g, " ").split(/\s+/)
+      .filter(function (w) { return w.length >= 2 && !/^(에디션|버전|세트|컬렉션|신상|정보|총정리|리뷰|출시|하우스|팝업|매장|소품샵|스토어)$/.test(w); });
     if (words.length) return words[words.length - 1].slice(0, 10);
     return "키티";
   }
@@ -230,11 +231,199 @@
     return clip(parts || p, 16);
   }
 
+  /* ---------------- 캡션 말투 — 실제 인스타 원문 구조 ----------------
+     방구석키티: 감탄 첫 줄 → '키티공주님들!' → 완전·놓치면 안 되겠죠 → 🍎/1️⃣ 불릿 →
+                댓글 키워드 DM → ⸻ 고정 푸터.
+     애플트립: 장소 훅 → 사실·갓성비 → 👉 구매처 / 💸 금액 → 댓글 [키티 혹은 ○○] →
+              ⸻ 푸터(일본/국내 분기) → 자연스러운 일본어 블록. */
+
+  var KEYCAP = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣"];
+  var BRAND_STOP = /^(헬로키티|키티|산리오|에디션|세트|신상|추천|추천템|정보|총정리|한정|콜라보|출시|리뷰)$/;
+  var DOMESTIC_RE = /(서울|부산|대구|인천|광주|대전|울산|제주|국내|한국|이마트|롯데|신세계|현대백화점|올리브영|다이소|샤로수길|성수|홍대|강남|명동|해운대|광안리)/;
+  var OVERSEAS_RE = /(도쿄|오사카|교토|후쿠오카|삿포로|나고야|오다이바|하라주쿠|신주쿠|시부야|긴자|이케부쿠로|일본|돈키호테|엔|¥|ドンキ|東京|大阪|お台場)/;
+
+  function capCfg(acc) { return (acc && acc.caption) || {}; }
+
+  function cleanPlace(v) {
+    v = String(v == null ? "" : v).replace(/^\s*위치\s*[:：]\s*/, "").trim();
+    if (!v) return "";
+    if (/(출시|재고|앱|기간|까지|가격|문의|배송|할인|쿠폰|무료|원|엔|\d{1,2}\/\d{1,2})/.test(v)) return "";
+    return v;
+  }
+
+  function isPriceLine(s) { return /(\d[\d,]*\s*원|¥\s*\d|\d[\d,]*\s*엔|품번)/.test(String(s || "")); }
+
+  function brandOf(b) {
+    var w = String(b.title || "").replace(/[\[\](){}·,.\/]/g, " ").split(/\s+/).filter(Boolean);
+    for (var i = 0; i < w.length; i++) {
+      var t = w[i].replace(/[^0-9A-Za-z가-힣]/g, "");
+      if (t.length >= 2 && !BRAND_STOP.test(t)) return t;
+    }
+    return "";
+  }
+
+  function capCtx(b, acc) {
+    var place = shortPlace(b, acc) || "";
+    if (!cleanPlace(place)) place = "";
+    var title = (b.url || b.memo) ? (b.title || "") : "";
+    if (!title) title = "이 제품";
+    return {
+      title: title,
+      title_short: title.replace(/\s*(정보\s*총정리|총정리|정보|리스트|모음)$/, ""),
+      place: place,
+      price: b.prices[0] || "",
+      discount: b.discounts[0] || "",
+      gift: factValue(b, "증정"),
+      source: (b.source && b.source.type !== "참고 링크") ? b.source.label : "",
+      brand: brandOf(b),
+      keyword: (b.url || b.memo) && b.keyword && b.keyword !== "링크" ? b.keyword : (acc.cta_keyword || "키티"),
+      benefit: /공동구매/.test(b.lines.join(" ")) ? "공동구매 특별가로 구매할 수 있는" : "바로 구매할 수 있는",
+      season: seasonNow(),
+      category: acc.id === "appletrip" ? "여행템" : "키티템"
+    };
+  }
+
+  function kittyMode(b) {
+    if (b.flags.sponsor) return "sponsor";
+    if (/품번/.test(b.lines.join(" ")) && b.items.length >= 3) return "info";
+    if (b.flags.exclusive) return "exclusive";
+    return "default";
+  }
+
+  function isDomestic(b) {
+    var t = b.title + " " + b.lines.join(" ") + " " + b.url;
+    return DOMESTIC_RE.test(t) && !OVERSEAS_RE.test(t);
+  }
+
+  function isSpot(b) {
+    if (cleanPlace(factValue(b, "위치"))) return true;
+    return /(하우스|소품샵|팝업|카페|스토어|마트|랜드|파크|상점|샵)$/.test(b.title);
+  }
+
+  function kittyCta(b, acc, mode, ctx) {
+    var c = capCfg(acc);
+    if (mode === "exclusive") return fill(c.cta_store || acc.cta_store || acc.cta_link, ctx);
+    if (mode === "info" && c.cta_info) return fill(c.cta_info, ctx);
+    if (mode === "sponsor" && ctx.brand && c.cta_dm_sponsor) return fill(c.cta_dm_sponsor, ctx);
+    return fill(c.cta_dm || acc.cta_caption || acc.cta_link, ctx).replace(/\[키티 혹은 키티\]/g, "[키티]");
+  }
+
   function captionCta(b, acc) {
-    if (b.flags.sponsor || b.flags.exclusive) return ctaText(b, acc);
-    var kw = acc.id === "kitty" ? (acc.cta_keyword || "키티") : (b.keyword || acc.cta_keyword || "키티");
-    return fill(acc.cta_caption || acc.cta_link, { keyword: kw })
+    var ctx = capCtx(b, acc);
+    if (acc.id === "kitty") return kittyCta(b, acc, kittyMode(b), ctx);
+    return fill(b.flags.sponsor || b.flags.exclusive ? (acc.cta_store || acc.cta_link) : (acc.cta_caption || acc.cta_link), ctx)
       .replace(/\[키티 혹은 키티\]/g, "[키티]");
+  }
+
+  function kittyCaption(b, acc) {
+    var c = capCfg(acc), ctx = capCtx(b, acc), mode = kittyMode(b);
+    var out = [];
+
+    var hook = (mode === "info" && c.hook_info) ? (/총정리|정리/.test(b.title) && c.hook_info_plain ? fill(c.hook_info_plain, ctx) : fill(c.hook_info, ctx))
+      : (mode === "sponsor" && c.hook_sponsor) ? fill(c.hook_sponsor, ctx)
+      : (ctx.price && ctx.discount && c.hook_price) ? fill(c.hook_price, ctx)
+      : fill(c.hook_default, ctx);
+    out.push(hook);
+
+    var q = (mode === "info" && c.question_info) ? (ctx.place ? c.question_info : (c.question_info_plain || c.question)) : c.question;
+    if (c.greeting && q) out.push(fill(c.greeting, ctx) + " " + fill(q, ctx));
+    out.push("");
+
+    var intro = [];
+    if (c.intro_default) intro.push(fill(c.intro_default, ctx));
+    if (intro.length) { out.push(intro.join(" ")); out.push(""); }
+    var intro2 = [];
+    if (ctx.source && c.intro_source) intro2.push(fill(c.intro_source, ctx));
+    if (mode === "exclusive" && c.intro_exclusive) intro2.push(fill(c.intro_exclusive, ctx));
+    if (ctx.price && ctx.discount && c.intro_price) intro2.push(fill(c.intro_price, ctx));
+    else if (ctx.price && c.intro_only_price) intro2.push(fill(c.intro_only_price, ctx));
+    if (intro2.length) { out.push(intro2.join(" ")); out.push(""); }
+
+    var items = b.items.slice().filter(function (x) {
+      return !/(협찬|제공|광고|무가|댓글|DM|링크)/.test(x);
+    });
+    if (!items.length) {
+      if (ctx.price) items.push(ctx.price + (ctx.discount ? " → " + ctx.discount + " 할인" : ""));
+      if (ctx.gift) items.push(ctx.gift);
+      if ((acc.features || [])[0]) items.push(acc.features[0]);
+    }
+    var meta = "";
+    if (mode === "info") {
+      meta = items.filter(function (x) { return !isPriceLine(x); })[0] || "";
+      items = items.filter(isPriceLine);
+    }
+    if (meta) { out.push(meta); out.push(""); }
+    if (items.length) {
+      items.slice(0, 6).forEach(function (it, i) {
+        out.push((mode === "info" ? (KEYCAP[i] || "•") : "🍎 ") + it);
+      });
+      out.push("");
+    }
+
+    if (mode === "info") {
+      if (c.tip_head) out.push(fill(c.tip_head, ctx));
+      var tip = [];
+      if (c.tip_default) tip.push(fill(c.tip_default, ctx));
+      if (/앱/.test(b.lines.join(" ")) && c.tip_app) tip.push(fill(c.tip_app, ctx));
+      if (tip.length) { out.push(tip.join(" ")); out.push(""); }
+    }
+
+    var aff = mode === "sponsor" ? (c.affection_sponsor || c.affection) : c.affection;
+    if (aff) out.push(fill(aff, ctx));
+    if (c.urgency) out.push(fill(c.urgency, ctx));
+    out.push(kittyCta(b, acc, mode, ctx));
+    out.push("");
+    out.push(fill(c.footer || acc.signature, ctx));
+    return out.join("\n");
+  }
+
+  function appletripCaption(b, acc) {
+    var c = capCfg(acc), ctx = capCtx(b, acc), domestic = isDomestic(b);
+    var out = [];
+
+    out.push(fill((domestic ? c.hook_domestic : c.hook_japan) || c.hook_japan, ctx));
+    out.push("");
+
+    var body = [];
+    if (c.body_main) body.push(fill(c.body_main, ctx));
+    if (ctx.price && ctx.place && c.body_price) body.push(fill(c.body_price, ctx));
+    else if (ctx.place && isSpot(b) && c.body_spot) body.push(fill(c.body_spot, ctx));
+    else if (ctx.place && c.body_no_price) body.push(fill(c.body_no_price, ctx));
+    if (ctx.gift && c.body_gift) body.push(fill(c.body_gift, ctx));
+    if (!isSpot(b) && b.items.length && c.body_praise) body.push(fill(c.body_praise, ctx));
+    body.forEach(function (line, i) {
+      if (i) out.push("");
+      out.push(line);
+    });
+    if (body.length) out.push("");
+
+    var facts = [];
+    if (ctx.place && c.info_place) facts.push(fill(isSpot(b) ? (c.info_spot || c.info_place) : c.info_place, ctx));
+    if (ctx.price && c.info_price) facts.push(fill(c.info_price, ctx));
+    if (facts.length) { out.push(facts.join("\n")); out.push(""); }
+
+    if (c.caution && !domestic) out.push(fill(c.caution, ctx));
+    var cta = (isSpot(b) || domestic)
+      ? (c.cta_domestic || c.cta_dm)
+      : (c.cta_dm || acc.cta_caption);
+    out.push(fill(cta, ctx).replace(/\[\s*키티\s*혹은\s*키티\s*\]/g, "[ 키티 ]"));
+    out.push("");
+    out.push(fill((domestic ? c.footer_domestic : c.footer_japan) || acc.signature, ctx));
+    out.push("");
+
+    ctx.place_ja = jpPlaceOf(b);
+    ctx.price_ja = jpPrice(ctx.price);
+    var jp = [];
+    if (c.jp_hook) jp.push(fill(c.jp_hook, ctx));
+    if (c.jp_main) jp.push(fill(c.jp_main, ctx));
+    if (ctx.price && c.jp_price) jp.push(fill(c.jp_price, ctx));
+    if (ctx.gift && c.jp_gift) jp.push(fill(c.jp_gift, ctx));
+    if (c.jp_caution && !domestic) jp.push(fill(c.jp_caution, ctx));
+    if (c.jp_cta) jp.push(fill(isSpot(b) && c.jp_cta_spot ? c.jp_cta_spot : c.jp_cta, ctx));
+    jp.push(fill((domestic ? c.jp_save_domestic : c.jp_save) || c.jp_save, ctx));
+    if (!domestic) out = out.concat(jp);
+    while (out.length && out[out.length - 1] === "") out.pop();
+    return out.join("\n");
   }
 
   function benefitParts(b) {
@@ -253,10 +442,15 @@
 
   function benefitLine(b) {
     var parts = benefitParts(b);
-    return parts.length ? parts.join(" · ") + " — 조건은 게시물 기준!" : "가격·혜택은 확인 시점 기준으로 자막에 적어주세요";
+    return parts.length ? parts.join(" · ") : "가격·혜택은 확인한 값만 자막에 적어주세요";
   }
 
   function ctaText(b, acc) {
+    if (acc.id === "appletrip") {
+      var ac = capCfg(acc), actx = capCtx(b, acc);
+      var atpl = (isSpot(b) || isDomestic(b)) ? (ac.cta_domestic || ac.cta_dm) : (ac.cta_dm || acc.cta_caption);
+      return fill(atpl, actx).replace(/\[\s*키티\s*혹은\s*키티\s*\]/g, "[ 키티 ]");
+    }
     if (b.flags.sponsor || b.flags.exclusive) {
       return fill(acc.cta_store, ctxFor(b, acc));
     }
@@ -299,14 +493,16 @@
     var place = jpPlaceOf(b);
     switch (kind) {
       case "hook": return place + "で見つけた！気になる新作🎀";
-      case "place": return "場所：" + place;
-      case "price": return "価格：" + jpPrice(b.prices[0]);
-      case "period": return "期間：" + jpPeriod(b.periods[0]);
+      case "place": return place + "にあるよ！";
+      case "price": return "お値段は約" + jpPrice(b.prices[0]) + "！";
+      case "period": return jpPeriod(b.periods[0]) + "まで開催中！";
       case "feature": return "ディテールも可愛い！実物がおすすめ✨";
       case "reserve": return "予約・在庫はお早めに！";
       case "caution": return "在庫・営業時間は店舗によって異なります";
-      case "cta": return "コメントで「" + b.keyword + "」と送ってね！リンクをお送りします💌";
-      case "save": return "日本旅行の前に保存してね🎀";
+      case "cta": return isSpot(b)
+        ? "コメントを残していただければDMで場所をお送りします！❤️"
+        : "コメントを残していただければDMでリンクをお送りします！❤️";
+      case "save": return "日本旅行の前に保存しておいてください🎀";
       default: return "";
     }
   }
@@ -446,7 +642,8 @@
       else if (b.prices[0]) priceLine = "가격은 " + b.prices[0] + "예요.";
       else if (factValue(b, "증정")) priceLine = "게다가 " + factValue(b, "증정") + "까지 챙겨줘요.";
       if (priceLine) p.push(priceLine);
-      p.push("게다가 " + benefitLine(b));
+      var bl = benefitLine(b);
+      if (bl) p.push("혜택은 " + bl + "!");
       p.push(cta);
       if (acc.extra_line) p.push(acc.extra_line);
       return [{ head: "나레이션 대본 (실제 방구석키티 말투)", lines: p }];
@@ -495,6 +692,10 @@
     var tags = (acc.tags_base || []).slice(0, 4);
     var pfTag = (acc.tags_platform || {})[pf.id];
     if (pfTag) tags.push(pfTag);
+    if (acc.id === "appletrip" && isDomestic(b)) {
+      var map = { "#일본여행꿀팁": "#국내여행꿀팁", "#일본여행": "#국내여행", "#일본쇼핑리스트": "#국내쇼핑리스트", "#도쿄여행": "#서울여행" };
+      tags = tags.map(function (t) { return map[t] || t; });
+    }
     if (acc.jp) {
       var hasJa = tags.some(function (t) { return /[ぁ-んァ-ヶ]/.test(t); });
       var jpTag = "";
@@ -519,54 +720,13 @@
     var out = [];
 
     if (acc.id === "kitty") {
-      out.push(hooks[0]);
-      out.push("바로 " + b.title + " 🎀");
-      out.push("");
-      var bullets = [];
-      b.items.slice(0, 4).forEach(function (it) { bullets.push("🍎 " + it); });
-      if (!bullets.length) {
-        if (b.prices[0] || b.discounts[0]) bullets.push("🍎 " + [b.prices[0], b.discounts[0] ? b.discounts[0] + " 할인" : ""].filter(Boolean).join(" · "));
-        if (factValue(b, "증정")) bullets.push("🍎 " + factValue(b, "증정"));
-        if ((acc.features || [])[0]) bullets.push("🍎 " + acc.features[0]);
-      }
-      out = out.concat(bullets);
-      out.push("");
-      out.push("혜택은 " + benefitLine(b).replace(" — 조건은 게시물 기준!", "") + "! 조건은 게시물에서 확인해 주세요🩷");
-      out.push(captionCta(b, acc));
-      if (acc.extra_line) out.push(acc.extra_line);
-      out.push("");
-      out.push(acc.signature);
-      out.push("");
-      if (b.flags.sponsor) out.push("#광고");
-      out.push(tags);
-      out.push("※ 가격·재고는 " + (g.asof || "확인일") + " 확인 기준이에요. 매장마다 다를 수 있어요!");
-      return { text: out.join("\n"), tags: tags };
+      var ktext = kittyCaption(b, acc);
+      if (b.flags.sponsor && ktext.indexOf("#광고") < 0) ktext = "#광고\n" + ktext;
+      return { text: ktext + "\n\n" + tags, tags: tags };
     }
 
     if (acc.id === "appletrip") {
-      out.push(hooks[0]);
-      out.push("");
-      out.push("바로 " + b.title + "! " + (placeValue(b, acc) ? "위치는 " + placeValue(b, acc) + "." : ""));
-      out.push(b.prices[0] ? "가격은 " + b.prices[0] + " 정도예요." : "가격은 사진 참고!");
-      out.push("이것 보세요! " + (feats[0] || "현지에서 바로 쓸 수 있어요"));
-      if (b.periods.length) out.push("기간은 " + b.periods.join(" / ") + "예요.");
-      if (factValue(b, "증정")) out.push("🎁 " + factValue(b, "증정"));
-      out.push("");
-      out.push(captionCta(b, acc));
-      out.push("");
-      out.push(acc.signature);
-      out.push("");
-      out.push("― 日本語 ―");
-      out.push(jpLine("hook", b, acc));
-      out.push("場所：" + jpPlaceOf(b) + (b.prices[0] ? "／" + jpLine("price", b, acc) : ""));
-      out.push(jpLine("feature", b, acc));
-      out.push(jpLine("reserve", b, acc));
-      if (b.periods.length) out.push(jpLine("period", b, acc));
-      out.push(jpLine("cta", b, acc));
-      out.push("");
-      out.push(tags);
-      out.push("※ 価格・在庫は店舗によって異なります。");
-      return { text: out.join("\n"), tags: tags };
+      return { text: appletripCaption(b, acc) + "\n\n" + tags, tags: tags };
     }
 
     // characters
