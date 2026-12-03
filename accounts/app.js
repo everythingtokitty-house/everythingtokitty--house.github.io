@@ -101,6 +101,35 @@
     return l;
   }
 
+  /* 롱폼 데이터 구분: 구(롱폼 길이·자막 실측)는 standard/measured/band,
+     신(⑪ 롱폼 가이드)은 videos/template/mute_unboxing 키를 가진다. */
+  function isLegacyLongform(lf) {
+    return !!(lf && (lf.standard || lf.measured || lf.band));
+  }
+
+  function kvCard(title, rows, note) {
+    var card = el("div", "card");
+    if (title) card.appendChild(el("p", "summary-label", title));
+    var box = el("div", "spec-rows");
+    (rows || []).forEach(function (r) {
+      if (!r || !r[1]) return;
+      var line = el("div", "spec-row");
+      line.appendChild(el("span", "spec-k", r[0]));
+      line.appendChild(el("span", "spec-v", r[1]));
+      box.appendChild(line);
+    });
+    card.appendChild(box);
+    if (note) card.appendChild(el("p", "comp-src", note));
+    return card;
+  }
+
+  function bulletCard(title, lines) {
+    var card = el("div", "card");
+    if (title) card.appendChild(el("p", "summary-label", title));
+    card.appendChild(ul(lines || []));
+    return card;
+  }
+
   function section(no, title, sub) {
     var sec = el("section", "sec");
     var head = el("div", "sec-head");
@@ -943,6 +972,208 @@
     return row;
   }
 
+  /* ---------- ⑪ 롱폼 가이드 · ⑫ 말투 학습 (kitty 등 데이터가 있는 트랙만) ---------- */
+  function compCard(name, handle, scale, rows, src) {
+    var card = el("article", "comp");
+    var top = el("div", "comp-top");
+    var left = el("div");
+    left.appendChild(el("p", "comp-name", name));
+    if (handle) left.appendChild(el("p", "comp-handle", handle));
+    top.appendChild(left);
+    if (scale) top.appendChild(el("p", "comp-scale", scale));
+    card.appendChild(top);
+    if (rows && rows.length) {
+      var box = el("div", "comp-rows");
+      rows.forEach(function (r) {
+        if (!r || !r[1]) return;
+        var line = el("p", "comp-row");
+        if (r[0]) line.appendChild(el("b", null, r[0]));
+        line.appendChild(document.createTextNode(r[1]));
+        box.appendChild(line);
+      });
+      card.appendChild(box);
+    }
+    if (src) card.appendChild(el("p", "comp-src", src));
+    return card;
+  }
+
+  function renderLongform(t) {
+    var lf = t.longform;
+    if (!lf || isLegacyLongform(lf)) return null;
+    if (!lf.videos && !lf.template && !lf.mute_unboxing) return null;
+
+    var s = section("⑪", lf.title || "롱폼 가이드", lf.subtitle || "");
+    if (lf.badge) s.appendChild(el("p", "comp-src", "근거 강도 · " + lf.badge));
+
+    if (lf.videos && lf.videos.length) {
+      var vg = el("div", "comp-grid");
+      lf.videos.forEach(function (v) {
+        var card = compCard("롱폼 " + v.no + " · " + v.title,
+          v.length + " · 공개 " + v.published,
+          "조회 " + v.views + " · 좋아요 " + v.likes,
+          [["메모", v.note]]);
+        if (v.url) {
+          var a = el("a", "comp-src", "영상 열기 · " + v.url);
+          a.setAttribute("href", v.url);
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener");
+          card.appendChild(a);
+        }
+        vg.appendChild(card);
+      });
+      s.appendChild(vg);
+    }
+
+    var th = lf.thumbnail;
+    if (th) {
+      if (th.rules && th.rules.length) s.appendChild(bulletCard(th.title || "썸네일 문구 규칙", th.rules));
+      if (th.real_texts && th.real_texts.length) {
+        s.appendChild(bulletCard("실제 썸네일 문구 " + th.real_texts.length + "개 · 띄어쓰기 없이", th.real_texts));
+      }
+    }
+
+    if (lf.structure && lf.structure.length) {
+      s.appendChild(el("p", "summary-label", "본문 " + lf.structure.length + "블록 · 구간별 화면과 실제 대사"));
+      var sg = el("div", "comp-grid");
+      lf.structure.forEach(function (b) {
+        sg.appendChild(compCard(b.t + " · " + b.block, b.screen, "", [["대사", "“" + (b.quote || "") + "”"]]));
+      });
+      s.appendChild(sg);
+    }
+
+    if (lf.subtitle_style && lf.subtitle_style.length) {
+      s.appendChild(kvCard("자막 스타일", lf.subtitle_style.map(function (x) { return [x.k, x.v]; })));
+    }
+
+    if (lf.template && lf.template.length) {
+      s.appendChild(kvCard("롱폼 기본 템플릿 " + lf.template.length + "블록",
+        lf.template.map(function (b) { return [b.time, b.block + " · " + b.rule]; })));
+    }
+
+    var mu = lf.mute_unboxing;
+    if (mu) {
+      var mcard = el("div", "card");
+      mcard.appendChild(el("p", "summary-label", "무음 언박싱 — 자막·컷·길이 기준"));
+      if (mu.assumption) mcard.appendChild(el("p", "mini-p", mu.assumption));
+      s.appendChild(mcard);
+
+      var mg = el("div", "spec-grid");
+      if (mu.caption_rules && mu.caption_rules.length) {
+        mg.appendChild(kvCard("자막 규칙 " + mu.caption_rules.length + "개",
+          mu.caption_rules.map(function (x) { return [x.no + ". " + x.rule, x.value]; })));
+      }
+      if (mu.cut_rules && mu.cut_rules.length) {
+        mg.appendChild(kvCard("컷 규칙 " + mu.cut_rules.length + "개",
+          mu.cut_rules.map(function (x) { return [x.no + ". " + x.rule, x.value]; })));
+      }
+      if (mu.length_rules && mu.length_rules.length) {
+        mg.appendChild(kvCard("길이 규칙", mu.length_rules.map(function (x) { return [x.k, x.v]; })));
+      }
+      s.appendChild(mg);
+
+      if (mu.block_template && mu.block_template.length) {
+        s.appendChild(kvCard("무음 언박싱 블록 템플릿 " + mu.block_template.length + "블록",
+          mu.block_template.map(function (b) {
+            return [b.t, b.block + " · " + b.screen + " — “" + b.caption + "”"];
+          })));
+      }
+
+      if (mu.shortform_3 && mu.shortform_3.length) {
+        s.appendChild(el("p", "summary-label", "같은 원본 숏폼 " + mu.shortform_3.length + "안"));
+        var sf = el("div", "comp-grid");
+        mu.shortform_3.forEach(function (a) {
+          var beats = (a.beats || []).map(function (b) { return b.t + "초 “" + b.caption + "”"; });
+          sf.appendChild(compCard(a.id + "안 · " + a.name, a.sec + "초 · " + beats.length + "컷", "", null, beats.join(" → ")));
+        });
+        s.appendChild(sf);
+      }
+    }
+
+    if (lf.unknowns && lf.unknowns.length) {
+      var dn = el("div", "drive-note");
+      dn.appendChild(el("b", null, "미확인 "));
+      dn.appendChild(document.createTextNode(lf.unknowns.join(" · ")));
+      s.appendChild(dn);
+    }
+    return s;
+  }
+
+  function renderTone(t) {
+    var tn = t.tone;
+    if (!tn) return null;
+
+    var s = section("⑫", tn.title || "말투 학습", tn.subtitle || "");
+    if (tn.badge) s.appendChild(el("p", "comp-src", "표본 · " + tn.badge));
+
+    if (tn.profile && tn.profile.length) {
+      s.appendChild(kvCard("말투 프로필", tn.profile.map(function (x) { return [x.k, x.v]; })));
+    }
+
+    if (tn.samples && tn.samples.length) {
+      var card = el("div", "card");
+      card.appendChild(el("p", "summary-label", "문장 표본 " + tn.samples.length + "개 · 영상·캡션·제목에서 그대로"));
+      var rows = el("div", "rows");
+      tn.samples.forEach(function (x) {
+        var row = el("div", "row");
+        row.appendChild(el("p", "row-k", ("0" + x.no).slice(-2)));
+        var v = el("p", "row-v", x.text);
+        v.appendChild(el("span", "sub", x.source));
+        row.appendChild(v);
+        rows.appendChild(row);
+      });
+      card.appendChild(rows);
+      s.appendChild(card);
+    }
+
+    if (tn.points && tn.points.length) {
+      s.appendChild(el("p", "summary-label", "표현 패턴 " + tn.points.length + "종 · 문형과 실제 예"));
+      var pg = el("div", "comp-grid");
+      tn.points.forEach(function (p) {
+        pg.appendChild(compCard(p.type, p.form, "", null, (p.examples || []).join(" / ")));
+      });
+      s.appendChild(pg);
+    }
+
+    if (tn.hooks && tn.hooks.length) {
+      s.appendChild(el("p", "summary-label", "제목·훅 문형 " + tn.hooks.length + "종"));
+      var hg = el("div", "comp-grid");
+      tn.hooks.forEach(function (h) {
+        hg.appendChild(compCard(h.type, h.form, "", null, (h.examples || []).join(" / ")));
+      });
+      s.appendChild(hg);
+    }
+
+    if (tn.conversions && tn.conversions.length) {
+      var ccard = el("div", "card");
+      ccard.appendChild(el("p", "summary-label", "설명조 → 키티 말투 변환 " + tn.conversions.length + "개"));
+      var cr = el("div", "comp-rows");
+      tn.conversions.forEach(function (c) {
+        var line = el("p", "comp-row");
+        line.appendChild(el("b", null, "전 · " + c.before));
+        line.appendChild(document.createTextNode("→ " + c.after));
+        cr.appendChild(line);
+      });
+      ccard.appendChild(cr);
+      s.appendChild(ccard);
+    }
+
+    if (tn.mute_unboxing_tone) {
+      var mc = el("div", "card");
+      mc.appendChild(el("p", "summary-label", "무음 언박싱 톤 (유저 지정)"));
+      if (tn.mute_unboxing_tone.note) mc.appendChild(el("p", "mini-p", tn.mute_unboxing_tone.note));
+      mc.appendChild(ul(tn.mute_unboxing_tone.examples));
+      s.appendChild(mc);
+    }
+
+    if (tn.forbidden && tn.forbidden.length) {
+      var fc = el("div", "card");
+      fc.appendChild(el("p", "summary-label", "쓰지 않는 말투 " + tn.forbidden.length + "가지"));
+      fc.appendChild(ul(tn.forbidden));
+      s.appendChild(fc);
+    }
+    return s;
+  }
+
   function renderPanel(t) {
     var panel = $("panel");
     while (panel.firstChild) panel.removeChild(panel.firstChild);
@@ -1038,7 +1269,7 @@
     });
     s2.appendChild(cgrid);
 
-    if (t.longform) {
+    if (t.longform && isLegacyLongform(t.longform)) {
       var lf = t.longform;
       var lfCard = el("article", "comp longform");
       var lfTop = el("div", "comp-top");
@@ -1331,6 +1562,12 @@
     cc.appendChild(acts2);
     s10.appendChild(cc);
     panel.appendChild(s10);
+
+    /* 11·12 롱폼 가이드 · 말투 학습 (데이터가 있는 트랙만 그린다) */
+    var sLf = renderLongform(t);
+    if (sLf) panel.appendChild(sLf);
+    var sTn = renderTone(t);
+    if (sTn) panel.appendChild(sTn);
 
     /* status */
     var status = $("status");
