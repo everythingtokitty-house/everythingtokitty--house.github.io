@@ -1103,7 +1103,7 @@
     if (!tn) return null;
 
     var s = section("⑫", tn.title || "말투 학습", tn.subtitle || "");
-    if (tn.badge) s.appendChild(el("p", "comp-src", "표본 · " + tn.badge));
+    if (tn.badge) s.appendChild(el("p", "comp-src", "근거 · " + tn.badge));
 
     if (tn.profile && tn.profile.length) {
       s.appendChild(kvCard("말투 프로필", tn.profile.map(function (x) { return [x.k, x.v]; })));
