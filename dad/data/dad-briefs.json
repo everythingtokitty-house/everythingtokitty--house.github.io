@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05 08:20 KST",
+ "updatedAt": "2026-12-05 08:22 KST",
  "latestInvest": "2026-12-05",
  "latestRealestate": "2026-12-02",
  "counts": {
@@ -50,7 +50,7 @@
        "심리",
        "공포탐욕 **6 (극단적 공포)** — 전일 **13**에서 **7 내렸습니다**",
        "—",
-       "**12/4 09:00 갱신값**. 11/28 이후 **7일 연속 '극단적 공포'** 이고, **2022년 이후 최저권**입니다. 오늘 09:00에 다시 갱신됩니다"
+       "**12/4 09:00 갱신값**. 11/28 이후 **7일 연속 '극단적 공포'** 이고, **2018년 집계 이후 최저권**(최저 5)입니다. 오늘 09:00에 다시 갱신됩니다"
       ],
       [
        "환율",
@@ -223,7 +223,7 @@
           [
            "공포탐욕지수",
            "**6 (극단적 공포)** — 전일 **13**, 11/29 11, 11/28 10, 1개월 전(10/31) **34**",
-           "**12/4 09:00 갱신값**. 6은 **2022년 6월(6) 이후 가장 낮은 수준**입니다. 오늘 09:00에 다시 갱신됩니다"
+           "**12/4 09:00 갱신값**. 2018년 2월 집계 이후 **3,225일 중 6 이하가 7일**뿐인 **역대 최저권**입니다(최저값 **5**는 2019-08-22·2026-02-12·2026-02-23). 오늘 09:00에 다시 갱신됩니다"
           ],
           [
            "김치프리미엄",
@@ -363,7 +363,7 @@
           },
           {
            "depth": 0,
-           "text": "**공포탐욕 6, 김프 6%, 업비트 상승 15 / 하락 288 — '항복'의 숫자가 나왔지만 아직 바닥 확인은 아닙니다** — 공포탐욕지수는 **6**으로 2022년 6월 이후 최저이고, **11/28부터 7일 연속 '극단적 공포'** 입니다. 김치프리미엄은 **BTC +5.94%·ETH +7.84%** 로 벌어졌고, **업비트 304개 중 288개가 하락**했습니다. 이런 숫자는 보통 **'팔 사람이 거의 다 팔린' 항복 구간**에서 나오지만, **거래소 유입이 FTX 이후 최대**이고 **ETF 자금이 아직 돌아오지 않았으며**, 무엇보다 **오늘 밤(12/4분) ETF 집계가 아직 안 나왔습니다.** 참고로 **트럼프미디어 대출 계약에 걸린 비트코인 지수가 추정 청산 구간 아래로 내려갔고**, **스트래티지는 금요일 64.40달러(-9.25%)로 이번 주 21% 하락**하며 **비트코인 미실현 손실이 230억 달러에 가까워졌습니다**(더블록). 기업·레버리지 쪽 **강제 매도 압력이 남아 있다**는 뜻입니다."
+           "text": "**공포탐욕 6, 김프 6%, 업비트 상승 15 / 하락 288 — '항복'의 숫자가 나왔지만 아직 바닥 확인은 아닙니다** — 공포탐욕지수는 **6**으로, 2018년 2월 집계 이후 **3,225일 중 6 이하가 7일**뿐인 **역대 최저권**이고, **11/28부터 7일 연속 '극단적 공포'** 입니다. 김치프리미엄은 **BTC +5.94%·ETH +7.84%** 로 벌어졌고, **업비트 304개 중 288개가 하락**했습니다. 이런 숫자는 보통 **'팔 사람이 거의 다 팔린' 항복 구간**에서 나오지만, **거래소 유입이 FTX 이후 최대**이고 **ETF 자금이 아직 돌아오지 않았으며**, 무엇보다 **오늘 밤(12/4분) ETF 집계가 아직 안 나왔습니다.** 참고로 **트럼프미디어 대출 계약에 걸린 비트코인 지수가 추정 청산 구간 아래로 내려갔고**, **스트래티지는 금요일 64.40달러(-9.25%)로 이번 주 21% 하락**하며 **비트코인 미실현 손실이 230억 달러에 가까워졌습니다**(더블록). 기업·레버리지 쪽 **강제 매도 압력이 남아 있다**는 뜻입니다."
           },
           {
            "depth": 1,
@@ -1054,7 +1054,7 @@
        "items": [
         {
          "depth": 0,
-         "text": "**코인 시세·지표**: 업비트 공개 API 직접 조회(BTC·ETH·XRP·SOL·DOGE·ADA 원화가·전일 대비·24시간 고저·24시간 거래대금, 08:15~08:18) https://api.upbit.com/v1/ticker · 업비트 주봉(52주 고저) https://api.upbit.com/v1/candles/weeks · 업비트 시간봉 https://api.upbit.com/v1/candles/minutes/60 · 코인게코 API 직접 조회(달러가·24시간·7일·30일·도미넌스·시총, 08:17) https://api.coingecko.com/api/v3/coins/markets · https://api.coingecko.com/api/v3/global · 코인베이스 API 직접 조회(달러가·시간봉 고저, 08:18) https://api.exchange.coinbase.com/products/BTC-USD/ticker · https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600 · 공포탐욕지수(alternative.me, 12/4 09:00 갱신) https://api.alternative.me/fng/ · OKX 펀딩비·미결제약정 https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP · https://www.okx.com/api/v5/public/open-interest?instId=BTC-USDT-SWAP · 토큰포스트 아침 시황 2026-12-05 07:30 https://www.tokenpost.kr/news/cryptocurrency/449572 · 토큰포스트 모닝 시세브리핑 2026-12-05 05:01 https://www.tokenpost.kr/news/briefing/449495 · 코인코스트 2026-12-05 실시간 뉴스·시장 브리핑 https://coincost.co.kr/news?coin=BTC"
+         "text": "**코인 시세·지표**: 업비트 공개 API 직접 조회(BTC·ETH·XRP·SOL·DOGE·ADA 원화가·전일 대비·24시간 고저·24시간 거래대금, 08:15~08:18) https://api.upbit.com/v1/ticker · 업비트 주봉(52주 고저) https://api.upbit.com/v1/candles/weeks · 업비트 시간봉 https://api.upbit.com/v1/candles/minutes/60 · 코인게코 API 직접 조회(달러가·24시간·7일·30일·도미넌스·시총, 08:17) https://api.coingecko.com/api/v3/coins/markets · https://api.coingecko.com/api/v3/global · 코인베이스 API 직접 조회(달러가·시간봉 고저, 08:18) https://api.exchange.coinbase.com/products/BTC-USD/ticker · https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600 · 공포탐욕지수(alternative.me, 12/4 09:00 갱신) https://api.alternative.me/fng/ · 공포탐욕 전이력(2018-02-01~, 3,225일) https://api.alternative.me/fng/?limit=0 · OKX 펀딩비·미결제약정 https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP · https://www.okx.com/api/v5/public/open-interest?instId=BTC-USDT-SWAP · 토큰포스트 아침 시황 2026-12-05 07:30 https://www.tokenpost.kr/news/cryptocurrency/449572 · 토큰포스트 모닝 시세브리핑 2026-12-05 05:01 https://www.tokenpost.kr/news/briefing/449495 · 코인코스트 2026-12-05 실시간 뉴스·시장 브리핑 https://coincost.co.kr/news?coin=BTC"
         },
         {
          "depth": 0,
