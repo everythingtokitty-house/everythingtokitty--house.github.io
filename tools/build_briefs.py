@@ -28,7 +28,7 @@ KNOWN_KEYS = CONTENT_KEYS | {
     "숏폼/SNS 응용", "숏폼 응용", "인사이트", "실무 활용", "같은 날짜 클리핑",
     "비고", "참고",
 }
-INSIGHT_KEYS = ["숏폼/SNS 응용", "숏폼 응용", "인사이트", "실무 활용"]
+INSIGHT_KEYS = ["인사이트", "실무 활용", "숏폼/SNS 응용", "숏폼 응용"]
 
 # 도메인 → 출처 표기 (모르는 도메인은 호스트명을 그대로 쓴다)
 DOMAIN_LABELS = {
@@ -189,11 +189,9 @@ def parse_item(block, category, label, date, no):
     summary = "\n".join(summary_parts)
     summary = re.sub(r"^미확인[:：]\s*", "미확인 — ", summary, flags=re.M)
 
-    insight = ""
-    for key in INSIGHT_KEYS:
-        if fields.get(key):
-            insight = fields[key]
-            break
+    # 사이트의 '💡 마케터·숏폼 인사이트' 블록 하나에 인사이트와 숏폼 응용을 함께 싣는다
+    # (한 키만 고르면 나머지 한 필드가 사이트에서 통째로 사라진다)
+    insight = "\n".join(fields[k] for k in INSIGHT_KEYS if fields.get(k))
 
     note = fields.get("같은 날짜 클리핑") or fields.get("비고") or fields.get("참고") or ""
     urls = [u.rstrip(TRAIL) for u in URL_RE.findall(fields.get("URL", ""))]
