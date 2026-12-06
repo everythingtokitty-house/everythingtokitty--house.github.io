@@ -386,7 +386,7 @@
       var ov = el("section", "ov-card");
       var ovHead = el("div", "ov-head");
       ovHead.appendChild(el("span", "ov-badge", "📌 한눈에"));
-      ovHead.appendChild(el("span", "ov-date", inv.date.replace(/-/g, ".") + " (" + inv.weekday + ") 장 마감"));
+      ovHead.appendChild(el("span", "ov-date", inv.date.replace(/-/g, ".") + " (" + inv.weekday + ") 기준"));
       ov.appendChild(ovHead);
       ov.appendChild(renderTable(inv.overview.table, []));
       if (inv.overview.keyLine) {
