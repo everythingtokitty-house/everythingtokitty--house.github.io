@@ -14,7 +14,7 @@
     monchhichi: { label: "몬치치", sub: "", emoji: "🐵" },
     rilakkuma: { label: "리락쿠마", sub: "", emoji: "🐻" },
     snoopy: { label: "스누피", sub: "", emoji: "🐶" },
-    chiikawa: { label: "치이카와", sub: "먼작귀", emoji: "🐹" }
+    chiikawa: { label: "치이카와", sub: "", emoji: "🐹" }
   };
   var CHAR_ORDER = ["sanrio", "disney", "pokemon", "miffy", "shinchan", "monchhichi", "rilakkuma", "snoopy", "chiikawa"];
 
