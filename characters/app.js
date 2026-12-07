@@ -16,7 +16,7 @@
     snoopy: { label: "스누피", sub: "", emoji: "🐶" },
     chiikawa: { label: "치이카와", sub: "", emoji: "🐹" }
   };
-  var CHAR_ORDER = ["sanrio", "disney", "pokemon", "miffy", "shinchan", "monchhichi", "rilakkuma", "snoopy", "chiikawa"];
+  var CHAR_ORDER = ["sanrio", "chiikawa", "disney", "pokemon", "miffy", "shinchan", "monchhichi", "rilakkuma", "snoopy"];
 
   var ACCT_META = [
     { key: "all", label: "전체", emoji: "", sub: "" },
