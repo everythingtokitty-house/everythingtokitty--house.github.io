@@ -5651,7 +5651,7 @@ window.__COLLABS__ = {
       "맥모닝 해피밀 04:00-10:30 / 일반 해피밀 10:30-다음 날 04:00"
      ],
      "offline": {
-      "visitable": false,
+      "visitable": true,
       "venue": "전국 맥도날드 매장(해피밀 취급점) — 매장별 재고 소진 시 종료",
       "address": "전국",
       "period": "2026-12-10 ~ 재고 소진 시",
@@ -5790,7 +5790,7 @@ window.__COLLABS__ = {
       "극장·회차·가격은 12/07 기준 미공개"
      ],
      "offline": {
-      "visitable": false,
+      "visitable": true,
       "venue": "전국 극장(상영 지점 추후 공지)",
       "address": "미정",
       "period": "2027년 1월",
@@ -5874,7 +5874,7 @@ window.__COLLABS__ = {
       "12/26~2027-01-04 스탬프 랠리"
      ],
      "offline": {
-      "visitable": false,
+      "visitable": true,
       "venue": "일본 전국 세븐일레븐 점포",
       "address": "일본 전국",
       "period": "2026-12-03 ~ 재고 소진 시",
@@ -5981,7 +5981,10 @@ window.__COLLABS__ = {
    "chiikawa-02",
    "chiikawa-03",
    "chiikawa-04",
-   "chiikawa-05"
+   "chiikawa-05",
+   "chiikawa-06",
+   "chiikawa-08",
+   "chiikawa-jp-01"
   ],
   "upcoming_december": [
    {
