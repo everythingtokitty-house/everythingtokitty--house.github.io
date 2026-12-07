@@ -45,6 +45,7 @@
 .ch-monchhichi { --ch: #9a7332; --ch-soft: #f8f1e4; }
 .ch-rilakkuma { --ch: #8a6a45; --ch-soft: #f7f0e7; }
 .ch-snoopy { --ch: #3f6fa8; --ch-soft: #edf3fb; }
+.ch-chiikawa { --ch: #b0608f; --ch-soft: #fdf1f7; }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
