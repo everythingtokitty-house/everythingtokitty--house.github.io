@@ -163,7 +163,7 @@
       more.appendChild(el("p", "mini-p", s.body));
     });
 
-    more.appendChild(el("h4", "mini-h", "파일 6개"));
+    more.appendChild(el("h4", "mini-h", "파일 " + (meta.files || []).length + "개"));
     var table = el("div", "file-map");
     (meta.files || []).forEach(function (f) {
       var row = el("div", "file-map-row");
