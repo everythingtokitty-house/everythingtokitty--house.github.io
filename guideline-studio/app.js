@@ -37,6 +37,8 @@
   var state = {
     base: null,
     custom: [],
+    customBrands: [],
+    customProducts: [],
     brandId: null,
     productId: null,
     handle: null,
@@ -712,10 +714,17 @@
     return { brand: brand, product: product, guideline: g };
   }
 
-  function ensureEntity(list, item) {
+  function ensureEntity(list, item, sink) {
     for (var i = 0; i < list.length; i++) if (list[i].id === item.id) return list[i];
     list.push(item);
+    if (sink && !sink.some(function (x) { return x.id === item.id; })) sink.push(item);
     return item;
+  }
+
+  function dropEntity(list, id) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) { list.splice(i, 1); return; }
+    }
   }
 
   function applyJsonInput(raw) {
@@ -746,8 +755,8 @@
       if (!norm) { skipped++; return; }
       state.base.brands = state.base.brands || [];
       state.base.products = state.base.products || [];
-      ensureEntity(state.base.brands, norm.brand);
-      ensureEntity(state.base.products, norm.product);
+      ensureEntity(state.base.brands, norm.brand, state.customBrands);
+      ensureEntity(state.base.products, norm.product, state.customProducts);
       var idx = -1;
       for (var i = 0; i < state.custom.length; i++) if (state.custom[i].id === norm.guideline.id) idx = i;
       if (idx >= 0) state.custom[idx] = norm.guideline; else state.custom.push(norm.guideline);
@@ -781,17 +790,27 @@
   /* ---------- 저장 / 병합 ---------- */
   function saveCustom() {
     try {
-      if (typeof localStorage !== 'undefined') localStorage.setItem(LS_KEY, JSON.stringify(state.custom));
+      if (typeof localStorage !== 'undefined') localStorage.setItem(LS_KEY, JSON.stringify({
+        brands: state.customBrands,
+        products: state.customProducts,
+        guidelines: state.custom
+      }));
     } catch (e) { /* 저장 공간이 막혀도 화면은 동작 */ }
   }
   function loadCustom() {
+    var empty = { brands: [], products: [], guidelines: [] };
     try {
-      if (typeof localStorage === 'undefined') return [];
+      if (typeof localStorage === 'undefined') return empty;
       var raw = localStorage.getItem(LS_KEY);
-      if (!raw) return [];
+      if (!raw) return empty;
       var parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) { return []; }
+      if (Array.isArray(parsed)) return { brands: [], products: [], guidelines: parsed }; // 예전 형식
+      return {
+        brands: Array.isArray(parsed.brands) ? parsed.brands : [],
+        products: Array.isArray(parsed.products) ? parsed.products : [],
+        guidelines: Array.isArray(parsed.guidelines) ? parsed.guidelines : []
+      };
+    } catch (e) { return empty; }
   }
   function mergedJson() {
     return {
@@ -851,11 +870,13 @@
     var stillUsed = allGuidelines().some(function (x) { return x.productId === g.productId; });
     if (!stillUsed && !seed.productIds[g.productId]) {
       state.base.products = (state.base.products || []).filter(function (p) { return p.id !== g.productId; });
+      state.customProducts = (state.customProducts || []).filter(function (p) { return p.id !== g.productId; });
     }
     var brandUsed = allGuidelines().some(function (x) { return x.brandId === g.brandId; });
     var brandHasProduct = (state.base.products || []).some(function (p) { return p.brandId === g.brandId; });
     if (!brandUsed && !brandHasProduct && !seed.brandIds[g.brandId]) {
       state.base.brands = (state.base.brands || []).filter(function (b) { return b.id !== g.brandId; });
+      state.customBrands = (state.customBrands || []).filter(function (b) { return b.id !== g.brandId; });
     }
   }
 
@@ -897,7 +918,7 @@
     ['viewer', 'builder'].forEach(function (v) {
       var sec = $('view-' + v);
       var tab = $('tab-' + v);
-      if (sec) sec.hidden = (v !== view);
+      if (sec) { sec.hidden = (v !== view); sec.setAttribute('aria-hidden', v === view ? 'false' : 'true'); }
       if (tab) {
         tab.setAttribute('aria-selected', v === view ? 'true' : 'false');
         tab.className = 'tab' + (v === view ? ' is-active' : '');
@@ -1012,19 +1033,28 @@
   }
 
   function boot(dataset) {
-    state.base = dataset || { brands: [], products: [], guidelines: [] };
+    // 같은 객체를 반복해서 넘겨도 안전하도록 복사해서 쓴다 (테스트·재부팅 대비)
+    state.base = dataset ? JSON.parse(JSON.stringify(dataset)) : { brands: [], products: [], guidelines: [] };
     state.base.brands = state.base.brands || [];
     state.base.products = state.base.products || [];
     state.base.guidelines = state.base.guidelines || [];
     state.seed = { brandIds: {}, productIds: {} };
     state.base.brands.forEach(function (b) { state.seed.brandIds[b.id] = 1; });
     state.base.products.forEach(function (p) { state.seed.productIds[p.id] = 1; });
-    state.custom = loadCustom();
 
-    // 저장된 커스텀 항목의 브랜드·제품도 선택기에 나오게
+    var saved = loadCustom();
+    state.custom = saved.guidelines;
+    state.customBrands = saved.brands;
+    state.customProducts = saved.products;
+
+    // 붙여넣기로 만든 브랜드·제품도 선택기에 나오게 (예전 저장 형식 보완 포함)
+    state.customBrands.forEach(function (b) { if (!findBrand(b.id)) state.base.brands.push(b); });
+    state.customProducts.forEach(function (p) { if (!findProduct(p.id)) state.base.products.push(p); });
     state.custom.forEach(function (g) {
-      var prod = findProduct(g.productId);
-      if (!prod) {
+      if (!findBrand(g.brandId)) {
+        state.base.brands.push({ id: g.brandId, name: g.brandId, emoji: '🏷', accent: '#8b7cf6', category: '', officialHandle: '' });
+      }
+      if (!findProduct(g.productId)) {
         state.base.products.push({ id: g.productId, brandId: g.brandId, name: (g.productName || g.productId), campaign: {} });
       }
     });
