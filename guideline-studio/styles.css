@@ -434,6 +434,8 @@ main { padding: 22px 0 40px; }
   outline: none; border-color: #b7a6f5; box-shadow: 0 0 0 3px rgba(123, 92, 240, .13); background: #fff;
 }
 .field .hint { font-weight: 500; }
+.field--stack > label { display: block; }
+.field--stack .hint { margin-top: 4px; }
 .preset-block { margin: 2px 0 16px; }
 .build-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .build-actions .btn-primary { flex: 1 1 240px; justify-content: center; }
