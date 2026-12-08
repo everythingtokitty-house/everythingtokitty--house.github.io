@@ -116,10 +116,10 @@
       state.toastTimer = setTimeout(function () { n.className = 'toast'; }, 2400);
     }
   }
-  function copyText(text) {
+  function copyText(text, okMsg) {
     var value = txt(text);
     if (!value) { toast('복사할 내용이 없어요'); return false; }
-    var done = function () { toast('복사했어요 📋'); };
+    var done = function () { toast(okMsg || '복사했어요 📋'); };
     var fail = function () { toast('복사가 막혔어요 — 직접 선택해 복사해 주세요'); };
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
@@ -542,6 +542,147 @@
     arr(camp.usps).forEach(function (u) { L.push('  - USP: ' + u); });
     if (arr(camp.keywords).length) L.push('  · 키워드: ' + arr(camp.keywords).join(', '));
     return L.join('\n');
+  }
+
+  /* ---------- 구글 시트(TSV) · CSV 내보내기 ---------- */
+  var SHEET_HEAD = ['구분', '항목', '내용'];
+
+  function sheetRows(g) {
+    var brand = findBrand(g.brandId) || {};
+    var product = findProduct(g.productId) || {};
+    var inf = g.influencer || {};
+    var hook = g.hook || {};
+    var tags = g.hashtags || {};
+    var flow = g.flow || {};
+    var camp = product.campaign || {};
+    var rows = [SHEET_HEAD.slice()];
+    function add(group, item, value) {
+      var v = txt(value).replace(/\r\n?/g, '\n').trim();
+      if (!v) return;
+      rows.push([txt(group), txt(item), v]);
+    }
+
+    /* 캠페인 정보 */
+    add('캠페인 정보', '브랜드명', brand.name);
+    add('캠페인 정보', '제품명', product.name);
+    add('캠페인 정보', '제품 소구점 (USP)', arr(camp.usps).join('\n'));
+    add('캠페인 정보', '상세페이지 URL', camp.detailUrl);
+
+    /* 협업 인플루언서 정보 */
+    add('협업 인플루언서 정보', '@핸들', normalizeHandle(inf.handle));
+    add('협업 인플루언서 정보', '카테고리', inf.category);
+    add('협업 인플루언서 정보', '톤·무드', inf.tone);
+    add('협업 인플루언서 정보', '캡션 스타일', inf.captionStyle);
+    add('협업 인플루언서 정보', '주력 콘텐츠', inf.mainContent);
+    add('협업 인플루언서 정보', '꼭 넣을 것', arr(g.musts).join('\n'));
+
+    /* 캠페인 미션 / 필수 안내 */
+    var mission = [];
+    if (camp.uploadWindow) mission.push('업로드: ' + camp.uploadWindow);
+    if (camp.draftDue) mission.push('초안 제출: ' + camp.draftDue);
+    arr(camp.mission).forEach(function (m) { mission.push('- ' + m); });
+    add('캠페인 미션 / 필수 안내', '일정·미션', mission.join('\n'));
+    add('캠페인 미션 / 필수 안내', '타겟 키워드', arr(camp.keywords).join(', '));
+
+    /* 연출 가이드라인 */
+    var intro = '1️⃣ 인트로 (훅, 시작 후 5초 이내)';
+    add(intro, '훅 멘트', hook.line);
+    add(intro, '자막 예시', hook.caption);
+    add(intro, '첫 앵글', hook.firstShot);
+    add(intro, '내레이션', hook.narration);
+    add(intro, '포인트', hook.why);
+
+    arr(flow.body).forEach(function (s, i) {
+      var lines = [];
+      if (s.shot) lines.push('연출: ' + s.shot);
+      if (s.caption) lines.push('자막: ' + s.caption);
+      if (s.narration) lines.push('내레이션: ' + s.narration);
+      var label = '장면 ' + (i + 1);
+      if (s.time) label += ' · ' + s.time;
+      if (s.title) label += ' · ' + s.title;
+      add('2️⃣ 바디', label, lines.join('\n'));
+    });
+
+    var outro = flow.outro || {};
+    add('3️⃣ 아웃트로', '제목', outro.title);
+    add('3️⃣ 아웃트로', 'CTA 문구', outro.caption);
+    add('3️⃣ 아웃트로', '내레이션', outro.narration);
+    add('3️⃣ 아웃트로', '화면 연출', outro.shot);
+
+    /* 캠페인 레퍼런스 */
+    arr(g.references).forEach(function (r, i) {
+      var n = '레퍼런스 ' + (i + 1);
+      add('캠페인 레퍼런스', n + ' 이름', r.label || r.title);
+      add('캠페인 레퍼런스', n + ' URL', r.url);
+      var point = [r.point, r.check ? '확인: ' + r.check : ''].filter(Boolean).join('\n');
+      add('캠페인 레퍼런스', n + ' 참고 포인트', point);
+    });
+
+    /* 필수 태그 */
+    add('필수 태그', '필수 해시태그', arr(tags.required).join(' '));
+    add('필수 태그', '필수 태그 계정', arr(tags.accounts).join(' '));
+    add('필수 태그', '추가 추천 태그', arr(tags.optional).join(' '));
+
+    /* 기타 안내 및 주의사항 */
+    var TYPE_LABEL = { length: '길이', expression: '표현', typo: '표기', rights: '권리', submit: '제출', schedule: '일정', etc: '기타' };
+    var etc = '기타 안내 및 주의사항';
+    add(etc, '제품 제공', camp.offer);
+    add(etc, '캠페인 기간', camp.period);
+    add(etc, '장소', camp.place);
+    add(etc, '운영 시간', camp.hours);
+    arr(g.cautions).forEach(function (c, i) {
+      var label = '주의사항 ' + (i + 1);
+      if (c.title) label += ' · ' + c.title;
+      add(etc, label, [TYPE_LABEL[c.type] || '', txt(c.detail)].filter(Boolean).join(' — '));
+    });
+    return rows;
+  }
+
+  /* TSV: 구글 시트에 붙여넣으면 A·B·C 열로 나뉜다. 셀 안 줄바꿈·탭·따옴표는 따옴표로 감싼다. */
+  function tsvCell(v) {
+    var s = txt(v).replace(/\r\n?/g, '\n');
+    return /[\t\n"]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function sheetTsv(g) {
+    if (!g) return '';
+    return sheetRows(g).map(function (r) { return r.map(tsvCell).join('\t'); }).join('\n');
+  }
+
+  /* CSV: UTF-8 BOM 포함 — 구글 시트 '파일 > 가져오기', 엑셀에서 한글이 깨지지 않는다. */
+  function csvCell(v) {
+    var s = txt(v).replace(/\r\n?/g, '\n');
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function sheetCsv(g) {
+    if (!g) return '';
+    var body = sheetRows(g).map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+    return '\uFEFF' + body + '\r\n';
+  }
+  function sheetFileName(g) {
+    var brand = findBrand(g.brandId) || {};
+    var product = findProduct(g.productId) || {};
+    var parts = ['가이드라인', brand.name, product.name, normalizeHandle(g.influencer && g.influencer.handle)];
+    return parts.filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 90) + '.csv';
+  }
+  function downloadSheet() {
+    var g = currentGuideline();
+    if (!g) { toast('저장할 가이드라인이 없어요'); return false; }
+    var csv = sheetCsv(g);
+    try {
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = sheetFileName(g);
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof setTimeout === 'function') setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast('시트 파일(CSV)을 저장했어요 ⬇️');
+    } catch (e) {
+      copyText(csv, 'CSV를 복사했어요 — 메모장에 붙여 .csv로 저장하세요');
+    }
+    return true;
   }
 
   /* ---------- 프롬프트 생성 ---------- */
@@ -1078,6 +1219,12 @@
 
     var byId = function (id, fn) { var n = $(id); if (n) n.addEventListener('click', fn); };
     byId('g-copy-all', function () { var g = currentGuideline(); if (g) copyText(guidelineText(g)); });
+    byId('g-copy-sheet', function () {
+      var g = currentGuideline();
+      if (!g) return;
+      copyText(sheetTsv(g), '구글 시트에 붙여넣으세요 — A·B·C 열로 들어가요 📊');
+    });
+    byId('g-download-csv', function () { downloadSheet(); });
     byId('g-copy-hook', function () {
       var g = currentGuideline(); if (!g) return;
       var h = g.hook || {};
@@ -1194,6 +1341,11 @@
     switchView: switchView,
     currentGuideline: currentGuideline,
     guidelineText: function () { var g = currentGuideline(); return g ? guidelineText(g) : ''; },
+    sheetRows: function () { var g = currentGuideline(); return g ? sheetRows(g) : []; },
+    sheetTsv: function () { return sheetTsv(currentGuideline()); },
+    sheetCsv: function () { return sheetCsv(currentGuideline()); },
+    sheetFileName: function () { var g = currentGuideline(); return g ? sheetFileName(g) : ''; },
+    downloadSheet: downloadSheet,
     onGeneratePrompt: onGeneratePrompt
   };
   window.GS = GS;
