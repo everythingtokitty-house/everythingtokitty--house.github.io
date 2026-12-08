@@ -231,6 +231,13 @@
     renderSheet();
   }
 
+  function updateHeadNote() {
+    var note = $('data-note');
+    if (!note) return;
+    var total = allGuidelines().length;
+    note.textContent = '가이드라인 ' + total + '건 · ' + brands().length + '개 브랜드 · 기준일 ' + txt((state.base && state.base.updatedAt) || today());
+  }
+
   /* ---------- 뷰어 렌더 ---------- */
   function renderSheet() {
     var g = currentGuideline();
@@ -769,6 +776,7 @@
     }
     saveCustom();
     renderSaved();
+    updateHeadNote();
 
     if (last) {
       switchView('viewer');
@@ -853,6 +861,7 @@
         pruneOrphans(g);
         saveCustom();
         renderSaved();
+        updateHeadNote();
         ensureSelection();
         renderSelectors();
         renderSheet();
@@ -1059,11 +1068,7 @@
       }
     });
 
-    var note = $('data-note');
-    if (note) {
-      var total = allGuidelines().length;
-      note.textContent = '가이드라인 ' + total + '건 · ' + brands().length + '개 브랜드 · 기준일 ' + txt(state.base.updatedAt || today());
-    }
+    updateHeadNote();
     var foot = $('foot-date');
     if (foot) foot.textContent = '데이터 기준 ' + txt(state.base.updatedAt || today());
 
