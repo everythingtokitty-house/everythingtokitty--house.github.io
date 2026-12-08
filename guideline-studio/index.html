@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff7fb">
+<title>📋 가이드라인 스튜디오 · 브랜드 × 제품 × 인플루언서 콘텐츠 가이드라인</title>
+<meta name="description" content="브랜드 · 제품 · 협업 인플루언서를 고르면 그 계정에 맞춘 릴스 가이드라인이 바로 보입니다. 후킹 인트로 · 레퍼런스 · 필수 해시태그 · 주의사항 4단 구성과 캠페인 정보, 클로드 프롬프트 생성까지 한 화면에서.">
+<meta property="og:title" content="가이드라인 스튜디오 · 브랜드 협업 콘텐츠 가이드라인">
+<meta property="og:description" content="브랜드 × 제품 × 인플루언서별 릴스 가이드라인 — 후킹 인트로 · 레퍼런스 · 필수 태그 · 주의사항.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css?v=1796732531">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="app-header">
+  <div class="wrap head-inner">
+    <div class="head-brand">
+      <span class="head-mark" aria-hidden="true">📋</span>
+      <div>
+        <p class="kicker">GUIDELINE STUDIO</p>
+        <h1>브랜드 콘텐츠 가이드라인</h1>
+      </div>
+    </div>
+    <p class="head-meta" id="data-note">데이터 불러오는 중…</p>
+  </div>
+  <nav class="tabs wrap" role="tablist" aria-label="화면 전환">
+    <button type="button" class="tab" role="tab" id="tab-viewer" data-view="viewer" aria-selected="true" aria-controls="view-viewer"><span aria-hidden="true">📖</span> 가이드라인 보기</button>
+    <button type="button" class="tab" role="tab" id="tab-builder" data-view="builder" aria-selected="false" aria-controls="view-builder"><span aria-hidden="true">🛠</span> 새 가이드라인 만들기</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- ① 뷰어 -->
+  <section class="view" id="view-viewer" role="tabpanel" aria-labelledby="tab-viewer">
+    <div class="selector card">
+      <div class="sel-step">
+        <span class="step-no">1</span>
+        <span class="step-label">브랜드</span>
+        <div class="pills" id="brand-list"></div>
+      </div>
+      <div class="sel-step">
+        <span class="step-no">2</span>
+        <span class="step-label">제품</span>
+        <div class="pills" id="product-list"></div>
+      </div>
+      <div class="sel-step">
+        <span class="step-no">3</span>
+        <span class="step-label">협업 인플루언서</span>
+        <div class="pills" id="handle-list"></div>
+      </div>
+      <p class="sel-hint" id="selector-hint"></p>
+    </div>
+
+    <article class="sheet" id="sheet">
+      <header class="sheet-head">
+        <div class="sheet-head-top">
+          <div class="brand-line">
+            <span class="brand-emoji" id="g-emoji">🐱</span>
+            <div class="brand-titles">
+              <p class="brand-name"><span id="g-brand"></span><span class="brand-en" id="g-brand-en"></span></p>
+              <h2 id="g-product"></h2>
+              <p class="product-sub" id="g-sub"></p>
+              <p class="product-line" id="g-line"></p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <span class="badge-sample" id="g-sample">샘플</span>
+            <button type="button" class="btn btn-ghost" id="g-copy-all">📋 가이드 전체 복사</button>
+          </div>
+        </div>
+
+        <div class="influencer-row">
+          <div class="inf-card">
+            <span class="inf-label">협업 계정</span>
+            <p class="inf-handle" id="g-handle"></p>
+            <p class="inf-name" id="g-name"></p>
+            <div class="chips" id="g-style"></div>
+          </div>
+          <div class="tone-block">
+            <span class="inf-label">톤 &amp; 무드</span>
+            <p class="tone-text" id="g-tone"></p>
+            <p class="tone-aud" id="g-audience"></p>
+          </div>
+        </div>
+
+        <div class="musts" id="g-musts-wrap">
+          <span class="inf-label">이 계정에서 꼭 넣을 것</span>
+          <ul id="g-musts"></ul>
+        </div>
+      </header>
+
+      <div class="core-grid">
+        <section class="core-card core-hook">
+          <div class="core-top">
+            <span class="core-no">01</span>
+            <h3>🎯 후킹이 되는 인트로</h3>
+            <button type="button" class="btn-copy" id="g-copy-hook">복사</button>
+          </div>
+          <p class="core-sub">영상 시작 후 5초 이내 · 이 계정 말투로</p>
+          <p class="hook-line" id="g-hook-line"></p>
+          <dl class="kv">
+            <div class="kv-row"><dt>자막 예시</dt><dd class="pre" id="g-hook-caption"></dd></div>
+            <div class="kv-row"><dt>첫 앵글</dt><dd id="g-hook-shot"></dd></div>
+            <div class="kv-row"><dt>내레이션</dt><dd id="g-hook-narration"></dd></div>
+          </dl>
+          <p class="why" id="g-hook-why"></p>
+        </section>
+
+        <section class="core-card core-refs">
+          <div class="core-top">
+            <span class="core-no">02</span>
+            <h3>🎬 참고할 만한 레퍼런스</h3>
+            <button type="button" class="btn-copy" id="g-copy-refs">복사</button>
+          </div>
+          <p class="core-sub">링크를 누르면 실제 게시물이 열립니다</p>
+          <ol class="ref-list" id="g-refs"></ol>
+        </section>
+
+        <section class="core-card core-tags">
+          <div class="core-top">
+            <span class="core-no">03</span>
+            <h3>#️⃣ 필수 해시태그 &amp; 태그 계정</h3>
+            <button type="button" class="btn-copy" id="g-copy-tags">전체 복사</button>
+          </div>
+          <p class="core-sub">캡션에 그대로 붙여넣으세요</p>
+          <div class="tag-cloud" id="g-tags"></div>
+          <div class="tag-block">
+            <span class="inf-label">태그 계정</span>
+            <div class="tag-cloud" id="g-accounts"></div>
+          </div>
+          <div class="tag-block" id="g-tags-optional-wrap">
+            <span class="inf-label">추가 추천 (선택)</span>
+            <div class="tag-cloud tag-cloud--soft" id="g-tags-optional"></div>
+          </div>
+        </section>
+
+        <section class="core-card core-caution">
+          <div class="core-top">
+            <span class="core-no">04</span>
+            <h3>⚠️ 주의사항</h3>
+            <button type="button" class="btn-copy" id="g-copy-cautions">복사</button>
+          </div>
+          <p class="core-sub">업로드 전에 꼭 확인하세요</p>
+          <ul class="caution-list" id="g-cautions"></ul>
+        </section>
+      </div>
+
+      <details class="fold" id="fold-flow">
+        <summary>
+          <span class="fold-title">🎬 전체 연출 흐름 <em>바디 · 아웃트로</em></span>
+          <span class="fold-meta" id="g-flow-meta"></span>
+        </summary>
+        <div class="fold-body">
+          <ol class="flow-list" id="g-flow-body"></ol>
+          <div class="flow-outro" id="g-flow-outro"></div>
+        </div>
+      </details>
+
+      <details class="fold" id="fold-campaign">
+        <summary>
+          <span class="fold-title">📦 캠페인 기본 정보 <em>제공 · 일정 · 미션 · 키워드</em></span>
+          <span class="fold-meta" id="g-camp-meta"></span>
+        </summary>
+        <div class="fold-body">
+          <dl class="camp-grid">
+            <div><dt>캠페인</dt><dd id="g-camp-title"></dd></div>
+            <div><dt>제품 제공</dt><dd id="g-camp-offer"></dd></div>
+            <div><dt>상세페이지</dt><dd id="g-camp-url"></dd></div>
+            <div><dt>업로드 기간</dt><dd id="g-camp-window"></dd></div>
+            <div><dt>초안 제출</dt><dd id="g-camp-draft"></dd></div>
+            <div><dt>팝업 기간</dt><dd id="g-camp-period"></dd></div>
+            <div><dt>장소</dt><dd id="g-camp-place"></dd></div>
+            <div><dt>운영 시간</dt><dd id="g-camp-hours"></dd></div>
+          </dl>
+          <div class="camp-block"><h4>캠페인 미션</h4><ul id="g-camp-mission"></ul></div>
+          <div class="camp-block"><h4>제품 소구점 (USP)</h4><ul id="g-camp-usps"></ul></div>
+          <div class="camp-block"><h4>사용 키워드</h4><div class="tag-cloud" id="g-camp-keywords"></div></div>
+        </div>
+      </details>
+
+      <p class="sheet-foot" id="g-foot"></p>
+    </article>
+  </section>
+
+  <!-- ② 제작 -->
+  <section class="view" id="view-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
+    <div class="build-grid">
+      <form class="card form-card" id="build-form" autocomplete="off">
+        <h2 class="card-title">1. 캠페인 정보</h2>
+        <div class="field-row">
+          <label class="field">브랜드명
+            <input id="b-brand" type="text" placeholder="예: CJ웰케어">
+          </label>
+          <label class="field">제품명
+            <input id="b-product" type="text" placeholder="예: 초코캣 하루한알 건강구미">
+          </label>
+        </div>
+        <label class="field">제품 소구점 (USP)
+          <textarea id="b-usp" rows="3" placeholder="한 줄에 하나씩 적어주세요&#10;예: 9가지 멀티비타민&amp;미네랄&#10;예: 레몬맛 구미"></textarea>
+        </label>
+        <label class="field">상세페이지 URL
+          <input id="b-url" type="text" placeholder="https://">
+        </label>
+        <div class="field-row">
+          <label class="field">업로드 일정 / 미션
+            <input id="b-period" type="text" placeholder="예: 12/15~12/24 중 1회 업로드 · 5만 원 실구매">
+          </label>
+          <label class="field">타겟 키워드
+            <input id="b-keywords" type="text" placeholder="콤마로 구분 · 비워두면 AI 추천">
+            <span class="hint">비워두면 AI가 검색 수요를 보고 5개를 추천해요</span>
+          </label>
+        </div>
+
+        <h2 class="card-title">2. 협업 인플루언서</h2>
+        <div class="field-row">
+          <label class="field">@핸들
+            <input id="b-handle" type="text" placeholder="@account">
+          </label>
+          <label class="field">계정 카테고리
+            <input id="b-category" type="text" placeholder="예: 캐릭터 굿즈 · 팝업 리뷰">
+          </label>
+        </div>
+        <label class="field">계정 특징 · 톤 · 주력 콘텐츠
+          <textarea id="b-tone" rows="3" placeholder="예: 키치하고 발랄한 덕후 텐션. 빠른 컷 전환, '소리 질러' 같은 호명형 대사, 언박싱·득템 위주."></textarea>
+        </label>
+        <div class="preset-block">
+          <span class="inf-label">톤 프리셋 — 누르면 아래 톤 칸이 채워져요</span>
+          <div class="pills pills--preset" id="preset-list"></div>
+        </div>
+
+        <div class="build-actions">
+          <button type="button" class="btn btn-primary" id="gen-prompt">📋 클로드 프롬프트 생성 및 복사</button>
+          <button type="button" class="btn btn-ghost" id="fill-demo">예시로 채우기</button>
+          <button type="reset" class="btn btn-quiet" id="reset-form">초기화</button>
+        </div>
+        <p class="hint" id="build-hint">브랜드 · 제품 · 계정만 채워도 프롬프트가 만들어집니다.</p>
+      </form>
+
+      <div class="side-col">
+        <section class="card prompt-card">
+          <h2 class="card-title">3. 프롬프트 <span class="pill-tag">클로드 · GPT 공용</span></h2>
+          <p class="hint">생성된 프롬프트를 클로드에 붙여넣으면, 4단 구성이 담긴 JSON이 나옵니다.</p>
+          <pre class="prompt-out" id="prompt-out" tabindex="0">왼쪽에서 정보를 채우고 <b>클로드 프롬프트 생성 및 복사</b>를 누르면 여기에 프롬프트가 나옵니다.</pre>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="copy-prompt">프롬프트 복사</button>
+            <span class="hint" id="prompt-meta"></span>
+          </div>
+        </section>
+
+        <section class="card json-card">
+          <h2 class="card-title">4. 결과 JSON 붙여넣기 → 바로 보기</h2>
+          <label class="visually-hidden" for="json-in">클로드가 만든 JSON</label>
+          <textarea id="json-in" rows="8" spellcheck="false" placeholder='{"brand":{"name":"CJ웰케어"},"product":{"name":"초코캣 하루한알 건강구미"},"influencer":{"handle":"@account","tone":"..."},"hook":{"line":"..."},"references":[],"hashtags":{},"cautions":[],"flow":{}}'></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="apply-json">✨ 뷰어에 추가하고 보기</button>
+            <button type="button" class="btn btn-quiet" id="clear-json">지우기</button>
+          </div>
+          <p class="json-msg" id="json-msg" role="status"></p>
+          <p class="hint">추가한 가이드라인은 이 브라우저에 임시 저장돼 새로고침해도 남아 있어요. 모두에게 보이게 하려면 아래 <b>guidelines.json 업데이트용 복사</b>로 나온 내용을 <code>data/guidelines.json</code>에 붙여넣으면 됩니다.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="copy-merged">guidelines.json 업데이트용 복사</button>
+            <button type="button" class="btn btn-quiet" id="download-merged">파일로 내려받기</button>
+          </div>
+        </section>
+
+        <section class="card saved-card">
+          <h2 class="card-title">내 브라우저에 저장한 가이드라인 <span class="pill-tag" id="saved-count">0</span></h2>
+          <ul class="saved-list" id="saved-list"></ul>
+          <p class="hint" id="saved-empty">아직 없어요. 위에서 JSON을 붙여넣으면 여기에 쌓입니다.</p>
+        </section>
+
+        <section class="card api-card">
+          <div class="api-head">
+            <span class="api-badge">⚡ API 즉시 생성</span>
+            <span class="pill-tag pill-tag--soon">데이터 축적 후 오픈 예정</span>
+          </div>
+          <p>지금은 <b>무료 방식</b>이에요. 브랜드 · 제품 · 계정 정보만 넣고 클로드 프롬프트를 복사해 결과를 붙여넣으면 바로 가이드라인이 완성됩니다.</p>
+          <p>가이드라인이 20~30건 쌓이면 지금과 같은 데이터 구조 그대로, <b>버튼 한 번에 AI가 생성</b>하는 버전으로 열 예정이에요. 그때는 브랜드·제품·계정만 고르면 끝납니다.</p>
+          <p class="hint">지금 필요한 것: 없음 (API 키도 필요 없어요)</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>브랜드 협업용 콘텐츠 가이드라인 · <span id="foot-date">데이터 기준 2026.12.08</span></p>
+    <p class="foot-sub">문의는 캠페인 담당자에게 전달해 주세요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js?v=1796732531"></script>
+</body>
+</html>
