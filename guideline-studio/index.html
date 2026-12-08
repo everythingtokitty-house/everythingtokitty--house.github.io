@@ -11,7 +11,7 @@
 <meta property="og:description" content="브랜드 × 제품 × 인플루언서별 릴스 가이드라인 — 후킹 인트로 · 레퍼런스 · 필수 태그 · 주의사항.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=1796733145">
+<link rel="stylesheet" href="./styles.css?v=1796733887">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -80,6 +80,12 @@
             <p class="inf-handle" id="g-handle"></p>
             <p class="inf-name" id="g-name"></p>
             <div class="chips" id="g-style"></div>
+            <dl class="inf-facts" id="g-inf-facts" hidden>
+              <div class="inf-fact" id="g-fact-category" hidden><dt>카테고리</dt><dd id="g-category"></dd></div>
+              <div class="inf-fact" id="g-fact-caption" hidden><dt>캡션 스타일</dt><dd id="g-caption-style"></dd></div>
+              <div class="inf-fact" id="g-fact-main" hidden><dt>주력 콘텐츠</dt><dd id="g-main-content"></dd></div>
+            </dl>
+            <a class="inf-link" id="g-account-link" href="" target="_blank" rel="noopener noreferrer" hidden>계정 열기 ↗</a>
           </div>
           <div class="tone-block">
             <span class="inf-label">톤 &amp; 무드</span>
@@ -193,55 +199,81 @@
   <section class="view" id="view-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
     <div class="build-grid">
       <form class="card form-card" id="build-form" autocomplete="off">
-        <h2 class="card-title">1. 캠페인 정보</h2>
-        <div class="field-row">
-          <label class="field">브랜드명
-            <input id="b-brand" type="text" placeholder="예: CJ웰케어">
-          </label>
-          <label class="field">제품명
-            <input id="b-product" type="text" placeholder="예: 초코캣 하루한알 건강구미">
-          </label>
-        </div>
-        <label class="field">제품 소구점 (USP)
-          <textarea id="b-usp" rows="3" placeholder="한 줄에 하나씩 적어주세요&#10;예: 9가지 멀티비타민&amp;미네랄&#10;예: 레몬맛 구미"></textarea>
+        <h2 class="card-title">1. 제품 정보</h2>
+        <p class="form-lead">링크만 넣으면 클로드가 <b>브랜드 · 제품명 · 핵심 소구점(USP) · 타겟 키워드</b>까지 직접 찾아서 정리해 줘요.</p>
+
+        <label class="field field--hero">
+          <span class="field-label">제품 상세페이지 링크 (URL) <span class="auto-badge">클로드가 직접 열어봐요</span></span>
+          <input id="b-url" type="text" inputmode="url" placeholder="https:// 상세페이지 주소를 붙여넣으세요" aria-describedby="b-url-hint">
         </label>
-        <label class="field">상세페이지 URL
-          <input id="b-url" type="text" placeholder="https://">
-        </label>
-        <div class="field-row">
-          <label class="field">업로드 일정 / 미션
-            <input id="b-period" type="text" placeholder="예: 12/15~12/24 중 1회 업로드 · 5만 원 실구매">
-          </label>
-          <div class="field field--stack">
-            <label for="b-keywords">타겟 키워드</label>
-            <input id="b-keywords" type="text" placeholder="콤마로 구분 · 비워두면 AI 추천" aria-describedby="b-keywords-hint">
-            <span class="hint" id="b-keywords-hint">비워두면 AI가 검색 수요를 보고 5개를 추천해요</span>
+        <p class="hint" id="b-url-hint">링크 하나면 충분해요. 아래 세부 정보는 비워두고 그대로 생성해도 됩니다.</p>
+
+        <details class="opt" id="opt-product">
+          <summary>
+            <span class="opt-title">제품 세부 정보 직접 입력</span>
+            <span class="opt-tag">선택</span>
+            <span class="opt-sub">비워두면 상세페이지에서 자동 추출</span>
+          </summary>
+          <div class="opt-body">
+            <div class="field-row">
+              <label class="field">브랜드명
+                <input id="b-brand" type="text" placeholder="비워두면 상세페이지에서 자동 추출">
+              </label>
+              <label class="field">제품명
+                <input id="b-product" type="text" placeholder="비워두면 상세페이지에서 자동 추출">
+              </label>
+            </div>
+            <label class="field">제품 소구점 (USP)
+              <textarea id="b-usp" rows="3" placeholder="비워두면 상세페이지에서 자동 추출&#10;직접 적을 때는 한 줄에 하나씩"></textarea>
+            </label>
+            <div class="field-row">
+              <label class="field">업로드 일정 / 미션
+                <input id="b-period" type="text" placeholder="예: 12/15~12/24 중 1회 업로드 · 5만 원 실구매">
+              </label>
+              <div class="field field--stack">
+                <label for="b-keywords">타겟 키워드</label>
+                <input id="b-keywords" type="text" placeholder="콤마로 구분 · 비워두면 자동 추천" aria-describedby="b-keywords-hint">
+                <span class="hint" id="b-keywords-hint">비워두면 상세페이지와 검색 수요를 보고 5개를 골라요</span>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
 
         <h2 class="card-title">2. 협업 인플루언서</h2>
-        <div class="field-row">
-          <label class="field">@핸들
-            <input id="b-handle" type="text" placeholder="@account">
-          </label>
-          <label class="field">계정 카테고리
-            <input id="b-category" type="text" placeholder="예: 캐릭터 굿즈 · 팝업 리뷰">
-          </label>
-        </div>
-        <label class="field">계정 특징 · 톤 · 주력 콘텐츠
-          <textarea id="b-tone" rows="3" placeholder="예: 키치하고 발랄한 덕후 텐션. 빠른 컷 전환, '소리 질러' 같은 호명형 대사, 언박싱·득템 위주."></textarea>
+        <p class="form-lead">계정 링크나 @아이디만 넣으면 <b>카테고리 · 계정 특징 · 캡션 멘트/톤 · 주력 콘텐츠</b>를 클로드가 직접 찾아 분석해요.</p>
+
+        <label class="field field--hero">
+          <span class="field-label">인플루언서 계정 링크 또는 @아이디 <span class="auto-badge">계정도 직접 분석해요</span></span>
+          <input id="b-handle" type="text" placeholder="@everything_to_kitty 또는 https://www.instagram.com/everything_to_kitty/" aria-describedby="b-handle-hint">
         </label>
-        <div class="preset-block">
-          <span class="inf-label">톤 프리셋 — 누르면 톤 칸이 채워져요</span>
-          <div class="pills pills--preset" id="preset-list"></div>
-        </div>
+        <p class="hint" id="b-handle-hint">계정 링크를 붙여넣거나 @아이디만 적어도 돼요.</p>
+
+        <details class="opt" id="opt-account">
+          <summary>
+            <span class="opt-title">계정 특징 직접 지정</span>
+            <span class="opt-tag">선택</span>
+            <span class="opt-sub">비워두면 계정에서 자동 분석</span>
+          </summary>
+          <div class="opt-body">
+            <label class="field">계정 카테고리
+              <input id="b-category" type="text" placeholder="비워두면 계정에서 자동 분석 (예: 캐릭터 굿즈 · 팝업 리뷰)">
+            </label>
+            <label class="field">계정 특징 · 톤 · 주력 콘텐츠
+              <textarea id="b-tone" rows="3" placeholder="비워두면 계정에서 자동 분석&#10;직접 지정하고 싶을 때만 — 예: 키치하고 발랄한 덕후 텐션. 빠른 컷 전환, 언박싱·득템 위주."></textarea>
+            </label>
+            <div class="preset-block">
+              <span class="inf-label">톤 프리셋 — 누르면 톤 칸이 채워져요</span>
+              <div class="pills pills--preset" id="preset-list"></div>
+            </div>
+          </div>
+        </details>
 
         <div class="build-actions">
           <button type="button" class="btn btn-primary" id="gen-prompt">📋 클로드 프롬프트 생성 및 복사</button>
           <button type="button" class="btn btn-ghost" id="fill-demo">예시로 채우기</button>
           <button type="reset" class="btn btn-quiet" id="reset-form">초기화</button>
         </div>
-        <p class="hint" id="build-hint">브랜드 · 제품 · 계정만 채워도 프롬프트가 만들어집니다.</p>
+        <p class="hint" id="build-hint">상세페이지 링크와 계정만 있으면 프롬프트가 만들어집니다. (브랜드 · 제품명은 비워도 클로드가 찾아요)</p>
       </form>
 
       <div class="side-col">
@@ -258,7 +290,7 @@
         <section class="card json-card">
           <h2 class="card-title">4. 결과 JSON 붙여넣기 → 바로 보기</h2>
           <label class="visually-hidden" for="json-in">클로드가 만든 JSON</label>
-          <textarea id="json-in" rows="8" spellcheck="false" placeholder='{"brand":{"name":"CJ웰케어"},"product":{"name":"초코캣 하루한알 건강구미"},"influencer":{"handle":"@account","tone":"..."},"hook":{"line":"..."},"references":[],"hashtags":{},"cautions":[],"flow":{}}'></textarea>
+          <textarea id="json-in" rows="8" spellcheck="false" placeholder='{"brand":{"name":"CJ웰케어"},"product":{"name":"초코캣 하루한알 건강구미"},"influencer":{"handle":"@account","category":"...","tone":"...","captionStyle":"...","mainContent":"..."},"hook":{"line":"..."},"references":[],"hashtags":{},"cautions":[],"flow":{}}'></textarea>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" id="apply-json">✨ 뷰어에 추가하고 보기</button>
             <button type="button" class="btn btn-quiet" id="clear-json">지우기</button>
@@ -282,7 +314,7 @@
             <span class="api-badge">⚡ API 즉시 생성</span>
             <span class="pill-tag pill-tag--soon">데이터 축적 후 오픈 예정</span>
           </div>
-          <p>지금은 <b>무료 방식</b>이에요. 브랜드 · 제품 · 계정 정보만 넣고 클로드 프롬프트를 복사해 결과를 붙여넣으면 바로 가이드라인이 완성됩니다.</p>
+          <p>지금은 <b>무료 방식</b>이에요. 상세페이지 링크와 협업 계정만 넣고 클로드 프롬프트를 복사해 결과를 붙여넣으면 바로 가이드라인이 완성됩니다.</p>
           <p>가이드라인이 20~30건 쌓이면 지금과 같은 데이터 구조 그대로, <b>버튼 한 번에 AI가 생성</b>하는 버전으로 열 예정이에요. 그때는 브랜드·제품·계정만 고르면 끝납니다.</p>
           <p class="hint">지금 필요한 것: 없음 (API 키도 필요 없어요)</p>
         </section>
@@ -301,6 +333,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=1796733145"></script>
+<script src="./app.js?v=1796733887"></script>
 </body>
 </html>

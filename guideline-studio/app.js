@@ -66,6 +66,31 @@
     if (h.charAt(0) !== '@') h = '@' + h;
     return h;
   }
+  /* 계정 입력칸: @아이디 · 아이디 · 인스타그램 링크(또는 다른 프로필 링크)를 모두 받는다. */
+  function parseAccountInput(raw) {
+    var s = txt(raw).trim();
+    if (!s) return { handle: '', url: '', raw: '' };
+    var hasProto = /^https?:\/\//i.test(s);
+    var ig = s.match(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([A-Za-z0-9._]+)/i);
+    if (ig) {
+      return {
+        handle: '@' + ig[1],
+        url: hasProto ? s : ('https://' + s.replace(/^\/+/, '')),
+        raw: s
+      };
+    }
+    if (hasProto) {
+      var trimmed = s.replace(/[?#].*$/, '').replace(/\/+$/, '');
+      var m = trimmed.match(/\/(@?[A-Za-z0-9._-]+)$/);
+      var seg = m ? m[1].replace(/^@/, '') : '';
+      if (/^(p|reel|reels|explore|stories|tv|accounts|profile\.php)$/i.test(seg)) seg = '';
+      return { handle: seg ? '@' + seg : '', url: s, raw: s };
+    }
+    return { handle: normalizeHandle(s), url: '', raw: s };
+  }
+  function jsonStr(s) {
+    return txt(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '\\n');
+  }
   function slugify(s, fallback) {
     var base = txt(s).toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '');
     if (!base) base = fallback || 'item';
@@ -271,6 +296,25 @@
     clear(styleBox);
     arr(inf.style).forEach(function (s) { styleBox.appendChild(el('span', 'chip', s)); });
 
+    /* 클로드가 계정을 보고 분석한 값 — 있는 항목만 깔끔하게 보여준다 */
+    var infCat = txt(inf.category);
+    var infCaption = txt(inf.captionStyle);
+    var infMain = txt(inf.mainContent);
+    setText('g-category', infCat, '');
+    setText('g-caption-style', infCaption, '');
+    setText('g-main-content', infMain, '');
+    show('g-fact-category', !!infCat);
+    show('g-fact-caption', !!infCaption);
+    show('g-fact-main', !!infMain);
+    show('g-inf-facts', !!(infCat || infCaption || infMain));
+
+    var accLink = $('g-account-link');
+    if (accLink) {
+      var accUrl = safeUrl(inf.url);
+      accLink.href = accUrl;
+      accLink.hidden = !accUrl;
+    }
+
     var mustsBox = $('g-musts');
     clear(mustsBox);
     var musts = arr(g.musts);
@@ -443,6 +487,9 @@
     var L = [];
     L.push('[' + (brand.name || '') + '] ' + (product.name || '') + ' 콘텐츠 가이드라인');
     L.push('협업 계정: ' + normalizeHandle(inf.handle) + (inf.tone ? ' · ' + inf.tone : ''));
+    if (inf.category) L.push('카테고리: ' + inf.category);
+    if (inf.captionStyle) L.push('캡션 스타일: ' + inf.captionStyle);
+    if (inf.mainContent) L.push('주력 콘텐츠: ' + inf.mainContent);
     if (product.line) L.push('캠페인: ' + product.line);
     L.push('');
     L.push('1. 🎯 후킹이 되는 인트로 (5초 이내)');
@@ -499,6 +546,7 @@
 
   /* ---------- 프롬프트 생성 ---------- */
   function readForm() {
+    var account = parseAccountInput($('b-handle') && $('b-handle').value);
     return {
       brand: txt($('b-brand') && $('b-brand').value).trim(),
       product: txt($('b-product') && $('b-product').value).trim(),
@@ -506,59 +554,80 @@
       url: txt($('b-url') && $('b-url').value).trim(),
       period: txt($('b-period') && $('b-period').value).trim(),
       keywords: txt($('b-keywords') && $('b-keywords').value).trim(),
-      handle: normalizeHandle($('b-handle') && $('b-handle').value),
+      handleRaw: txt($('b-handle') && $('b-handle').value).trim(),
+      handle: account.handle,
+      accountUrl: account.url,
       category: txt($('b-category') && $('b-category').value).trim(),
       tone: txt($('b-tone') && $('b-tone').value).trim()
     };
   }
 
+  /* 링크만 넣었을 때 프롬프트에 자동으로 들어가는 지시문 */
+  var SCAN_PRODUCT = '먼저 아래 상세페이지 URL을 직접 열어 확인하고, 브랜드명 · 제품명 · 가격/혜택 · 핵심 소구점(USP) 3~4가지 · 검색 수요 기반 타겟 키워드 5개를 직접 추출해 JSON에 채워라.';
+  var SCAN_ACCOUNT = '먼저 아래 인플루언서 계정(링크 또는 @아이디)의 프로필과 최근 게시물/릴스를 직접 확인해 ① 계정 카테고리 ② 계정 특징 ③ 캡션 멘트 스타일 및 말투·톤 ④ 주력 콘텐츠 포맷을 분석한 뒤, 이를 JSON의 influencer 필드(category, tone, captionStyle, mainContent, mustInclude 등)와 4단 가이드라인(특히 후킹 인트로·레퍼런스 포인트·해시태그)에 반영하라.';
+
   function buildPrompt() {
     var f = readForm();
     var missing = [];
-    if (!f.brand) missing.push('브랜드명');
-    if (!f.product) missing.push('제품명');
-    if (!f.handle) missing.push('@핸들');
-    if (missing.length) return { ok: false, message: missing.join(', ') + '을(를) 채워주세요.' };
+    if (!f.url && !(f.brand && f.product)) missing.push('제품 상세페이지 링크(또는 브랜드명·제품명)');
+    if (!f.handle && !f.accountUrl) missing.push('인플루언서 계정 링크 또는 @아이디');
+    if (missing.length) return { ok: false, message: '다음 칸을 채워주세요: ' + missing.join(' · ') };
 
     var usp = f.usp ? f.usp.split(/\n+/).map(function (s) { return s.replace(/^[-•*]\s*/, '').trim(); }).filter(Boolean) : [];
     var kw = f.keywords ? f.keywords.split(/[,，\n]+/).map(function (s) { return s.trim(); }).filter(Boolean) : [];
+
+    /* 비어 있는 칸은 클로드가 링크에서 직접 찾아오도록 지시를 넣는다 */
+    var scanProduct = !!f.url && (!f.brand || !f.product || !usp.length || !kw.length);
+    var scanAccount = !f.category || !f.tone;
+    var fallbackProduct = f.url ? '(미입력 → 상세페이지에서 추출)' : '(미입력)';
 
     var L = [];
     L.push('너는 인스타그램 릴스 콘텐츠 가이드라인을 쓰는 콘텐츠 마케터야.');
     L.push('아래 캠페인 정보와 협업 계정 정보를 읽고, **이 계정에서만 통하는** 릴스 가이드라인 1건을 만들어줘.');
     L.push('같은 제품이라도 계정의 말투·시청자에 따라 인트로와 연출이 달라져야 해. 설명 없이 **JSON 하나만** 출력해.');
     L.push('');
+    if (scanProduct || scanAccount) {
+      L.push('=== 시작 전에 꼭 할 일 ===');
+      if (scanProduct) L.push('- ' + SCAN_PRODUCT);
+      if (scanAccount) L.push('- ' + SCAN_ACCOUNT);
+      L.push('');
+    }
     L.push('=== 캠페인 정보 ===');
-    L.push('브랜드: ' + f.brand);
-    L.push('제품: ' + f.product);
-    if (usp.length) L.push('제품 소구점(USP):\n' + usp.map(function (u) { return '- ' + u; }).join('\n'));
     if (f.url) L.push('상세페이지: ' + f.url);
+    L.push('브랜드: ' + (f.brand || fallbackProduct));
+    L.push('제품: ' + (f.product || fallbackProduct));
+    if (usp.length) L.push('제품 소구점(USP):\n' + usp.map(function (u) { return '- ' + u; }).join('\n'));
+    else if (f.url) L.push('제품 소구점(USP): (미입력 → 상세페이지에서 추출)');
     if (f.period) L.push('일정/미션: ' + f.period);
     if (kw.length) L.push('타겟 키워드: ' + kw.join(', '));
-    else L.push('타겟 키워드: (비어 있음) → 네가 검색 수요를 고려해 5개를 골라 hashtags와 product.campaign.keywords에 넣어줘.');
+    else L.push('타겟 키워드: (비어 있음) → 네가 검색 수요를 고려해 5개를 골라 hashtags와 product.campaign.keywords에 넣어줘. 상세페이지가 있으면 그 표현도 반영해.');
     L.push('');
     L.push('=== 협업 인플루언서 ===');
-    L.push('계정: ' + f.handle);
+    L.push('계정: ' + (f.handle || '(링크에서 @아이디 확인)'));
+    if (f.accountUrl) L.push('계정 링크: ' + f.accountUrl);
     if (f.category) L.push('카테고리: ' + f.category);
+    else L.push('카테고리: (미입력 → 계정에서 자동 분석)');
     if (f.tone) L.push('계정 특징/톤: ' + f.tone);
+    else L.push('계정 특징/톤/주력 콘텐츠: (미입력 → 계정에서 자동 분석)');
     L.push('');
     L.push('=== 작성 규칙 ===');
     L.push('1. hook.line: 영상 시작 후 5초 안에 말할 수 있는 한 문장(20~30자). 이 계정이 실제로 쓸 법한 말투로. 자극적인 문구를 그대로 베끼지 말고 계정 톤에 맞춰 새로 써줘.');
     L.push('2. hook.caption: 첫 3초에 띄울 자막 1~2줄. hook.firstShot: 첫 프레임에 무엇을 어떻게 찍을지(앵글·움직임·자막 위치). hook.narration: 실제 읽을 내레이션 1~2문장.');
     L.push('3. hook.why: 왜 이 훅이 이 계정에서 먹히는지 2문장. 시청자 심리 + 이탈 방지 관점.');
-    L.push('4. references: 3개. url은 실제로 열리는 인스타그램 게시물 또는 탐색(/explore/tags/...) 링크만. label은 무엇을 참고하는지, point는 이 계정에 어떻게 바꿔 쓸지, check는 열어서 확인할 포인트.');
-    L.push('5. hashtags.required: 캠페인 필수 해시태그 + #광고 (한국어 8~10개). accounts: 브랜드 공식 계정. optional: 계정 톤에 맞는 추천 3~5개.');
-    L.push('6. cautions: 최소 6개. type은 length/expression/rights/submit/schedule 중 하나. 영상 길이, 오탈자·브랜드명 표기, 부정 리뷰·비교 금지, 과장·효능 표현, 2차 활용·최소 유지기간, 업로드 후 제출물(인사이트·광고코드)을 각각 다뤄줘.');
-    L.push('7. flow.body: 3~5개 장면. time은 "00:05~00:15" 형식. shot(화면 연출)·caption(자막)·narration(내레이션)을 구체적으로. outro: time·title·shot·caption·narration.');
-    L.push('8. musts: 이 계정에서 반드시 넣어야 할 것 3~4개(한 줄씩).');
-    L.push('9. 사실만 써. 확인되지 않은 효능·수치·수상은 쓰지 말고, 필요한데 모르면 "브랜드 확인 필요"라고 적어. 브랜드·제품명 표기는 주어진 그대로.');
-    L.push('10. 문체: 한국어 ~요체. 이모지는 계정 톤에 맞게만. 자막은 짧게 끊어 쓰기.');
+    L.push('4. influencer: 계정을 보고 분석한 결과로 채워줘. category(계정 카테고리) · tone(특징·톤) · audience(시청자) · style(특징 키워드 3~4개). captionStyle은 캡션 첫 줄·문장 길이·이모지·줄바꿈 습관을 2~3문장으로, mainContent는 주력 콘텐츠 포맷 2~3개(예: 언박싱 릴스, 팝업 오픈런 브이로그), mustInclude는 이 계정 영상에 꼭 들어가야 할 요소 3~4개. url은 계정 프로필 링크.');
+    L.push('5. references: 3개. url은 실제로 열리는 인스타그램 게시물 또는 탐색(/explore/tags/...) 링크만. label은 무엇을 참고하는지, point는 이 계정에 어떻게 바꿔 쓸지, check는 열어서 확인할 포인트.');
+    L.push('6. hashtags.required: 캠페인 필수 해시태그 + #광고 (한국어 8~10개). accounts: 브랜드 공식 계정. optional: 계정 톤에 맞는 추천 3~5개.');
+    L.push('7. cautions: 최소 6개. type은 length/expression/rights/submit/schedule 중 하나. 영상 길이, 오탈자·브랜드명 표기, 부정 리뷰·비교 금지, 과장·효능 표현, 2차 활용·최소 유지기간, 업로드 후 제출물(인사이트·광고코드)을 각각 다뤄줘.');
+    L.push('8. flow.body: 3~5개 장면. time은 "00:05~00:15" 형식. shot(화면 연출)·caption(자막)·narration(내레이션)을 구체적으로. outro: time·title·shot·caption·narration.');
+    L.push('9. musts: 이 계정에서 반드시 넣어야 할 것 3~4개(한 줄씩). influencer.mustInclude와 같게 써도 돼.');
+    L.push('10. 사실만 써. 확인되지 않은 효능·수치·수상은 쓰지 말고, 필요한데 모르면 "브랜드 확인 필요"라고 적어. 브랜드·제품명 표기는 주어진 그대로, 비어 있으면 상세페이지에서 본 표기를 그대로.');
+    L.push('11. 문체: 한국어 ~요체. 이모지는 계정 톤에 맞게만. 자막은 짧게 끊어 쓰기.');
     L.push('');
     L.push('=== 출력 JSON 스키마 (키 이름을 그대로 쓸 것) ===');
     L.push('{');
-    L.push('  "brand": { "name": "' + f.brand + '", "nameEn": "", "emoji": "🏷", "accent": "#ff6f9c", "category": "" },');
-    L.push('  "product": { "name": "' + f.product + '", "sub": "", "line": "", "campaign": { "title": "", "offer": "", "detailUrl": "' + (f.url || '') + '", "uploadWindow": "", "draftDue": "", "period": "", "place": "", "hours": "", "mission": [], "usps": [], "keywords": [] } },');
-    L.push('  "influencer": { "handle": "' + f.handle + '", "name": "", "preset": "", "presetLabel": "", "tone": "", "category": "", "audience": "", "style": [] },');
+    L.push('  "brand": { "name": "' + jsonStr(f.brand) + '", "nameEn": "", "emoji": "🏷", "accent": "#ff6f9c", "category": "" },');
+    L.push('  "product": { "name": "' + jsonStr(f.product) + '", "sub": "", "line": "", "campaign": { "title": "", "offer": "", "detailUrl": "' + jsonStr(f.url) + '", "uploadWindow": "", "draftDue": "", "period": "", "place": "", "hours": "", "mission": [], "usps": [], "keywords": [] } },');
+    L.push('  "influencer": { "handle": "' + jsonStr(f.handle) + '", "url": "' + jsonStr(f.accountUrl) + '", "name": "", "category": "", "tone": "", "captionStyle": "", "mainContent": "", "audience": "", "style": [], "mustInclude": [] },');
     L.push('  "musts": [],');
     L.push('  "hook": { "line": "", "caption": "", "firstShot": "", "narration": "", "why": "" },');
     L.push('  "references": [ { "url": "", "label": "", "group": "인트로", "point": "", "check": "" } ],');
@@ -566,6 +635,8 @@
     L.push('  "cautions": [ { "type": "length", "title": "", "detail": "" } ],');
     L.push('  "flow": { "body": [ { "time": "", "title": "", "shot": "", "caption": "", "narration": "" } ], "outro": { "time": "", "title": "", "shot": "", "caption": "", "narration": "" } }');
     L.push('}');
+    L.push('');
+    L.push('스키마에서 빈 문자열로 둔 칸(brand.name · product.name · product.campaign.usps · keywords · influencer 필드)은 위 시작 전 지시대로 직접 찾아서 채워. 찾을 수 없는 값은 지어내지 말고 빈 문자열로 두고 cautions에 "브랜드 확인 필요"로 남겨.');
     L.push('');
     L.push('지금 바로 JSON만 출력해.');
     return { ok: true, text: L.join('\n') };
@@ -633,15 +704,21 @@
       custom: true,
       influencer: {
         handle: handle,
+        url: safeUrl(inf.url || inf.accountUrl),
         name: pickText(inf.name || inf.nickname),
         preset: pickText(inf.preset),
         presetLabel: pickText(inf.presetLabel) || (PRESETS[pickText(inf.preset)] ? PRESETS[pickText(inf.preset)].label : ''),
         tone: pickText(inf.tone || inf.description),
         category: pickText(inf.category),
+        captionStyle: pickText(inf.captionStyle || inf.caption_style),
+        mainContent: pickText(inf.mainContent || inf.main_content || inf.contents),
         audience: pickText(inf.audience),
         style: pickArray(inf.style || inf.keywords)
       },
-      musts: pickArray(raw.musts),
+      musts: (function () {
+        var m = pickArray(raw.musts);
+        return m.length ? m : pickArray(inf.mustInclude || inf.must_include);
+      })(),
       hook: {
         line: pickText(hook.line || hook.hook),
         caption: pickText(hook.caption),
@@ -984,6 +1061,7 @@
       var n = $(id);
       if (n) n.value = demo[id];
     });
+    ['opt-product', 'opt-account'].forEach(function (id) { var d = $(id); if (d) d.open = true; });
     var meta = $('prompt-meta');
     if (meta) meta.textContent = '예시 값을 채웠어요 — 프롬프트 생성을 눌러보세요.';
     toast('예시 값을 채웠어요');

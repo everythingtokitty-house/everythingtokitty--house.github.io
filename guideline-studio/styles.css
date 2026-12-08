@@ -420,6 +420,63 @@ main { padding: 22px 0 40px; }
 /* ---------- 제작 탭 ---------- */
 .build-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 16px; align-items: start; }
 .form-card { padding: 22px; }
+.form-lead { margin: -6px 0 14px; font-size: 12.5px; color: var(--ink-2); line-height: 1.62; }
+.form-lead b { color: #4a3fa0; font-weight: 800; }
+
+/* 핵심 입력(링크 · 계정) — 가장 크게 */
+.field--hero { margin-bottom: 4px; }
+.field--hero .field-label {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-size: 13px; font-weight: 800; color: #3a2f7e; letter-spacing: -.01em;
+}
+.auto-badge {
+  font-size: 10px; font-weight: 800; letter-spacing: .01em;
+  color: #5b46c9; background: #f1edff; border: 1px solid #e2dafd;
+  border-radius: 999px; padding: 2px 8px;
+}
+.field--hero input {
+  margin-top: 7px; padding: 14px 15px; font-size: 15px; border-radius: 14px;
+  border-color: #d6cbf9; background: #fff;
+  box-shadow: 0 10px 24px -22px rgba(90, 60, 200, .9);
+}
+.field--hero input:focus { border-color: #a48ff5; box-shadow: 0 0 0 4px rgba(123, 92, 240, .14); background: #fff; }
+.field--hero + .hint { margin: 6px 0 16px; }
+
+/* 세부 정보 접기 (선태) */
+.opt { margin: 0 0 18px; border-top: 1px dashed var(--line-strong); }
+.opt > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  padding: 11px 0 9px; font-size: 12.5px; font-weight: 750; color: #4a4368;
+}
+.opt > summary::-webkit-details-marker { display: none; }
+.opt > summary::before {
+  content: "+"; flex: none; display: grid; place-items: center;
+  width: 18px; height: 18px; border-radius: 6px;
+  background: #f1edff; color: var(--primary); font-size: 13px; font-weight: 800; line-height: 1;
+}
+.opt[open] > summary::before { content: "\2212"; }
+.opt-title { font-weight: 800; }
+.opt-tag {
+  font-size: 10px; font-weight: 800; color: #8a7fd0;
+  background: #f6f3ff; border-radius: 999px; padding: 2px 8px;
+}
+.opt-sub { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--muted); }
+.opt-body { padding: 4px 0 4px; }
+.opt-body .field:last-child, .opt-body .preset-block:last-child { margin-bottom: 0; }
+
+/* 협업 계정 카드 — 클로드가 분석한 값 */
+.inf-facts {
+  margin: 10px 0 0; padding-top: 9px; display: grid; gap: 6px;
+  border-top: 1px dashed var(--line-strong);
+}
+.inf-facts[hidden] { display: none; }
+.inf-fact { display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: start; }
+.inf-fact[hidden] { display: none; }
+.inf-fact dt { font-size: 10px; font-weight: 800; letter-spacing: .03em; color: #9a93b3; padding-top: 2px; }
+.inf-fact dd { margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.inf-link { display: inline-block; margin-top: 7px; font-size: 11px; font-weight: 750; color: #5b46c9; }
+.inf-link[hidden] { display: none; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .field { display: block; margin: 0 0 13px; font-size: 12px; font-weight: 750; color: #4a4368; }
 .field input, .field textarea, .json-card textarea {
@@ -524,6 +581,9 @@ main { padding: 22px 0 40px; }
   .form-card, .prompt-card, .json-card, .saved-card, .api-card { padding: 16px; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
   .saved-item { flex-wrap: wrap; }
+  .field--hero input { font-size: 16px; padding: 13px 14px; }
+  .opt-sub { width: 100%; margin-left: 25px; }
+  .inf-fact { grid-template-columns: 58px 1fr; gap: 6px; }
 }
 
 @media print {
