@@ -905,8 +905,13 @@
     });
     if (view === 'builder') {
       var out = $('prompt-out');
-      if (out && !$('prompt-meta').textContent) out.textContent = '왼쪽에서 정보를 채우고 [클로드 프롬프트 생성 및 복사]를 누르면 여기에 프롬프트가 나옵니다.';
+      var meta = $('prompt-meta');
+      if (out && meta && !meta.textContent) out.textContent = '왼쪽에서 정보를 채우고 [클로드 프롬프트 생성 및 복사]를 누르면 여기에 프롬프트가 나옵니다.';
     }
+  }
+
+  function scrollTop() {
+    try { if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0); } catch (e) { /* ignore */ }
   }
 
   function renderPresets() {
@@ -960,8 +965,8 @@
 
     var tabViewer = $('tab-viewer');
     var tabBuilder = $('tab-builder');
-    if (tabViewer) tabViewer.addEventListener('click', function () { switchView('viewer'); });
-    if (tabBuilder) tabBuilder.addEventListener('click', function () { switchView('builder'); });
+    if (tabViewer) tabViewer.addEventListener('click', function () { switchView('viewer'); scrollTop(); });
+    if (tabBuilder) tabBuilder.addEventListener('click', function () { switchView('builder'); scrollTop(); });
 
     var byId = function (id, fn) { var n = $(id); if (n) n.addEventListener('click', fn); };
     byId('g-copy-all', function () { var g = currentGuideline(); if (g) copyText(guidelineText(g)); });
