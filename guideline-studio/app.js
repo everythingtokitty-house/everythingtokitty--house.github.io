@@ -260,7 +260,29 @@
     var note = $('data-note');
     if (!note) return;
     var total = allGuidelines().length;
-    note.textContent = '가이드라인 ' + total + '건 · ' + brands().length + '개 브랜드 · 기준일 ' + txt((state.base && state.base.updatedAt) || today());
+    var stamp = '기준일 ' + txt((state.base && state.base.updatedAt) || today());
+    if (!total) {
+      note.textContent = '아직 등록된 가이드라인이 없어요 · ' + stamp;
+      return;
+    }
+    note.textContent = '가이드라인 ' + total + '건 · ' + brands().length + '개 브랜드 · ' + stamp;
+  }
+
+  /* 데이터(기본 JSON · localStorage)가 모두 비었을 때는 선택기·시트 대신 빈 안내를 보여준다. */
+  var EMPTY_MSG = '아직 등록된 가이드라인이 없어요. [새 가이드라인 만들기]에서 추가해 주세요.';
+  function renderEmptyState() {
+    var empty = allGuidelines().length === 0;
+    var box = $('empty-state');
+    var selector = $('selector');
+    var sheet = $('sheet');
+    if (box) box.hidden = !empty;
+    if (selector) selector.hidden = empty;
+    if (empty && sheet) sheet.hidden = true;
+    if (empty) {
+      var msg = $('empty-text');
+      if (msg && !txt(msg.textContent).trim()) msg.textContent = EMPTY_MSG;
+    }
+    return empty;
   }
 
   /* ---------- 뷰어 렌더 ---------- */
@@ -268,7 +290,8 @@
     var g = currentGuideline();
     var sheet = $('sheet');
     if (!sheet) return;
-    if (!g) { sheet.hidden = true; return; }
+    var empty = renderEmptyState();
+    if (!g || empty) { sheet.hidden = true; return; }
     sheet.hidden = false;
 
     var brand = findBrand(g.brandId) || { name: g.brandId, emoji: '🏷', accent: '#8b7cf6' };
@@ -1188,14 +1211,14 @@
 
   function fillDemo() {
     var demo = {
-      'b-brand': '닥터 칸나 랩',
-      'b-product': '시카 베리어 진정 세럼',
-      'b-usp': '시카(병풀추출물) 기반 진정 케어\n세라마이드·판테놀 배합\n끈적임 없는 젤 타입 흡수',
-      'b-url': 'https://example.com/cica-serum',
-      'b-period': '12/15~12/24 중 1회 업로드 · 2주 사용 후기',
-      'b-keywords': '시카 세럼, 진정 세럼, 민감성 피부',
-      'b-handle': '@daily_wellness_log',
-      'b-category': '건강 루틴 · 생활 리뷰',
+      'b-brand': '예시 브랜드',
+      'b-product': '예시 제품',
+      'b-usp': '핵심 소구점 하나\n핵심 소구점 둘\n사용감 포인트',
+      'b-url': 'https://example.com/product',
+      'b-period': '12/15~12/24 중 1회 업로드 · 제품 사용 후기',
+      'b-keywords': '예시 키워드, 제품 키워드, 카테고리 키워드',
+      'b-handle': '@example_creator',
+      'b-category': '일상 · 리뷰',
       'b-tone': PRESETS.daily.tone
     };
     Object.keys(demo).forEach(function (id) {
@@ -1257,6 +1280,7 @@
     byId('copy-merged', function () { copyText(JSON.stringify(mergedJson(), null, 2)); });
     byId('download-merged', downloadMerged);
     byId('fill-demo', fillDemo);
+    byId('empty-cta', function () { switchView('builder'); scrollTop(); });
 
     var form = $('build-form');
     if (form) form.addEventListener('reset', function () {

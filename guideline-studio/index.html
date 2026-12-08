@@ -11,7 +11,7 @@
 <meta property="og:description" content="브랜드 × 제품 × 인플루언서별 릴스 가이드라인 — 후킹 인트로 · 레퍼런스 · 필수 태그 · 주의사항.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=1796734290">
+<link rel="stylesheet" href="./styles.css?v=1796737030">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -37,7 +37,7 @@
 
   <!-- ① 뷰어 -->
   <section class="view" id="view-viewer" role="tabpanel" aria-labelledby="tab-viewer">
-    <div class="selector card">
+    <div class="selector card" id="selector">
       <div class="sel-step">
         <span class="step-no">1</span>
         <span class="step-label">브랜드</span>
@@ -55,6 +55,13 @@
       </div>
       <p class="sel-hint" id="selector-hint"></p>
     </div>
+
+    <section class="empty-state card" id="empty-state" hidden>
+      <p class="empty-emoji" aria-hidden="true">📋</p>
+      <p class="empty-text" id="empty-text">아직 등록된 가이드라인이 없어요. [새 가이드라인 만들기]에서 추가해 주세요.</p>
+      <p class="empty-sub">상세페이지 링크와 협업 계정만 넣으면 클로드가 가이드라인을 만들어 줍니다.</p>
+      <button type="button" class="btn btn-primary" id="empty-cta">🛠 새 가이드라인 만들기</button>
+    </section>
 
     <article class="sheet" id="sheet">
       <header class="sheet-head">
@@ -294,7 +301,7 @@
         <section class="card json-card">
           <h2 class="card-title">4. 결과 JSON 붙여넣기 → 바로 보기</h2>
           <label class="visually-hidden" for="json-in">클로드가 만든 JSON</label>
-          <textarea id="json-in" rows="8" spellcheck="false" placeholder='{"brand":{"name":"CJ웰케어"},"product":{"name":"초코캣 하루한알 건강구미"},"influencer":{"handle":"@account","category":"...","tone":"...","captionStyle":"...","mainContent":"..."},"hook":{"line":"..."},"references":[],"hashtags":{},"cautions":[],"flow":{}}'></textarea>
+          <textarea id="json-in" rows="8" spellcheck="false" placeholder='{"brand":{"name":"브랜드명"},"product":{"name":"제품명"},"influencer":{"handle":"@account","category":"...","tone":"...","captionStyle":"...","mainContent":"..."},"hook":{"line":"..."},"references":[],"hashtags":{},"cautions":[],"flow":{}}'></textarea>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" id="apply-json">✨ 뷰어에 추가하고 보기</button>
             <button type="button" class="btn btn-quiet" id="clear-json">지우기</button>
@@ -337,6 +344,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./app.js?v=1796734290"></script>
+<script src="./app.js?v=1796737030"></script>
 </body>
 </html>
