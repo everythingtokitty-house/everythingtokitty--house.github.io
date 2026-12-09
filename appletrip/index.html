@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="./styles.css?v=1795871739">
+<link rel="stylesheet" href="./styles.css?v=1796784630">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -43,6 +43,23 @@
     </button>
   </div>
 </nav>
+
+<!-- 인스타그램 바로가기 (상단 슬림 배너) -->
+<div class="follow-strip">
+  <div class="wrap follow-strip-inner">
+    <span class="follow-strip-label">📸 인스타에서 더 봐요</span>
+    <a class="follow-pill follow-pill-trip"
+       href="https://www.instagram.com/apple_spot_trip/"
+       target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">✈️</span> @apple_spot_trip
+    </a>
+    <a class="follow-pill follow-pill-kitty"
+       href="https://www.instagram.com/everything_to_kitty/"
+       target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">🎀</span> @everything_to_kitty
+    </a>
+  </div>
+</div>
 
 <main id="main">
   <!-- ===== 모드 1: 샵 지도 + 리스트 ===== -->
@@ -174,6 +191,38 @@
       <div class="items-grid" id="items-grid"></div>
     </div>
   </section>
+
+  <!-- ===== 인스타그램 계정 바로가기 ===== -->
+  <section class="follow-cta" aria-labelledby="follow-title">
+    <div class="wrap">
+      <h2 class="follow-title" id="follow-title">📸 인스타그램에서 더 많은 소식을 받아보세요</h2>
+      <p class="follow-sub">여행 꿀팁은 애플트립, 키티 소식은 방구석키티에서!</p>
+      <div class="follow-grid">
+        <a class="follow-card follow-card-trip"
+           href="https://www.instagram.com/apple_spot_trip/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="follow-emoji" aria-hidden="true">✈️</span>
+          <span class="follow-body">
+            <span class="follow-name">애플트립</span>
+            <span class="follow-handle">@apple_spot_trip</span>
+            <span class="follow-desc">다양한 캐릭터 해외여행지 정보와 꿀팁은 <strong>@apple_spot_trip</strong>에서!</span>
+            <span class="follow-btn">@apple_spot_trip 바로가기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="follow-card follow-card-kitty"
+           href="https://www.instagram.com/everything_to_kitty/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="follow-emoji" aria-hidden="true">🎀</span>
+          <span class="follow-body">
+            <span class="follow-name">방구석키티</span>
+            <span class="follow-handle">@everything_to_kitty</span>
+            <span class="follow-desc">귀여운 헬로키티 소식은 <strong>@everything_to_kitty</strong>에서!</span>
+            <span class="follow-btn">@everything_to_kitty 바로가기 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- 상세 모달 -->
@@ -200,7 +249,7 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="./data/shops.js?v=1795871739"></script>
-<script src="./app.js?v=1795871739"></script>
+<script src="./data/shops.js?v=1796784630"></script>
+<script src="./app.js?v=1796784630"></script>
 </body>
 </html>

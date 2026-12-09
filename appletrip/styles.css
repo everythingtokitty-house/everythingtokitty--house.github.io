@@ -768,3 +768,124 @@ body {
 .shop-card.cat-kiddy { border-left-color: #4a7fd8; }
 .shop-card.cat-park { border-left-color: #7a54c9; }
 .shop-card.cat-donki { border-left-color: #1f5fa8; }
+
+/* ===== 2026-12-09 인스타그램 계정 바로가기 ===== */
+.follow-strip {
+  background: linear-gradient(135deg, #fff0f5, #fff1ea);
+  border-bottom: 1px solid var(--line);
+}
+.follow-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.follow-strip-inner::-webkit-scrollbar { display: none; }
+.follow-strip-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pink-strong);
+  white-space: nowrap;
+}
+.follow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  min-height: 34px;
+  border: 1.5px solid transparent;
+  transition: transform 0.12s, background 0.12s;
+}
+.follow-pill:hover { transform: translateY(-1px); }
+.follow-pill:active { transform: scale(0.97); }
+.follow-pill-trip { color: #b4442c; background: #fff; border-color: #ffc9b9; }
+.follow-pill-trip:hover { background: #fff5f0; }
+.follow-pill-kitty { color: var(--pink-strong); background: #fff; border-color: var(--pink-line); }
+.follow-pill-kitty:hover { background: #fff5f9; }
+
+.follow-cta { padding: 4px 0 34px; }
+.follow-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.follow-sub { margin: 5px 0 14px; font-size: 13px; color: var(--ink-3); text-wrap: pretty; }
+.follow-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .follow-grid { grid-template-columns: 1fr 1fr; }
+}
+.follow-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--elev);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, transform 0.12s;
+}
+.follow-card:hover { transform: translateY(-2px); }
+.follow-card:active { transform: translateY(0); }
+.follow-card-trip:hover { border-color: #ffc9b9; }
+.follow-card-kitty:hover { border-color: var(--pink-line); }
+.follow-card:focus-visible,
+.follow-pill:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.follow-emoji {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  border-radius: 14px;
+}
+.follow-card-trip .follow-emoji {
+  background: linear-gradient(135deg, #fff0ea, #ffe4dc);
+  border: 1px solid #ffd6c7;
+}
+.follow-card-kitty .follow-emoji {
+  background: linear-gradient(135deg, var(--pink-soft), #ffe3ee);
+  border: 1px solid var(--pink-line);
+}
+.follow-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.follow-name { font-size: 15px; font-weight: 800; }
+.follow-handle { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.follow-desc { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.follow-desc strong { color: var(--ink); font-weight: 700; }
+.follow-btn {
+  margin-top: 7px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fff;
+  padding: 8px 13px;
+  border-radius: 999px;
+}
+.follow-card-trip .follow-btn { background: linear-gradient(135deg, var(--apple), var(--pink)); }
+.follow-card-kitty .follow-btn { background: linear-gradient(135deg, var(--pink), var(--pink-strong)); }
+
+@media (max-width: 520px) {
+  .follow-strip-label { display: none; }
+  .follow-cta { padding-bottom: 28px; }
+  .follow-title { font-size: 15.5px; }
+  .follow-card { padding: 14px; gap: 10px; }
+  .follow-emoji { width: 38px; height: 38px; font-size: 19px; border-radius: 12px; }
+}
