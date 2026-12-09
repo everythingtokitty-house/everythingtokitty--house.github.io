@@ -471,9 +471,7 @@
     if (facts.length) { out.push(facts.join("\n")); out.push(""); }
 
     if (c.caution && !domestic) out.push(fill(c.caution, ctx));
-    var cta = (isSpot(b) || domestic)
-      ? (c.cta_domestic || c.cta_dm)
-      : (c.cta_dm || acc.cta_caption);
+    var cta = domestic ? (c.cta_domestic || c.cta_dm) : (c.cta_dm || acc.cta_caption);
     out.push(fill(cta, ctx).replace(/\[\s*키티\s*혹은\s*키티\s*\]/g, "[ 키티 ]"));
     out.push("");
     out.push(fill((domestic ? c.footer_domestic : c.footer_japan) || acc.signature, ctx));
@@ -567,7 +565,7 @@
     if (acc.id === "appletrip") {
       var ac = capCfg(acc), actx = capCtx(b, acc);
       if (isTravelContent(b)) return travelCta(b, acc, actx);
-      var atpl = (isSpot(b) || isDomestic(b)) ? (ac.cta_domestic || ac.cta_dm) : (ac.cta_dm || acc.cta_caption);
+      var atpl = isDomestic(b) ? (ac.cta_domestic || ac.cta_dm) : (ac.cta_dm || acc.cta_caption);
       return fill(atpl, actx).replace(/\[\s*키티\s*혹은\s*키티\s*\]/g, "[ 키티 ]");
     }
     if (b.flags.sponsor || b.flags.exclusive) {
@@ -657,6 +655,11 @@
       ctx.place + "에서 " + ctx.title + " 발견했어요"
     ];
     for (var i = 0; i < fallback.length && list.length < 3; i++) if (list.indexOf(fallback[i]) < 0) list.push(fallback[i]);
+    // 애플트립 고정 공식: 첫 훅에서 반드시 팔로우를 요청한다.
+    if (acc.id === "appletrip") {
+      var tail = acc.follow_hook || "팔로우해두면 다음 키티 코스도 놓치지 않아요!";
+      list = list.map(function (h) { return /팔로우/.test(h) ? h : h + " " + tail; });
+    }
     return list.slice(0, 3);
   }
 
