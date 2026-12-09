@@ -161,10 +161,18 @@
     var r = /댓글[^\n]{0,16}?([가-힣]{2,6})\s*(?:남겨|라고|을|를)/.exec(memo);
     if (r) return r[1];
     if (hashtags.length) return hashtags[0].replace(/^#/, "").slice(0, 10);
-    var words = String(title || "").replace(/[\[\](){}·,.\/]/g, " ").split(/\s+/)
+    var words = String(title || "").replace(/[\[\](){}·,.\/!?~]/g, " ").split(/\s+/)
       .filter(function (w) { return w.length >= 2 && !/^(에디션|버전|세트|컬렉션|신상|정보|총정리|리뷰|출시|하우스|팝업|매장|소품샵|스토어)$/.test(w); });
     if (words.length) return words[words.length - 1].slice(0, 10);
     return "키티";
+  }
+
+  /* 코스형 캡션용 제목 정리 — '일본 오사카 …'의 '일본 '을 떼고 문장부호를 정리한다. */
+  function tripTitle(t) {
+    return String(t == null ? "" : t)
+      .replace(/^\s*\[?\s*일본\s+/, "")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   function factValue(b, key) {
@@ -182,6 +190,59 @@
     return "";
   }
 
+  /* ---------------- 애플트립: 여행·코스형 / 제품·아이템형 구분 ----------------
+     같은 애플트립 입력이라도 (1) 여행 동선·스팟·꿀팁 글이면 코스형 템플릿,
+     (2) 실제 상품(쇼핑몰 링크·굿즈·가격·아이템 중심)이면 기존 제품형 템플릿을 쓴다.
+     코스형에서는 '구매처·재고·구매 링크' 문구가 절대 나오지 않게 한다. */
+
+  var TRAVEL_STRONG = /(코스|일정|동선|루트|투어|테마파크|유니버설|유니버셜|디즈니랜드|디즈니씨|퓨로랜드|퓨어랜드|어트랙션|퍼레이드|패스트패스|1박|2박|3박|당일치기|여행\s?코스|여행\s?루트|지도)/;
+  var TRAVEL_WEAK = /(여행|스팟|맛집|숙소|호텔|가는\s?법|입장권)/;
+  var SHOP_SIGNAL = /(굿즈|구매|가격|가격표|아이템|재고|발매|출시|한정판|쇼핑|면세|돈키호테|ドンキ|증정|할인|쿠폰|구매처)/;
+  var STORE_TAIL = /(소품샵|샵|스토어|카페|마트|백화점|아울렛|몰|하우스|랜드|파크|프라자|플라자|타워|지점|호점|점)$/;
+  var SHOP_SOURCE = /(제품|판매|쇼핑몰)/;
+
+  function isTravelContent(b) {
+    var srcType = (b && b.source && b.source.type) || "";
+    if (SHOP_SOURCE.test(srcType)) return false;          // 판매처 링크 = 제품형
+    var text = (b.title || "") + " " + (b.lines || []).join(" ");
+    if (TRAVEL_STRONG.test(text)) return true;            // 코스·동선·테마파크 등
+    if (SHOP_SIGNAL.test(text)) return false;             // 굿즈·가격·아이템 = 제품형
+    if (STORE_TAIL.test(String(b.title || "").trim())) return false;  // 단일 매장 소개
+    if (cleanPlace(factValue(b, "위치")) || cleanPlace(placeValue(b, null))) return false;
+    if (!b.host && !b.prices.length) return true;         // 링크·가격 정보가 없으면 여행 글
+    return false;
+  }
+
+  function travelCfg(acc) { return capCfg(acc).travel || {}; }
+
+  function travelSpots(b) {
+    return (b.items || []).filter(function (x) {
+      return !/(구매처|구매 ?링크|재고|가격|할인|쿠폰|배송|증정|협찬|제공|광고|링크)/.test(x);
+    }).slice(0, 4);
+  }
+
+  function travelTips(acc, ctx) {
+    return (travelCfg(acc).tips || []).map(function (t) { return fill(t, ctx); }).filter(Boolean).slice(0, 3);
+  }
+
+  function travelCta(b, acc, ctx) {
+    var tt = travelCfg(acc);
+    var tpl = isDomestic(b) ? (tt.cta_domestic || tt.cta_dm) : (tt.cta_dm || tt.cta_domestic);
+    return fill(tpl, ctx).replace(/\[\s*키티\s*혹은\s*키티\s*\]/g, "[ 키티 ]");
+  }
+
+  function travelJp(acc, kind, ctx, domestic) {
+    var tt = travelCfg(acc);
+    var map = {
+      hook: tt.jp_hook, main: tt.jp_main, route: tt.jp_main, spot: tt.jp_main,
+      tip: tt.jp_tip,
+      cta: domestic ? (tt.jp_cta_domestic || tt.jp_cta) : tt.jp_cta,
+      save: domestic ? (tt.jp_save_domestic || tt.jp_save) : tt.jp_save
+    };
+    var tpl = map[kind] || "";
+    return tpl ? fill(tpl, ctx || {}) : "";
+  }
+
   function seasonNow() {
     var m = new Date().getMonth() + 1;
     if (m >= 3 && m <= 5) return "봄";
@@ -195,6 +256,8 @@
     var place = shortPlace(b, acc) || (acc.id === "appletrip" ? "현지" : "매장");
     return {
       title: b.title || "이 제품",
+      title_short: tripTitle(b.title) || b.title || "이 여행",
+      place_ja: jpPlaceOf(b),
       place: place,
       price: price || "이 가격",
       season: seasonNow(),
@@ -240,7 +303,7 @@
   var KEYCAP = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣"];
   var BRAND_STOP = /^(헬로키티|키티|산리오|에디션|세트|신상|추천|추천템|정보|총정리|한정|콜라보|출시|리뷰)$/;
   var DOMESTIC_RE = /(서울|부산|대구|인천|광주|대전|울산|제주|국내|한국|이마트|롯데|신세계|현대백화점|올리브영|다이소|샤로수길|성수|홍대|강남|명동|해운대|광안리)/;
-  var OVERSEAS_RE = /(도쿄|오사카|교토|후쿠오카|삿포로|나고야|오다이바|하라주쿠|신주쿠|시부야|긴자|이케부쿠로|일본|돈키호테|엔|¥|ドンキ|東京|大阪|お台場)/;
+  var OVERSEAS_RE = /(도쿄|오사카|교토|후쿠오카|삿포로|나고야|오다이바|하라주쿠|신주쿠|시부야|긴자|이케부쿠로|일본|돈키호테|엔화|\d[\d,]*\s*엔|¥|ドンキ|東京|大阪|お台場)/;
 
   function capCfg(acc) { return (acc && acc.caption) || {}; }
 
@@ -265,21 +328,25 @@
   function capCtx(b, acc) {
     var place = shortPlace(b, acc) || "";
     if (!cleanPlace(place)) place = "";
-    var title = (b.url || b.memo) ? (b.title || "") : "";
-    if (!title) title = "이 제품";
+    var raw = tripTitle(b.title);
+    if (!raw || raw === "링크") raw = "";
+    var title = raw || (acc.id === "appletrip" ? "이 코스" : "이 제품");
+    var kw = String(b.keyword || "").replace(/[!?~.,。\s]+$/g, "");
+    if (!kw || kw === "링크") kw = acc.cta_keyword || "키티";
     return {
       title: title,
-      title_short: title.replace(/\s*(정보\s*총정리|총정리|정보|리스트|모음)$/, ""),
+      title_short: (title.replace(/\s*(정보\s*총정리|총정리|정보|리스트|모음)$/, "") || title),
       place: place,
       price: b.prices[0] || "",
       discount: b.discounts[0] || "",
       gift: factValue(b, "증정"),
       source: (b.source && b.source.type !== "참고 링크") ? b.source.label : "",
       brand: brandOf(b),
-      keyword: (b.url || b.memo) && b.keyword && b.keyword !== "링크" ? b.keyword : (acc.cta_keyword || "키티"),
+      keyword: kw,
       benefit: /공동구매/.test(b.lines.join(" ")) ? "공동구매 특별가로 구매할 수 있는" : "바로 구매할 수 있는",
       season: seasonNow(),
-      category: acc.id === "appletrip" ? "여행템" : "키티템"
+      category: acc.id === "appletrip" ? "여행템" : "키티템",
+      place_ja: jpPlaceOf(b)
     };
   }
 
@@ -378,6 +445,7 @@
   }
 
   function appletripCaption(b, acc) {
+    if (isTravelContent(b)) return appletripTravelCaption(b, acc);
     var c = capCfg(acc), ctx = capCtx(b, acc), domestic = isDomestic(b);
     var out = [];
 
@@ -426,6 +494,56 @@
     return out.join("\n");
   }
 
+  /* 여행·코스·스팟형 캡션 — 동선·필수 스팟·현실 꿀팁 → 저장·DM CTA.
+     제품 판매 안내(구매처·재고·구매 링크) 문구는 쓰지 않는다. */
+  function appletripTravelCaption(b, acc) {
+    var tt = travelCfg(acc), ctx = capCtx(b, acc), domestic = isDomestic(b);
+    var spots = travelSpots(b), tips = travelTips(acc, ctx), out = [];
+
+    out.push(fill(domestic ? (tt.hook_domestic || tt.hook_japan) : tt.hook_japan, ctx));
+    out.push("");
+
+    var body = [];
+    if (tt.body_main) body.push(fill(tt.body_main, ctx));
+    if (tt.body_tip) body.push(fill(tt.body_tip, ctx));
+    body.forEach(function (line, i) {
+      if (i) out.push("");
+      out.push(line);
+    });
+    if (body.length) out.push("");
+
+    if (spots.length) {
+      if (tt.spots_head) out.push(fill(tt.spots_head, ctx));
+      spots.forEach(function (s) { out.push("✔️ " + s); });
+      out.push("");
+    }
+
+    if (ctx.place && tt.info_place) { out.push(fill(tt.info_place, ctx)); out.push(""); }
+
+    if (tips.length) {
+      if (tt.tip_head) out.push(fill(tt.tip_head, ctx));
+      tips.slice(0, spots.length ? 2 : 3).forEach(function (t) { out.push("✔️ " + t); });
+      out.push("");
+    }
+
+    if (tt.caution && !domestic) { out.push(fill(tt.caution, ctx)); out.push(""); }
+
+    out.push(travelCta(b, acc, ctx));
+    out.push("");
+    out.push(fill((domestic ? (tt.footer_domestic || tt.footer_japan) : tt.footer_japan) || acc.signature, ctx));
+
+    if (!domestic) {
+      out.push("");
+      ["hook", "main", "tip", "cta", "save"].forEach(function (kind) {
+        var line = travelJp(acc, kind, ctx, domestic);
+        if (line) out.push(line);
+      });
+    }
+
+    while (out.length && out[out.length - 1] === "") out.pop();
+    return out.join("\n");
+  }
+
   function benefitParts(b) {
     var parts = [];
     if (b.prices[0]) parts.push(b.prices[0]);
@@ -448,6 +566,7 @@
   function ctaText(b, acc) {
     if (acc.id === "appletrip") {
       var ac = capCfg(acc), actx = capCtx(b, acc);
+      if (isTravelContent(b)) return travelCta(b, acc, actx);
       var atpl = (isSpot(b) || isDomestic(b)) ? (ac.cta_domestic || ac.cta_dm) : (ac.cta_dm || acc.cta_caption);
       return fill(atpl, actx).replace(/\[\s*키티\s*혹은\s*키티\s*\]/g, "[ 키티 ]");
     }
@@ -522,12 +641,17 @@
 
   function hookLines(b, acc) {
     var ctx = ctxFor(b, acc);
+    var travel = acc.id === "appletrip" && isTravelContent(b);
     var list = [];
-    (acc.opening || []).forEach(function (t) {
+    ((travel ? acc.travel_opening : acc.opening) || []).forEach(function (t) {
       var line = fill(t, ctx);
       if (line && list.indexOf(line) < 0) list.push(line);
     });
-    var fallback = [
+    var fallback = travel ? [
+      "일본 여행 계획 있다면 " + ctx.title_short + " 이 코스는 저장해두세요",
+      ctx.place + " 하루 코스, 이 순서로만 도세요",
+      "키티 좋아하면 " + ctx.title_short + " 은 그냥 지나칠 수 없죠"
+    ] : [
       "여러분! " + ctx.title + " 이거 하나 보려고 왔어요",
       "여러분! " + ctx.title + " 실물 먼저 보여드릴게요",
       ctx.place + "에서 " + ctx.title + " 발견했어요"
@@ -575,6 +699,7 @@
     }
 
     if (acc.id === "appletrip") {
+      if (isTravelContent(b)) return travelCutRows(b, acc, pf, g);
       if (pf.id === "longform") {
         rows = [
           { t: "오프닝 0~30초", shot: "가장 예쁜 장면 → 이번 여행 동선 지도", kr: hook, jp: jpLine("hook", b, acc), sound: "현장음" },
@@ -625,6 +750,94 @@
     return rows;
   }
 
+  /* 코스형 컷 구성 — 동선 → 필수 스팟 → 현실 꿀팁 → 저장/댓글 CTA */
+  function travelCutRows(b, acc, pf, g) {
+    var ctx = capCtx(b, acc), domestic = isDomestic(b);
+    var hook = hookLines(b, acc)[0], cta = travelCta(b, acc, ctx);
+    var spots = travelSpots(b), tips = travelTips(acc, ctx);
+    var place = ctx.place || "현지";
+    var tip1 = tips[0] || "사람 몰리는 시간만 피해서 도는 게 제일 편해요";
+    var tip2 = tips[1] || "이동은 붙여서, 중간에 한 번 쉬어가기";
+    var tip3 = tips[2] || "사진은 낮에, 먹거리는 사람 빠지는 시간에";
+
+    // 중간 카드 2장 — 스팟을 적어 줬으면 스팟, 아니면 꿀팁·현장 컷으로 채운다.
+    var cards = [];
+    if (spots.length) {
+      cards.push({ shot: "필수 스팟 1 (제일 예쁜 앵글)", kr: spots[0], jp: travelJp(acc, "main", ctx, domestic) });
+      cards.push({ shot: "필수 스팟 2 (이동 12초 이내)", kr: spots[1] || tip3, jp: spots[1] ? travelJp(acc, "main", ctx, domestic) : travelJp(acc, "tip", ctx, domestic) });
+    } else {
+      cards.push({ shot: "현장 컷 + 꿀팁 자막", kr: tip1, jp: travelJp(acc, "tip", ctx, domestic) });
+      cards.push({ shot: "이동·대기 컷 + 꿀팁 자막", kr: tip2, jp: travelJp(acc, "main", ctx, domestic) });
+    }
+
+    var rows = [];
+    if (pf.id === "longform") {
+      rows = [
+        { t: "오프닝 0~30초", shot: "가장 예쁜 장면 → 이번 코스 전체 지도", kr: hook, jp: travelJp(acc, "hook", ctx, domestic), sound: "현장음" },
+        { t: "CH1", shot: "이동 → 첫 스팟 도착", kr: "동선은 " + place + "에서 시작해요", jp: travelJp(acc, "main", ctx, domestic), sound: "개찰구·안내방송" },
+        { t: "CH2", shot: cards[0].shot, kr: cards[0].kr, jp: cards[0].jp, sound: "현장음 + 낮은 BGM" },
+        { t: "CH3", shot: cards[1].shot, kr: cards[1].kr, jp: cards[1].jp, sound: "BGM 이동 구간만" },
+        { t: "엔딩", shot: "다음 코스 티저 1컷 + 저장 안내", kr: cta, jp: travelJp(acc, "save", ctx, domestic), sound: "BGM 살짝" }
+      ];
+    } else if (pf.id === "feed") {
+      rows = [
+        { t: "표지", shot: "동선 지도 + 대표 장면 한 컷", kr: hook, jp: travelJp(acc, "hook", ctx, domestic), sound: "" },
+        { t: "내지 1", shot: "코스 순서를 번호로 한 장에", kr: "오늘 코스는 이 순서로 ① → ② → ③", jp: travelJp(acc, "main", ctx, domestic), sound: "" },
+        { t: "내지 2", shot: cards[0].shot, kr: cards[0].kr, jp: cards[0].jp, sound: "" },
+        { t: "내지 3", shot: cards[1].shot, kr: cards[1].kr, jp: cards[1].jp, sound: "" },
+        { t: "마지막", shot: "댓글 키워드 + 기준일", kr: cta, jp: travelJp(acc, "cta", ctx, domestic), sound: "" }
+      ];
+    } else {
+      rows = [
+        { t: "0~3초", shot: "가장 예쁜 컷 1.5초 → 코스 지도", kr: hook, jp: travelJp(acc, "hook", ctx, domestic), sound: "현장음 우선" },
+        { t: "3~8초", shot: "이동 컷(지도 화살표) → 첫 스팟 입구", kr: "동선은 " + place + " 기준, 이 순서로만", jp: travelJp(acc, "main", ctx, domestic), sound: "개찰구·안내방송" },
+        { t: "8~16초", shot: cards[0].shot, kr: cards[0].kr, jp: cards[0].jp, sound: "현장음" },
+        { t: "16~24초", shot: cards[1].shot, kr: cards[1].kr, jp: cards[1].jp, sound: "BGM 이동 구간만" },
+        { t: "24~32초", shot: "혼잡·시간 꿀팁 자막", kr: tip3, jp: travelJp(acc, "tip", ctx, domestic), sound: "현장음" },
+        { t: "32~40초", shot: "CTA + 저장 안내", kr: cta, jp: travelJp(acc, "save", ctx, domestic), sound: "BGM 살짝" }
+      ];
+    }
+    return rows;
+  }
+
+  function travelNarration(b, acc, pf) {
+    var na = (acc.travel_narration || {}), ctx = capCtx(b, acc), domestic = isDomestic(b);
+    var hook = hookLines(b, acc)[0];
+    var cta = travelCta(b, acc, ctx);
+    var spots = travelSpots(b), tips = travelTips(acc, ctx);
+    var place = ctx.place || "";
+    var s1 = spots[0] || "";
+    var s2 = spots[1] || "";
+    var tip = tips[0] || "";
+
+    var nctx = {};
+    Object.keys(ctx).forEach(function (key) { nctx[key] = ctx[key]; });
+    nctx.place_line = place ? place + "에서 " : "";
+    nctx.spot1 = s1 || "첫 스팟";
+    nctx.spot2 = s2 || "다음 스팟";
+    nctx.tip = tip || "사람 몰리는 시간만 피해서 도는 것";
+
+    var k = [];
+    k.push(hook);
+    k.push(fill(na.open || "동선부터 볼게요. 이 순서로만 돌면 하루가 남아요.", nctx));
+    if (s1) k.push(fill(na.first || "첫 스팟은 {spot1} — 여기서 제일 오래 노는 걸 추천해요.", nctx));
+    if (s2) k.push(fill(na.second || "다음은 {spot2} — 이동 시간 아끼려면 바로 붙어서 도세요.", nctx));
+    if (tip) k.push(fill(na.tip || "꿀팁은 {tip}", nctx));
+    k.push(cta);
+
+    if (domestic) return [{ head: "나레이션 대본 (한국어)", lines: k }];
+    var j = [
+      travelJp(acc, "hook", ctx, false),
+      fill(na.jp_open || "", nctx),
+      travelJp(acc, "tip", ctx, false),
+      travelJp(acc, "cta", ctx, false)
+    ].filter(Boolean);
+    return [
+      { head: "나레이션 대본 (한국어)", lines: k },
+      { head: "ナレーション台本（日本語） — 자막·나레이션 병기 필수", lines: j }
+    ];
+  }
+
   function narrationBlocks(b, acc, pf) {
     var ctx = ctxFor(b, acc);
     var hooks = hookLines(b, acc);
@@ -650,6 +863,7 @@
     }
 
     if (acc.id === "appletrip") {
+      if (isTravelContent(b)) return travelNarration(b, acc, pf);
       var k = [];
       k.push(hooks[0]);
       k.push(call);
@@ -795,7 +1009,12 @@
     }
     if (acc.jp) notes.push("일본어 자막은 모든 컷에 병기한다(한국어 아래 같은 의미).");
     if (b.flags.sponsor) notes.push("협찬·제공 편은 캡션 첫 줄과 영상 내 자막에 #광고를 표시한다.");
-    notes.push("가격·재고·기간은 촬영일 기준으로 다시 확인하고, 바뀌었으면 자막도 고친다.");
+    if (acc.id === "appletrip" && isTravelContent(b)) {
+      notes.push("동선은 지도 화면으로 한 번 더 확인하고, 순서가 바뀌었으면 자막도 고친다.");
+      notes.push("운영 시간·입장 조건은 촬영일 기준으로 다시 확인한다.");
+    } else {
+      notes.push("가격·재고·기간은 촬영일 기준으로 다시 확인하고, 바뀌었으면 자막도 고친다.");
+    }
     return notes;
   }
 
@@ -831,6 +1050,13 @@
     out.push("");
     out.push("■ 이 계정 규칙 (반드시 지킬 것)");
     (acc.prompt_rules || []).forEach(function (r, i) { out.push((i + 1) + ". " + r); });
+    if (acc.id === "appletrip" && isTravelContent(b)) {
+      out.push("");
+      out.push("■ 이번 입력은 여행·코스·스팟형 — 지킬 것");
+      out.push("- 동선 → 필수 스팟 → 현실 꿀팁 순서로 쓴다. 상품을 소개하거나 판매를 안내하는 문장은 쓰지 않는다.");
+      out.push("- 일본어도 같은 내용으로: 商品紹介ではなく、コース・スポット・混雑情報として書く。");
+      out.push("- 모르는 곳은 '미확인'으로 두고, 가지 않은 곳을 다녀온 것처럼 쓰지 않는다.");
+    }
     if (acc.jp) {
       out.push("");
       out.push("■ 일본어 자막 병기 필수");
@@ -849,7 +1075,7 @@
     out.push("4) `capcut lint`·`capcut info`와 체크리스트(컷 순서·자막 오탈자·금액·기간)를 확인해 보고한다. 불일치가 있으면 완료라고 말하지 않는다.");
     out.push("");
     out.push("■ 금지");
-    out.push("- 확인되지 않은 가격·재고·발매일 단정, 근거 없는 최상급 표현('완판·최저가·1위·역대급').");
+    out.push("- 확인되지 않은 " + (acc.id === "appletrip" && isTravelContent(b) ? "가격·발매일·운영 정보" : "가격·재고·발매일") + " 단정, 근거 없는 최상급 표현('완판·최저가·1위·역대급').");
     out.push("- 브랜드 공식 계정처럼 보이는 톤·로고, 다른 계정 영상 무단 재편집.");
     if (acc.jp) out.push("- 일본어 자막 생략, 임의 번역으로 지명·금액 표기 틀리기.");
     out.push("");
