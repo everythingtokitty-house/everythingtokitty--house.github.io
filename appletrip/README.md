@@ -6,7 +6,7 @@
 - 산리오 공식 매장 디렉터리(stores.sanrio.co.jp) 145곳 전수 수집 + Google Maps 실측 좌표·영업시간
 - 매장 유형 필터(산리오 샵 / 산리오 하우스 / 카페·푸드 / 아울렛 / 돈키호테 / 키디랜드 / 테마파크)
 - 지역 필터 9개(도쿄·오사카·교토·후쿠오카·나고야·삿포로·오키나와·수도권 근교·그 외) + 여행지 기준점 거리순 정렬 + 브라우저 GPS
-- 2026 겨울·홀리데이 시즌 신상 & 매장·돈키호테 한정판 22종 안내
+- 2026 겨울·홀리데이~연말연시 시즌 신상 & 매장·돈키호테 한정판 30종 안내 (2027 후쿠부쿠로, NEW YEAR PUROLAND 2027 포함)
 - 인스타그램 바로가기: 상단 슬림 배너 + 하단 2열 카드(`@apple_spot_trip` · `@everything_to_kitty`)
 
-데이터: `data/shops.json` (같은 내용을 `data/shops.js` 에 `window.__APPLETRIP_DATA__` 로도 넣어 오프라인·file:// 에서도 동작)
+데이터 기준일: 2026-12-10 · 데이터: `data/shops.json` (같은 내용을 `data/shops.js` 에 `window.__APPLETRIP_DATA__` 로도 넣어 오프라인·file:// 에서도 동작)
