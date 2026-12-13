@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>비더레인보우 블로그·클립 공동 작업실</title>
-<meta name="description" content="비더레인보우 네이버 블로그와 클립을 함께 발행하는 공동 작업실 — 제품별 초안·클립 문안·사진 영상 링크·발행 현황">
+<meta name="description" content="비더레인보우 네이버 블로그와 클립을 함께 발행하는 공동 작업실 — 제품별 초안·SEO·GEO·AEO 키워드·클립 문안·사진 영상 링크·주간 체크리스트·발행 현황">
 <meta name="theme-color" content="#FBF8F2">
 <link rel="icon" href="./assets/logo-blue.jpg">
 <link rel="apple-touch-icon" href="./assets/logo-blue.jpg">
-<link rel="stylesheet" href="./styles.css?v=1797149738">
+<link rel="stylesheet" href="./styles.css?v=1797151009">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -34,6 +34,7 @@
   <div class="wrap tabs__in" role="tablist">
     <button class="tab is-active" role="tab" data-tab="studio" aria-selected="true">🗂 제품 작업실</button>
     <button class="tab" role="tab" data-tab="board" aria-selected="false">📊 발행 현황</button>
+    <button class="tab" role="tab" data-tab="week" aria-selected="false">🗓 주간 체크리스트</button>
     <button class="tab" role="tab" data-tab="guide" aria-selected="false">📌 같이 쓰는 규칙</button>
   </div>
 </nav>
@@ -43,13 +44,36 @@
   <!-- ============ 제품 작업실 ============ -->
   <section class="panel is-active" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
     <div class="intro">
-      <p class="intro__lead">제품을 고르면 <strong>블로그 초안 · 클립 문안 · 사진·영상 링크 · GPT 프롬프트</strong>가 한 화면에 나와요.</p>
-      <p class="intro__sub">초안은 그대로 복사해 네이버 블로그에 붙이고, <code>[사진 1: 파일명]</code> 자리에 같은 이름의 사진을 넣으면 됩니다.</p>
+      <p class="intro__lead">제품과 주제를 고르면 <strong>블로그 초안 · 클립 문안 · SEO·GEO·AEO 키워드 · 사진·영상 링크</strong>가 한 화면에 나와요.</p>
+      <p class="intro__sub">초안은 그대로 복사해 네이버 블로그에 붙이고, <code>[사진 1: 파일명]</code> 자리에 같은 이름의 사진을 넣으면 됩니다. 새 주제는 맨 아래 ‘✍️ 새 주제·키워드로 글 만들기’에서 바로 만들 수 있어요.</p>
     </div>
 
     <div class="chips" id="product-chips" role="tablist" aria-label="제품 선택"></div>
 
     <article class="card" id="product-card" aria-live="polite"></article>
+
+    <!-- 새 주제 만들기 -->
+    <section class="gen" id="gen" aria-labelledby="gen-title">
+      <div class="gen__head">
+        <h2 class="gen__title" id="gen-title">✍️ 새 주제·키워드로 글 만들기</h2>
+        <p class="gen__sub">주제와 키워드를 넣으면 <strong>제목 후보 3개 · 질문형 소제목 뼈대 · GEO 스펙 요약 · 사진 배치 · 맞춤 프롬프트</strong>가 바로 만들어져요. 위에서 고른 제품의 확인된 스펙과 드라이브 사진만 씁니다.</p>
+      </div>
+      <div class="gen__form" id="gen-form">
+        <label class="gen__field">
+          <span>주제</span>
+          <input id="gen-topic" type="text" placeholder="예: 12월 결혼식 하객 룩에 맞추는 진주 목걸이" autocomplete="off">
+        </label>
+        <label class="gen__field">
+          <span>타깃 키워드</span>
+          <input id="gen-kw" type="text" placeholder="예: 하객 목걸이, 진주 목걸이 데일리" autocomplete="off">
+        </label>
+        <div class="gen__acts">
+          <button type="button" class="btn btn--accent" id="gen-run">만들기</button>
+          <button type="button" class="btn btn--ghost" id="gen-clear">비우기</button>
+        </div>
+      </div>
+      <div id="gen-out" aria-live="polite"></div>
+    </section>
   </section>
 
   <!-- ============ 발행 현황 ============ -->
@@ -91,11 +115,34 @@
     </details>
   </section>
 
+  <!-- ============ 주간 체크리스트 ============ -->
+  <section class="panel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+    <div class="intro">
+      <p class="intro__lead">이번 주에 둘이 해야 할 일을 <strong>‘주간 체크리스트’ 시트 탭</strong>과 실시간으로 같이 봐요.</p>
+      <p class="intro__sub">상태를 바꾸면 위 칸을 눌러 시트에서 체크할 수 있어요. 담당·요일·마감까지 같은 화면에서 확인됩니다.</p>
+    </div>
+
+    <div class="board-head">
+      <div class="board-state">
+        <span class="dot" id="week-dot" aria-hidden="true"></span>
+        <span id="week-text">체크리스트를 불러오는 중…</span>
+      </div>
+      <div class="board-actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="week-refresh">🔄 새로고침</button>
+        <a class="btn btn--accent btn--sm" id="week-sheet" href="https://docs.google.com/spreadsheets/d/1yM2Bqq1mh9hqIHjY_Ubq0nLXR3ttba-w_tbtc3oqGSg/edit" target="_blank" rel="noopener">📄 시트에서 보기</a>
+      </div>
+    </div>
+
+    <div class="week-progress" id="week-progress" aria-live="polite"></div>
+    <div class="week" id="week-list" aria-live="polite"></div>
+    <p class="hint">할 일을 추가하거나 순서를 바꾸려면 시트의 ‘주간 체크리스트’ 탭에서 고치면 됩니다. 대시보드는 1분마다 다시 읽어요.</p>
+  </section>
+
   <!-- ============ 가이드 ============ -->
   <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
     <div class="intro">
       <p class="intro__lead">둘이 함께 쓰는 페이지라, 문체와 규칙만 맞춰 두면 결과물이 흔들리지 않아요.</p>
-      <p class="intro__sub">아래 규칙은 은빈 님이 운영 중인 비더레인보우 블로그의 최근 글과 브랜드 무드보드에서 정리한 기준입니다.</p>
+      <p class="intro__sub">아래 규칙은 은빈 님이 운영 중인 비더레인보우 블로그의 최근 글과 브랜드 무드보드, 그리고 검색·AI 노출 기준(SEO·GEO·AEO)을 정리한 것입니다.</p>
     </div>
     <div class="guide-grid" id="guide-grid"></div>
   </section>
@@ -116,15 +163,15 @@
       <h2 id="code-title">📜 Apps Script 코드 (선택)</h2>
       <button type="button" class="modal__close" id="code-close" aria-label="닫기">✕</button>
     </div>
-    <p class="hint">시트를 열고 <strong>확장 프로그램 → Apps Script</strong>에 붙여 넣은 뒤, 웹 앱으로 배포하세요.</p>
+    <p class="hint">시트를 열고 <strong>확장 프로그램 → Apps Script</strong>에 붙여 넣은 뒤, 웹 앱으로 배포하세요. 발행 현황과 주간 체크리스트를 함께 저장합니다.</p>
     <pre class="code" id="code-body"></pre>
     <button type="button" class="btn btn--accent" id="code-copy">📋 코드 복사</button>
   </div>
 </div>
 
-<script src="./data/meta.js?v=1797149738"></script>
-<script src="./data/products-1.js?v=1797149738"></script>
-<script src="./data/products-2.js?v=1797149738"></script>
-<script src="./app.js?v=1797149738" defer></script>
+<script src="./data/meta.js?v=1797151009"></script>
+<script src="./data/products-1.js?v=1797151009"></script>
+<script src="./data/products-2.js?v=1797151009"></script>
+<script src="./app.js?v=1797151009" defer></script>
 </body>
 </html>
