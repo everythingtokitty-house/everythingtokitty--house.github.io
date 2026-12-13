@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14 08:24 KST",
+ "updatedAt": "2026-12-14 08:32 KST",
  "latestInvest": "2026-12-14",
  "latestRealestate": "2026-12-09",
  "counts": {
@@ -281,7 +281,7 @@
           ],
           [
            "온체인",
-           "**고래 지갑(대형 보유자) 합산 보유량이 일주일 새 약 4만 BTC(약 20억 달러) 감소**(5,100만 BTC → 5,060만 BTC, 샌티멘트, 알리 마르티네즈 12/12) · **단기 보유자 SOPR 0.99**(크립토퀀트 12/13) · **장기 보유자 SOPR 0.75**(0.60까지 떨어졌다 반등) · **1 BTC 미만 지갑은 2주간 1만 7,400 BTC 순매수**",
+           "**고래 지갑(대형 보유자) 합산 보유량이 일주일 새 약 4만 BTC(약 20억 달러) 감소**(510만 BTC → 506만 BTC, 샌티멘트, 알리 마르티네즈 12/12) · **단기 보유자 SOPR 0.99**(크립토퀀트 12/13) · **장기 보유자 SOPR 0.75**(0.60까지 떨어졌다 반등) · **1 BTC 미만 지갑은 2주간 1만 7,400 BTC 순매수**",
            "**큰손은 팔고 개인은 사는 구조**가 이어집니다. **SOPR 1.0은 '본전'** — 단기 보유자가 본전에 오면 파는 물량이 나오는 자리라, **0.99에서 1.0을 넘기느냐**가 반등 지속의 시험대입니다"
           ]
          ]
@@ -297,7 +297,7 @@
          "items": [
           {
            "depth": 0,
-           "text": "**오늘 09:00, 9주 연속 하락이 끝납니다 — 다만 다음 관문은 '보유자 평균 매입가 5만 1,000달러'입니다** — 비트코인은 지난주 **12/6 저점 4만 1,000달러대(업비트 56,950,000원)** 에서 **18~29% 반등**해 지금 **$47,778** 입니다. 주봉은 **63,508,000원($46,492)** 위에서 마감이 확실시돼 **10월 5일 주부터 이어진 9주 연속 하락(누적 -46.34%)이 끝납니다**. 2022년 5월 9주 연속(-37.07%)과 **길이에서 동률이던 기록을 깨는 첫 초록 주봉**입니다. 그런데 **위쪽은 이미 한 번 막혔습니다** — 이번 주 고점이 **12/9 $51,078(크라켓)·$51,134(코인베이스)** 였고, 그 자리가 **전체 보유자의 평균 매입가(실현가격) 약 $51,000** 입니다. 크립토퀀트는 **단기 보유자 SOPR이 0.99로 본전선까지 올라왔다**고 했고, **장기 보유자 SOPR도 0.75**(관측 기간 최저 0.60)로 **오래된 코인까지 손실을 확정해 파는 후기 투매 국면**입니다. 2022년에도 **9주 하락이 끝난 다음 주가 +1.57%였지만 4주 뒤에는 30% 더 빠졌습니다** — **연속 하락이 끝나는 것과 바닥이 오는 것은 다른 문제**입니다."
+           "text": "**오늘 09:00, 9주 연속 하락이 끝납니다 — 다만 다음 관문은 '보유자 평균 매입가 5만 1,000달러'입니다** — 비트코인은 지난주 **12/6 저점(크립토퀀트 기준 $40,500, 업비트 56,950,000원)** 에서 **18% 반등**해 지금 **$47,778** 이고, **12월 하락분의 약 29%를 되돌렸습니다**. 주봉은 **63,508,000원($46,492)** 위에서 마감이 확실시돼 **10월 5일 주부터 이어진 9주 연속 하락(누적 -46.34%)이 끝납니다**. 2022년 5월 9주 연속(-37.07%)과 **길이에서 동률이던 기록을 깨는 첫 초록 주봉**입니다. 그런데 **위쪽은 이미 한 번 막혔습니다** — 이번 주 고점이 **12/9 $51,078(크라켓)·$51,134(코인베이스)** 였고, 그 자리가 **전체 보유자의 평균 매입가(실현가격) 약 $51,000** 입니다. 크립토퀀트는 **단기 보유자 SOPR이 0.99로 본전선까지 올라왔다**고 했고, **장기 보유자 SOPR도 0.75**(관측 기간 최저 0.60)로 **오래된 코인까지 손실을 확정해 파는 후기 투매 국면**입니다. 2022년에도 **9주 하락이 끝난 다음 주가 +1.57%였지만 4주 뒤에는 30% 더 빠졌습니다** — **연속 하락이 끝나는 것과 바닥이 오는 것은 다른 문제**입니다."
           },
           {
            "depth": 1,
@@ -337,11 +337,11 @@
           },
           {
            "depth": 0,
-           "text": "**수급은 '고래 매도 · 개인 매수 · ETF는 주중에만 매수'로 갈렸습니다** — 지난 한 주 **고래 지갑은 약 4만 BTC(20억 달러)를 줄였습니다**(샌티멘트, 5,100만 → 5,060만 BTC). 반대로 **1 BTC 미만 지갑은 2주간 1만 7,400 BTC를 순매수**했고, **ETF는 주간 +5억 7,130만 달러로 6주 만에 순유입**으로 돌아섰습니다. 다만 **ETF 돈은 월~수에 다 들어오고 목·금에 다시 나갔습니다**(+8억 900만 → -2억 3,800만). 즉 **\"가격이 오른 뒤에 사는\" 돈이 아니라 \"가격이 빠진 자리에서 사는\" 돈**입니다. 여기에 **펀딩이 마이너스**(-0.00003%)이고 **미결제약정이 줄고 있어**(BTC -1.7%) **레버리지가 붙는 반등이 아니라는 점**도 확인됩니다. **현물 ETF가 오늘 밤 다시 열려 유입으로 재전환하는지**가 이번 주 방향의 첫 증거입니다."
+           "text": "**수급은 '고래 매도 · 개인 매수 · ETF는 주중에만 매수'로 갈렸습니다** — 지난 한 주 **고래 지갑은 약 4만 BTC(20억 달러)를 줄였습니다**(샌티멘트, 510만 → 506만 BTC). 반대로 **1 BTC 미만 지갑은 2주간 1만 7,400 BTC를 순매수**했고, **ETF는 주간 +5억 7,130만 달러로 6주 만에 순유입**으로 돌아섰습니다. 다만 **ETF 돈은 월~수에 다 들어오고 목·금에 다시 나갔습니다**(+8억 900만 → -2억 3,800만). 즉 **\"가격이 오른 뒤에 사는\" 돈이 아니라 \"가격이 빠진 자리에서 사는\" 돈**입니다. 여기에 **펀딩이 마이너스**(-0.00003%)이고 **미결제약정이 줄고 있어**(BTC -1.7%) **레버리지가 붙는 반등이 아니라는 점**도 확인됩니다. **현물 ETF가 오늘 밤 다시 열려 유입으로 재전환하는지**가 이번 주 방향의 첫 증거입니다."
           },
           {
            "depth": 1,
-           "text": "COINOTAG 2026-12-13(고래 보유량 5,100만→5,060만 BTC·4만 BTC·20억 달러·알리 마르티네즈·샌티멘트) https://kr.coinotag.com/bitcoin-btc-whales-sell-40000-btc-2-billion-week-4"
+           "text": "COINOTAG 2026-12-13(고래 보유량 510만→506만 BTC·4만 BTC·20억 달러·알리 마르티네즈·샌티멘트) https://kr.coinotag.com/bitcoin-btc-whales-sell-40000-btc-2-billion-week-4"
           },
           {
            "depth": 1,
@@ -992,7 +992,7 @@
         },
         {
          "depth": 0,
-         "text": "**코인 파생·옵션·온체인**: 시그비트 2026-12-14 08:18(Deribit 총 미결제 469,140 BTC·$22.38B·풋콜 0.792·DVOL 66.4·12/18 $1.51B 최대 고통 $51,000·ATM IV 63.2%·12/25 $9.81B 최대 고통 $64,000·12/14 $152.8M $47,000) https://sigbtc.pro/ko/data/options/btc · 맥스비트 2026-12-13(주봉 시가 $46,428.48/$46,390.51·12/9 고점 $51,134.41·12/11 저점 $45,617.02·2022년 9주 뒤 +1.53% 뒤 4주 -30.18%·ETF 주간 +5억 7,130만·FBTC +6억 610만) https://maxbit.cc/news/bitcoin-weekly-close-nine-week-losing-streak · BTC타이밍 2026-12-13(실현가격 약 $51,000·SOPR 13일 0.942·큰손 4만 BTC·1 BTC 미만 1만 7,400 BTC) https://btctiming.com/blog/weekly-review-2026-12-13 · 크립토퀀트 2026-12-13(단기 보유자 SOPR 0.88→0.99·장기 보유자 0.75/0.60) https://cryptoquant.com/insights/quicktake/6b1f05e10a7fe14746f12be7-STH-SOPR-Tests-the-10-Line-as-Long-Term-Holders-Capitulate · Kriptofoni 2026-12-13(단기 보유자 14일 평균 손실 4.2%·2022년 6월 3.6%·FTX 2.9%) https://www.kriptofoni.com/en/bitcoin-short-term-holders-selling-at-loss/ · COINOTAG 2026-12-13(고래 5,100만→5,060만 BTC·4만 BTC·20억 달러) https://kr.coinotag.com/bitcoin-btc-whales-sell-40000-btc-2-billion-week-4 · COINMAG 2026-12-13(ETF 월~수 +8억 930만·목~금 -2억 3,800만·유출의 32% 회복) https://coinmag.org/ko/news/bitcoin-whales-shed-nearly-2-billion-in-a-week-as-bottom-talk-divides-analysts · 코인데스크 2026-12-12(4만 8,000달러 회복·9주 하락 마감 눈앞·ETF 1억 9,720만 유출) https://www.coindesk.com/ko/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide · Simply Bitcoin 2026-12-14(9주 -46.34%·$86,480→$46,408·10주 기록 조건 $46,492) https://simplybitcoin.com/news/bitcoin-ties-its-worst-weekly-losing-streak-ever-sunday-close-decides-a-tenth · ZDNet 2026-12-12(9주 -46%·10주 연속 하락 위기·양자 우려·4년 사이클) https://zdnet.co.kr/view/?no=20261212084031 · 김대영 위클리비트코인 2026-12-13(구글 퀀텀AI·KTH 13대 네트워크 21초·거래소 60만 4,432 BTC 이동·양자내성 예비 설계안·12/14 09:00 주봉 $46,492·1월 추가 인상 확률 80.4%·11월 CPI 3.7%) https://bitcoin-university.beehiiv.com/p/weekly-bitcoin-2026-december-week2 · 토큰포스트 2026-12-13 14:52(단기 보유자 바이낸스·코인베이스 유입 9만 7,600→2만 2,040개·SOPR 7일선 0.99) https://www.tokenpost.kr/news/cryptocurrency/454194"
+         "text": "**코인 파생·옵션·온체인**: 시그비트 2026-12-14 08:18(Deribit 총 미결제 469,140 BTC·$22.38B·풋콜 0.792·DVOL 66.4·12/18 $1.51B 최대 고통 $51,000·ATM IV 63.2%·12/25 $9.81B 최대 고통 $64,000·12/14 $152.8M $47,000) https://sigbtc.pro/ko/data/options/btc · 맥스비트 2026-12-13(주봉 시가 $46,428.48/$46,390.51·12/9 고점 $51,134.41·12/11 저점 $45,617.02·2022년 9주 뒤 +1.53% 뒤 4주 -30.18%·ETF 주간 +5억 7,130만·FBTC +6억 610만) https://maxbit.cc/news/bitcoin-weekly-close-nine-week-losing-streak · BTC타이밍 2026-12-13(실현가격 약 $51,000·SOPR 13일 0.942·큰손 4만 BTC·1 BTC 미만 1만 7,400 BTC) https://btctiming.com/blog/weekly-review-2026-12-13 · 크립토퀀트 2026-12-13(단기 보유자 SOPR 0.88→0.99·장기 보유자 0.75/0.60) https://cryptoquant.com/insights/quicktake/6b1f05e10a7fe14746f12be7-STH-SOPR-Tests-the-10-Line-as-Long-Term-Holders-Capitulate · Kriptofoni 2026-12-13(단기 보유자 14일 평균 손실 4.2%·2022년 6월 3.6%·FTX 2.9%) https://www.kriptofoni.com/en/bitcoin-short-term-holders-selling-at-loss/ · COINOTAG 2026-12-13(고래 510만→506만 BTC·4만 BTC·20억 달러) https://kr.coinotag.com/bitcoin-btc-whales-sell-40000-btc-2-billion-week-4 · COINMAG 2026-12-13(ETF 월~수 +8억 930만·목~금 -2억 3,800만·유출의 32% 회복) https://coinmag.org/ko/news/bitcoin-whales-shed-nearly-2-billion-in-a-week-as-bottom-talk-divides-analysts · 코인데스크 2026-12-12(4만 8,000달러 회복·9주 하락 마감 눈앞·ETF 1억 9,720만 유출) https://www.coindesk.com/ko/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide · Simply Bitcoin 2026-12-14(9주 -46.34%·$86,480→$46,408·10주 기록 조건 $46,492) https://simplybitcoin.com/news/bitcoin-ties-its-worst-weekly-losing-streak-ever-sunday-close-decides-a-tenth · ZDNet 2026-12-12(9주 -46%·10주 연속 하락 위기·양자 우려·4년 사이클) https://zdnet.co.kr/view/?no=20261212084031 · 김대영 위클리비트코인 2026-12-13(구글 퀀텀AI·KTH 13대 네트워크 21초·거래소 60만 4,432 BTC 이동·양자내성 예비 설계안·12/14 09:00 주봉 $46,492·1월 추가 인상 확률 80.4%·11월 CPI 3.7%) https://bitcoin-university.beehiiv.com/p/weekly-bitcoin-2026-december-week2 · 토큰포스트 2026-12-13 14:52(단기 보유자 바이낸스·코인베이스 유입 9만 7,600→2만 2,040개·SOPR 7일선 0.99) https://www.tokenpost.kr/news/cryptocurrency/454194"
         },
         {
          "depth": 0,
