@@ -318,12 +318,16 @@
   function parseGviz(res) {
     var table = res && res.table;
     if (!table || !table.rows) return [];
-    var cols = (table.cols || []).map(function (c) { return c.label || ""; });
-    var head = table.rows.length ? table.rows[0].c.map(function (cell) { return cell ? String(cell.v || "") : ""; }) : cols;
-    return table.rows.slice(1).map(function (row) {
+    var labels = (table.cols || []).map(function (c) { return c && c.label ? String(c.label) : ""; });
+    var hasLabels = labels.filter(Boolean).length >= 3;
+    var rows = table.rows;
+    // 구글 시트는 첫 줄을 머리글로 인식하면 cols.label에 이름을 넣고 rows에는 데이터만 준다.
+    var head = hasLabels ? labels : (rows.length ? rows[0].c.map(function (cell) { return cell ? String(cell.v || "") : ""; }) : []);
+    var body = hasLabels ? rows : rows.slice(1);
+    return body.map(function (row) {
       var o = {};
       (row.c || []).forEach(function (cell, i) {
-        o[head[i] || ("col" + i)] = cell && cell.v != null ? String(cell.v) : "";
+        o[head[i] || ("col" + i)] = cell ? (cell.f != null ? String(cell.f) : (cell.v != null ? String(cell.v) : "")) : "";
       });
       return o;
     }).filter(function (o) { return o["제품ID"]; });
