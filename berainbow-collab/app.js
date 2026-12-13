@@ -227,7 +227,7 @@
       '<button type="button" class="btn btn--accent btn--sm" data-copy="blog">📋 전체 복사</button>' +
       "</div></div>" +
       '<div class="meta-row"><span class="pill">' + esc(b.title) + "</span>" +
-      '<span class="tagline">' + (b.body ? b.body.replace(/\s/g, "").length.toLocaleString() + "자" : "") + "</span></div>" +
+      '<span class="tagline">' + (b.body ? b.body.length.toLocaleString() + "자" : "") + "</span></div>" +
       '<div class="draft" id="draft-body">' + formatDraft(b.body || "") + "</div>" +
       '<div class="more"><button type="button" class="btn btn--ghost btn--sm" id="draft-more">펼쳐 보기</button></div>' +
       (b.note ? '<p class="note">✍️ ' + esc(b.note) + "</p>" : "") +
@@ -945,7 +945,7 @@
     var doing = rows.filter(function (r) { return String(r["상태"] || "").trim() === "진행 중"; }).length;
     var total = rows.length;
     el.innerHTML = total
-      ? '<b>' + done + " / " + total + " 완료</b><span class=\"tagline\">진행 중 " + doing + "개</span>" +
+      ? '<b>' + done + " / " + total + " 완료</b><span class=\"tagline\">· 진행 중 " + doing + "개</span>" +
         '<span class="check__bar"><i style="width:' + Math.round(done / total * 100) + '%"></i></span>'
       : "";
   }
