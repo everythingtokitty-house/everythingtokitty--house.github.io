@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비더레인보우 블로그·클립 공동 작업실</title>
+<meta name="description" content="비더레인보우 네이버 블로그와 클립을 함께 발행하는 공동 작업실 — 제품별 초안·클립 문안·사진 영상 링크·발행 현황">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="./assets/logo-blue.jpg">
+<link rel="apple-touch-icon" href="./assets/logo-blue.jpg">
+<link rel="stylesheet" href="./styles.css?v=1797149107">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <div class="brand">
+      <img class="brand__logo" src="./assets/logo-blue.jpg" alt="" width="40" height="40">
+      <div class="brand__text">
+        <p class="brand__kicker">B.the rainbow</p>
+        <h1 class="brand__title">블로그 · 클립 공동 작업실</h1>
+      </div>
+    </div>
+    <nav class="quick" aria-label="바로가기">
+      <a class="qbtn" href="https://m.blog.naver.com/b_the_rainbow" target="_blank" rel="noopener">📝 네이버 블로그</a>
+      <a class="qbtn" href="https://clipcreators.naver.com/web" target="_blank" rel="noopener">🎬 클립 크리에이터</a>
+      <a class="qbtn" href="https://drive.google.com/drive/folders/1BD13YLD5tEUqd2WRrSBZIQzRX6qevSAg" target="_blank" rel="noopener">🗂 드라이브</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="화면 전환">
+  <div class="wrap tabs__in" role="tablist">
+    <button class="tab is-active" role="tab" data-tab="studio" aria-selected="true">🗂 제품 작업실</button>
+    <button class="tab" role="tab" data-tab="board" aria-selected="false">📊 발행 현황</button>
+    <button class="tab" role="tab" data-tab="guide" aria-selected="false">📌 같이 쓰는 규칙</button>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <!-- ============ 제품 작업실 ============ -->
+  <section class="panel is-active" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
+    <div class="intro">
+      <p class="intro__lead">제품을 고르면 <strong>블로그 초안 · 클립 문안 · 사진·영상 링크 · GPT 프롬프트</strong>가 한 화면에 나와요.</p>
+      <p class="intro__sub">초안은 그대로 복사해 네이버 블로그에 붙이고, <code>[사진 1: 파일명]</code> 자리에 같은 이름의 사진을 넣으면 됩니다.</p>
+    </div>
+
+    <div class="chips" id="product-chips" role="tablist" aria-label="제품 선택"></div>
+
+    <article class="card" id="product-card" aria-live="polite"></article>
+  </section>
+
+  <!-- ============ 발행 현황 ============ -->
+  <section class="panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+    <div class="intro">
+      <p class="intro__lead">구글 시트 <strong>‘비더레인보우 블로그·클립 공동 운영 현황’</strong>과 실시간으로 맞춰집니다.</p>
+      <p class="intro__sub">한쪽에서 상태를 바꾸면 1분 안에 여기에도 반영돼요. 시트는 두 사람 모두 편집 권한이 있습니다.</p>
+    </div>
+
+    <div class="board-head">
+      <div class="board-state">
+        <span class="dot" id="sync-dot" aria-hidden="true"></span>
+        <span id="sync-text">시트에 연결하는 중…</span>
+      </div>
+      <div class="board-actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="sync-refresh">🔄 새로고침</button>
+        <a class="btn btn--accent btn--sm" id="open-sheet" href="https://docs.google.com/spreadsheets/d/1yM2Bqq1mh9hqIHjY_Ubq0nLXR3ttba-w_tbtc3oqGSg/edit" target="_blank" rel="noopener">📄 시트 열기</a>
+      </div>
+    </div>
+
+    <div class="board" id="board-table" aria-live="polite"></div>
+
+    <details class="adv">
+      <summary>고급 · 대시보드에서 바로 저장하기 (선택)</summary>
+      <p class="hint">구글 시트에서 상태를 바꾸는 것이 가장 빠릅니다. 위 표의 <strong>✏️ 시트에서 바꾸기</strong>를 누르면 그 칸이 열려요.
+      아래 웹 앱 URL을 한 번 연결해 두면 대시보드 안에서도 저장할 수 있습니다.</p>
+      <ol class="steps">
+        <li>시트를 열고 <strong>확장 프로그램 → Apps Script</strong>를 누릅니다.</li>
+        <li><strong>📜 코드 보기</strong>로 아래 코드를 복사해 붙여 넣고 저장합니다.</li>
+        <li><strong>배포 → 새 배포 → 웹 앱</strong> · 실행 계정 ‘나’ · 액세스 ‘모든 사용자’로 배포합니다.</li>
+        <li>나온 웹 앱 URL을 아래 칸에 붙여 넣고 저장하면 끝!</li>
+      </ol>
+      <div class="adv-row">
+        <input id="gas-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" spellcheck="false">
+        <button type="button" class="btn btn--accent btn--sm" id="gas-save">저장</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="gas-code">📜 코드 보기</button>
+      </div>
+      <p class="hint" id="gas-state"></p>
+    </details>
+  </section>
+
+  <!-- ============ 가이드 ============ -->
+  <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+    <div class="intro">
+      <p class="intro__lead">둘이 함께 쓰는 페이지라, 문체와 규칙만 맞춰 두면 결과물이 흔들리지 않아요.</p>
+      <p class="intro__sub">아래 규칙은 은빈 님이 운영 중인 비더레인보우 블로그의 최근 글과 브랜드 무드보드에서 정리한 기준입니다.</p>
+    </div>
+    <div class="guide-grid" id="guide-grid"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>비더레인보우(B.the rainbow) · 네이버 블로그 <code>b_the_rainbow</code> · 클립 크리에이터</p>
+    <p class="foot__dim">이 페이지는 공동 작업용이라 개인 대시보드·정산 정보는 담지 않았습니다. 가격·재고는 발행 전에 스토어에서 한 번 더 확인해 주세요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="modal" id="code-modal" hidden>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="code-title">
+    <div class="modal__head">
+      <h2 id="code-title">📜 Apps Script 코드 (선택)</h2>
+      <button type="button" class="modal__close" id="code-close" aria-label="닫기">✕</button>
+    </div>
+    <p class="hint">시트를 열고 <strong>확장 프로그램 → Apps Script</strong>에 붙여 넣은 뒤, 웹 앱으로 배포하세요.</p>
+    <pre class="code" id="code-body"></pre>
+    <button type="button" class="btn btn--accent" id="code-copy">📋 코드 복사</button>
+  </div>
+</div>
+
+<script src="./data/meta.js?v=1797149107"></script>
+<script src="./data/products-1.js?v=1797149107"></script>
+<script src="./data/products-2.js?v=1797149107"></script>
+<script src="./app.js?v=1797149107" defer></script>
+</body>
+</html>
