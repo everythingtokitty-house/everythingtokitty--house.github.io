@@ -70,6 +70,7 @@ a{color:var(--blue-deep)}
 
 /* ---------- chips ---------- */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;-webkit-overflow-scrolling:touch}
+@media (min-width:720px){.chips{flex-wrap:wrap;overflow:visible}}
 .chip{
   flex:0 0 auto;display:flex;align-items:center;gap:7px;
   border:1px solid var(--line);background:#fff;border-radius:14px;
