@@ -292,7 +292,9 @@ def parse_file(path):
     date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
     weekday = m.group(4)
 
-    meta, headline = [], ""
+    # 헤더의 '  - '(들여쓴) 이어지는 줄은 meta로 잡히지 않는다. 원문 문장·수치를 잃지 않도록
+    # headerNotes에 그대로 보존한다(사이트 화면에는 그리지 않고, 검수 대조용으로만 남긴다).
+    meta, headline, header_notes = [], "", []
     for i, line in enumerate(lines):
         if line.startswith("**오늘의 한 줄:**"):
             chunk = [line]
@@ -309,6 +311,8 @@ def parse_file(path):
             if pm:
                 label, extra = pm.group(1).strip(), pm.group(2).strip()
             meta.append({"label": label, "extra": extra, "value": tidy(mm.group(2))})
+        elif line.strip() and not line.lstrip().startswith("#"):
+            header_notes.append(tidy(line))
 
     sections = split_sections(lines)
     items, extras, ideas, caveats = [], [], [], []
@@ -342,6 +346,7 @@ def parse_file(path):
         "weekday": weekday,
         "headline": headline,
         "meta": meta,
+        "headerNotes": header_notes,
         "items": items,
         "extras": extras,
         "ideas": ideas,

@@ -858,7 +858,8 @@ check("extras hero count", ecctx.eval("__text(__byClass('extras-count')[0])"),
 check("extras day groups", ecctx.eval("__byClass('extras-day').length"), len(BRIEFS))
 check("최근 2일 펼침", ecctx.eval("__byClass('extras-day').filter(function(d){return d.open}).length"), 2)
 check("extras blocks", ecctx.eval("__byClass('extra').length"), ALL_EXTRAS)
-check("ideas lists", ecctx.eval("__byClass('ideas-list').length"), len(BRIEFS))
+check("ideas lists", ecctx.eval("__byClass('ideas-list').length"),
+      len([b for b in BRIEFS if b["ideas"]]))
 check("extras view hides dates", ecctx.eval("document.getElementById('dates').hidden"), True)
 check("extras view keeps search", ecctx.eval("document.getElementById('brief-tools').hidden"), False)
 check("extras view hides cats", ecctx.eval("document.getElementById('cats').hidden"), True)
