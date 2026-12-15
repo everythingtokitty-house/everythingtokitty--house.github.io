@@ -421,7 +421,7 @@
       var reLines = [];
       reLines.push("**" + h.name + "** · " + (h.pyeong || "") + " " + (h.exclusiveArea || "") + " · " + (h.floor || "") + (h.facing ? " " + h.facing : ""));
       reLines.push("목표 **" + fmtWon(h.target) + "** / 최소 마지노선 **" + fmtWon(h.minValue) + "** · 12개월 실거래 " + ((lis.market && lis.market["12개월 매매"]) ? lis.market["12개월 매매"].replace("14건, ", "") : "") + "");
-      reLines.push("34평 매물 **" + (lis.listings34 || "92") + "건**(" + (lis.ratio34 || "24.7%") + ") 경쟁 중 · 조회 " + (lis.perf.views || "") + " · 관심 " + (lis.perf.interests || "") + " · 채팅 " + (lis.perf.chats || ""));
+      reLines.push((lis.listings34 ? "34평 매물 **" + lis.listings34 + "건**(" + (lis.ratio34 || "") + ") 경쟁 중 · " : "") + "조회 " + (lis.perf.views || "") + " · 관심 " + (lis.perf.interests || "") + " · 채팅 " + (lis.perf.chats || ""));
       panels.appendChild(summaryCard("우리집 부동산", "🏠", reLines, "realestate", "부동산 리포트 →"));
     }
     frag.appendChild(panels);
@@ -574,13 +574,13 @@
     var t3 = el("div", "tile");
     t3.appendChild(el("span", "tile-label", "사진"));
     t3.appendChild(el("span", "tile-value", (lis.photos || "-") + "장"));
-    t3.appendChild(el("span", "tile-note", "전부 야간 촬영" + (lis.videoSec ? " + 동영상 " + lis.videoSec + "초" : "") + " · 오션뷰 증명 사진 없음"));
+    t3.appendChild(el("span", "tile-note", lis.photoNote || (lis.videoSec ? "동영상 " + lis.videoSec + "초 포함" : "당근 등록 사진")));
     tiles.appendChild(t3);
 
     var t4 = el("div", "tile");
     t4.appendChild(el("span", "tile-label", "가격 좌표"));
     t4.appendChild(el("span", "tile-value", (lis.gapPct == null ? "-" : (lis.gapPct >= 0 ? "+" : "") + lis.gapPct.toFixed(1) + "%")));
-    t4.appendChild(el("span", "tile-note", "34평 12개월 중앙값 " + (lis.marketMedianText || "-") + " 대비 · 시장 최상단 호가"));
+    t4.appendChild(el("span", "tile-note", "34평 12개월 중앙값 " + (lis.marketMedianText || "-") + " 대비"));
     tiles.appendChild(t4);
     card.appendChild(tiles);
 
