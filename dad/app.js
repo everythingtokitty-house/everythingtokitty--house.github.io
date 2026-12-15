@@ -131,15 +131,21 @@
   }
 
   function loadData() {
-    return fetch("./data/dad-briefs.json", { cache: "no-cache" })
-      .then(function (res) {
+    // fetch가 느리거나 멈추면 같은 빌드에서 만든 오프라인 사본(dad-briefs.js)으로 6초 뒤 넘어간다.
+    var fallback = window.__DAD_BRIEFS__ || null;
+    var stalled = new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error("timeout")); }, 6000);
+    });
+    return Promise.race([
+      fetch("./data/dad-briefs.json", { cache: "no-cache" }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
-      })
-      .catch(function () {
-        if (window.__DAD_BRIEFS__) return window.__DAD_BRIEFS__;
-        throw new Error("데이터를 불러오지 못했습니다.");
-      });
+      }),
+      stalled
+    ]).catch(function () {
+      if (fallback) return fallback;
+      throw new Error("데이터를 불러오지 못했습니다.");
+    });
   }
 
   /* ---------------- theme ---------------- */
