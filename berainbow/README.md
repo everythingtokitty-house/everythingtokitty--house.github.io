@@ -5,6 +5,7 @@
 - 사이트: https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/berainbow/
 - 브랜드 무드보드: https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/berainbow/moodboard.html (`moodboard.html` · `moodboard.css` · `moodboard.js` · `assets/logo-*.jpg`)
 - Codex용 가이드: `moodboard-guide.md`(배포본 = `work/berainbow-moodboard-guide.md`)
+- 윤아 공동 대시보드(둘이 같이 보는 블로그·클립 공동 작업실): https://everythingtokitty-house.github.io/everythingtokitty--house.github.io/berainbow-collab/ — 헤더 첫 버튼 `🤝 윤아 공동 대시보드`로 연결. **단방향**이라 공동 대시보드(`/berainbow-collab/`)에는 이 사업 대시보드로 가는 링크를 넣지 않는다.
 - 자동화 데이터: `./data/dashboard.json`
 - 데이터 생성: `python3 site/berainbow/tools/build_data.py` → `data/dashboard.json`, `data/dashboard.js`
 - 검수: `python3 tools/audit_berainbow.py`, `python3 tools/dom_smoke_test.py` (신규 상품 등록 → 새로고침 유지 → 삭제 포함)

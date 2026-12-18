@@ -148,6 +148,11 @@ h1, h2, h3, h4, h5 { font-family: var(--sans); font-weight: 700; margin: 0; lett
 .hlink--tiktok:hover, .hlink--youtube:hover { color: #fff; border-color: #fff; }
 .hlink--moodboard { border-color: rgba(201, 169, 107, 0.6); color: #F6EBD6; }
 .hlink--moodboard:hover { color: #fff; border-color: var(--gold-3); background: rgba(201, 169, 107, 0.24); }
+.hlink--collab {
+  border-color: rgba(167, 219, 235, 0.78); color: #E2F6FD;
+  background: rgba(167, 219, 235, 0.16); font-weight: 600;
+}
+.hlink--collab:hover { color: #fff; border-color: #fff; background: rgba(167, 219, 235, 0.30); }
 
 /* ---------- 탭 ---------- */
 .tab-bar {
