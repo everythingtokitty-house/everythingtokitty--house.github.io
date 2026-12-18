@@ -226,7 +226,7 @@
           esc(it.imageUrl) +
           '" alt="' +
           esc(it.title) +
-          '" loading="lazy" decoding="async">' +
+          '" decoding="async">' +
           '<span class="media-hint">🔍 크게 보기</span>' +
           "</button>";
       }
