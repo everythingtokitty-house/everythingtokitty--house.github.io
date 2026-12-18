@@ -1,0 +1,8 @@
+{
+  "name": "🎀 방구석키티 자료나눔",
+  "short_name": "키티 자료나눔",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFF5F7"
+}
