@@ -118,12 +118,17 @@ def tidy(value: str) -> str:
 
 
 def split_sections(lines):
-    """[{no, title, lines}] — '## 1.' 형태의 섹션으로 나눈다."""
+    """[{no, title, lines}] — '## 1.' 형태의 섹션으로 나눈다.
+
+    번호 없는 '## 제목' 섹션(예: '## 검증에 사용한 핵심 출처 목록')도 no=None으로 모아 둔다.
+    내용을 사이트에 그리지 않고 검수 대조용(headerNotes)으로만 보존하기 위해서다.
+    """
     sections, cur = [], None
     for line in lines:
-        m = re.match(r"^##\s+(\d)\.\s*(.*)$", line)
+        m = re.match(r"^##\s+(?:(\d)\.\s*)?(.*)$", line)
         if m:
-            cur = {"no": int(m.group(1)), "title": m.group(2).strip(), "lines": []}
+            no = int(m.group(1)) if m.group(1) else None
+            cur = {"no": no, "title": m.group(2).strip(), "lines": []}
             sections.append(cur)
         elif cur is not None:
             cur["lines"].append(line)
@@ -294,7 +299,9 @@ def parse_file(path):
 
     # 헤더의 '  - '(들여쓴) 이어지는 줄은 meta로 잡히지 않는다. 원문 문장·수치를 잃지 않도록
     # headerNotes에 그대로 보존한다(사이트 화면에는 그리지 않고, 검수 대조용으로만 남긴다).
-    meta, headline, header_notes = [], "", []
+    # 첫 줄(제목 '2026.12.20(일)' 등)의 날짜 표기도 같았지만 화면에는 date 필드로만 쓰이므로
+    # 원문 표기를 검수 대조용으로 함께 남긴다.
+    meta, headline, header_notes = [], "", ([tidy(head)] if head.strip() else [])
     for i, line in enumerate(lines):
         if line.startswith("**오늘의 한 줄:**"):
             chunk = [line]
@@ -337,6 +344,19 @@ def parse_file(path):
             ideas = parse_list(section["lines"], ordered=True)
         elif section["no"] == 5:
             caveats = parse_list(section["lines"], ordered=False)
+        else:
+            # 번호 없는 참고 섹션 — 화면에 그리지 않고 검수 대조용으로만 보존
+            body = tidy("\n".join(section["lines"]))
+            if body:
+                header_notes.append(f"## {section['title']}\n{body}" if section["title"] else body)
+
+    # 번호 5라도 '· ' 글머리 등으로 parse_list 결과가 비면(사이트에 표시할 주의 항목이 아님)
+    # 같은 방식으로 원문을 검수 대조용으로 보존한다.
+    for section in sections:
+        if section["no"] == 5 and not caveats:
+            body = tidy("\n".join(section["lines"]))
+            if body:
+                header_notes.append(f"## {section['title']}\n{body}" if section["title"] else body)
 
     for idx, entry in enumerate(extras):
         entry["id"] = f"{date}-extra-{idx + 1}"
