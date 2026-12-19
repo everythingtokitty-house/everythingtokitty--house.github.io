@@ -19,7 +19,7 @@
     cafe: { label: "카페·푸드", emoji: "☕", color: "#e08a2e" },
     outlet: { label: "아울렛", emoji: "🏷️", color: "#2f8f86" },
     kiddy: { label: "키디랜드", emoji: "🧸", color: "#4a7fd8" },
-    park: { label: "테마파크", emoji: "🎡", color: "#7a54c9" },
+    park: { label: "테마파크·성지", emoji: "🎡", color: "#7a54c9" },
     donki: { label: "돈키호테", emoji: "🐧", color: "#1f5fa8" }
   };
 

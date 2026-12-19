@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFBF9">
-<title>🍎 일본 산리오·키티 샵 지도 &amp; 시즌 신상 가이드 · 애플트립</title>
-<meta name="description" content="애플트립(@apple_spot_trip) 일본 여행 나눔용 — 전국 산리오 직영·카페·아울렛·테마파크 106곳, 산리오 하우스 4곳, 돈키호테 18곳, 키디랜드까지 130곳 위치 지도. 내 주변 가까운 순 찾기와 2026 겨울·홀리데이 시즌 한정 신상품 안내.">
+<title>🍎 일본 산리오·키티 샵 &amp; 캐릭터 테마파크 지도 · 시즌 신상 가이드 · 애플트립</title>
+<meta name="description" content="애플트립(@apple_spot_trip) 일본 여행 나눔용 — 산리오 샵 95·산리오 하우스 4·카페 4·아울렛 5·테마파크·캐릭터 성지 14·돈키호테 18·키디랜드 2까지 일본 전국 142곳 위치 지도. 도쿄 디즈니랜드·디즈니씨·USJ·레고랜드·니지겐노모리·헬로키티 스마일/쇼박스·닌텐도 뮤지엄 포함, 내 주변 가까운 순 찾기와 2026 겨울·홀리데이 시즌 한정 신상품 안내.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="./styles.css?v=1797469809">
+<link rel="stylesheet" href="./styles.css?v=1797683160">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -21,7 +21,7 @@
       <span class="brand-mark" aria-hidden="true">🍎</span>
       <div class="brand-text">
         <p class="brand-kicker">@apple_spot_trip · 일본 여행 나눔용 가이드</p>
-        <h1 class="brand-title">일본 산리오·키티 샵 지도</h1>
+        <h1 class="brand-title">일본 산리오·키티 샵 &amp; 캐릭터 테마파크 지도</h1>
       </div>
     </div>
     <div class="header-actions">
@@ -36,7 +36,7 @@
 <nav class="mode-bar" aria-label="보기 전환">
   <div class="wrap mode-inner">
     <button type="button" class="mode-tab is-active" data-mode="map" id="tab-map">
-      <span aria-hidden="true">🗺️</span> 샵 지도 · 내 주변 찾기 <span class="count-badge" id="shop-total-badge">130</span>
+      <span aria-hidden="true">🗺️</span> 샵 지도 · 내 주변 찾기 <span class="count-badge" id="shop-total-badge">142</span>
     </button>
     <button type="button" class="mode-tab" data-mode="items" id="tab-items">
       <span aria-hidden="true">🎁</span> 지금 시즌 신상 · 한정판 <span class="count-badge" id="item-total-badge">22</span>
@@ -88,14 +88,14 @@
 
         <!-- 매장 유형 필터 -->
         <div class="cat-tabs" id="cat-tabs" role="group" aria-label="매장 유형 필터">
-          <button type="button" class="cat-tab is-active" data-cat="all">✨ 전체 <span class="cat-count" data-cat-count="all">130</span></button>
+          <button type="button" class="cat-tab is-active" data-cat="all">✨ 전체 <span class="cat-count" data-cat-count="all">142</span></button>
           <button type="button" class="cat-tab" data-cat="sanrio">🎀 산리오 샵 <span class="cat-count" data-cat-count="sanrio">95</span></button>
           <button type="button" class="cat-tab" data-cat="house">🏠 산리오 하우스 <span class="cat-count" data-cat-count="house">4</span></button>
           <button type="button" class="cat-tab" data-cat="cafe">☕ 카페·푸드 <span class="cat-count" data-cat-count="cafe">4</span></button>
           <button type="button" class="cat-tab" data-cat="outlet">🏷️ 아울렛 <span class="cat-count" data-cat-count="outlet">5</span></button>
           <button type="button" class="cat-tab" data-cat="donki">🐧 돈키호테 <span class="cat-count" data-cat-count="donki">18</span></button>
           <button type="button" class="cat-tab" data-cat="kiddy">🧸 키디랜드 <span class="cat-count" data-cat-count="kiddy">2</span></button>
-          <button type="button" class="cat-tab" data-cat="park">🎡 테마파크 <span class="cat-count" data-cat-count="park">2</span></button>
+          <button type="button" class="cat-tab" data-cat="park">🎡 테마파크·성지 <span class="cat-count" data-cat-count="park">14</span></button>
         </div>
 
         <!-- 검색 + 빠른 필터 -->
@@ -106,7 +106,7 @@
             <input
               type="search"
               id="search-input"
-              placeholder="매장명, 역, 지역, 한정판 검색 (예: 긴자, 하우스, 돈키, 코스메)…"
+              placeholder="매장·테마파크명, 역, 지역, 한정판 검색 (예: 긴자, 디즈니, USJ, 돈키)…"
               autocomplete="off"
               autocapitalize="off"
               spellcheck="false">
@@ -150,7 +150,7 @@
             <span><i class="dot dot-cafe"></i>카페·푸드</span>
             <span><i class="dot dot-outlet"></i>아울렛</span>
             <span><i class="dot dot-donki"></i>돈키호테</span>
-            <span><i class="dot dot-park"></i>키디랜드·테마파크</span>
+            <span><i class="dot dot-park"></i>키디랜드·테마파크·성지</span>
             <span><i class="dot dot-me"></i>기준 위치</span>
           </div>
         </div>
@@ -159,7 +159,7 @@
       <!-- 매장 리스트 패널 -->
       <div class="list-panel">
         <div class="list-meta">
-          <p class="result-count" id="result-count">매장 130곳</p>
+          <p class="result-count" id="result-count">매장 142곳</p>
           <p class="sort-hint" id="sort-hint">추천 순</p>
         </div>
         <div class="shop-list" id="shop-list"></div>
@@ -244,12 +244,13 @@
       <li>산리오 직영점 공통 신상도 매장별 취급·재고 차이가 있을 수 있어요.</li>
       <li>돈키호테·키디랜드 한정 상품은 산리오 직영점에서 판매하지 않아요.</li>
       <li>백화점 안 소형 산리오 코너는 지도 가독성을 위해 일부만 담았어요.</li>
+      <li>테마파크·캐릭터 성지 14곳은 각 시설 공식 사이트·운영 캘린더 기준(2026-12-19 확인)이며, 영업시간·휴관·요금은 방문 전 공식 안내를 확인해 주세요.</li>
     </ul>
   </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="./data/shops.js?v=1797469809"></script>
-<script src="./app.js?v=1797469809"></script>
+<script src="./data/shops.js?v=1797683160"></script>
+<script src="./app.js?v=1797683160"></script>
 </body>
 </html>
