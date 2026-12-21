@@ -1,16 +1,658 @@
 {
- "updatedAt": "2026-12-21 08:00 KST 기준",
- "latestDate": "2026-12-21",
+ "updatedAt": "2026-12-22 08:00 KST 기준",
+ "latestDate": "2026-12-22",
  "counts": {
-  "days": 31,
-  "items": 286,
-  "extras": 348,
-  "ideas": 98,
+  "days": 32,
+  "items": 295,
+  "extras": 366,
+  "ideas": 104,
   "todos": 5,
   "income": 22,
   "calendar": 40
  },
  "briefs": [
+  {
+   "date": "2026-12-22",
+   "weekday": "화",
+   "headline": "12월 21일은 **\"AI가 만든 것의 흔적\"과 \"새 AI의 공개 범위\"가 동시에 화제가 된 날**이었다. 故 이진우의 베스트셀러 **'브레인 악셀' 전문이 AI 작성 확률 96%·Q&A 100%**로 나왔다는 SBS '그것이 알고 싶다' 분석이 12/21 확산하며 검색 1위를 5시간 넘게 지켰고, 유재석 **'핑계고 시상식'은 공개 하루 만에 1,126만 뷰**를 돌파했다. 한국 시간 12/22 새벽엔 **앤트로픽이 Claude Opus 5.6·Sonnet 5.6**(무료 플랜 기본 모델은 Sonnet 5.6)을, 같은 날 **오픈AI는 초청제 Voyager·GPT-Ada**를 공개했고, **구글 애널리틱스 Ask Advisor에 구글 트렌드가 붙었다**. 마케터 쪽에선 **인스타그램 Edits가 가로·정사각형 편집**을 열었고, **유튜브가 쇼츠 조회수 0 오류**를 공식 인정했으며, SNS에서 뜬 **머랭롤이 3주 만에 편의점 4,900원 상품**이 됐다.",
+   "meta": [
+    {
+     "label": "조사 시점",
+     "extra": "",
+     "value": "2026-12-22 07:50 KST"
+    },
+    {
+     "label": "조사 대상",
+     "extra": "",
+     "value": "**2026-12-21 00:00 ~ 2026-12-22 07:50 KST** (월요일 하루 + 화요일 새벽)"
+    },
+    {
+     "label": "중복 제외",
+     "extra": "12/21 브리핑에서 다룸",
+     "value": "ABM '귀귀·강강술래' / 연세대 '전전냥이' / 이영애 미니스커트 / 네이버 패션 전용 물류센터 / '공식 사과문' 제목 낚시 광고 / WPP미디어 AI 검색광고 전망 / 오픈AI BSD 랭크 증명 주장 / 구글 딥마인드 닐 난다 사임 / 오픈AI '스카이다이브' 윈도우 / 앤트로픽 다중 에이전트 거버넌스 / HSBC AI 에이전트 차단 / 메타 뮤즈 비디오 2 / 산리오 팝업 누적 3만 명 / 유통 카운트다운 마케팅 / G마켓배송 오픈 / 틱톡 AutoCut·2026 리캡 / 유튜브 주간 기능 / 앤트로픽 사전학습 차단 반응 374건. 이전 브리핑에서 다룬 것: EU 틱톡 19.1억 유로 과징금(12/19) / '천천히 강렬하게' 파트 2(12/19) / 클로드 퀵 라이트(12/18) / 제미나이 헬륨(12/19) / GPT-Live-1.2(12/19) / 뮤즈 글리머 1.5(12/20) / 네이버 버드·모두의 AI(12/18) / 리센느 유튜브 크리에이터 순위(12/20, CU 협업과 다른 소식). → **새 소식만** 수록."
+    },
+    {
+     "label": "검증 원칙",
+     "extra": "",
+     "value": "`web_search` 스니펫만으로 날짜·수치를 쓰지 않고 기사 원문·기업 공식 페이지(Anthropic·OpenAI·Google 블로그)·도움말을 `web_fetch`로 직접 확인했습니다. 확인되지 않은 값은 **미확인**으로 적었습니다. 유튜브 순위는 **이거뜸**이 30분마다 수집한 기록(YouTube 공식 수치 아님), 검색 순위는 **구글 트렌드 한국 데이터를 집계한 서비스(매직오브트렌드·헤드라인데이·코리아트렌드보드)** 값입니다. X 게시 시각은 UTC를 KST(+9)로 환산해 적었습니다."
+    },
+    {
+     "label": "이 런의 외부 연결 상태",
+     "extra": "",
+     "value": "공개 웹(`web_search`·`web_fetch`) 정상, **X 검색(`xsearch`) 정상**(12/20~21 '브레인 악셀'·'허경환'·'Claude Opus 5.6'·'GPT-Ada Voyager'·'머랭롤'·'듀오링고 팝업' 게시물 수집, '천천히 강렬하게 파트3'는 0건 → 확인된 게시물만 인용)."
+    }
+   ],
+   "headerNotes": [
+    "# 🔥 마케터 모닝 트렌드 AI 브리핑 — 2026.12.22(화)",
+    "## 검증에 사용한 핵심 출처 목록 (참고용)\n· 이진우 브레인 악셀 AI 96%: https://www.hankyung.com/article/202612211638H · https://biz.heraldcorp.com/article/10975675 · https://www.munhwa.com/article/11640243 · https://view.asiae.co.kr/article/2026122108460784843 · https://www.nocutnews.co.kr/news/6624475 · https://www.magicorbtrend.com/day/2026-12-21 · https://www.koreatrendboard.com/ko/archive/2026-12-21 · https://x.com/focustimes_/status/2134880943425159653 · https://x.com/shoeue/status/2134861711429517773\n· 핑계고 시상식: https://isplus.com/article/view/isp202612210108 · https://www.osen.co.kr/article/G1112925758 · https://www.newsen.com/news_view.php?uid=202612211157172410 · https://www.starnewskorea.com/star/2026/12/21/2026122114103040899 · https://www.newspim.com/news/view/20261221000155 · https://www.fnnews.com/news/202612211059332876 · https://x.com/losic84/status/2135139915906109853\n· 천천히 강렬하게 파트3: https://www.starnewskorea.com/broadcast-drama/2026/12/21/2026122110274963256 · https://www.ytn.co.kr/_ln/0117_202612210943172119 · https://www.bntnews.co.kr/article/view/bnt202612210123 · https://www.wikitree.co.kr/articles/1185143 · https://www.insight.co.kr/news/586960 · https://igeotteum.com/chart/kr/2026-12-21 · https://igeotteum.com/chart/kr/2026-12-22 · https://x.com/movieitzy/status/2135139122818023680\n· 검색·인급동 집계: https://www.magicorbtrend.com/day/2026-12-21 · https://headline.day/daily/2026-12-21 · https://www.koreatrendboard.com/ko/archive/2026-12-21 · https://igeotteum.com/chart/kr/2026-12-21 · https://igeotteum.com/chart/kr/2026-12-22\n· 같은 날 단신: https://www.yna.co.kr/view/AKR20261221104200005 · https://news.sbs.co.kr/news/endPage.do?news_id=N1008902868 · https://www.news1.kr/entertain/celebrity-topic/6393844 · https://www.yna.co.kr/view/AKR20261221108300007 · https://www.osen.co.kr/article/G1112925781\n· 인스타그램 Edits: https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/ · https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/\n· 유튜브 쇼츠 0 오류: https://creatortimes.net/news/285-%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EC%87%BC%EC%B8%A0-%EC%A1%B0%ED%9A%8C%EC%88%98-0-%ED%91%9C%EC%8B%9C-%EA%B8%89%EA%B0%90-%EB%AC%B8%EC%A0%9C-%EC%9D%B8%EC%A7%80-%EC%88%98%EC%A0%95-%EC%A4%91-%EC%9B%90%EC%9D%B8-%EC%8B%9C%EC%A0%90%EC%9D%80-%EB%AF%B8%EA%B3%B5%EA%B0%9C · https://x.com/TeamYouTube/status/2134839620051382644 · https://support.google.com/youtube/thread/482113939\n· 머랭롤: https://www.hankyung.com/article/202612201085i · https://www.newsis.com/view/NISX20261214_0003907431 · https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04067206645679176\n· 실무 단신: https://www.donga.com/news/Economy/article/all/20261221/135238741/1 · https://www.mk.co.kr/news/business/12239451 · https://www.sidae.com/article/2026122111133969337 · https://www.fnnews.com/news/202612211601414684 · https://www.yna.co.kr/view/AKR20261214113800030 · https://www.yna.co.kr/view/AKR20261220013600030 · https://www.etnews.com/20261220000027 · https://creatortimes.net/news/275-%EB%84%A4%EC%9D%B4%EB%B2%84-%ED%81%B4%EB%A6%BD-%EB%B6%84%EC%84%9D-%EC%A7%80%ED%91%9C-12%EC%9B%94-17%EC%9D%BC-%EC%A7%91%EA%B3%84%EB%B6%84%EB%B6%80%ED%84%B0-%EA%B8%B0%EC%A4%80-%EB%B3%80%EA%B2%BD-%EB%85%B8%EC%B6%9C-%ED%81%B4%EB%A6%AD-%EC%A4%84-%EC%88%98-%EC%9E%88%EB%8B%A4 · https://notice.naver.com/notices/clipstudio/36031 · https://www.yna.co.kr/view/AKR20261221017600030 · https://www.viva100.com/article/20261221500107\n· Claude Opus 5.6·Sonnet 5.6: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 · https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6 · https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/ · https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html · https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution · https://www.anthropic.com/news/updating-claudes-constitution\n· OpenAI Voyager·GPT-Ada·GPT-6.2 Cyber: https://openai.com/index/voyager/ · https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html · https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html · https://www.advanceintelligence.ai/\n· Google Ask Advisor×Trends: https://blog.google/products/marketingplatform/analytics/google-trends-ask-advisor/ · https://support.google.com/analytics/answer/16675569?hl=en · https://ppc.land/is-it-just-us-google-analytics-now-checks-with-google-trends/ · https://opentools.ai/news/google-trends-ask-advisor-google-analytics-beta-explained\n· AI 단신: https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping · https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html · https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family · https://hol.org/blog/mistral-voxtral-3-1 · https://www.enewstoday.co.kr/news/articleView.html?idxno=2506595 · https://biz.newdaily.co.kr/site/data/html/2026/12/21/2026122150147.html"
+   ],
+   "items": [
+    {
+     "id": "2026-12-22-trend-1",
+     "no": 1,
+     "category": "trend",
+     "categoryLabel": "국내 화제",
+     "title": "故 이진우 '브레인 악셀' — AI 작성 확률 96%·Q&A 100%, \"사람 냄새 나는 문체로 바꿔 달라\"",
+     "checked": "**한국경제 2026-12-21 07:36(수정 07:50)** / **아시아경제 12/21 08:47** / **헤럴드경제 12/21 10:12** / **문화일보 12/21 14:46** / **노컷뉴스 12/20 13:15** / SBS '그것이 알고 싶다' 방송 **12/19** / **매직오브트렌드 12/21 '이진우' 최고 1위·10:40 첫 등장·5시간 30분** / **코리아트렌드보드 '이진우' 최고지수 47.0(1위)** / X 12/21 11:58~14:17 KST",
+     "summary": "SBS '그것이 알고 싶다'(12/19 방송)가 LEET(법학적성시험) 만점자로 알려진 故 이진우 씨의 자기계발서 **'브레인 악셀'**(지난 9월 출간, 자기계발 베스트셀러)을 AI 생성 문서 탐지 프로그램으로 분석 — **책 전문 96%, 독자 질의응답(Q&A) 부분만 따로 보면 100%**.\n분석을 맡은 **박유정 성균관대 언어·AI 대학원 교수**: \"AI 생성 검사는 인공지능이 쓸 만한 단어를 어느 정도 확률로 사용했는지, 단어의 연속성을 본다\"며 \"'브레인 악셀' 전문을 넣었을 때 96%로 엄청나게 높은 결과가 나왔다\"고 설명.\n출판계 증언: 22년 차 프리랜서 A씨는 이 씨로부터 원고 수정을 요청받았다며 **\"이상한 AI 문체를 사람 냄새 나는 문체로 바꿔 달라는 거였다\"**고 전함. 이 씨가 책을 낸 지 한 달도 안 돼 개정판 제작을 추진했다는 증언도 나옴(아시아경제: 9/1 초판 → 20일 만에 개정판). 한 출판사 관계자 \"마지막 2만부 한 게 개정판이 나온다고 해서 1만부를 추가로 찍어 둔 것\", **\"2만부 제작한 돈 2,400만 원 정도를 못 받았다\"**고 주장. 다른 관계자는 재고 약 1,000부가 남았다고 함.\n배경(헤럴드경제·아시아경제): 이 씨는 2024학년도 수능 국어 2등급·수학 1등급·영어 1등급으로 고려대 정치외교학과 진학, 2026학년도 수능에선 생명과학Ⅱ 1문항을 제외한 전 문항 정답으로 서울대 치의학과 입학, 올해 LEET 만점 후 책을 냄. AI 안경 커닝 등 부정행위 의혹이 제기되자 **11/19 수능 국어 실시간 풀이 검증을 예고했다가 나타나지 않았고, 같은 날 서울 강동구 숙박업소에서 숨진 채 발견**. 서울경찰청은 \"공소권은 없지만 실체적 진실 확인을 위해 계속 수사하겠다\"고 밝힘.\n책 구매자 17명이 11/18 이 씨를 상대로 1인당 21만 4,850원(책값·위자료) 배상 소송을 냈다가 사망 다음 날인 11/20 취하(아시아경제).\n주의: **탐지 결과만으로 실제 AI 사용 여부·작성 분량을 단정할 수 없다**(문화일보·미주중앙일보).\n반응(X): 언론 기사 공유와 함께 \"리트 만점자 책도 AI…\"가 확산 — https://x.com/shoeue/status/2134861711429517773 (12/21 13:01 KST, 중앙일보 기사 공유) / https://x.com/focustimes_/status/2134880943425159653 (12/21 14:17 KST, 포커스타임스) / 정리 스레드 https://x.com/MilwardAlan/status/2134846050552963320 (12/21 11:58 KST) — 다만 이 스레드가 주장한 **교보문고·예스24 판매 중단, '미미미누' 영상 비공개 검토, 서울대 치의학대학원 입학 취소 논의는 공식 확인되지 않음(미확인)**.\n미확인 — 탐지 프로그램 이름·정확도, 실제 대필·AI 사용 여부(법적 판단 전), 서점 회수 여부.",
+     "whyHot": "① **\"리트 만점자·서울대 치대 수석\" 신화에 대한 반전** ② **96%·100%**라는 숫자 두 개 ③ **\"이상한 AI 문체를 사람 냄새 나는 문체로 바꿔 달라\"**는 한 문장의 후킹 ④ 출판업계 손실·개정판 같은 2차 서사 ⑤ 이미 사망·수사 중이라는 비극적 맥락.",
+     "insight": "**AI 문체는 '들킨다' — 대신 '다듬는 일'을 우리 병목으로 삼는다.** ①**AI 냄새 점검 3종**: 반복 접속사(\"또한·따라서\"), 균일한 문단 길이, 과도한 목록 나열 → 클로드 초안을 그대로 붙이지 말고 캡션·상세는 유저 말투로 한 번 더 ②**AI 사용 표기·검수 로그**를 남긴다(캐릭터모음집·방구석키티 AI 콘텐츠) ③**노틈 고객사 제안**: \"AI 문체 점검 체크리스트\" ④**콘텐츠 소재**: \"내 글이 AI 같다는 말 듣는 순간\" — 사람 냄새 나는 문장 예시 3개 ⑤수치·인용은 원문 대조(12/21 브리핑 '제목 낚시 광고'의 연장) ⑥**숏폼 훅**: \"이 책은 AI 검사 96%가 나왔습니다\" — 단정이 아니라 \"검사 결과\"로 표기.\n**\"리트 만점자의 책도 AI 검사 96% — 문답은 100%\"** ①전문 96% ②Q&A 100% ③\"AI 문체를 사람 냄새 나게 바꿔 달라\" ④9월 베스트셀러 ⑤탐지만으로 단정은 금물. 수험·자기계발 타깃. **우리 버전**: \"AI로 쓴 글 티 안 나게 고치는 3문장\" 15초.",
+     "note": "",
+     "sourceText": "한국경제(김희선) / 헤럴드경제(한지숙) / 문화일보(함승우) / 아시아경제(김성욱) / 노컷뉴스(이진욱) / 매직오브트렌드 / 코리아트렌드보드 / X",
+     "sources": [
+      {
+       "label": "한국경제",
+       "url": "https://www.hankyung.com/article/202612211638H"
+      },
+      {
+       "label": "biz.heraldcorp.com",
+       "url": "https://biz.heraldcorp.com/article/10975675"
+      },
+      {
+       "label": ".munhwa.com",
+       "url": "https://www.munhwa.com/article/11640243"
+      },
+      {
+       "label": "아시아경제",
+       "url": "https://view.asiae.co.kr/article/2026122108460784843"
+      },
+      {
+       "label": ".nocutnews.co.kr",
+       "url": "https://www.nocutnews.co.kr/news/6624475"
+      },
+      {
+       "label": ".magicorbtrend.com",
+       "url": "https://www.magicorbtrend.com/day/2026-12-21"
+      },
+      {
+       "label": ".koreatrendboard.com",
+       "url": "https://www.koreatrendboard.com/ko/archive/2026-12-21"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/focustimes_/status/2134880943425159653"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/shoeue/status/2134861711429517773"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-trend-2",
+     "no": 2,
+     "category": "trend",
+     "categoryLabel": "국내 화제",
+     "title": "유재석 '제4회 핑계고 시상식' — 공개 하루 만에 1,126만 뷰, 2시간 52분",
+     "checked": "영상 공개 **2026-12-20 오전**(유튜브 '뜬뜬') / **뉴스엔 12/21 12:03** / **OSEN 12/21 12:45** / **뉴스핌 12/21 09:09** / **스타뉴스 12/21 15:14** / **일간스포츠 12/21 15:58** / **파이낸셜뉴스 12/21 10:59**",
+     "summary": "유재석의 유튜브 채널 **'뜬뜬(DdeunDdeun)'**이 12/20 공개한 **'제4회 핑계고 시상식'**. 분량 **2시간 52분 47초**(OSEN).\n조회수: **12/21 낮 12시 1,009만 돌파**(뉴스엔) → **12:45 1,020만**(OSEN) → **15:14 1,110만**(스타뉴스) → **16시 기준 1,126만**(일간스포츠). 공개 **하루 만에 1,000만 뷰**. 지난해 제3회 시상식은 **2,154만 뷰**(스타뉴스).\n**대상 윤경호**: 11/22~12/1 온라인 투표에 총 **18만 4,489명** 참여, **60.6%(11만 1,823표)**. 지난해 제3회 신인상(심사위원 만장일치) 뒤 1년 만에 대상. **최우수상 허경환**, 우수상 지드래곤(영상 메시지), **신인상 송혜교**(데뷔 30주년). 인기스타상 라이징 이상이·안은진, 베테랑 이동욱·박보영. 작품상 에피소드 부문은 '100분 토크는 핑계고'(누적 2,000만 회 이상). 지난해 12월~올해 11월 공개 32편 대상(일간스포츠).\n시상식 동시 접속자 **약 33만 명**(뉴스핌). 동료들이 몰래 준비한 유재석 '감사상', 규현 엔딩곡 '광화문에서'(OSEN).\n반응(X): \"12월 21일 한국 SNS 화제 Top 3 1️⃣ 핑계고 시상식 하루 만에 918만 뷰·윤경호 대상\" — https://x.com/losic84/status/2135139915906109853 (12/22 07:26 KST, 918만은 게시 시점 추정치).\n미확인 — 유튜브 공식 조회수(언론 보도 수치만 확인), 제작비·수익.",
+     "whyHot": "① **\"지상파 시상식 기죽겠네\"**라는 비교 — 유튜브 예능이 연말 시상식 포맷을 가져왔다 ② **2시간 52분**의 긴 호흡에도 **하루 만에 1,000만 뷰** ③ **윤경호 '신인상 1년 만에 대상'** 서사와 눈물 소감 ④ **송혜교 신인상**이라는 뜻밖의 조합 ⑤ **10일간의 팬덤 투표(18만 4,489명)** 로 참여를 설계 ⑥ 동시 접속 33만 명을 모은 '한때 보기'.",
+     "insight": "**'연말 시상식'을 채널의 연례 IP로 바꾼다 — 투표·팬덤·1년 아카이브.** ①**방구석키티·캐릭터모음집**: 1년 콘텐츠를 돌아보는 **'2026 캐릭터 어워드'** 카드뉴스(가장 많이 본 콜라보·최고 릴스) ②**노틈 고객사**: 연말 '브랜드 자체 시상식' 기획안(고객 투표 → 수상 콘텐츠 → 내년 예고) ③**비더레인보우**: '2026 고객이 고른 베스트 액세서리 TOP 5' 투표 ④**긴 영상 재포장**: 본편 → 15초 하이라이트(눈물 소감·신인상)로 잘라 배포 ⑤**투표 기간을 길게**(11/22~12/1처럼 10일) — 참여자를 미리 모은다 ⑥**'수상'을 콘텐츠로**: 고객 성과·협업 파트너 감사 글.\n**\"유튜브 시상식이 지상파를 이겼다 — 하루 만에 1,126만 뷰\"** ①2시간 52분 ②하루 만에 1,000만 ③윤경호 대상 60.6% ④송혜교 신인상 ⑤동시 접속 33만. 크리에이터·마케터 타깃. **우리 버전**: \"우리 채널 2026 어워드 3컷\" 15초.",
+     "note": "",
+     "sourceText": "일간스포츠(김지혜) / OSEN(이인환) / 뉴스엔(이민지) / 스타뉴스(김나라) / 뉴스핌(정태이) / 파이낸셜뉴스(뉴스1) / X",
+     "sources": [
+      {
+       "label": "일간스포츠",
+       "url": "https://isplus.com/article/view/isp202612210108"
+      },
+      {
+       "label": "OSEN",
+       "url": "https://www.osen.co.kr/article/G1112925758"
+      },
+      {
+       "label": ".newsen.com",
+       "url": "https://www.newsen.com/news_view.php?uid=202612211157172410"
+      },
+      {
+       "label": ".starnewskorea.com",
+       "url": "https://www.starnewskorea.com/star/2026/12/21/2026122114103040899"
+      },
+      {
+       "label": "뉴스핌",
+       "url": "https://www.newspim.com/news/view/20261221000155"
+      },
+      {
+       "label": "파이낸셜뉴스",
+       "url": "https://www.fnnews.com/news/202612211059332876"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/losic84/status/2135139915906109853"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-trend-3",
+     "no": 3,
+     "category": "trend",
+     "categoryLabel": "국내 화제",
+     "title": "넷플릭스 '천천히 강렬하게' 파트 3 예고편 — 유튜브 인급동 최고 2위, 12/25 마지막 파트",
+     "checked": "**예고편 공개 2026-12-21 오전**(넷플릭스 코리아 공식 유튜브) / **YTN 12/21 09:43** / **스타뉴스 12/21 10:44** / **인사이트 12/21 17:06** / **위키트리 12/21 19:26** / **이거뜸 12/21 23:30·12/22 07:30 집계**",
+     "summary": "넷플릭스 코리아 공식 유튜브에 12/21 **'천천히 강렬하게 | 파트 3 예고편'**(**1분 50초**)과 보도스틸 공개.\n유튜브 인기 급상승: **12/21 23:30 NEW 최고 2위·51.2만 회** → **12/22 07:30 2위 유지·60.5만 회**(이거뜸 집계). 12/21 그날 새로 차트에 들어온 영상 중 가장 높은 순위.\n작품: 1960~80년대 한국 연예계를 배경으로 한 성장 서사. **송혜교(민자)·공유(동구)·김설현(민희)·차승원(석길여)·김정우(재관)**. **파트1 12/11, 파트2 12/18 공개 → 파트3 12/25(금) 최종 공개**, 청소년 관람불가(위키트리).\n예고편: \"자, 토요일 여섯 시! 민희가 출연합니다!\"로 시작. 민희의 가수 데뷔, \"영혼이 없잖아!\"라는 석길여의 질타, \"두고 봐, 하주 것들이 어디까지 성공하는지\"라는 민자 대사, 빗속의 울분, 기자들 사이로 연행되는 석길여, \"붙어 보자, 이 더러운 세상\"·\"내 옆에 붙어 있어라, 도망가지 말고\" 등이 담김.\n반응(X): \"'천천히 강렬하게' 12월 3주차 TV-OTT 드라마 화제성 1위(12/14~20), 전주 2위에서 한 계단 상승…파트3는 12월 25일 공개\" — https://x.com/movieitzy/status/2135139122818023680 (12/22 07:23 KST, **굿데이터 집계 여부는 미확인**) / \"오늘의 컨텐츠는 천천히 강렬하게 몰아보기\" 등 시청 인증·대사 인용이 이어짐.\n미확인 — 유튜브 공식 조회수(이거뜸 수집값), 파트1·2 누적 시청 시간.",
+     "whyHot": "① **'12/11 파트1 → 12/18 파트2 → 12/25 파트3' 매주 금요일 3주 릴레이** — 매주 화제를 예약 ② 송혜교·공유·차승원·김설현 캐스팅 ③ **\"영혼이 없잖아!\"·\"하주 것들\"**처럼 잘리는 대사 ④ 파트2 마지막 장면 뒤 **'위기'를 먼저 보여주는** 예고편 구성 ⑤ **12/25 크리스마스 공개**로 연휴 시청 예약.",
+     "insight": "**'최종편'을 크리스마스에 놓는 3주 릴레이 — 우리도 시리즈를 주 단위로 예약한다.** ①**캐릭터모음집·요미커플**: 연말 3부 시리즈를 **매주 같은 요일 '파트1·2·3'**로 기획 ②**파트 3 예고처럼 '예고' 콘텐츠**: 다음 편 킬링 대사·킬링 컷 1장 먼저 ③**비더레인보우**: 연말 3주 릴레이 '룩북 파트 1·2·3' → 12/25(성탄) '선물 룩' ④**대사를 카드뉴스 문구로**: \"우린 잡초다\" 같은 자조가 댓글을 부른다 ⑤**공개 요일 고정 + D-1 리마인더** ⑥노틈 고객사: '파트제 릴스' 패키지 제안.\n**\"'천천히 강렬하게' 파트3 — 매주 금요일, 12/25 최종 공개\"** ①1분 50초 예고편 ②인급동 2위 ③\"영혼이 없잖아!\" ④3주 릴레이 ⑤성탄 공개. 드라마·엔터 타깃. **우리 버전**: \"연말 3부 시리즈 예고 15초\" .",
+     "note": "",
+     "sourceText": "스타뉴스 / YTN / bnt뉴스 / 위키트리(최은) / 인사이트(이소비) / 이거뜸 / X",
+     "sources": [
+      {
+       "label": ".starnewskorea.com",
+       "url": "https://www.starnewskorea.com/broadcast-drama/2026/12/21/2026122110274963256"
+      },
+      {
+       "label": "YTN",
+       "url": "https://www.ytn.co.kr/_ln/0117_202612210943172119"
+      },
+      {
+       "label": ".bntnews.co.kr",
+       "url": "https://www.bntnews.co.kr/article/view/bnt202612210123"
+      },
+      {
+       "label": ".wikitree.co.kr",
+       "url": "https://www.wikitree.co.kr/articles/1185143"
+      },
+      {
+       "label": ".insight.co.kr",
+       "url": "https://www.insight.co.kr/news/586960"
+      },
+      {
+       "label": "이거뜸",
+       "url": "https://igeotteum.com/chart/kr/2026-12-21"
+      },
+      {
+       "label": "이거뜸",
+       "url": "https://igeotteum.com/chart/kr/2026-12-22"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/movieitzy/status/2135139122818023680"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-marketing-1",
+     "no": 1,
+     "category": "marketing",
+     "categoryLabel": "마케터 뉴스",
+     "title": "인스타그램 'Edits' 앱, 가로·정사각형까지 — 9:16 전용에서 4개 비율·리스타일 효과 20종·폰트 200종+",
+     "checked": "**Instagram @creators 발표 2026-12-17** / **NetInfluencer 2026-12-21 12:57 UTC**",
+     "summary": "메타의 인스타그램 편집 앱 **Edits**가 이제 **9:16·3:4·1:1·16:9** 4개 화면비를 지원. 이전에는 릴스용 9:16 중심으로 만들어짐. 12/17 @creators 계정이 발표.\n같은 업데이트: **리스타일(restyle) 효과 20종 신규**, **다국어 지원 200종 이상 폰트**, 인도 영화 'KING' 텍스트 프리셋, **캡션 규칙·스타일 커스터마이즈와 개인 캡션 사전**, 사진 캐러셀용 **Carousel Frames**, **애니메이션 두들**, **부드러운 슬로모션**. Mac 버전은 타임라인 마커 등.\n리스타일 효과는 12/16 공개된 **Meta Muse Video 2·Muse Image 2**와 함께 제공. Muse Video 2는 최대 30초·화면 동작에 동기화된 오디오, 클립 연장, 레퍼런스 이미지·영상으로 캐릭터·스타일 유지. Meta는 새 효과의 출시일·대상 시장을 따로 밝히지 않고 \"더 많은 앱에 곧\"이라고만 함.\n미확인 — 한국 계정·한국어 폰트 적용 범위, 리스타일 효과 국내 출시 시점.\n- 왜 중요한가: ① **릴스 전용이던 편집 앱이 가로·정사각형으로 확장** — 인스타그램이 피드·캐러셀·가로 영상 소비를 다시 밀 수 있다는 신호 ② **캡션 사전·캡션 규칙** = 우리 캡션 톤(한·영 통합, 해시태그 5개)을 앱에 저장해 재사용 ③ **폰트 200종**으로 외부 편집 앱 왕복 감소 ④ Meta AI(뮤즈)가 편집 도구 안으로 들어옴.",
+     "whyHot": "",
+     "insight": "**요미커플·캐릭터모음집 편집을 Edits 하나로 단축한다.** ①**요미커플 릴스**(9:16)는 그대로, 동시에 **1:1·3:4 버전**을 뽑아 피드·캐러셀에 교차 게시 테스트 ②**캡션 사전**에 공식 문구·해시태그(한글 2·영어 3)를 등록해 반복 입력 제거 ③**한글 폰트 지원 범위 확인 후** 캐릭터모음집 카드뉴스 폰트 통일 ④**Carousel Frames·리스타일 효과**로 비더레인보우 룩북 사진 적용 시도 ⑤**4:5(1080×1350)는 목록에 없다** — 캐러셀은 3:4/1:1, 4:5 규격은 기존 도구 유지 ⑥Meta AI 효과를 쓰면 **AI 생성 표기** 확인.\n**\"인스타 편집 앱이 가로·정사각형을 열었다 — 릴스만 세로가 아니다\"** ①9:16→4개 비율 ②폰트 200종 ③리스타일 20종 ④캡션 사전 ⑤Carousel Frames. 크리에이터 타깃. **우리 버전**: \"릴스를 정사각형으로도 뽑는 이유\" 15초.",
+     "note": "",
+     "sourceText": "NetInfluencer(드라고미르 스토이코프) / Instagram @creators / Edits",
+     "sources": [
+      {
+       "label": ".netinfluencer.com",
+       "url": "https://www.netinfluencer.com/instagram-edits-app-adds-horizontal-and-square-video-formats/"
+      },
+      {
+       "label": "about.fb.com",
+       "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-marketing-2",
+     "no": 2,
+     "category": "marketing",
+     "categoryLabel": "마케터 뉴스",
+     "title": "유튜브 \"쇼츠 조회수 0·급감 문제 인지, 수정 중\" — 원인·범위·시점은 미공개",
+     "checked": "**@TeamYouTube X 게시 2026-12-21** / YouTube 도움말 커뮤니티 'Shorts stuck at 0 views or sudden drop in views' / **크리에이터타임스 2026-12-21 20:31**",
+     "summary": "유튜브가 12/21 공식 지원 계정과 도움말 커뮤니티에서 **새 쇼츠 조회수 0 표시** 및 **유튜브 스튜디오의 쇼츠 조회수·노출수 급감** 문제를 인지하고 수정 중이라고 밝힘.\n같은 안내: 이날 이른 시간 조회수 반영이 지연된 영상은 숫자가 따라잡고 있을 것. 여전히 0이거나 도달 범위가 줄어든 크리에이터를 위해 담당 팀이 수정 중이며 새 정보가 나오면 같은 글을 갱신.\n**원인, 영향 채널 수, 국가·언어 범위, 수정 시점, 수익·유튜브 파트너 프로그램 조건 영향은 미공개**. 화면 숫자만 잘못인지 실제 노출이 줄었는지도 밝히지 않음(도움말 본문은 로그인 없이 열람 불가, 팀유튜브 X·매체 인용 기준).\n미확인 — 국내 채널 영향 여부, 복구 시점.\n- 왜 중요한가: ① **쇼츠 조회수는 방구석키티·요미커플·캐릭터모음집의 핵심 성과 지표** ② 개별 영상 품질 문제가 아닐 수 있는데 **바로 지우거나 수정**하면 손해 ③ 수익·YPP 조건 안내가 없어 **기록이 필요**.",
+     "whyHot": "",
+     "insight": "**\"지우지 말고, 캡처하고, 기다린다.\"** ①**쇼츠 발행 직후 0이어도 삭제·비공개 금지** — 12/21 공지 캡처 보관 ②**스튜디오 수치 스크린샷**(발행 시각·조회·노출)을 매일 오전 기록 ③**성과 판단 유예**: 48~72시간 뒤 수치로 판단 ④**캠페인 보고서에 각주**: \"12/21 유튜브 쇼츠 집계 오류 공지\" ⑤**요미커플 릴스/쇼츠** 동시 게시 시 인스타 수치를 기준으로 ⑥급감이 계속되면 **YouTube 지원에 링크 제출**.\n**\"쇼츠 조회수 0? 유튜브가 공식 인정했습니다 — 지우지 마세요\"** ①12/21 팀유튜브 공지 ②조회수 0·노출 급감 ③원인·시점 미공개 ④지우지 말고 캡처. 크리에이터 타깃. **우리 버전**: \"조회수 0 떴을 때 3가지\" 15초.",
+     "note": "",
+     "sourceText": "크리에이터타임스(송태민) / 팀유튜브(@TeamYouTube) / YouTube 도움말 커뮤니티 / Storyboard18 / Indian Television",
+     "sources": [
+      {
+       "label": "creatortimes.net",
+       "url": "https://creatortimes.net/news/285-%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EC%87%BC%EC%B8%A0-%EC%A1%B0%ED%9A%8C%EC%88%98-0-%ED%91%9C%EC%8B%9C-%EA%B8%89%EA%B0%90-%EB%AC%B8%EC%A0%9C-%EC%9D%B8%EC%A7%80-%EC%88%98%EC%A0%95-%EC%A4%91-%EC%9B%90%EC%9D%B8-%EC%8B%9C%EC%A0%90%EC%9D%80-%EB%AF%B8%EA%B3%B5%EA%B0%9C"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/TeamYouTube/status/2134839620051382644"
+      },
+      {
+       "label": "Google 고객센터",
+       "url": "https://support.google.com/youtube/thread/482113939"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-marketing-3",
+     "no": 3,
+     "category": "marketing",
+     "categoryLabel": "마케터 뉴스",
+     "title": "\"부서진 거라도 주세요\" — 머랭롤, SNS에서 뜬 지 3주 만에 편의점 4,900원",
+     "checked": "**한국경제 2026-12-21 11:00(수정 11:16)** / 뉴시스 12/14(CU 17일 출시) / 이데일리 12/16",
+     "summary": "머랭롤(파블로바 롤케이크): 달걀흰자 머랭 시트에 생크림·과일을 말아낸 디저트. **구글 트렌드 국내 검색 관심도 11/21 11 → 12/4 100(약 9배)**. 디저트레이더 집계 최근 30일 검색량 **36만 7,290회(12/19 기준), 전체 디저트 2위**(1위 과일 찹쌀떡).\n시작은 **10월 말 서울 동대문구 디저트 전문점 소개 SNS 영상**: 포크를 대면 '바스락' 부서지는 머랭 소리와 과일이 선명한 단면이 시각·청각 효과를 극대화해 알고리즘을 탐. 화려한 단면·색감이 공유하기 좋음.\n백화점: 신세계 강남점 지하 스위트파크 '새들러하우스' 팝업(12/4 개장)은 **첫날 준비한 300개가 2시간여 만에 완판**. 한 조각 8,000~1만 3,000원. 품절 후 **\"운반 과정에서 부서진 제품이라도 구매하겠다\"**는 소비자까지. 신세계 본점·강남점 → 부산 센텀시티점으로 확대. 롯데 잠실 크리스마스 마켓, 현대 무역센터점 '아바' 팝업에서도 판매.\n편의점: **CU가 12/17 업계 최초 '피스타치오 머랭롤' 4,900원**(백화점의 절반 안팎), 후속 '라즈베리요거트 머랭롤' 순차 출시. **세븐일레븐 12/22 선판매**, GS25 시제품 테스트, 이마트24 검토. 신상품 개발 기간이 수개월 → 한 달 안팎으로 단축. CU는 MD 의사결정 권한 확대·주 1회 이상 현장 조사 의무화·세일즈 TF 매주 가동, GS25는 검색 포털·SNS·커뮤니티 키워드 언급량을 분석하는 AI 시스템 운영.\nCU 디저트 매출 증가율: 2024년 25.1% → 2025년 62.3% → 올해 1~11월 **43.2%**. 지난달 편의점 4사 앱 **MAU 924만 명(+23.5%)**.\n과제: 얇고 깨지기 쉬운 머랭 시트가 배송 중 부서지지 않게 포장하고, 냉장 진열대에서도 바삭한 식감을 유지해야 함.\n미확인 — 세븐일레븐 판매가, 머랭롤 시장 규모.\n- 왜 중요한가: ① **SNS 영상 하나가 3주 만에 전국 편의점 상품으로** — 유행 포착→상품화 속도전 ② **'바스락' 소리 + 단면**이 훅 ③ **백화점 8,000~13,000원 → 편의점 4,900원** 가격 대비가 콘텐츠가 된다 ④ **디저트가 편의점 앱 MAU를 23.5% 밀어 올린다** ⑤ \"부서진 거라도 주세요\"는 공급 부족을 보여주는 한 줄.",
+     "whyHot": "",
+     "insight": "**우리 상품도 '소리·단면'을 찍어라 — 머랭의 바스락이 릴스를 탄 이유.** ①**비더레인보우**: 진주·925 실버 액세서리의 **'짤랑' 소리·반짝임(ASMR·클로즈업)**을 3초 훅으로 ②**머랭롤 반응 속도처럼** '오늘 뜬 키워드 → 48시간 내 콘텐츠' 규칙 ③**가격 비교형 후킹**: \"백화점 1만 3천 원 → 편의점 4,900원\" ④**완판 서사**: \"부서진 것도 주세요\" 같은 댓글 캡처 ⑤**디저트·카페 고객사**: 머랭롤 ASMR 릴스 기획 ⑥**GS25 AI 언급량 분석**처럼 우리도 네이버·X 언급량 주간 점검.\n**\"SNS에서 뜬 디저트가 3주 만에 편의점에 온다 — 머랭롤 4,900원\"** ①검색 9배 ②백화점 1만 3천 원 ③편의점 4,900원 ④첫날 300개 2시간 완판 ⑤\"부서진 거라도 주세요\". F&B·유통 타깃. **우리 버전**: \"액세서리 소리 ASMR 3초\" 15초.",
+     "note": "",
+     "sourceText": "한국경제(정지은) / 뉴시스(오제일) / 이데일리",
+     "sources": [
+      {
+       "label": "한국경제",
+       "url": "https://www.hankyung.com/article/202612201085i"
+      },
+      {
+       "label": "뉴시스",
+       "url": "https://www.newsis.com/view/NISX20261214_0003907431"
+      },
+      {
+       "label": "이데일리",
+       "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04067206645679176"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-ai-1",
+     "no": 1,
+     "category": "ai",
+     "categoryLabel": "AI 정보",
+     "title": "Anthropic, Claude Opus 5.6·Sonnet 5.6 공개 — Sonnet 5.6가 무료 플랜 기본 모델, 연말엔 사용량 최대 2배",
+     "checked": "**Anthropic 공식 2026-12-21(현지)** / **TechCrunch 12/21 11:30 PST = 12/22 04:30 KST** / **CNBC 12/21 14:30 EST = 12/22 04:30 KST** / **VentureBeat 12/21 11:55 PST = 12/22 04:55 KST** / X 12/22 07:51~07:52 KST",
+     "summary": "**Claude Opus 5.6·Claude Sonnet 5.6** 공개. \"코딩·분석·디자인\"을 위한 두 모델로, 고위험 영역에 강한 안전장치를 갖춤. **API 가격은 이전과 동일** — Opus 5.6 입력 $4·출력 $20/100만 토큰, Sonnet 5.6 입력 $2·출력 $10/100만 토큰.\n**Sonnet 5.6는 claude.ai 무료 플랜의 새 기본 모델**. Claude 앱(무료)에서 바로 쓸 수 있고, 두 모델 모두 유료 플랜의 Claude 앱·Claude Code에서 사용 가능, AWS·Google Cloud·Microsoft Foundry에서도 제공. 모델 ID `claude-opus-5-6`, `claude-sonnet-5-6`.\nOpus 5.6: Opus 5.5에서 크게 향상. 소스를 깊게 읽고 자기 작업을 더 많이 검증. **시각·공간 인식**이 좋아져 시뮬레이션·시각화 구축, 프런트엔드 웹, 밀집된 차트·문서 읽기, 3D 모델·자체 이미지·영상 생성에 강함.\n**Claude 3D Builds**: 사용자가 설명하면 Claude가 3D 모델을 만들고 다듬어 3D 프린트·제작용으로 내보내는 새 아티팩트. Unity가 출시 전 Opus 5.6으로 몬트리올 사무실의 실시간 모델을 만든 테스트 사례를 공개.\n성적(Anthropic 공개표): AA Intelligence Index v5.1 **Opus 5.6 65 vs Opus 5.5 55·GPT-6.3 Astra 61·Gemini 4 Neon 59**. FrontierCode 2.0 Main **57.6% vs 47.3%(Opus 5.5)·44.1%(GPT-6.3 Astra)**. Terminal-Bench 4.1 73.0%. Legal Harvey LAB 2.0 Elo **2,219 vs 2,031**. AutomationBench 1.5 **63.0% vs 27.0%**. BenchCAD 2.1 91.4% vs 65.3%. Sonnet 5.6: AutomationBench **50.0% vs 35.0%**, AA Index 59 vs 52.\n일상 업무(Sonnet 5.6, Anthropic·외부 테스터 평가): **540쪽 사내 문서에서 심어 둔 오류 94%** 탐지(Sonnet 5.5 65%). 가짜 투자은행 슬라이드의 **수정 표시 1,048개를 전부 반영**(Sonnet 5.5는 44개 누락). 디자인 버그 **34% 더 많이 수정**.\n**연말 혜택**: 적격 유료 플랜(Pro·Max·Ultra·Team·Enterprise)에 **12/21~1/3 16:00 PT 사용량 최대 2배**(한국 1/4 09:00까지). 12/21 10:00 PT 이전에 계정을 만든 이용자 자동 적용. 해당 시점까지 적격 플랜이던 대부분은 **12/21(현지) 1회 무료 사용량 리셋을 적립(뱅크) — 12/24 23:59 PT(한국 12/25 16:59)까지 사용해야 함**.\n안전장치: 생물학·사이버보안·암호학·**LLM 사전학습(pretraining)의 좁은 영역**. 의심 요청은 분류기가 이전 모델로 자동 리디렉트(앱 자동·API 선택). Opus 5.6의 사전학습 분류기는 **세션의 0.1% 미만**에 걸릴 것으로 추정하며 Opus 5.5로 넘김. Opus 5.6은 안전장치가 없다면 RSI **CB-2 기준을 충족**한다고 판단해 공개를 늦추고 보호장치와 함께 출시. Sonnet 5.6에는 사전학습 분류기 없음. **Claude 헌법(constitution)도 개정** — '다수 AI 에이전트와의 자율 작업' 섹션 신설. 두 모델 모두 **Claude Duet**(프로액티브 에이전트)에 롤아웃.\n생각(thinking)은 두 모델 모두 **항상 켜짐** — 끄는 요청은 오류를 반환.\n반응(X): \"Sonnet 5.6이 무료 플랜 기본 모델이 된 게 숨은 혜택…Opus 5.6 FrontierCode 57.6% vs GPT-6.3 Astra 44.1%…지금 무료로 테스트\" — https://x.com/CanalDoManel1/status/2135146374006006103 (12/22 07:52 KST) / \"전직 건축가가 3D Builds로 렘 콜하스 스타일 집을 한 프롬프트에 — 3D 모델·재료·렌더·구조 해석까지\" — https://x.com/everydayimruss/status/2135146326849675405 (12/22 07:52 KST) / \"사무 자동화라면 Opus 5.6 전에 Gemini 4 Neon 테스트 — Zapier 100개 워크플로 5회 모두 성공: Neon 71, Opus 5.6 63, GPT-6.3 Astra 45\" — https://x.com/alex_grankin/status/2135146293924118681 (12/22 07:52 KST; Anthropic 표에서도 AutomationBench Neon 71.0% > Opus 63.0%) / \"사용량 2배+1회 리셋, 리셋은 설정 > 사용량에서 직접 받아야\" — https://x.com/CardsAndAI/status/2135146221773959182 (12/22 07:51 KST, 타이베이 시간 기준 설명).\n미확인 — 한국어 성능, 유료 플랜 리셋 버튼의 국내 UI 경로, 독립 벤치마크에서의 순위.\n- 왜 중요한가: ① **무료 사용자도 최신급 모델(Sonnet 5.6)** — \"구독 안 한 사람도 지금 켜면 좋아진 것\" ② **연말 2배 사용량+1회 리셋** = 이번 주(한국 12/25 16:59 전)가 실험 창 ③ **3D Builds** — 텍스트→3D 모델(제품 목업·굿즈·3D 프린팅) ④ **AutomationBench 27%→63%** — 반복 사무 자동화에 체감 ⑤ 안전장치로 **일부 요청은 이전 모델로** 넘어갈 수 있음.",
+     "whyHot": "",
+     "insight": "**\"이번 주 유료 플랜 2배 사용량으로 3D Builds까지 시험한다 — 무료는 오늘부터 Sonnet 5.6.\"** ①**클로드 앱에서 모델 선택**을 Sonnet 5.6(무료)·Opus 5.6(유료)으로 바꾸고, 지난주 안 됐던 캡션·표·리서치 작업 재시도 ②**연말 2배(한국 1/4 09:00까지)**: 대량 작업(캡션 30개, 상세페이지 초안, 주간 리포트) 몰아서 ③**1회 무료 리셋은 설정 > 사용량에서 직접 받기(한국 12/25 16:59까지)** ④**3D Builds**: 비더레인보우 굿즈·진열 소품 3D 목업, 3D 프린트 테스트 ⑤**자동화는 Opus 5.6 단독이 아니라 Gemini 4 Neon과 비교**(Zapier 테스트 71 vs 63) ⑥**프롬프트**: thinking 항상 켜짐 — 'thinking 끄기' 옵션은 안 먹힘, Sonnet 5.5에서 thinking 끄고 쓰던 워크플로는 effort Low로.\n**\"클로드 무료 플랜이 새 모델로 바뀌었습니다 — 연말엔 사용량 2배\"** ①Sonnet 5.6 무료 기본 ②Opus 5.6·3D Builds ③12/21~1/3(PT) 2배 ④1회 무료 리셋 ⑤가격 동일. 직장인·셀러 타깃. **우리 버전**: \"무료 클로드로 오늘 해볼 3가지\" 15초.",
+     "note": "",
+     "sourceText": "Anthropic / Claude Changelog / TechCrunch(러셀 브랜덤) / CNBC(애슐리 카푸트) / VentureBeat / The Decoder / X",
+     "sources": [
+      {
+       "label": ".anthropic.com",
+       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+       "label": "앤트로픽",
+       "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+       "label": "TechCrunch",
+       "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+      },
+      {
+       "label": ".cnbc.com",
+       "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+      },
+      {
+       "label": "venturebeat.com",
+       "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+      },
+      {
+       "label": "the-decoder.com",
+       "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/CanalDoManel1/status/2135146374006006103"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/CardsAndAI/status/2135146221773959182"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/everydayimruss/status/2135146326849675405"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/alex_grankin/status/2135146293924118681"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-ai-2",
+     "no": 2,
+     "category": "ai",
+     "categoryLabel": "AI 정보",
+     "title": "오픈AI 'Voyager'·'GPT-Ada' 공개 — 초청받은 기업만 쓰는 초프런티어, 같은 날 'GPT-6.2 Cyber'도",
+     "checked": "**OpenAI 공식 2026-12-21** / **CNBC Voyager 12/21 08:45 EST(22:45 KST, 09:37 수정)** / **@OpenAI X 12/21 09:08 ET(23:08 KST) Voyager, 15:46 ET(12/22 05:46 KST) GPT-6.2 Cyber** / **CNBC 12/21 14:30 EST(12/22 04:30 KST)**",
+     "summary": "**OpenAI Voyager**: 일부 기업·연구기관에 개발 중인 프런티어 역량을 주고 함께 개발하는 프로그램. 첫 모델은 **GPT-Ada**(19세기 수학자 에이다 러브레이스 이름). Codex·OpenAI API·파트너 플랫폼에서 사용.\n초기 파트너: **AMD, Epic Games, Shopify, Higgsfield AI, Diode Computers** 등(CNBC). \"유료화·매출 공유 가능성, Mazda도 참여\"(Bloomberg 인용 X 게시)는 **미확인**.\n공개 사례(OpenAI 자체 수치):\n**64비트 RISC-V CPU 코어를 처음부터 설계** — 최대 추론 노력에서 **설계의 90%가 세 가지 기준 모두 충족**, 통과 설계 평균 추정 처리량 **참조 코어의 5.0배**(GPT-6.3 Astra 2.1배, GPT-6.2 Astra 1.6배).\nCodex 팀 엔지니어가 **이틀 만에** 사내용 JavaScript 엔진 제작. 에이전트 팀이 GPT-Ada로 GPT-6.3 Astra의 Codex 처리량을 **30% 이상** 향상(비교 가능한 지연).\n애니메이션 영화 'CRITTERZ' 팀과 GPT-Ada로 **CRITTERZ Island를 언리얼 엔진에서 플레이 가능한 게임**으로 제작(음악 제외 전부 모델 생성).\nForecastBench **824문항** 백테스트에서 예측 오류 **14.5% 감소**(예측시장·예측 커뮤니티 합의 대비).\nSemiAnalysis GDPx 벤치마크 칩 디자인 **37.1%**(Claude Fable 5.2 Max 15.6%)는 OpenAI·SemiAnalysis 수치(외부 인용, **미확인**).\n안전: GPT-Ada는 자사 Preparedness Framework에서 **사이버보안 Critical, 생물·화학·AI 자기개선 High**. 전체 안전·보안·정렬 테스트(제3자 포함) 통과.\n**GPT-6.2 Cyber**: \"익스플로잇을 찾고, 관련 버그를 패치하고, 그 수정을 레드팀으로 검증하는 최고 모델\". 승인 기반 사이버 프로그램 **Daybreak Red**로 배포. 동시에 **Daybreak Blue 알파**를 GPT-6 Astra·GPT-6.1 Sol로 확대 예고.\n맥락: 같은 날 앤트로픽이 사전학습 연구 차단을 발표하고 반발이 이어지는 가운데 나온 발표(CNBC). \"앤트로픽은 공개 모델의 접근을 넓히고(무료 기본 Sonnet 5.6), 오픈AI는 초청제로 좁힌다\"는 비교가 미국 언론·X에서 나옴.\n미확인 — GPT-Ada 일반 공개 시점·가격, 한국 기업 접근 여부.\n- 왜 중요한가: ① **\"최신 프런티어는 초청받은 기업만\"** — 공개 모델과의 격차가 생기는 구조 ② 앤트로픽(무료 기본 모델 공개)과 오픈AI(초청제)의 **정반대 행보** ③ **3D 세계·게임·로봇 데모**는 영상 제작·게임 개발의 다음 화면 ④ GPT-6.2 Cyber — 보안 패치 속도전 ⑤ 당장 못 쓰는 모델이지만 **제휴·콘텐츠 소재**.",
+     "whyHot": "",
+     "insight": "**\"우리가 못 쓰는 모델의 뉴스는 '고객사 기대감' 콘텐츠로.\"** ①숏폼·카드뉴스: \"오픈AI가 공개하지 않은 모델을 만들었다고 합니다 — 초청받은 기업만\" ②**노틈 고객사(B2B)**: \"우리 업무에 GPT-Ada급이 필요할까\"를 점검하는 **AI 자동화 로드맵 상담** ③**기대감은 공개 모델이 나올 때 다시 오므로** 'Voyager → 일반 공개' 추적 ④**비교 프레임**: \"앤트로픽은 무료로 열고, 오픈AI는 초청제로 닫다\" ⑤**보안·취약점 자동 패치**는 개발·운영 고객사에 화두로 전달 ⑥GPT-Ada 데모처럼 **내 상품으로 게임·3D 시연** 아이디어.\n**\"오픈AI, 아무도 못 쓰는 새 모델 'GPT-Ada' 공개 — 초청받은 기업만\"** ①초청제 Voyager ②64비트 RISC-V 90% 합격·5배 ③이틀 만에 JavaScript 엔진 ④게임·로봇 데모 ⑤사이버보안 'Critical'. IT·마케터 타깃. **우리 버전**: \"내 업무는 AI에 얼마나 맡길 수 있나\" 15초.",
+     "note": "",
+     "sourceText": "OpenAI / CNBC(애슐리 카푸트) / Reuters(Investing.com 게재) / X / @OpenAI",
+     "sources": [
+      {
+       "label": "openai.com",
+       "url": "https://openai.com/index/voyager/"
+      },
+      {
+       "label": ".cnbc.com",
+       "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html"
+      },
+      {
+       "label": ".investing.com",
+       "url": "https://www.investing.com/news/stock-market-news/openai-partners-with-ai-assistant-instinct-in-rare-opening-to-outside-agents-5098521"
+      },
+      {
+       "label": ".cnbc.com",
+       "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-ai-3",
+     "no": 3,
+     "category": "ai",
+     "categoryLabel": "AI 정보",
+     "title": "구글 애널리틱스 'Ask Advisor'에 구글 트렌드 통합 — \"우리 사이트만 줄었나, 시장이 줄었나\"를 대화로",
+     "checked": "**Google 블로그 2026-12-21(17:00 UTC = 12/22 02:00 KST)** / **PPC Land 12/21 21:11 UTC** / **OpenTools 12/21 18:26 UTC**",
+     "summary": "GA4의 대화형 분석 도우미 **Ask Advisor**가 **Google Trends 검색 관심도**를 채팅 안에서 함께 보게 됨. 질문 예: \"내 카테고리의 전체 구글 검색 관심이 줄면서 유기 트래픽도 떨어졌나?\", \"최상위 제품 카테고리의 검색 관심은 작년 대비 어떻게 바뀌었나?\", \"최근 30일 우리 산업의 상승 검색 트렌드는?\" — \"다음 콘텐츠·캠페인 결정에 활용\".\n**베타, 영어로 설정된 속성만**. Ask Advisor는 고급 Gemini 모델 기반 에이전틱 대화형 도구로, GA4 속성 데이터에 대한 개인화된 답변·시각화·리포트 링크를 제공.\n주의(PPC Land): Google Trends는 검색 **상대 지수(0~100)**이지 실제 검색량이 아님. 두 선이 같이 움직여도 인과는 아님. AI Overviews가 있는 답변은 유기 클릭을 39.8% 낮췄다는 연구(미국 참가자 1,065명 무작위)도 있어, **검색 관심은 높은데 클릭은 떨어질 수 있음**. 채팅 로그 55일 보관·모델 학습 미사용. 도움말에는 12/9 시점 이미 Google Trends 예시가 있었음.\n미확인 — 한국어 속성 지원 시점, 데이터 범위(국가·검색 유형), 차트 표시 여부.\n- 왜 중요한가: ① **\"트래픽이 왜 떨어졌나\"라는 가장 흔한 질문에 '시장 탓 vs 우리 탓'을 대화로** ② **구글 트렌드 지수와 GA4 세션은 단위가 달라 방향 비교만** — 숫자로 단정하면 위험 ③ **영어 속성 한정**이라 한국 계정은 아직 ④ 마케터·셀러가 매주 하던 **검색 트렌드 탭 → 분석 탭 왕복**을 줄임.",
+     "whyHot": "",
+     "insight": "**\"시장이 식었는지 우리가 졌는지\"를 주 1회 질문으로 점검한다.** ①**네이버 검색량·구글 트렌드**를 함께 보고, GA4는 아직 영어 속성만이라 **수동 트렌드 비교표** 유지 ②**질문 예시 3개**를 노틈 고객사 주간 리포트에 고정 ③**해석 주의**: 트렌드 지수 하락 ≠ 세션 하락(분모가 전체 검색) ④**AI 검색 시대엔 검색 관심은 높아도 클릭은 빠진다** — '검색 관심→클릭→구매' 3단 표 ⑤**Ask Advisor를 고객사 제안**: \"GA4+트렌드 비교\" ⑥**우리 블로그·스마트스토어**: 유입 하락 주에 \"이번 주는 시장 전체가 빠졌다\"를 근거와 함께 기록.\n**\"이제 GA4에 물어보면 구글 트렌드까지 대답합니다\"** ①\"우리만 줄었나, 시장이 줄었나\" ②영어 속성 베타 ③상대 지수 0~100 ④최근 30일 상승 키워드 ⑤AI 검색은 클릭 39.8%↓. 셀러·마케터 타깃. **우리 버전**: \"이번 주 방문자 줄어든 진짜 이유 찾기\" 15초.",
+     "note": "",
+     "sourceText": "Google 블로그(니푼 말호트라) / Google Analytics Help / PPC Land(루이스 리호) / OpenTools / The Keywordless",
+     "sources": [
+      {
+       "label": "Google 블로그",
+       "url": "https://blog.google/products/marketingplatform/analytics/google-trends-ask-advisor/"
+      },
+      {
+       "label": "Google 고객센터",
+       "url": "https://support.google.com/analytics/answer/16675569?hl=en"
+      },
+      {
+       "label": "ppc.land",
+       "url": "https://ppc.land/is-it-just-us-google-analytics-now-checks-with-google-trends/"
+      },
+      {
+       "label": "opentools.ai",
+       "url": "https://opentools.ai/news/google-trends-ask-advisor-google-analytics-beta-explained"
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "id": "2026-12-22-extra-1",
+     "title": "허경환, 결혼·2세 깜짝 발표 — 자필 편지 한 장, 검색지수 82.0(1위)",
+     "body": "개그맨 허경환(45)이 12/21 자신의 SNS에 자필 편지를 올려 \"평생을 함께하고 싶은 소중한 사람이 생겼다…결혼을 준비하던 중…새 생명까지 찾아왔다\", \"늦은 만큼 더욱 성숙하고 예쁘게 잘 살겠다\"고 밝힘. 예비 신부는 비연예인. 소속사 \"구체적 결혼식 일정은 미정\"(뉴스1 14:48). 연합뉴스 14:34·SBS 14:40·스포츠조선 14:06. **코리아트렌드보드 12/21 허경환 최고지수 82.0(1위)**. X에선 동기 단톡방 축하 캡처·과거 방송 떡밥 정리 글이 확산(전언 — 방송 언급은 미확인). → **개인 고백은 '자필 편지·1인칭 원문'이 가장 강한 발표 포맷.** · · ·",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261221104200005"
+      },
+      {
+       "label": "news.sbs.co.kr",
+       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008902868"
+      },
+      {
+       "label": "뉴스1",
+       "url": "https://www.news1.kr/entertain/celebrity-topic/6393844"
+      },
+      {
+       "label": ".koreatrendboard.com",
+       "url": "https://www.koreatrendboard.com/ko/archive/2026-12-21"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-22-extra-2",
+     "title": "주택연금 가입 후 월수입 187만→263만 원, 41% 증가 — 검색 2위",
+     "body": "주택금융공사 발표와 '55세 이상 5명 중 1명만 노후자금이 충분하다'는 조사가 함께 보도(12/21). 매직오브트렌드 '연금' **최고 2위·15:40 첫 등장·5시간 30분**. → '노후·연금'은 계산형 콘텐츠 소재.",
+     "sources": [
+      {
+       "label": ".magicorbtrend.com",
+       "url": "https://www.magicorbtrend.com/day/2026-12-21"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-22-extra-3",
+     "title": "유명 가수 스토킹 신고 현장서 경찰관 차로 친 50대 검거 — 검색 1위",
+     "body": "공연을 마친 트로트 가수를 쫓아가던 50대 여성이 출동 경찰관의 차를 친 사건. 매직오브트렌드 '스토킹' **최고 1위·16:00 첫 등장·5시간 20분**, 헤드라인데이 16시대 1위. → 사건 이슈.",
+     "sources": [],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-22-extra-4",
+     "title": "프로야구 FA 박동원, LG→두산 4년 최대 50억 — 배정대도 두산행",
+     "body": "두산 베어스 공식 발표(12/21) — 계약금 26억·연봉 총액 12억·인센티브 12억. 통산 1,553경기 타율 0.254·190홈런·751타점. FA B등급이라 LG에 보상. 이날 배정대(KT 3년 최대 14억 계약 후)도 두산으로 트레이드되며 FA 미계약은 7명으로 감소(연합뉴스 15:00). 검색: '박동원' 최고 2위·12:40, '트레이드' 최고 1위·17:10. ·",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261221108300007"
+      },
+      {
+       "label": "OSEN",
+       "url": "https://www.osen.co.kr/article/G1112925781"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-22-extra-5",
+     "title": "맨유·프리미어리그가 스포츠 검색 독식",
+     "body": "'아스널 대 맨유' 최고 1위·🔥2만+(헤드라인데이 34위), '셀타 비고 대 아틀레티코' 17위·🔥1만+, '데포르티보 대 레알 마드리드' 15위. 매직오브트렌드 12/21 상위 1~5위를 축구가 채움. → 새벽 경기 시간대의 팬덤 집중.",
+     "sources": [
+      {
+       "label": "headline.day",
+       "url": "https://headline.day/daily/2026-12-21"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-22-extra-6",
+     "title": "롯데백화점, 듀오링고 팝업 '듀오마트' — 잠실 롯데월드몰서 12/21~30, 국내 첫선",
+     "body": "글로벌 3개 도시 투어(도쿄·오사카→서울). 듀오링고 이용자 6억 명, 부엉이 '듀오' 밈 인기, **듀오링고 인스타그램 주요 릴스 평균 조회수 500만 회 이상**. 공간 콘셉트는 '편의점', 굿즈 30종 이상, 한국 한정 '액막이 듀오 명태'·'듀오마트 서울' 티셔츠. **입장 조건: 당일 듀오링고 레슨 완료 화면 인증**. 연속 학습 500일 이상은 럭키드로우 추가 기회. 사전 예약은 1시간 만에, 체험형 '듀오의 비밀 지하실'은 5분 만에 모든 시간대 예약 마감(정수연 롯데백화점 뷰티&액세서리부문장). (동아일보 12/21 14:59) ·",
+     "sources": [
+      {
+       "label": ".donga.com",
+       "url": "https://www.donga.com/news/Economy/article/all/20261221/135238741/1"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/Bittermelon_58/status/2134914097355604255"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-22-extra-7",
+     "title": "텐퍼센트커피 × 잔망루피 — 첫 캐릭터 IP 협업, 겨울 딸기 음료 4종 12/22 출시",
+     "body": "'잔망루피 딸기 치즈폼 라떼' 등 협업 4종+리얼딸기라떼. 협업 음료 1잔 구매 시 **잔망루피 포토카드 5종 중 1매** 무작위 증정(매장·키오스크·앱·배달 모두). **리유저블 콜드컵은 12/22 13:00부터, 협업 음료와 함께 결제 시 2,900원·1인 1개**(예약·선결제 불가). 12/22~25 앱 주문 시 토핑 무료. 잔망루피는 '잔망스러운 알바생' 콘셉트(시대 12/21 11:19·매일경제 12/21 16:57). ·",
+     "sources": [
+      {
+       "label": "매일경제",
+       "url": "https://www.mk.co.kr/news/business/12239451"
+      },
+      {
+       "label": ".sidae.com",
+       "url": "https://www.sidae.com/article/2026122111133969337"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-22-extra-8",
+     "title": "세븐일레븐 '마키키' 하정우 팝업, 성수서 12/27까지 — 사흘 3,000명·와인 6종 누적 150만 병",
+     "body": "12/18 개점, 12/20까지 **3일간 약 3,000명 방문**. 하루 20개 한정 '하정우 결혼식 답례품 패키지'는 매일 개점 직후 소진, 와인·굿즈는 준비 물량의 50% 판매(파이낸셜뉴스 12/21 16:01). 20평 '가든 파티' 콘셉트 갤러리, 굿즈 8종 3,000~1만 원대, 신상품 2종은 12/24부터 전국 점포(연합뉴스 12/14·뉴데일리 12/18). ·",
+     "sources": [
+      {
+       "label": "파이낸셜뉴스",
+       "url": "https://www.fnnews.com/news/202612211601414684"
+      },
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261214113800030"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-22-extra-9",
+     "title": "CU, 리센느 데뷔 1000일 협업 먹거리 14종 — 12/23 호빵 3종부터, 띠부씰 190종",
+     "body": "9월 'BAKE405 리센느 빵' 5종+도시락 2종이 3개월 만에 누적 800만 개(빵 680만·도시락 120만). 12/23 호빵 3종, 12/29 삼각김밥 6종, 2027-01-21 스낵 5종. 상품명에 멤버 말투·밈('야호빵'·'치~즈냥'·'김갸루'), **띠부씰 190종**(호빵 30·삼각김밥 80·스낵 80) 무작위 동봉. (연합뉴스 12/20 09:05·전자신문 12/20 09:30) ·",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261220013600030"
+      },
+      {
+       "label": "전자신문",
+       "url": "https://www.etnews.com/20261220000027"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-22-extra-10",
+     "title": "네이버 클립 분석 지표, 12/17 집계분부터 기준 변경 — 노출·클릭 수치 낮아질 수 있어",
+     "body": "노출수·클릭수·클릭률은 일부 화면 기록 제외·일부 신규 포함(화면명 비공개), 프로필 조회수는 새로고침·탭 전환 중복 제외, 팔로우 기여는 미전환 기록 제외. 클립팀 \"실제 노출·조회가 줄어드는 것은 아니다\". 12/17 전후 수치 비교 시 주의. (크리에이터타임스 12/20 11:35) ·",
+     "sources": [
+      {
+       "label": "creatortimes.net",
+       "url": "https://creatortimes.net/news/275-%EB%84%A4%EC%9D%B4%EB%B2%84-%ED%81%B4%EB%A6%BD-%EB%B6%84%EC%84%9D-%EC%A7%80%ED%91%9C-12%EC%9B%94-17%EC%9D%BC-%EC%A7%91%EA%B3%84%EB%B6%84%EB%B6%80%ED%84%B0-%EA%B8%B0%EC%A4%80-%EB%B3%80%EA%B2%BD-%EB%85%B8%EC%B6%9C-%ED%81%B4%EB%A6%AD-%EC%A4%84-%EC%88%98-%EC%9E%88%EB%8B%A4"
+      },
+      {
+       "label": "notice.naver.com",
+       "url": "https://notice.naver.com/notices/clipstudio/36031"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-22-extra-11",
+     "title": "편의점 4사 크리스마스 홈파티 경쟁 — 세븐일레븐 '옛날통닭한마리' 최저 8,720원",
+     "body": "세븐일레븐 12/24~31 옛날통닭한마리 2,000원 할인(12,900→10,900원), 세븐앱 당일픽업 추가 2,000원(8,900원), 네이버페이 결제 시 20% 추가(8,720원). 이마트24는 12/1~20 매출이 지난달 같은 기간 대비 냉동 케이크·디저트 +21%, 와인 +15%, 축산 +14%. CU 플래터 매출은 올해 1~11월 전년 동기 대비 +652.6%, 치즈 플래터 10,900~29,900원. (연합뉴스 12/21 09:45·브릿지경제 12/21 09:23) ·",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261221017600030"
+      },
+      {
+       "label": ".viva100.com",
+       "url": "https://www.viva100.com/article/20261221500107"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-22-extra-12",
+     "title": "",
+     "body": "12/21(월) 보도·발표된 것 중심. 전날(미국) 발표는 국내 보도·확인 시각을 함께 적었습니다.",
+     "sources": [],
+     "group": "참고"
+    },
+    {
+     "id": "2026-12-22-extra-13",
+     "title": "오픈AI 'GPT-6.2 Cyber' — 취약점 찾기·패치 전문, 승인제 'Daybreak Red'로 배포",
+     "body": "12/21(현지) OpenAI 공개. \"익스플로잇을 찾고, 관련 버그를 패치하고, 그 수정을 레드팀으로 검증하는 최고 모델\". 현재는 승인 기반 사이버 프로그램 **Daybreak Red** 참여 팀 대상. 같은 날 **Daybreak Blue 알파**를 GPT-6 Astra·GPT-6.1 Sol로 확대 예고. (CNBC 12/21 14:30 EST = 12/22 04:30 KST·@OpenAI X) ·",
+     "sources": [
+      {
+       "label": ".cnbc.com",
+       "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+      },
+      {
+       "label": ".advanceintelligence.ai",
+       "url": "https://www.advanceintelligence.ai/"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-22-extra-14",
+     "title": "아마존, 외부 AI '인스턴트(Instinct)'와 쇼핑 제휴 — iMessage·RCS에서 아마존 상품 추천",
+     "body": "12/21(현지). **모든 외부 AI 에이전트를 막아온 아마존의 첫 제휴** — Meta '뮤즈'·오픈AI '챗GPT' 차단, Perplexity 제소 이력. 아마존 계정 연결 없이 'Alexa for Shopping' 추천을 받고, 결제는 아마존 앱·웹으로 이동. **Shopping MCP**(에이전트 간 대화) 기반. 미국 Instinct 사용자 대상, 추천에 아마존 광고가 포함될 수 있음(CNBC·TechCrunch·Reuters). ·",
+     "sources": [
+      {
+       "label": ".aboutamazon.com",
+       "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+      },
+      {
+       "label": ".cnbc.com",
+       "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-22-extra-15",
+     "title": "미스트랄 'Voxtral 3.1' 오디오 모델 4종 공개 — 전사 분당 $0.0035부터",
+     "body": "12/21 공개(퍼블릭 프리뷰, API·AI Studio). Mini Transcribe 3.1(54개 언어·화자 분리) $0.0035/분, Small 3.1(최고 정확도) $0.004/분, Realtime 3.1(500ms 미만 스트리밍·46개 언어) $0.008/분, Mini TTS 3.1(39개 언어·43개 음성·보이스 클로닝) $13/100만 자. Artificial Analysis 음성 아레나에서 Mini TTS 3.1 **3위**(Voxtral 3 TTS 23위). (Mistral 문서·hol.org 12/21) ·",
+     "sources": [
+      {
+       "label": "docs.mistral.ai",
+       "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+      },
+      {
+       "label": "hol.org",
+       "url": "https://hol.org/blog/mistral-voxtral-3-1"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-22-extra-16",
+     "title": "앤트로픽, 'Claude 헌법' 개정 — 다수 AI 에이전트와의 자율 작업 섹션 신설",
+     "body": "12/21 Opus·Sonnet 5.6과 함께 공개. \"Claude가 많은 다른 AI 에이전트와 협력해 자율적으로 일하는 방식\"에 관한 새 섹션 추가. \"도움이 되고 정직하며, 돕는 사람을 아끼고, 무엇보다 안전하고 신뢰할 수 있게\". (CNBC·Anthropic)",
+     "sources": [
+      {
+       "label": ".anthropic.com",
+       "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-22-extra-17",
+     "title": "한국형 AI 비서 경쟁 — 피클 신규 설치 전월의 약 19배·MAU 57만 6,559명",
+     "body": "이뉴스투데이 12/21 15:06(모바일인덱스). 피클 신규 설치 11월 54만 8,327건(10월 2만 8,887건), MAU 약 3만 4,000→57만 6,559명. 오픈AI '닷츠'는 챗GPT 플러스까지 확대하며 올리브영·무신사·G마켓·컬리·요기요·교보문고·하나투어·놀(NOL) 8개 플랫폼 제휴, 메타 '뮤즈'는 11번가·마이리얼트립·무신사·29CM·쏘카·요기요·지니뮤직·CJ온스타일·CJ올리브영·G마켓 제휴. 네이버는 이달 초 피클 계정 로그인 연동 제한, 카카오도 제한. 정부 '모두의 AI' 내년 예산 2,500억 원. → **AI 비서가 상품 추천의 입구가 되면 '어느 AI에 뽑히느냐'가 검색 순위를 대신한다**(업계 관계자).",
+     "sources": [
+      {
+       "label": ".enewstoday.co.kr",
+       "url": "https://www.enewstoday.co.kr/news/articleView.html?idxno=2506595"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-22-extra-18",
+     "title": "네이버 버드 친구 초대 이벤트 12/21~24, 1인 최대 2만 Npay 포인트",
+     "body": "뉴데일리 12/21 11:07. 카카오는 내년 AI 에이전트 '하츠'(카나나 스페이스 개명 추진)를 카카오톡 안에서 선보일 예정. AI 에이전트의 토큰 사용량은 사람이 직접 쓸 때보다 8.3배(오픈라우터 2026 연간 보고서·11/23 주간).",
+     "sources": [
+      {
+       "label": "biz.newdaily.co.kr",
+       "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/21/2026122150147.html"
+      }
+     ],
+     "group": "AI 단신"
+    }
+   ],
+   "ideas": [
+    "**추천: \"이제 무료로 씁니다 — 클로드가 새 모델 Sonnet 5.6로 바뀌었습니다 (연말엔 사용량 2배)\"** (Anthropic, 2026-12-21 현지 = 한국 12/22 새벽; TechCrunch·CNBC 12/22 04:30 KST). 이유: ①**노틈 고객(1인 셀러·소상공인·마케터·직장인)이 오늘 바로 체감할 수 있는 주제** — \"구독료 결제하라\"가 아니라 \"**무료 플랜 기본 모델이 Sonnet 5.6로 바뀌었으니 오늘 켜보자**\" ②**숫자가 선명해 6장이 채워진다** — **Sonnet 5.6 무료 플랜 기본**, **Opus 5.6 AA Intelligence Index 65 vs 이전 55·GPT-6.3 Astra 61**, **FrontierCode 57.6% vs 47.3%**, **AutomationBench 27%→63%**, **540쪽 문서 오류 94% 탐지(5.5는 65%)**, **수정 표시 1,048개 전부 반영(5.5는 44개 누락)**, **가격 동일(Opus $4/$20·Sonnet $2/$10)**, **12/21~1/3 16:00 PT 사용량 최대 2배**, **1회 무료 리셋은 12/24 23:59 PT까지** ③**표지 후킹 2줄** — *\"이제 무료로 씁니다\"* (부제: Claude Sonnet 5.6, 기본 모델로) ④**내지 구조가 실무형** — 2p \"무료 플랜 기본 모델이 Sonnet 5.6로 바뀌었다\" / 3p \"반복 업무에서 좋아진 것 — 문서 540쪽 검사·수정 1,048개\" / 4p \"유료라면 연말 혜택 — 1/4 09:00(KST)까지 사용량 최대 2배, 1회 리셋은 12/25 16:59까지\" / 5p \"새 기능 3D Builds — 말로 3D 모델 만들고 3D 프린트까지\" / 6p \"마케팅에 바로 쓰는 3원칙\" ⑤**'무료로 최신 AI를 쓴다'는 즉시 행동 유도**가 노틈의 AI 카드뉴스 독자에게 가장 잘 먹히는 형태다. 주의 문구: **성적 대부분은 Anthropic 자체 발표(독립 검증 아님)**, 한국어 성능 미공개, 일부 요청은 이전 모델(Opus 5.5·Sonnet 5.5)로 넘어감(Opus 5.6 사전학습 분류기 세션 0.1% 미만 추정), '무료 기본'은 claude.ai 앱, 사용량 2배·리셋은 12/21 10:00 PT 이전 생성 적격 유료 플랜 한정, 리셋은 직접 받아야 함.",
+    "**대안 1(셀러·마케터 데이터):** **\"이제 GA4에 물어보면 구글 트렌드까지 대답합니다\"** (Ask Advisor+Google Trends, 12/22 02:00 KST; 영어 속성 베타, 트렌드는 상대 지수 0~100, AI 검색은 유기 클릭 39.8%↓).",
+    "**대안 2(초프런티어 뉴스):** **\"오픈AI, 아무도 못 쓰는 새 모델 'GPT-Ada' — 초청받은 기업만\"** (Voyager, RISC-V 90% 합격·5배, 이틀 만에 JavaScript 엔진, 사이버보안 Critical).",
+    "**대안 3(크리에이터 도구):** **\"인스타 편집 앱이 가로·정사각형을 열었다 — 릴스만 세로가 아니다\"** (Edits 4개 비율·폰트 200종·리스타일 20종·캡션 사전).",
+    "**대안 4(크리에이터 대응):** **\"쇼츠 조회수 0 — 유튜브가 공식 인정했습니다, 지우지 마세요\"** (12/21 @TeamYouTube, 원인·시점 미공개).",
+    "**대안 5(F&B·유행):** **\"머랭롤이 3주 만에 편의점 4,900원이 된 이유\"** (검색 9배, 백화점 1만 3천 원→편의점 4,900원, 첫날 300개 2시간 완판).\n---"
+   ],
+   "caveats": []
+  },
   {
    "date": "2026-12-21",
    "weekday": "월",
@@ -15468,46 +16110,46 @@
   }
  ],
  "todos": {
-  "date": "2026-12-21",
-  "weekday": "월",
-  "generatedAt": "2026-12-21 08:00 KST",
-  "note": "오늘·이번 주 마감 및 미결 현안 TOP 5",
-  "sourceFile": "morning-todos-2026-12-21.json",
+  "date": "2026-12-22",
+  "weekday": "화",
+  "generatedAt": "2026-12-22T07:59:00+09:00",
+  "note": "12/22 아침 스캔·캘린더·미회신 메일 기준 마감 임박 5건",
+  "sourceFile": "morning-todos-2026-12-22.json",
   "items": [
    {
-    "id": "todo-20261221-1",
+    "id": "todo-20261222-berainbow",
     "badge": "스토어",
     "tone": "store",
-    "title": "비더레인보우 스마트스토어 신규주문 5건 출고 & 연말 공지",
-    "detail": "12/20 17시 기준 신규 5건 · 12/26 순차 발송 공지·배너 교체 점검"
+    "title": "비더레인보우 발송대기 5건 · 연말 공지",
+    "detail": "스마트스토어 12/21 17시 기준 발송대기 5건 · 12/26 순차 발송 공지 점검"
    },
    {
-    "id": "todo-20261221-2",
+    "id": "todo-20261222-medicube",
     "badge": "협업 회신",
     "tone": "reply",
-    "title": "츄파춥스×산리오 인스타·유튜브 재비공개 & amPR 회신",
-    "detail": "김하은 매니저 12/18 요청 · 비공개 처리 후 답장 발송 필요"
+    "title": "메디큐브 수정 계약서 수락 · 클린본 회신",
+    "detail": "이해인(에이피알) 12/21 재전송 · '제세공과금 포함' 수정 계약서 수락 및 영상 지정"
    },
    {
-    "id": "todo-20261221-3",
+    "id": "todo-20261222-brandconnect",
+    "badge": "오늘 확정",
+    "tone": "due",
+    "title": "네이버 브랜드 커넥트 11월 실적 확정 확인",
+    "detail": "캘린더 확정 예정일(12/22) · 기존 12/7 조회 기준 세전 234,571원(QR 재확인 필요)"
+   },
+   {
+    "id": "todo-20261222-chupa",
+    "badge": "협업 회신",
+    "tone": "reply",
+    "title": "츄파춥스×산리오 재비공개 · 회신",
+    "detail": "amPR 김하은 12/18 요청 · 인스타·유튜브 비공개 전환 후 답장"
+   },
+   {
+    "id": "todo-20261222-loan",
     "badge": "긴급·연체",
     "tone": "urgent",
-    "title": "한국장학재단 학자금 연체 4건 직접 상환",
-    "detail": "약 139,678원 · 장학재단 앱/웹 가상계좌 직접 입금 필요"
-   },
-   {
-    "id": "todo-20261221-4",
-    "badge": "오늘 마감",
-    "tone": "due",
-    "title": "디즈니+ 결제수단 변경 또는 해지 결정",
-    "detail": "결제 실패로 멤버십 취소 임박 안내 수신(12/19~20)"
-   },
-   {
-    "id": "todo-20261221-5",
-    "badge": "협업 회신",
-    "tone": "reply",
-    "title": "메디큐브 부스터프로X2 클린본·최종본 전달 확인",
-    "detail": "에이피알(50만 원) 12/11 요청 · 드라이브 영상 8개 발송 대행 대기"
+    "title": "학자금 연체 4건 상환",
+    "detail": "한국장학재단 앱/웹 가상계좌 직접 상환 · 약 139,678원(미확인)"
    }
   ]
  },
