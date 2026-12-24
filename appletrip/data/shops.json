@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-24",
   "season_label": "2026 겨울 · 홀리데이 & 연말연시 시즌",
   "meta": {
     "purpose": "애플트립(@apple_spot_trip) 나눔용 '일본 산리오·키티 샵 & 캐릭터 테마파크 지도 & 시즌 신상 안내' 페이지 데이터",
-    "as_of": "2026-12-19 (Asia/Seoul)",
+    "as_of": "2026-12-24 (Asia/Seoul)",
     "verified_with": [
       "maps places '<매장명> <주소>' --country JP → Google Maps business_status / lat / lng / hours / maps_url (수록 매장 전수 확인)",
       "stores.sanrio.co.jp 전국 47도도부현 145개 매장 디렉터리(매장별 JSON-LD: 주소·좌표·영업시간·Tax Free) 전수 수집",
@@ -39,7 +39,21 @@
       "lucua.jp/south-entry·special/south-open + prtimes.jp/main/html/rd/p/000000247.000014414 (LUCUA 캐릭터즈 월드 2026-11-24 10~13F 32브랜드·당일 08:00 입장 정리권·점포 리스트) + shinsaibashi.parco.jp / fashion-press / trvlogue (파르코 6F POP CULTURE SHINSAIBASHI)",
       "nijigennomori.com/price·access/osaka·news (입장료 무료·어트랙션별 티켓·2027 겨울 메인터넌스 忍里 1/12~14·드래곤 퀘스트 2/1~5) + timetable.nishinihonjrbus.co.jp/faretable (大阪駅·JRなんば⇔ニジゲンノモリ 片道 1,850엔) + nishinihonjrbus.co.jp/lp/special_nijigennomori (왕복+어트랙션 세트권)",
       "awaji-resort.com/hellokittysmile·hellokittyshowbox (겨울 영업시간·입장료 성인 1,500엔~·쇼 1일 3회·런치 3,500엔/카페 3,000엔·화요일/수요일 휴무·2027-01-12~31 부분 개관) + awajiisland.pasonagroup.co.jp (3시설 비교 요금표)",
-      "museum.nintendo.com (10:00~20:00·화요일 휴관·12/30~1/3 휴관·성인 3,300엔·3개월 전 추첨·2개월 전 선착·주차장 없음·近鉄小倉駅 도보 5분/JR小倉駅 도보 8분) + museum-tickets.nintendo.com"
+      "museum.nintendo.com (10:00~20:00·화요일 휴관·12/30~1/3 휴관·성인 3,300엔·3개월 전 추첨·2개월 전 선착·주차장 없음·近鉄小倉駅 도보 5분/JR小倉駅 도보 8분) + museum-tickets.nintendo.com",
+      "sanrio.co.jp/news/goods/goods-release-202612-week4 + mx-maneki-neko-202612 / mx-chibitomo-202612 / mx-cherry-rouge-202612 (12/24 발매 3시리즈 — 가격·구매 수량 제한·판매처, MR. MEN 하라주쿠·아울렛·카페 제외)",
+      "sanrio.co.jp/news/goods/mx-cvs-charm-20261218 (コンビニ限定 お守り風チャーム 전 8종 각 792엔, 12/19~ 패밀리마트·로손·미니스톱·데일리야마자키 순차)",
+      "sanrio.co.jp/news/goods/mx-donki-travel-items-20261217 (돈키 한정 트래블 3종·5캐릭터, 12/20~ 순차) + mx-donki-ring-20261218 (ゆめきゅんリングBOX 1,320엔·전 6종, 발매 중)",
+      "prtimes.jp/main/html/rd/p/000000071.000065127.html (돈키 한정 サンリオキャラクターズ マイクロファイバーシリーズ 재판매 — 12/15~, 9캐릭터 11색·4아이템·M/L/LL)",
+      "mashstylelab.jp/sanriohouse/Page/launchlist/ + sanrio house 제품 검색 (マイスウィートピアノ ホワイトコレクション 12/24 12:00, 6종 가격)",
+      "sanrio.co.jp/news/shop/mx-winter-challenge-20261221 (くるっとまわしてさんりおきゃらくたぁずチャレンジ! 12/28~, 전국 129점, 1회 990엔·1인 3회까지)",
+      "sanrio.co.jp/news/shop/mx-shinsaibashi-open-20260603 (12/21 갱신 — 心斎橋店 오리지널 페이퍼 쇼퍼 12/23~, 1장 110엔·1인 5장까지, 종이 쇼퍼만 단독 구매 불가)",
+      "munyugurumi.jp/news/detail/668 + prtimes 374 (シュガーバニーズ POP-UP×むにゅぐるみパティオ 도쿄역 12/25~2027/1/7) · munyugurumi.jp/news/detail/660 (リトルツインスターズ POP-UP×むにゅぐるみパティオ JR 이케부쿠로역 2027/1/5~1/18) · nijimen.kusuguru.co.jp/articles/690477 (シナモロール POP-UP×むにゅぐるみパティオ 도쿄 소라마치 2027/1/14~1/29, 상세 추후 발표)",
+      "sanrio.co.jp/news/spots/kt-morinomachi-grace-20261223 + ryobi.gr.jp/omoidebadge (KAWAII OKAYAMA! 오카야마 12/20~2027/1/31, Omoide Badge 스탬프 랠리·12/26 키티 그리팅)",
+      "sanrio.co.jp/news/spots/kt-pn-tokyo-nighttime-project-20261224 + metro.tokyo.lg.jp (TOKYO NEW YEAR'S EVE '26/27 오다이바 12/31 드론쇼 1,000대 키티·푸린, 공식 YouTube 23:30 생중계)",
+      "sanrio.co.jp/news/goods/ku-atarikuji-yokoku-20261223 (クロミ当りくじ 2027년 2월 예고 — 1회 880엔, 상세 2월 상순)",
+      "harmonyland.jp/sp/newyear27/index.html + sanrio-entertainment.co.jp 2026-11-30 프레스릴리스 (2027 マイスウィートピアノのはっぴーにゅー★ひつじ年 12/26~2027/1/6)",
+      "puroland.jp/news + asahi.com/and 프레스릴리스 (HELLO KITTY×HERALBONY 콜라보 T셔츠·롱슬리브 파카 12/18~, 퓨로랜드 3F 엔트런스 왜곤)",
+      "sanrio.co.jp/news/ 최신 목록·news/shop(categories=10)·stores.sanrio.co.jp 확인 — 12/19~12/24 신규 개점·폐점·리뉴얼 공지 없음"
     ],
     "counts": {
       "total": 142,
@@ -50,10 +64,10 @@
       "sanrio_park": 14,
       "donki": 18,
       "kiddy": 2,
-      "seasonal_item_count": 44
+      "seasonal_item_count": 60
     },
     "store_count": 142,
-    "seasonal_item_count": 44,
+    "seasonal_item_count": 60,
     "notes": [
       "산리오 공식 매장은 stores.sanrio.co.jp 전국 디렉터리(145곳)를 전수 수집한 뒤, 백화점·상업시설 안의 소형 위탁 코너(예: \"日本橋タカシマヤ5F サンリオ\", \"阪急百貨店 うめだ本店11F サンリオ\" 등 39곳)는 지도 가독성을 위해 제외했다. 제외 목록과 사유는 meta.excluded 에 있다.",
       "수록한 산리오 106곳은 전부 maps places 로 business_status=OPERATIONAL 을 확인했고, 좌표는 공식 디렉터리 값과 Google 값이 일치한다. 폐점이 확인된 매장(Sanrio 이온몰 구마모토점)은 제외했다.",
@@ -73,7 +87,14 @@
       "2026-12-17 확인: 12/17 발매 윈터엔젤·나의 보물·초코볼은 12/16 공지로 항공 운송 지연에 따른 오키나와현 발매 연기가 적용된다.",
       "2026-12-17 확인: 12/10~12/17 사이 반영한 변경은 신규 시즌·팝업 아이템 14종 추가(item-31~44), 시나모롤 당리쿠지 발매일 확정(12/18), 키디랜드 Winter Ribbon 가격·22개점 정정, 후쿠부쿠로 예약 마감, 신사이바시 구매 제한 해제, 산리오하우스 MY STARS·돈키호테 3종·시나모롤 25주년 반영이다.",
       "2026-12-19: 테마파크·캐릭터 성지 12곳을 추가해 '테마파크' 카테고리를 '테마파크·성지'(14곳)로 확장했다 — 도쿄 디즈니랜드·디즈니씨(치바 우라야스, city=tokyo), USJ·레고랜드 DC 오사카·카이요도 피규어 뮤지엄·포켓몬 카페/센터 DX·LUCUA 캐릭터즈 월드·신사이바시 파르코 6F(오사카), 니지겐노모리·헬로키티 스마일·헬로키티 쇼박스(효고 아와지시마, 오사카 근교라 city=osaka에 city_label '오사카 근교 · 아와지섬 (효고)'로 표기), 닌텐도 뮤지엄(교토 우지).",
-      "2026-12-19: 12곳 모두 Google Maps places로 business_status=OPERATIONAL·좌표·maps_url을 확인했고, 영업시간·요금·예약 방식은 각 시설 공식 사이트·운영 캘린더(2026-12-19 확인)를 따랐다. 어트랙션·쇼·휴관·요금은 시즌별로 바뀌므로 방문 전 공식 안내 확인이 필요하다. 기존 '산리오 헬로 스테이지 루쿠아 사우스점'(sanrio-hello-stage-lucua-south)은 산리오 직영점 카테고리(sanrio)로 그대로 두었고, 10~13F 캐릭터 복합몰 전체는 lucua-characters-world(park)로 따로 수록했다."
+      "2026-12-19: 12곳 모두 Google Maps places로 business_status=OPERATIONAL·좌표·maps_url을 확인했고, 영업시간·요금·예약 방식은 각 시설 공식 사이트·운영 캘린더(2026-12-19 확인)를 따랐다. 어트랙션·쇼·휴관·요금은 시즌별로 바뀌므로 방문 전 공식 안내 확인이 필요하다. 기존 '산리오 헬로 스테이지 루쿠아 사우스점'(sanrio-hello-stage-lucua-south)은 산리오 직영점 카테고리(sanrio)로 그대로 두었고, 10~13F 캐릭터 복합몰 전체는 lucua-characters-world(park)로 따로 수록했다.",
+      "2026-12-24 확인: 12/19~12/24 사이 신규 개점·폐점·리뉴얼 공지 없음(산리오 공식 뉴스·stores.sanrio.co.jp 기준). 2027년 봄 이온몰 고리야마(郡山)점 신규 오픈 채용 공고는 계속 확인되지만 공식 개점 공지 전이라 수록하지 않았다.",
+      "2026-12-24 확인: 12/24(목) 10:00 발매 산리오 오리지널 3시리즈(まねき猫·シークレットちびっとも·さくらんぼルージュ)는 직영점·백화점 코너·온라인숍 공통 라인이라 수록 산리오 직영점 95곳에 자동 연결했다. ちびっとも·さくらんぼルージュ는 매장 12/24~12/27·온라인 12/24~12/28 구매 수량 제한.",
+      "2026-12-24 확인: Sanrio 心斎橋店은 12/23부터 매장 한정 오리지널 페이퍼 쇼퍼(1장 110엔·1인 5장까지, 재고 소진 시 종료)를 판매한다(종이 쇼퍼만 단독 구매 불가).",
+      "2026-12-24 확인: 돈키호테 관련 신상은 트래블 아이템(12/20~ 순차)·ゆめきゅんリングBOX(발매 중)·마이크로파이버 룸웨어 재판매(12/15~, PR TIMES 12/23) 3종을 추가하고 돈키호테 계열 18곳에 연결했다. ゆめきゅんリングBOX는 아피타·피아고 포함.",
+      "2026-12-24 확인: 하모니랜드 '2027 マイスウィートピアノのはっぴーにゅー★ひつじ年' 12/26~2027/1/6(1/1~4 쇼·대추첨회, 한정 굿즈) 반영, 크리스마스 마켓은 12/25까지 유지. 퓨로랜드에는 HELLO KITTY×HERALBONY 콜라보(12/18~, 3F 엔트런스 왜곤)를 추가했다.",
+      "2026-12-24 확인: sanrio house '마이스위트피아노 화이트 컬렉션'은 12/24 12:00 발매로 4개점·공식 온라인 대상이라 하우스 4곳에 연결했다. 무뉴구루미 파티오 팝업 3건·오카야마 스탬프 랠리·오다이바 카운트다운·クロミ当りくじ 예고는 특정 매장 단독이 아니라 매장 연결 없이 아이템 카드로만 수록했다.",
+      "2026-12-24 참고: 'いちごのお家'가 2027년 봄 '山梨いちごの王さまミュージアム(산리오 창업자 쓰지 신타로 기념관)'에 전시 예정(12/16 뉴스릴리스)이나 아직 오픈 전이라 매장·아이템에 넣지 않았다."
     ],
     "excluded": [
       {
@@ -94,6 +115,7 @@
       }
     ],
     "changelog": [
+      "2026-12-24: 시즌 신상 16종 추가(item-45~60) — 12/24 발매 まねき猫·シークレットちびっとも·さくらんぼルージュ, 편의점 한정 お守り風チャーム(12/19~), 돈키 한정 트래블(12/20~)·ゆめきゅんリングBOX·마이크로파이버 룸웨어 재판매(12/15~), sanrio house 마이스위트피아노 화이트 컬렉션(12/24 12:00), 12/28~ 전국 129점 'くるっとまわして…チャレンジ', 무뉴구루미 파티오 팝업 3건(도쿄역 슈가바니즈 12/25~·이케부쿠로 LTS 1/5~·소라마치 시나모롤 1/14~), 오카야마 'KAWAII OKAYAMA!' 스탬프 랠리(12/20~1/31), 오다이바 카운트다운 드론쇼(12/31), クロミ当りくじ 예고(2027/2), 하모니랜드 '마이스위트피아노의 해피뉴★히쓰지년'(12/26~1/6). 心斎橋店 페이퍼 쇼퍼(12/23~), 하모니랜드·퓨로랜드 카드 갱신. 총 44→60종, 매장 142곳 그대로(신규 개점·폐점 없음).",
       "2026-12-19: 캐릭터 테마파크·오사카/근교 캐릭터 성지 12곳 추가 — 도쿄 디즈니랜드, 도쿄 디즈니씨, 유니버설 스튜디오 재팬(USJ), 레고랜드 디스커버리 센터 오사카, 카이요도 피규어 뮤지엄 미라이자 오사카성, 포켓몬 카페 오사카 & 포켓몬센터 오사카 DX, 루쿠아 사우스 'LUCUA 캐릭터즈 월드'(10~13F), 신사이바시 파르코 6F, 니지겐노모리, HELLO KITTY SMILE, HELLO KITTY SHOW BOX, 닌텐도 뮤지엄. 카테고리 '테마파크'를 '테마파크·성지'로 바꾸고 2→14곳, 전체 130→142곳. 각 시설 공식 사이트로 영업시간·요금·예약 팁·시즌 일정 반영.",
       "2026-12-17: 신규 팝업·시즌 아이템 14종 추가(item-31~44: 리틀트윈스타즈 POP-UP×むにゅぐるみパティオ, HELLO KITTY 50 ARTS BOOK, HELLO KITTY'S SWEETS MARKET, お出かけもこもこスタイル, エスターバニー×マイメロディ, one'sterrace LTS, 好きにすなおに生きている展 WITH MY MELODY, Sanrio＋ 스탬프 랠리, sanrio house MY STARS, 발렌타인 과자, 돈키호테 CECIL McBEE·EGOIST 보아, 시크릿 핑거 퍼펫, 네코미미 메이드 카페 버스볼, CINNAMOROLL 25TH ANNIVERSARY). 시나모롤 당리쿠지 12/18 확정, Winter Ribbon 22개점·가격 반영, 후쿠부쿠로 예약 마감, 신사이바시 구매 제한 해제, 12/17 발매분 오키나와 연기·수량 제한 반영, 퓨로랜드·하모니랜드 시나모롤 25주년 및 하라주쿠 1주년 노벨티 반영.",
       "2026-12-10: 교토가쓰라가와점 12/4 리뉴얼 오픈 반영(영업시간·배지·주소·팁). 12월 신상 8종 추가(2027 후쿠부쿠로, 리틀트윈스타즈, mezzo piano 2탄, 엔조이 아이돌, 윈터엔젤, 나의 보물, 초코볼 콜라보, NEW YEAR PUROLAND 2027) → 총 30종. 퓨로랜드 연말연시 이벤트·하라주쿠점/카페 1주년 장식 반영.",
@@ -174,8 +196,8 @@
       "release_date": "2026-11-13",
       "price_jpy": "입체 키홀더 1,496엔 / 마그넷 880엔 / 유노미 1,980엔 / 플랫 파우치 1,100엔 / 에코백 1,793엔 (1탄: 마스코트 홀더 2,794엔 · 누이구루미 4,598엔 / 츠메테네 피규어 L 4,950엔 · S 2,200엔)",
       "category": "매장 한정 굿즈",
-      "availability": "Sanrio 心斎橋店(오사카) 단독 — 다른 산리오숍·온라인 미판매 (1·2탄 구매 수량 제한 12/1 해제)",
-      "description": "캐릭터들이 심사이바시를 산책하는 레트로 디자인. 1인 1아이템 1캐릭터 1개 구매 제한은 12/1부로 풀렸고(1·2탄 모두), 재고 확인·보관·배송 불가.",
+      "availability": "Sanrio 心斎橋店(오사카) 단독 — 다른 산리오숍·온라인 미판매 (1·2탄 구매 수량 제한 12/1 해제 · 12/23부터 오리지널 페이퍼 쇼퍼 1장 110엔·1인 5장까지)",
+      "description": "캐릭터들이 심사이바시를 산책하는 레트로 디자인. 1인 1아이템 1캐릭터 1개 구매 제한은 12/1부로 풀렸고(1·2탄 모두), 재고 확인·보관·배송 불가. 12/23부터는 매장 한정 오리지널 페이퍼 쇼퍼(1장 110엔, 1인 5장까지)도 판매해요.",
       "source_url": "https://www.sanrio.co.jp/news/shop/mx-shinsaibashi-open-20260603/"
     },
     {
@@ -584,6 +606,182 @@
       "availability": "산리오 퓨로랜드(도쿄)·하모니랜드(오이타) 원내 단독 — 2027/1/8~12/31, 입장권 필요. 퓨로랜드 4F '시나모롤 드림 카페'는 12/31 영업 종료 후 1/8 'Cinnamoroll Fluffy Cafe'로 리뉴얼",
       "description": "시나모롤 데뷔 25주년을 기념하는 1년짜리 이벤트. 구름처럼 폭신한 새 코스튬과 그리팅 쇼 'シナモロールのふわふわFluffy Time'(1/8~7/6), 25주년 한정 굿즈·푸드가 나와요. 하모니랜드에는 시나모롤 팝업숍 'Cinnamoroll Shop'도 열려요.",
       "source_url": "https://www.puroland.jp/event-campaign/cinnamoroll25th/"
+    },
+    {
+      "id": "item-45",
+      "name_ko": "마네키네코 디자인 시리즈",
+      "name_ja": "まねき猫デザインシリーズ",
+      "release_date": "2026-12-24",
+      "price_jpy": "헬로키티 누이구루미 3,696엔 / 마스코트 홀더 전 6종 각 2,497엔 / 가방 참 전 6종 각 990엔 / 씰 440엔 / 캐릭터형 킨챠쿠 전 3종 각 1,650엔 (모두 세금 포함)",
+      "category": "겨울 · 새해 인형/잡화",
+      "availability": "산리오 직영점·백화점 산리오 코너 (MR. MEN LITTLE MISS MARKET 하라주쿠·아울렛·산리오 카페 제외) + 산리오 온라인숍 — 12/24 10:00 발매(온라인 9:30부터 상품 확인)",
+      "description": "행운의 '마네키네코'를 파스텔 컬러와 프릴로 걸리시하게 어레인지한 신년 라인. 좌불(座布団)이 달린 헬로키티 누이구루미와 레이스·조끼 차림의 마스코트 홀더 6종, 아크릴 참이 흔들리는 가방 참 6종, 홀로그램+금박 씰, 묶으면 캐릭터 모양이 되는 킨챠쿠 3종이 나와요.",
+      "source_url": "https://www.sanrio.co.jp/news/goods/mx-maneki-neko-202612/"
+    },
+    {
+      "id": "item-46",
+      "name_ko": "시크릿 치빗토모 시리즈 (기모노·길조물·마네키네코)",
+      "name_ja": "シークレットちびっともシリーズ",
+      "release_date": "2026-12-24",
+      "price_jpy": "시크릿 키홀더 각 946엔 (기모노·길조물·마네키네코 각 전 8종) — 모두 세금 포함, 블라인드",
+      "category": "겨울 · 키홀더/블라인드",
+      "availability": "산리오 직영점·백화점 산리오 코너 (MR. MEN LITTLE MISS MARKET 하라주쿠·아울렛·산리오 카페 제외) + 산리오 온라인숍 — 12/24 10:00 발매. 구매 수량 제한: 매장 12/24~12/27·온라인 12/24~12/28, 각 시리즈 8개까지",
+      "description": "코스튬으로 변신하는 작은 친구 '치빗토모' 시리즈의 시크릿 키홀더. 기모노·길조물(縁起物)·마네키네코 3테마 × 각 전 8종으로, 가방에 달기 좋은 작은 사이즈예요. 전 종류가 하나씩 든 컴플리트 세트 구매도 가능(점포 재고에 따라 불가).",
+      "source_url": "https://www.sanrio.co.jp/news/goods/mx-chibitomo-202612/"
+    },
+    {
+      "id": "item-47",
+      "name_ko": "사쿠란보 루주 디자인 시리즈 (체리 모티프)",
+      "name_ja": "さくらんぼルージュデザインシリーズ",
+      "release_date": "2026-12-24",
+      "price_jpy": "마스코트 홀더 전 6종 각 2,497엔 / 키홀더 전 4종 각 1,397엔 / 토트백 2,497엔 / 파우치 1,980엔 / 킨챠쿠 990엔 / 스티커 세트 693엔 / 시크릿 브로치 전 8종 990엔 (모두 세금 포함)",
+      "category": "겨울 · 인형/잡화",
+      "availability": "산리오 직영점·백화점 산리오 코너 (MR. MEN LITTLE MISS MARKET 하라주쿠·아울렛·산리오 카페 제외) + 산리오 온라인숍 — 12/24 10:00 발매. 구매 수량 제한: 매장 12/24~12/27·온라인 12/24~12/28 (각 아이템 각 캐릭터 2개, 시크릿 브로치 8개)",
+      "description": "통통한 체리 모티프를 다크 체리 컬러로 통일한 '사쿠란보 루주' 라인. 체리 모자와 프릴 옷의 마스코트 홀더 6종, 스톤 체리가 달린 키홀더 4종, 체리 리본이 달린 A4 토트백·파우치, 묶으면 체리 모양이 되는 킨챠쿠, 홀로그램 스티커 세트, 흔들리는 시크릿 브로치 8종이 나와요. 대상 캐릭터는 키티·마이멜로디·시나모롤·쿠로미·마론크림·마이스위트피아노·위시미메루·코기뮨.",
+      "source_url": "https://www.sanrio.co.jp/news/goods/mx-cherry-rouge-202612/"
+    },
+    {
+      "id": "item-48",
+      "name_ko": "산리오 캐릭터즈 오마모리풍 참 (편의점 한정 · 전 8종)",
+      "name_ja": "サンリオキャラクターズ お守り風チャーム",
+      "release_date": "2026-12-19",
+      "price_jpy": "각 792엔 (세금 포함)",
+      "category": "편의점 한정 · 키홀더",
+      "availability": "전국 편의점 4사(패밀리마트·로손·미니스톱·데일리야마자키) — 12/19부터 순차 발매, 점포별 발매일 차이·미취급 점포 있음. 산리오 온라인숍 판매 없음",
+      "description": "소원이나 포부를 적을 수 있는 미니 플레이트가 들어 있는 오마모리풍 참. 키티·쿠로미·시나모롤·푸린·우사하나·마이멜로디·포챠코·케로케로케로피 전 8종으로, 플레이트에 글을 써서 나만의 오마모리처럼 꾸밀 수 있어요.",
+      "source_url": "https://www.sanrio.co.jp/news/goods/mx-cvs-charm-20261218/"
+    },
+    {
+      "id": "item-49",
+      "name_ko": "돈키호테 한정 산리오 캐릭터즈 트래블 아이템 (전 3종)",
+      "name_ja": "サンリオキャラクターズ トラベルアイテム",
+      "release_date": "2026-12-20 ~ 순차",
+      "price_jpy": "수트케이스 커버 전 5종 각 3,959엔 / 리플렉터 네임태그 전 5종 각 1,099엔 / 3WAY 블랭킷 전 5종 각 2,199엔 (모두 세금 포함)",
+      "category": "돈키호테 한정 · 트래블",
+      "availability": "돈키호테 취급점 한정 — 12/20부터 순차 발매, 지역·점포별 시기 차이·일부 아이템 미취급 점포 있음",
+      "description": "여행용 3종: 큰 수트케이스를 덮는 스트레치 커버(바닥 고무 밴드 고정), 빛을 반사하는 리플렉터 네임태그, 담요·숄·쿠션 3가지로 쓰는 3WAY 블랭킷. 캐릭터는 시나모롤·헬로키티·포챠코·마이멜로디·쿠로미 5종이에요.",
+      "source_url": "https://www.sanrio.co.jp/news/goods/mx-donki-travel-items-20261217/"
+    },
+    {
+      "id": "item-50",
+      "name_ko": "돈키호테·아피타·피아고 한정 유메큥 링 BOX (쇼트케이크 디자인 · 전 6종)",
+      "name_ja": "ゆめきゅんリングBOX ショートケーキデザイン",
+      "release_date": "2026-12-18 ~ 발매 중",
+      "price_jpy": "각 1,320엔 (세금 포함, 블라인드)",
+      "category": "돈키호테 한정 · 링/마스코트",
+      "availability": "돈키호테 계열 점포·아피타·피아고 한정 — 발매 중, 점포별 재고 차이",
+      "description": "선물 상자 모양 케이스에 쇼트케이크 디자인의 캐릭터 마스코트 링이 들어 있는 블라인드 BOX. 키티·마이멜로디·쿠로미·시나모롤·푸린·포챠코 전 6종이 랜덤으로 들어 있어요.",
+      "source_url": "https://www.sanrio.co.jp/news/goods/mx-donki-ring-20261218/"
+    },
+    {
+      "id": "item-51",
+      "name_ko": "sanrio house 마이스위트피아노 화이트 컬렉션",
+      "name_ja": "マイスウィートピアノ ホワイトコレクション",
+      "release_date": "2026-12-24",
+      "price_jpy": "누이구루미 참 4,730엔 / 누이구루미 S 5,280엔 / 페이스 파우치 4,400엔 / 후와후와 배니티 파우치 5,720엔 / 헤어밴스 클립 4,290엔 / 슬라이드 미러 3,740엔 (모두 세금 포함)",
+      "category": "인형 · 잡화 (산리오 하우스)",
+      "availability": "sanrio house 4개점 + 공식 온라인스토어 — 12/24 12:00 발매",
+      "description": "마이스위트피아노가 화이트 컬러로 변신한 시리즈. 비즈와 펄 장식이 들어간 누이구루미(참·S사이즈), 페이스 파우치, 후와후와 배니티 파우치, 헤어밴스 클립, 슬라이드 미러 6종이에요. 2027년 干支 히쓰지의 주역 캐릭터라 새해 선물로도 좋아요.",
+      "source_url": "https://mashstylelab.jp/sanriohouse/Page/launchlist/"
+    },
+    {
+      "id": "item-52",
+      "name_ko": "쿠룻토 마와시테 산리오 캐릭터즈 챌린지 (전국 129점)",
+      "name_ja": "くるっとまわしてさんりおきゃらくたぁずチャレンジ！",
+      "release_date": "2026-12-28 ~ 소진 시 종료",
+      "price_jpy": "1회 990엔 (세금 포함) · 1인 3회까지",
+      "category": "이벤트 · 룰렛 챌린지",
+      "availability": "전국 산리오 직영점·백화점 산리오 코너 129곳 (일부 미실시) — 12/28~ 없어질 때까지, 산리오 온라인숍 미취급",
+      "description": "돌려서 나온 구슬 색에 따라 상품을 받는 룰렛형 챌린지. 2027년 干支 '히쓰지'를 테마로 한 디자인으로 쿠션(2본)·무릎담요(3본)·토트백(5본)·페이스타월(10본)·킨챠쿠(20본·전 5종)·마스코트 홀더(30본·전 5종)가 걸려 있어요. 본 수는 시작 시점 기준이라 조기 소진될 수 있어요.",
+      "source_url": "https://www.sanrio.co.jp/news/shop/mx-winter-challenge-20261221/"
+    },
+    {
+      "id": "item-53",
+      "name_ko": "슈가바니즈 POP-UP STORE × 무뉴구루미 파티오 (도쿄역)",
+      "name_ja": "シュガーバニーズ POP-UP STORE×むにゅぐるみパティオ",
+      "release_date": "2026-12-25 ~ 2027-01-07",
+      "price_jpy": "가격·라인업은 공식 페이지 확인 — 도너츠를 든 슈가바니즈 무뉴구루미 마스코트 등",
+      "category": "팝업 · 콜라보 잡화",
+      "availability": "도쿄역一番街 도쿄캐릭터스트리트 G계단 아래 와곤 + 온라인 플라자 — 12/25~2027/1/7 한정 (10:00~20:30, 마지막 날 18:00까지). 온라인 플라자 12/25 10:00~1/7 23:59",
+      "description": "KThingS '무뉴구루미 파티오'가 산리오 허가로 여는 기간 한정 팝업. 슈가바니즈와 도너츠를 조합한 오리지널 아트의 무뉴구루미 마스코트와 한정 굿즈를 팔아요. 직전 리틀트윈스타즈 팝업(12/11~12/24)과 같은 도쿄역 G계단 아래 와곤 자리예요.",
+      "source_url": "https://munyugurumi.jp/news/detail/668"
+    },
+    {
+      "id": "item-54",
+      "name_ko": "리틀트윈스타즈 POP-UP STORE × 무뉴구루미 파티오 (JR 이케부쿠로역)",
+      "name_ja": "リトルツインスターズ POP-UP STORE ×むにゅぐるみパティオ",
+      "release_date": "2027-01-05 ~ 01-18",
+      "price_jpy": "가격·라인업은 공식 페이지 확인 — 레트로 판시 화풍 키키&라라 무뉴구루미 마스코트 등",
+      "category": "팝업 · 콜라보 잡화",
+      "availability": "JR 이케부쿠로역 남쪽 개찰구 앞 이벤트 스페이스 — 2027/1/5~1/18 한정 (10:00~21:00, 첫날 13:00 오픈·마지막 날 18:00까지)",
+      "description": "도쿄역 팝업(12/11~12/24)에 이어 이케부쿠로역에서 열리는 리틀트윈스타즈×무뉴구루미 파티오 팝업. 장난감 상자를 연 듯한 레트로 판시 화풍의 키키&라라 오리지널 아트로 굿즈를 판매해요.",
+      "source_url": "https://munyugurumi.jp/news/detail/660"
+    },
+    {
+      "id": "item-55",
+      "name_ko": "시나모롤 POP-UP STORE × 무뉴구루미 파티오 (도쿄 소라마치)",
+      "name_ja": "シナモロール POP-UP STORE×むにゅぐるみパティオ",
+      "release_date": "2027-01-14 ~ 01-29",
+      "price_jpy": "가격·굿즈 라인업 미발표 (공식 안내 대기)",
+      "category": "팝업 · 콜라보 잡화",
+      "availability": "도쿄 스카이트리타운·소라마치 이스트야드 4F 12번지 — 2027/1/14~1/29 한정 (10:00~21:00). 굿즈·특전·입장 방법은 추후 공식 발표",
+      "description": "시나모롤과 무뉴구루미 파티오가 함께 여는 팝업. 연한 하늘색 깅엄 체크에 리본과 체리를 더한 시나모롤 키비주얼이 공개됐어요. 같은 소라마치 4F에 있는 Sanrio 東京ソラマチ店과 함께 보기 좋아요.",
+      "source_url": "https://nijimen.kusuguru.co.jp/articles/690477"
+    },
+    {
+      "id": "item-56",
+      "name_ko": "KAWAII OKAYAMA! -헬로키티와 오모이데 아츠메- (오카야마 스탬프 랠리)",
+      "name_ja": "KAWAII OKAYAMA！-ハローキティとオモイデあつめ-",
+      "release_date": "2026-12-20 ~ 2027-01-31",
+      "price_jpy": "참가 무료 (Sanrio＋ 회원·Omoide Badge 앱 필요, 일부 스팟은 입장료·운임 별도)",
+      "category": "이벤트 · 스탬프 랠리",
+      "availability": "오카야마현 내 료비(両備)그룹 스팟 — 12/20~2027/1/31. 디지털 배지 4종 완성 시 아크릴 참(1,500개·소진 시 종료), D 배지 획득 시 스티커. 노벨티 교환: 杜の街グレース 1F 서비스 카운터(11:00~19:00)",
+      "description": "산리오 공식 앱 'Omoide Badge'로 오카야마를 도는 디지털 스탬프 랠리(오카야마현 첫 개최). 헬로키티 버스·유메지 미술관·페리 승선장 등 료비그룹 스팟에서 배지를 모아요. 12/26(토) 杜の街グレース 2F에서 기모노 차림 헬로키티 그리팅(3회·각 40조, 당일 11:00부터 정리권·대상 점포 2,000엔 이상 구매 필요), 포토 스팟은 12/31까지.",
+      "source_url": "https://www.sanrio.co.jp/news/spots/kt-morinomachi-grace-20261223/"
+    },
+    {
+      "id": "item-57",
+      "name_ko": "TOKYO NEW YEAR'S EVE '26/27 — 오다이바 드론쇼 (헬로키티·폼폼푸린)",
+      "name_ja": "TOKYO NEW YEAR'S EVE '26/27",
+      "release_date": "2026-12-31",
+      "price_jpy": "관람 무료 (사전 응모제·응모 마감, 입장 티켓 소지자만 입장) / 공식 YouTube 23:30부터 생중계",
+      "category": "이벤트 · 카운트다운",
+      "availability": "오다이바 해변공원 (도쿄 미나토구 다이바 1) — 12/31 22:15 개장~24:10 (메인 23:30~). 입장은 사전 응모 티켓 소지자만 가능, 당일권 없음·21:15 이후 주변 관람 불가",
+      "description": "1,000대 드론이 헬로키티·폼폼푸린·하츠네 미쿠를 그리는 새해 카운트다운 'HAPPY 리레이'. 새로운 학교의 리더스 라이브, 불꽃놀이, 도쿄 아쿠아 심포니 분수쇼도 함께해요. 같은 날 17:30~21:15 'TOKYO BEACH REFLECTIONS' 오미소카 스페셜(사전 응모제)도 열려요.",
+      "source_url": "https://www.sanrio.co.jp/news/spots/kt-pn-tokyo-nighttime-project-20261224/"
+    },
+    {
+      "id": "item-58",
+      "name_ko": "쿠로미 당리쿠지 (2027년 2월 발매 예고)",
+      "name_ja": "クロミ当りくじ",
+      "release_date": "2027-02 (예고, 상세 2월 상순 발표)",
+      "price_jpy": "1회 880엔 (세금 포함)",
+      "category": "쿠지 · 굿즈",
+      "availability": "전국 산리오숍·편의점 등 — 2027년 2월 발매 예정(상세·취급점은 2027년 2월 상순 공개 예정)",
+      "description": "쿠로미 당리쿠지가 2027년 2월에 나와요. 튤립을 모티프로 한 디자인에 '바쿠'도 등장해요. 상품은 핫샌드메이커·보냉백·컵&소서·마스코트·키홀더·샌드위치 케이스·페이스타월·레터 세트·펜 스탠드 등과 라스트 스페셜상.",
+      "source_url": "https://www.sanrio.co.jp/news/goods/ku-atarikuji-yokoku-20261223/"
+    },
+    {
+      "id": "item-59",
+      "name_ko": "2027 마이스위트피아노의 해피뉴★히쓰지년 (하모니랜드)",
+      "name_ja": "2027 マイスウィートピアノのはっぴーにゅー★ひつじ年",
+      "release_date": "2026-12-26 ~ 2027-01-06",
+      "price_jpy": "참가 무료(입장권 별도) · 스페셜 그리팅 3,500엔(사전 추첨제) · 대추첨회·빙고 1매 1,000엔 · 굿즈 카츄샤 2,860엔·누이구루미 4,620엔·마스코트 3,850엔 (세금 포함)",
+      "category": "테마파크 이벤트 · 굿즈",
+      "availability": "산리오 캐릭터파크 하모니랜드(오이타) 원내 단독 — 2026/12/26~2027/1/6, 입장권 필요",
+      "description": "2027년 干支 '히쓰지'의 주역 마이스위트피아노가 핑크빛 하레기 코스튬으로 하모니랜드의 새해를 꾸며요. 1/1~4 '하레기로 해피뉴이어 ~꽃 피는 히쓰지년 ver.~' 쇼(11:00~11:20), 히쓰지년 카이운 그리팅, 1/1~4 대추첨회(1매 1,000엔·참가상 아크릴 참), 핑크빛 새해 장식(門松) 포토 스팟, 한정 굿즈까지.",
+      "source_url": "https://www.harmonyland.jp/sp/newyear27/index.html"
+    },
+    {
+      "id": "item-60",
+      "name_ko": "돈키호테 한정 산리오 캐릭터즈 마이크로파이버 룸웨어 (재판매 · 전 4종)",
+      "name_ja": "サンリオキャラクターズ マイクロファイバーシリーズ",
+      "release_date": "2026-12-15 ~ 발매 중",
+      "price_jpy": "재킷 2,199엔 / 파카 1,979엔 / 롱팬츠 1,429엔 / 숏팬츠 1,099엔 (모두 세금 포함, M·L·LL)",
+      "category": "돈키호테 한정 · 어패럴",
+      "availability": "전국 돈키호테 점포(일부 제외) 한정 — 12/15부터 발매 중, 점포별 입고 차이",
+      "description": "9월 첫 발매 후 재판매 요청이 많았던 마이크로파이버 룸웨어가 새 캐릭터·새 아이템·새 사이즈로 돌아왔어요. 초코캣·마시멜로 같은 폭신폭신 냥코·챠미키티가 추가돼 9캐릭터 11색, 스탠드넥 재킷이 새로 나왔고 LL 사이즈가 생겼어요.",
+      "source_url": "https://prtimes.jp/main/html/rd/p/000000071.000065127.html"
     }
   ],
   "shops": [
@@ -623,7 +821,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": "1F '재패니즈 스타일×산리오' 한정 디자인 상품이 따로 있는 매장(공식 매장 소개)",
       "src": "stores.sanrio.co.jp",
@@ -655,7 +856,8 @@
         "item-14",
         "item-15",
         "item-16",
-        "item-39"
+        "item-39",
+        "item-51"
       ],
       "exclusive_note": "시부야 PARCO 한정 여고생 키티 디자인 5종 — 이 매장 단독",
       "src": "mashstylelab.jp/sanriohouse",
@@ -686,7 +888,8 @@
       "seasonal_item_ids": [
         "item-14",
         "item-15",
-        "item-39"
+        "item-39",
+        "item-51"
       ],
       "exclusive_note": "매장 한정 HELLO BAKERY 빵 누이구루미 — 산리오숍·온라인에서는 판매하지 않음",
       "src": "mashstylelab.jp/sanriohouse",
@@ -728,7 +931,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -770,7 +976,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -795,9 +1004,10 @@
       "highlights": [
         "2026-07-31 오픈한 대형숍 — '세계의 모두가 즐기는 산리오숍' 콘셉트",
         "이 매장에서만 파는 오리지널 굿즈 1·2탄 + 츠메테네 피규어",
-        "심사이바시스지 상점가 한복판, 도톤보리와 도보 5분권"
+        "심사이바시스지 상점가 한복판, 도톤보리와 도보 5분권",
+        "12/23부터 매장 한정 오리지널 페이퍼 쇼퍼(1장 110엔·1인 5장까지) 판매"
       ],
-      "tips": "구글 지도에는 아직 'Sanrio Gift Gate'로 표시돼요(같은 주소). 오리지널 굿즈 1·2탄의 구매 수량 제한은 12/1부로 해제됐고, 재고 보관·배송은 안 됩니다.",
+      "tips": "구글 지도에는 아직 'Sanrio Gift Gate'로 표시돼요(같은 주소). 오리지널 굿즈 1·2탄의 구매 수량 제한은 12/1부로 해제됐고, 재고 보관·배송은 안 됩니다. 12/23부터는 매장 한정 오리지널 페이퍼 쇼퍼(1장 110엔·1인 5장까지)도 판매해요(종이 쇼퍼만 단독 구매 불가, 소진 시 종료).",
       "seasonal_item_ids": [
         "item-1",
         "item-2",
@@ -813,7 +1023,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": "매장 오리지널 굿즈(심사이바시 산책 디자인) 1·2탄과 츠메테네 피규어 — 이 매장 단독",
       "src": "stores.sanrio.co.jp",
@@ -856,7 +1069,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": "오픈 기념 한정 굿즈 4종(토트·스티커·아크릴 키홀더·플랫 파우치)과 MIAMILO 일본 첫 전개",
       "src": "stores.sanrio.co.jp",
@@ -887,7 +1103,8 @@
       "seasonal_item_ids": [
         "item-14",
         "item-15",
-        "item-39"
+        "item-39",
+        "item-51"
       ],
       "exclusive_note": "매장 한정 HELLO BAKERY 빵 누이구루미 — 산리오숍·온라인 미판매",
       "src": "mashstylelab.jp/sanriohouse",
@@ -929,7 +1146,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -962,7 +1182,8 @@
         "item-15",
         "item-17",
         "item-18",
-        "item-39"
+        "item-39",
+        "item-51"
       ],
       "exclusive_note": "나고야 PARCO 한정 오메카시 키티 5종 + 카페 디자인 굿즈 선행 판매(이후 온라인)",
       "src": "mashstylelab.jp/sanriohouse",
@@ -1004,7 +1225,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -1046,7 +1270,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -1088,7 +1315,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -1130,7 +1360,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -1158,7 +1391,8 @@
         "'Puroland Illumination Christmas' 11/6~12/25 — 크리스마스 일루미네이션은 12/25까지",
         "그림책 '쿠마노각코' 첫 콜라보 — 스탬프 랠리·한정 굿즈 (크리스마스 이벤트 기간)",
         "원내에 유니파치ン 'Nutcracker Holiday' 자판기 설치(12/27까지)",
-        "'CINNAMOROLL 25TH ANNIVERSARY' 2027/1/8~12/31 — 4F 시나모롤 드림 카페가 'Cinnamoroll Fluffy Cafe'로 리뉴얼(기존 카페는 12/31까지), 25주년 그리팅 쇼·한정 굿즈·메뉴"
+        "'CINNAMOROLL 25TH ANNIVERSARY' 2027/1/8~12/31 — 4F 시나모롤 드림 카페가 'Cinnamoroll Fluffy Cafe'로 리뉴얼(기존 카페는 12/31까지), 25주년 그리팅 쇼·한정 굿즈·메뉴",
+        "3F 엔트런스 왜곤 'HELLO KITTY×HERALBONY' 콜라보 T셔츠·롱슬리브 파카 12/18부터 판매(수량 소진 시 종료, 2027/2 토트백 예정)"
       ],
       "tips": "패스포트+방문예약이 필수이고 데이 패스포트는 변동가(성인 3,900~6,900엔)예요. 12월에도 평일 휴관일(예: 12/9·10)이 있으니 방문 전 공식 캘린더로 확인하고, 12/26부터는 연말연시 이벤트라 연휴와 겹치면 미리 예약하세요.",
       "seasonal_item_ids": [
@@ -1177,7 +1411,7 @@
       "city_label": "규슈 · 오이타 (하모니랜드)",
       "name_ko": "산리오 캐릭터파크 하모니랜드",
       "name_ja": "ハーモニーランド",
-      "badge": "규슈 테마파크 · 크리스마스 마켓",
+      "badge": "규슈 테마파크 · 연말연시 히쓰지년",
       "address": "大分県速見郡日出町大字藤原5933",
       "address_ko": "",
       "station": "JR 니치포 본선 기쓰키역에서 노선버스 약 10분 · 히지IC에서 차로 약 2분",
@@ -1190,14 +1424,17 @@
         "'HARMONYLAND CHRISTMAS' 11/13~12/25 — 원내 첫 크리스마스 마켓",
         "높이 약 8m 실제 나무(오이타 고코노에 숲) 트리, 한정 굿즈·푸드 부스",
         "크리스마스 코스튬 그리팅·'퍼레이드 패럴' 크리스마스 버전(이번 겨울이 마지막)",
-        "'CINNAMOROLL 25TH ANNIVERSARY' 2027/1/8~12/31 — 시나모롤 팝업숍 'Cinnamoroll Shop'(화이트버즈스퀘어) 오픈, 3L까지 누이구루미·마스코트·곤돌라 파우치"
+        "'CINNAMOROLL 25TH ANNIVERSARY' 2027/1/8~12/31 — 시나모롤 팝업숍 'Cinnamoroll Shop'(화이트버즈스퀘어) 오픈, 3L까지 누이구루미·마스코트·곤돌라 파우치",
+        "「2027 マイスウィートピアノのはっぴーにゅー★ひつじ年」12/26~2027/1/6 — 히쓰지년 주역 마이스위트피아노가 핑크 하레기 새 코스튬으로 등장, 1/1~4 쇼 '晴れ着でハッピーニューイヤー〜花咲くひつじ年ver.〜'(11:00~11:20)",
+        "1/1~4 '해피뉴이어 대추첨회' 1매 1,000엔(참가상 아크릴 참 전 8종) · 12/26~31·1/5~6 빙고 게임 1매 1,000엔 · 한정 굿즈(카츄샤 2,860엔·누이구루미 4,620엔·마스코트 3,850엔)"
       ],
-      "tips": "데이 패스포트 3,600엔 또는 4,200엔(날짜별), 4세 미만 무료. 하카타역에서 특급으로 기쓰키역, 거기서 노선버스 10분이라 반나절 일정으로 잡으세요.",
+      "tips": "데이 패스포트 3,600엔 또는 4,200엔(날짜별), 4세 미만 무료. 하카타역에서 특급으로 기쓰키역, 거기서 노선버스 10분이라 반나절 일정으로 잡으세요. 12/26~2027/1/6은 새해 이벤트 기간이라 그리팅 시간이 달라요(연말 12/26~31 15:15~15:35, 연시 1/1~6 16:00~16:20·1/5~6은 15:10~15:30).",
       "seasonal_item_ids": [
         "item-13",
-        "item-44"
+        "item-44",
+        "item-59"
       ],
-      "exclusive_note": "크리스마스 마켓 한정 굿즈(12/25까지) + 2027/1/8~ 시나모롤 25주년 이벤트·팝업숍 — 하모니랜드 원내 단독",
+      "exclusive_note": "크리스마스 마켓 한정 굿즈(12/25까지) + '2027 마이스위트피아노의 해피뉴★히쓰지년' 한정 굿즈(12/26~2027/1/6) + 2027/1/8~ 시나모롤 25주년 이벤트·팝업숍 — 하모니랜드 원내 단독",
       "src": "stores.sanrio.co.jp",
       "featured": true
     },
@@ -1575,7 +1812,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1610,7 +1850,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1645,7 +1888,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1680,7 +1926,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1715,7 +1964,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1750,7 +2002,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1785,7 +2040,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1820,7 +2078,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -1862,7 +2123,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -1904,7 +2168,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -1946,7 +2213,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -1988,7 +2258,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2030,7 +2303,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2072,7 +2348,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2114,7 +2393,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2183,7 +2465,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2227,7 +2512,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2297,7 +2585,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": "MR. MEN·LITTLE MISS 전문 라인 — 산리오숍에서는 취급하지 않음",
       "src": "stores.sanrio.co.jp",
@@ -2339,7 +2630,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2381,7 +2675,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2423,7 +2720,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2492,7 +2792,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2534,7 +2837,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2577,7 +2883,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2619,7 +2928,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2661,7 +2973,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2703,7 +3018,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2745,7 +3063,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2787,7 +3108,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -2822,7 +3146,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -2857,7 +3184,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -2892,7 +3222,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -2927,7 +3260,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -2962,7 +3298,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -2997,7 +3336,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -3032,7 +3374,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -3067,7 +3412,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -3102,7 +3450,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -3137,7 +3488,10 @@
         "item-22",
         "item-41",
         "item-42",
-        "item-43"
+        "item-43",
+        "item-49",
+        "item-50",
+        "item-60"
       ],
       "exclusive_note": "돈키호테 한정 산리오·키티 굿즈 취급 (입고 상황은 점포별 차이)",
       "src": "Google Maps 실측 + sanrio.co.jp/donki 공지",
@@ -3179,7 +3533,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3221,7 +3578,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3263,7 +3623,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3305,7 +3668,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3347,7 +3713,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3389,7 +3758,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3431,7 +3803,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3473,7 +3848,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3542,7 +3920,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3584,7 +3965,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3626,7 +4010,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3668,7 +4055,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3737,7 +4127,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3779,7 +4172,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3821,7 +4217,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3863,7 +4262,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3905,7 +4307,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -3974,7 +4379,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4016,7 +4424,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4058,7 +4469,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4100,7 +4514,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4142,7 +4559,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4184,7 +4604,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4226,7 +4649,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4268,7 +4694,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4310,7 +4739,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4352,7 +4784,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4394,7 +4829,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4436,7 +4874,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4478,7 +4919,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4520,7 +4964,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4562,7 +5009,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4604,7 +5054,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4646,7 +5099,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4688,7 +5144,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4730,7 +5189,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4772,7 +5234,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4841,7 +5306,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4883,7 +5351,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4925,7 +5396,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -4967,7 +5441,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5009,7 +5486,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5051,7 +5531,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5120,7 +5603,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5162,7 +5648,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5204,7 +5693,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5246,7 +5738,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5288,7 +5783,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5330,7 +5828,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5372,7 +5873,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5414,7 +5918,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5456,7 +5963,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5498,7 +6008,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5540,7 +6053,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5582,7 +6098,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5624,7 +6143,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5666,7 +6188,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5708,7 +6233,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5750,7 +6278,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5792,7 +6323,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5834,7 +6368,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5903,7 +6440,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5945,7 +6485,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
@@ -5987,7 +6530,10 @@
         "item-27",
         "item-28",
         "item-29",
-        "item-40"
+        "item-40",
+        "item-45",
+        "item-46",
+        "item-47"
       ],
       "exclusive_note": null,
       "src": "stores.sanrio.co.jp",
