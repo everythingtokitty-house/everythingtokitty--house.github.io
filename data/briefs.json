@@ -1,16 +1,977 @@
 {
- "updatedAt": "2026-12-26 08:00 KST 기준",
- "latestDate": "2026-12-26",
+ "updatedAt": "2026-12-27 08:00 KST 기준",
+ "latestDate": "2026-12-27",
  "counts": {
-  "days": 36,
-  "items": 331,
-  "extras": 458,
-  "ideas": 128,
+  "days": 37,
+  "items": 340,
+  "extras": 497,
+  "ideas": 135,
   "todos": 5,
   "income": 22,
   "calendar": 40
  },
  "briefs": [
+  {
+   "date": "2026-12-27",
+   "weekday": "일",
+   "headline": "12월 26일 토요일은 **연말 시상식·글로벌 스트리머·IP 디테일·중앙은행**이 번갈아 검색·커뮤니티를 채운 날이었다. **이재명 대통령이 X에 \"한국은행 춘천 이전은 되고 세종 이전은 왜 안 되나\" 공개질의**를 올리며 한은 이전 논쟁이 24시간 1위 이슈로 재점화됐고(24개 매체 헤드라인, 커뮤니티 댓글 767), **아이쇼스피드가 서울을 종일 라이브**하며 이영지·에스파 지젤·하츠투하츠·민니·박재범과 만나 \"하루 만에 K팝 한 바퀴\"가 됐으며, **해리포터 드라마의 생일 케이크('Happee Birthdae'→'Happy Birthday')**가 원작·영화 팬덤의 하루 최다 화제가 됐고, 밤에는 **KBS 연예대상 40주년 대상에 '말자쇼' 김영희**가 뽑혔다. 마케터 쪽은 **① X 장문 '아티클' 전 사용자 개방(12/25 미국 발표·12/26 보도)** **② 네이버 블로그 '마켓 예상 매출' 12/31 종료·클립 지표 기준 변경** **③ 한컴 '노마디안' AI 직원 12명 캐럴 102만 뷰**가 새 소식이고, AI는 **① AI 도구 1년 방문 30.4%↑ 중 86%를 챗봇 3곳이 가져가고 클로드 +508%** **② MS가 윈도우 11 사진 앱을 AI 에이전트로 재개발(5주 1,021커밋·병목은 검증)** **③ Kling 4.5 Preview가 음성 포함 AI 영상 두 부문 1위(45초 한 번에)**가 눈에 띈다.",
+   "meta": [
+    {
+     "label": "조사 시점",
+     "extra": "",
+     "value": "2026-12-27 07:50 KST"
+    },
+    {
+     "label": "조사 대상",
+     "extra": "",
+     "value": "**2026-12-26 00:00 ~ 2026-12-27 08:00 KST** (토요일 하루 + 일요일 새벽)"
+    },
+    {
+     "label": "중복 제외",
+     "extra": "12/25~12/26 브리핑에서 다룸",
+     "value": "ChatGPT 광고 8개월 만에 310배·클릭률 반토막(시밀러웹) / ChatGPT·Codex 사운드 생성 / 네이버 쇼핑라이브 × 브이캣 / Meta 'Muse 관심사' / H Company 'Hover' / 앤트로픽 클로드 코드팀 로드맵 폐기 / 구글 AI 개요 광고 소개문 / 아마존 오픈AI·메타 쇼핑 제휴 / MS 해커 AI 에이전트 대화 30달러 / 오픈AI 내부 모델 7종 / 애플 '플리토' 3D / 전기안전공사 AI 영상 / CJ온스타일×배민 상황극 / 최시원 AI 사진 / 올리브영×해리포터 캠페인 자체·브랜드별 상품 / 챗GPT 광고·구글 AI 광고 요약 / 해리 포터 드라마 12/25 쿠팡플레이 공개·유통가 팬덤 장사 / SBS 가요대전 / '천천히 강렬하게' 파트3 공개 예고 / 네이버 클립 자동 답글 / 카카오 '하츠' CBT / 프리랜서 원천징수 3.3→2.2% → **새 소식만** 수록."
+    },
+    {
+     "label": "검증 원칙",
+     "extra": "",
+     "value": "`web_search` 스니펫만으로 날짜·수치를 쓰지 않고 기사 원문·기업 공식 문서(OpenAI·MS Command Line·OneLittleWeb·Artificial Analysis 인용 보도·네이버 공지 인용 기사·연합뉴스·뉴시스·한국경제·전자신문 등)를 `web_fetch`로 직접 확인했습니다. 확인되지 않은 값은 **미확인**, X 게시자의 주장은 **X 주장**으로 적었습니다. 유튜브 인급동은 **이거뜸**이 30분마다 수집한 기록(YouTube 공식 수치 아님), 인스타 릴스 순위는 **에띳** 집계(인스타그램 공식 순위 아님), 검색 순위는 **구글 트렌드 한국 데이터 집계 서비스(헤드라인데이·매직오브트렌드)** 값입니다. X 게시 시각은 UTC를 KST(+9)로 환산해 적었습니다."
+    },
+    {
+     "label": "이 런의 외부 연결 상태",
+     "extra": "",
+     "value": "공개 웹(`web_search`·`web_fetch`) 정상, **X 검색(`xsearch`) 정상** — '아이쇼스피드'·'해리포터 케이크'·'KBS 연예대상 김영희'·'한국은행'·'한은 세종'·'AI'에서 12/26~27 게시글 수집(이영지×아이쇼스피드 정리 스레드·김영희 대상 반응·한은 관련 X 글·이 대통령 공개질의 인용 등). '한국은행 삭발'은 0건, 'X 아티클'·'유튜브 쇼츠' 쿼리는 응답 없음(시간 초과) → X 반응 게시글은 확인된 것만 인용했습니다."
+    }
+   ],
+   "headerNotes": [
+    "# 🔥 마케터 모닝 트렌드 AI 브리핑 — 2026.12.27(일)",
+    "## ★ 오늘의 노틈(@noteum_marketing_) AI 캐러셀 추천 주제\n**\"AI를 쓴다고 다 같은 AI가 아니다 / 1년 새 늘어난 AI 방문 86%는 챗봇 3곳 몫\"** (부제: 원리틀웹 '2027 AI 도구 순위' — 챗GPT 515억·제미나이 117억·캔바 95억·클로드 71억, 클로드 +508%)\n\n- 추천 이유 1줄: **6,054개 AI 도구의 1년 웹 방문을 줄 세운 숫자들이 그대로 6장을 채우고**, 노틈 고객(1인 셀러·스몰브랜드)의 실제 질문인 **\"요즘 고객은 어디서 답을 찾나? 우리 가게는 어디에 보여야 하나?\"**에 **\"챗봇이 인용하는 곳에 우리 이름·제품·가격을 또렷하게 남겨라\"**는 실행 답까지 줄 수 있습니다. 특히 **캔바가 3위(95억 건)**라는 점이 은빈 님·노틈 고객 모두에게 익숙한 툴이라 진입장벽이 낮고, **번역기·미드저니(-25%)가 챗봇에 흡수**되는 흐름은 \"작은 AI 툴 구독 정리\"라는 바로 쓸 수 있는 팁이 됩니다.\n- 2줄 표지 후킹 카피 아이디어: **\"AI를 쓴다고 다 같은 AI가 아니다 / 1년 새 늘어난 방문 86%는 챗봇 3곳 몫\"** · 대안 **\"클로드가 1년 만에 508% 뛰었다 / 챗GPT 턱밑까지 온 2위는 제미나이\"** · 대안 **\"5,954개 AI 툴은 방문이 줄었다 — 사람들은 챗봇 3곳만 연다\"**\n- 6장 구성안(원리틀웹·AI타임스 확인분만):\n  1. 표지: **\"AI를 쓴다고 다 같은 AI가 아니다 / 늘어난 방문 86%는 챗봇 3곳 몫\"** (부제: 6,054개 AI 도구 1년 웹 방문 분석 — 2025.11~2026.10)\n  2. **\"AI 도구 방문은 1년 새 30.4% 늘었다\"** — 6,054개 AI 도구 웹 방문 **1,441.9억 건**(직전 12개월 1,105.9억 건 → +336.1억 건). 하루 약 3억 9,500만 건, 초당 약 4,600건. 10월 한 달이 역대 최고 **140.2억 건**(2025년 11월 109억 건 대비 +28.7%).\n  3. **\"늘어난 방문의 86%를 챗봇 3곳이 가져갔다\"** — 챗GPT·제미나이·클로드가 3곳 합산 **289.3억 건**을 늘려 전체 증가분 336.1억 건의 86%. 나머지 **6,051개 툴을 다 합쳐도 순증은 46.7억 건**. 1위 **챗GPT 515.5억 건(+36.9%)** — 2~10위 9개를 모두 합친 442.6억 건보다 많음.\n  4. **\"클로드 508% 급증, 10위에서 4위로\"** — 연간 **70.9억 건(+508.0%)**. 월 방문 1억 5,000만 건(2025.11) → **11억 4,000만 건(2026.10)**으로 7.6배. 같은 달 **제미나이 11억 8,000만 건**과의 격차는 **4,000만 건**. 제미나이 연간 116.8억 건(+353.4%, 4위→2위), **캔바 95억 건으로 3위**, 딥시크 29.6억 건(+40.6%, 7→6위).\n  5. **\"상위 10개가 66%, 나머지 5,954개는 12%\"** — 상위 10개 66.4%, 상위 100개 88.3%. **1,000위 밖 5,954개 툴은 순방문이 28.7억 건 감소**(197.5억→168.8억 건). 가장 많이 잃은 곳은 **구글 번역 -13.4억 건(-26.0%)**, 딥엘 -25.1%, 미드저니 -25.1%. 챗GPT 비중은 38.7%→35.4%, 제미나이+클로드는 6.4%→16.6%.\n  6. 아웃트로: **\"고객은 이제 챗봇에게 묻는다 — 마케팅에 바로 쓰는 3가지\"** — ① **챗봇이 읽을 수 있는 곳에 사실 기반 글**(블로그·리뷰·상세페이지에 브랜드명·제품명·가격·특징을 한 문장으로 또렷하게) ② **딥리서치·AI 개요에 인용되는 형태**(표·목록·질문형 소제목·출처) ③ **번역기·단일 기능 툴 구독은 이제 챗봇으로 대체 검토**(번역·미드저니 방문 감소).\n- 주의 문구: 원리틀웹은 **웹사이트 방문 건수만** 집계(고유 이용자·모바일 앱·API 사용량 제외). 특히 앱 비중이 크고 인터넷 접속 제한이 있는 **중국 서비스는 실제보다 적게 잡힐 수 있음**. 데이터 수집 시점은 2026-12-04, 비교 기간은 2025.11~2026.10(Period 2026) vs 2024.11~2025.10(Period 2025). 자체 데이터(aitools.xyz·원리틀웹 대시보드) 기반 조사라 **외부 검증된 공식 수치가 아님**. 국내 방문 비중·한국어 챗봇 순위는 보고서에 없음(**미확인**).\n- 대안 주제는 아래 **4번 섹션**에 정리했습니다(MS 사진 앱 AI 개발 / Kling 4.5 1위 / 한컴 AI 직원 캐럴 / X 아티클 / 네이버 지표 변경 / 해리포터 케이크).\n\n---",
+    "## 검증에 사용한 핵심 출처 목록 (참고용)\n· 한국은행: https://www.yna.co.kr/view/AKR20261226044300002 · https://www.yna.co.kr/view/MYH20261226003500038 · https://newstomato.com/ReadNews.aspx?no=1325398 · https://news.nate.com/view/20261226001563 · https://www.4th.kr/news/articleView.html?idxno=2124963 · https://biz.sbs.co.kr/article/20000354909 · https://news.tf.co.kr/read/economy/2405721.htm · https://www.dt.co.kr/article/12102428 · https://www.issuebbal.com/t/20261226-20 · https://www.instiz.net/issue/2026-12-26 · https://x.com/DeepNews_kr/status/2136956494977581281 · https://x.com/nocutnews/status/2136945158885454127 · https://x.com/captainkang38/status/2136955213366055306 · https://x.com/hah__neul/status/2136945603624267993\n· 아이쇼스피드: https://www.sportsseoul.com/news/read/1658834 · https://global.hk01.com/%E7%8E%AF%E7%90%83%E8%B6%A3%E9%97%BB/60426116/ · https://www.idntimes.com/hype/entertainment/idol-kpop-yang-ditemui-ishowspeed-saat-asia-tour-part-2-di-korea-00-sd4vv-84457j · https://issuemoa.co.kr/best/daily/2540fb40b7f02859 · https://www.pullbbang.com/board/boardView.pull?code=17566297 · https://x.com/SAVE_AND_LEE/status/2136946781506392327 · https://x.com/chyuchyu693207/status/2136894060241572244 · https://x.com/im_n1ne/status/2136888404449382644\n· 해리포터 케이크: https://www.instiz.net/issue/2026-12-26/169 · https://m.cafe.daum.net/subdued20club/ReHf/5809815/comments · https://www.dailian.co.kr/news/view/1732156/ · https://moviefactory.kr/a/261226016 · https://www.bustle.com/entertainment/harry-potter-hbo-hagrid-birthday-cake · https://www.pannchoa.com/2026/12/instiz-fck-its-actually-talent-to-take.html · https://x.com/instiz/status/2136897811195285558 · https://x.com/momongmog/status/2136708792050176006\n· KBS 연예대상: https://www.yna.co.kr/view/AKR20261227002000005 · https://www.news1.kr/entertain/broadcast-tv/6399213 · https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01082406645682784 · https://www.tvdaily.co.kr/read.php3?aid=17983014071815052002 · https://www.sportschosun.com/entertainment/2026-12-27/202612270100153000011505 · https://x.com/onemonogo/status/2136947816463507860 · https://x.com/go2002asd1/status/2136956887199621612\n· 청담르엘: https://www.yna.co.kr/view/AKR20261223164351004 · https://www.4th.kr/news/articleView.html?idxno=2124800 · https://zdnet.co.kr/view/?no=20261224104025\n· 삼성전기: https://www.diarypoint.com/news/articleView.html?idxno=8663 · https://kr.investing.com/news/stock-market-news/article-2219011 · https://rank1.co.kr/news/2026/12/26/article/2612260077\n· 이선민·김송·임혜인·재난지원금·천천히 강렬하게: https://www.osen.co.kr/article/G1112928065 · https://enews.imbc.com/M/Detail/529393 · https://www.mk.co.kr/news/culture/12243109 · https://www.sportschosun.com/entertainment/2026-12-26/202612260100149900011285 · https://www.koreadaily.com/article/20261226141015789 · https://biz.chosun.com/entertainment/enter_general/2026/12/26/MM3GMNBSGZTDQMTEMZRWIOBUGQ/ · https://www.yna.co.kr/view/AKR20261224110700052 · https://www.busan.com/view/busan/view.php?code=2026122510340179762 · https://www.nocutnews.co.kr/news/6627190 · https://www.sangdolee.com/613?category=295310\n· 트렌드·커뮤니티 집계: https://headline.day/daily/2026-12-26 · https://headline.day/daily/2026-12-27 · https://www.magicorbtrend.com/day/2026-12-26 · https://igeotteum.com/chart/kr/2026-12-26 · https://editt.dingco.net/ranking/reels/2026-12-26 · https://editt.dingco.net/ranking/reels · https://www.instiz.net/issue/2026-12-26 · https://www.issuebbal.com/t/20261226-20\n· X 아티클: https://www.thekeyword.co/news/x-articles-free-for-all-users · https://www.engadget.com/2356544/x-free-users-long-form-articles/ · https://m.gsmarena.com/x_long_form_articles_free_users-amp-76073.php · https://betanews.com/article/x-article-publishing-all-users/ · https://www.macobserver.com/news/x-adds-a-native-iphone-articles-editor-can-free-users-publish/ · https://x.com/singhai/status/2136260380812779717 · https://www.thekeyword.co/news/x-hides-engagement-metrics-feed\n· 네이버 지표: https://mediapro.kr/news/82-%EB%84%A4%EC%9D%B4%EB%B2%84-%EB%B8%94%EB%A1%9C%EA%B7%B8-%EB%A7%88%EC%BC%93-%EC%98%88%EC%83%81-%EB%A7%A4%EC%B6%9C-31%EC%9D%BC-%EC%A2%85%EB%A3%8C-%ED%81%B4%EB%A6%BD%EC%9D%80-%EB%85%B8%EC%B6%9C-%ED%94%84%EB%A1%9C%ED%95%84-%EC%A7%80%ED%91%9C-%EA%B8%B0%EC%A4%80-%EB%B3%80%EA%B2%BD · https://notice.naver.com/notices/blog/35845 · https://notice.naver.com/notices/clipstudio/36031 · https://notice.naver.com/notices/blog/35591\n· 한컴·카카오·맥도날드·네이버 아레나·오비맥주·아모스·올리브영·신제품: https://www.etnews.com/20261226000041 · https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01367766645682456 · https://news.nate.com/view/20261226n00837 · https://www.ebn.co.kr/news/articleView.html?idxno=1735165 · https://www.hankyung.com/article/202612241589i · https://www.etoday.co.kr/news/view/2665196 · https://www.yna.co.kr/view/AKR20261224040500030 · https://www.newsis.com/view/NISX20261224_0003923479 · https://www.fnnews.com/news/202612261101177953 · https://www.etnews.com/20261223000418 · https://news.nate.com/view/20261226n07330 · https://www.prnewswire.com/kr/news-releases/uC544uBAA8uC2A4u002Cu002DuC6B0uAE30uB97Cu002DuAE00uB85CuBC8Cu002DuBE0CuB79CuB4DCu002DuC570uBC84uC11CuB354uB85Cu002DuBC1CuD0C1uD558uBA70u002D-302975000.html · https://www.hankyung.com/article/202612262693i · https://www.fnnews.com/news/202612260704077112 · https://stock.mk.co.kr/news/view/1223714 · https://uhb.kr/blog/youtube-ai-weekly-2026-12-w4/\n· AI 도구 순위: https://onelittleweb.com/data-studies/ai-tools-ranking-index/ · https://www.aitimes.com/news/articleView.html?idxno=218882\n· MS 사진 앱: https://www.aitimes.com/news/articleView.html?idxno=218877 · https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents/ · https://www.windowslatest.com/2026/12/24/microsoft-used-claude-to-rebuild-a-built-in-windows-11-app-as-a-web-app-not-native-winui-and-part-of-its-code-is-called-vibephotos/ · https://windowsforum.com/news/windows-11-photos-gallery-microsoft-details-ai-built-front-end-and-testing-lessons.458141/ · https://www.techspot.com/news/115109-new-windows-11-photos-app-vibecoded-microsoft.html\n· Kling·Seedance: https://www.orcarouter.ai/blog/kling-4-5-preview-tops-aa-video-boards · https://supermaker.ai/blog/kling-4-5-preview/ · https://en.theblockbeats.news/flash/384564 · https://www.youngtriesai.com/en/issues/2026-12-26/ · https://aliteq.com/best-sora-alternatives · https://higgsfield.ai/blog/kling-ai-alternatives-2026 · https://www.trendhunter.com/trends/single-prompt-video-generators\n· AI 단신: https://www.aitimes.com/news/articleView.html?idxno=218878 · https://github.com/microsoft/Agensh · https://agens-harness.github.io/project/v1-5/ · https://www.aitimes.com/news/articleView.html?idxno=218889 · https://www.yna.co.kr/view/AKR20261225038052002 · https://www.hani.co.kr/arti/economy/economy_general/1293689.html · https://www.aitimes.com/news/articleView.html?idxno=218876 · https://x.com/antigravity/status/2136339492994711864 · https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/ · https://support.google.com/gemini/answer/18560919 · https://www.macobserver.com/news/openai-may-reset-codex-usage-limits-every-day-during-the-holidays/ · https://www.tokenpost.com/news/technology/82417 · https://sysnote.net/news/openai-s-tibo-rolls-out-a-christmas-codex-usage-limit-reset-and-announces-a-seco · https://www.aitimes.com/news/articleView.html?idxno=218886 · https://www.claymath.org/news/millennium-prize-problems-update-2/ · https://www.aitimes.com/news/articleView.html?idxno=218885 · https://www.anthropic.com/research/tools-for-a-golden-library · https://www.aitimes.com/news/articleView.html?idxno=218880 · https://x.com/nitarshan/status/2135440252584055211 · https://www.aitimes.com/news/articleView.html?idxno=218890 · https://www.aitimes.com/news/articleView.html?idxno=218887 · https://www.aitimes.com/news/articleView.html?idxno=218891 · https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00594I.htm · https://www.aitimes.com/news/articleView.html?idxno=218875 · https://www.aitimes.com/news/articleView.html?idxno=218883 · https://openai.com/index/animating-worlds · https://www.invenglobal.com/articles/30422/ · https://latestmodelnews.com/editions/2026-12-26/"
+   ],
+   "items": [
+    {
+     "id": "2026-12-27-trend-1",
+     "no": 1,
+     "category": "trend",
+     "categoryLabel": "국내 화제",
+     "title": "\"춘천 이전은 되고 세종 이전은 왜 안 되나\" — 이 대통령 X 공개질의로 한국은행 이전 논쟁 재점화, 24시간 1위 이슈",
+     "checked": "**뉴스토마토 12/26 15:47** / **한국경제(네이트) 12/26 08:01(수정 10:08)** / SBS Biz 12/26 06:00 / 포쓰저널 12/26 20:53 / 더팩트 12/27 00:00 / 디지털타임스 12/27 05:00 / **연합뉴스 12/27 07:13** / 이슈빨 12/26 20:00 기준 / X @DeepNews_kr 12/27 07:45 KST(\"24시간 1위 이슈: 이 대통령, 국힘에 '한은 춘천 이전은 되고 세종 이전은 왜 안 되나'(24개 매체)\")",
+     "summary": "**12/23 정부 '제2차 공공기관 지방이전 계획'**: 수도권 340개 기관 중 174개를 지방으로 이전. 한국은행·예금보험공사·서민금융진흥원·신용회복위원회 등은 **세종**(금융위원회 세종 이전과 연계). 산업은행·수출입은행·기업은행·금감원은 서울 잔류.\n**12/23 한은 노조 반발**: 본관 로비에 직원 명패를 내려놓고, 저녁 집회(노조 추산 1,000~1,200명)에서 김준혁 수석부위원장·이진국 부위원장이 삭발. 오후 8시부터 **3.2km 청와대 행진(약 1시간 20분)**. 직원 장외집회는 **1997년 이후 29년 만**. 노조는 총파업 찬반투표 추진을 예고.\n**여야 법안 공방**: 강준현 더불어민주당 의원 등 10명이 12/23 한은 본점 소재지를 '서울→세종'으로 바꾸는 한은법 개정안 발의, 송언석 국민의힘 의원이 12/24 '지방이전 대상 제외·강제 이전 금지' 개정안으로 맞불. 현행 한은법 제7조가 \"주된 사무소를 서울특별시에\" 규정해 **국회 법 개정이 이전의 전제**. 국회 재정경제기획위 경제재정소위원장은 이전 반대 입장인 배준영 의원(한국경제).\n**12/26 이재명 대통령의 X 공개질의가 점화**: 예보 공채 합격자의 입사 포기 보도를 인용해 \"모두가 동의하고 반발이 없는 일은 정책일 수 없고 권한도 불필요하다\"고 적은 뒤, **\"국민의힘에 드리는 공개질의\"** 글에서 \"한국은행 춘천 이전을 공약했던 국민의힘이 이번 세종 이전은 극력 반대한다\"며 \"춘천 이전은 되고 세종 이전은 안 되는 이유\"를 공식 설명해달라고 요청. \"납득할 수 있도록 설명하시면 이전을 재검토할 수도 있다\"고 덧붙임.\n**12/27 한은 '총괄대응 TF' 구성(연합뉴스)**: 부총재 단장, 부총재보 5명·1급 1명·2~3급 2명·4급 이하 6명. 공개 반발보다 **국회 입법 대응·정부 협의**에 집중. 노조도 당분간 총파업보다 **12/28부터 국회의원 개별 면담·국정조사 요구서 전달**, 12/28부터 한은 내부 집회. 총파업은 \"최후의 수단\"으로 검토. 12/28에는 한국교직원공제회도 여의도 본사 앞 야외 시위 예고.\n**숫자**: 2023년 본관 리모델링·별관 신축에 **4,666억 원** 투입(2023년 입주). 한은 자체 추산 세종 이전 비용 **9,600억~1조 원 이상**, 화폐 금고·전산 포함 본점 건물 신축에만 **최소 8년**. 한은금융망 참가 134개 기관 중 **약 96%가 서울**.\n커뮤니티: 이슈빨 12/26 18~20시 **1위 \"한국은행 노조 삭발식… 외국 반응\"**(개드립→보배드림→인벤→뽐뿌, 댓글 767, 16시간째 상위), 8위 \"명찰반납 퍼포먼스를 본 블라인드\"(댓글 619). 인스티즈 연예판 하루 최다 댓글은 **한국은행 지방이전 찬반 토론(댓글 360+)**.\nX(12/27 06:54~07:51 KST): @nocutnews 이 대통령 발언 인용(12/27 07:00) · @hah__neul \"4,666억 원 들여 새로 지은 지 3년 8개월 만에 또 약 1조 원…건물 신축만 최소 8년\"(12/27 07:01, 한은 Q&A 12/17 출처 표기) · @captainkang38 \"한은은 작년 역대 최대 15조 원을 벌어 이미 10조 7천억을 정부에 냈다…적립금 30%를 낮추고 이익금을 서민금융에 의무로 내게 하는 방안까지 타진\"(12/27 07:40 — **X 주장, 정부·국회 공식 확인 안 됨**) · 한은 직원 인터뷰 숏츠(\"저희는 정부의 ATM이 아닙니다\", @YouTube) 확산.\n미확인 — 이전 시기·범위(정부는 \"한은과 추후 협의\"), 특별단체협약 체결 여부, 총파업 찬반투표 일정.",
+     "whyHot": "① **대통령이 직접 X에 '질문'을 던지는 포맷** — 정책 공방이 사흘 만에 '누가 맞는가'의 구도 싸움으로 번짐 ② **삭발·명패 내려놓기·근조화환·3.2km 행진**이라는 한은의 이례적 '몸으로 하는 항의'가 이미지로 강하게 소비됨(\"수재의 무덤\"이라던 조직의 반전) ③ **4,666억 원 리모델링 3년 만에 1조 원 이전·8년**이라는 대비 숫자가 반복 인용 ④ 여야 법안 대립으로 진영 논리가 붙음.\n- 숏폼/SNS 기획 응용: **\"명패를 내려놓고 머리를 깎는 건 왜 더 강력한가 — 말 대신 '몸'으로 보여주는 항의 3장치(삭발·명패·근조화환)\"** 15초 — 기업·기관 커뮤니케이션의 '보여주는 항의' 사례로 엮기.",
+     "insight": "**\"논쟁 이슈는 '양쪽 숫자'를 나란히 놓은 카드가 이긴다.\"** ①**방구석키티·캐릭터모음집**: 정치 이슈는 자제하되 '숫자 비교 카드' 포맷(4,666억 vs 1조·8년)은 시사 콘텐츠 템플릿으로 ②**노틈 고객사**: 경쟁사 비교·가격 비교 카드도 같은 구조(\"A는 이렇게, B는 이렇게\") ③**X·스레드 운영**: 상대에게 질문을 던지는 '공개질의'형 포스트는 댓글·인용이 붙는다 ④ 기관·브랜드가 화제가 될 때는 **사람이 나온 장면(명패·삭발)**이 가장 오래 퍼진다 ⑤ 이전·정책 이슈를 다룰 때는 공식 발표·법안·노조 입장을 출처별로 구분.",
+     "note": "",
+     "sourceText": "연합뉴스(채새롬·이도흔) / 뉴스토마토(강주영) / 한국경제(김익환, 네이트 전송본) / 포쓰저널(강민규) / SBS Biz(최윤하) / 더팩트(김태환) / 디지털타임스(윤상호) / 이슈빨 / 인스티즈",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261226044300002"
+      },
+      {
+       "label": "newstomato.com",
+       "url": "https://newstomato.com/ReadNews.aspx?no=1325398"
+      },
+      {
+       "label": "news.nate.com",
+       "url": "https://news.nate.com/view/20261226001563"
+      },
+      {
+       "label": ".4th.kr",
+       "url": "https://www.4th.kr/news/articleView.html?idxno=2124963"
+      },
+      {
+       "label": "biz.sbs.co.kr",
+       "url": "https://biz.sbs.co.kr/article/20000354909"
+      },
+      {
+       "label": "news.tf.co.kr",
+       "url": "https://news.tf.co.kr/read/economy/2405721.htm"
+      },
+      {
+       "label": ".dt.co.kr",
+       "url": "https://www.dt.co.kr/article/12102428"
+      },
+      {
+       "label": ".issuebbal.com",
+       "url": "https://www.issuebbal.com/t/20261226-20"
+      },
+      {
+       "label": ".instiz.net",
+       "url": "https://www.instiz.net/issue/2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-trend-2",
+     "no": 2,
+     "category": "trend",
+     "categoryLabel": "국내 화제",
+     "title": "아이쇼스피드 서울 라이브 — 하루 만에 \"K팝 한 바퀴\", 이영지 '누나'·'식스 세븐'·민니 '小颗粒'까지",
+     "checked": "**스포츠서울 12/26 18:15** / HK01 12/26 22:33 / IDN Times 12/26 18:37 WIB / 이슈모아 12/27 04:29 KST / 풀빵닷컴 12/26 / 인스티즈 12/26 / X @SAVE_AND_LEE 12/27 07:06 KST · @chyuchyu693207 12/27 03:37 · @im_n1ne 12/27 03:14",
+     "summary": "유튜버 **아이쇼스피드(IShowSpeed)**: 유튜브 구독자 약 **6,420만 명**. 2026 '더 게임 어워즈' 올해의 콘텐츠 크리에이터, '이스포츠 어워즈' 올해의 스트리머 수상. 12/22 BTS 《ARIRANG》 월드투어 싱가포르 마지막 공연에 깜짝 등장.\n**12/26 한국 방문 이틀째, 서울 곳곳을 YouTube 라이브(IRL)로 생중계**: 한복(보라색 용무늬)+갓 차림으로 운현궁·수문장 교대식, 인사동 풍물패, 탑골공원 널뛰기 → **하츠투하츠 카르멘·스텔라**(광장시장에서 약과·인도네시아 라면·비빔밥·떡볶이·김밥·칼국수; 카르멘이 발리 출신이라 인도네시아어로 대화) → **미야오**와 춤 → **에스파 지젤**과 '지젤을 지키다 쓰러지는' 드라마 패러디(한국어 대사 \"첫눈이 오면 자신을 기억해 달라\", \"연기는 처음\") → 동대문 DDP에서 핫도그 → 찜질방 → **박재범** 재회 → **(여자)아이들 민니**와 곱창(중국어 대화: 민니 애칭 '小颗粒', \"초콜릿 언니\") → **식케이·김하온** 사우나(프리스타일 랩), **올데프 타잔**(삶은 계란 깨기), **LNGSHOT**(강남스타일·Bananas 댄스), **KiiiKiii**(같이 노래, 신발 선물), 코미디언 **김성원**.\n**한강 버스에서 래퍼 이영지 즉석 '스피드 데이팅'**: \"이영지가 누구냐\" 묻던 스피드에게 이영지가 \"마이 보이\"라며 접근, \"네 미래는 밝다. 주변 비즈니스맨들을 믿지 마라\" 조언, 행운의 숫자 '6'과 **'식스 세븐(SIX SEVEN)' 밈**, \"누나라고 불러봐\" 호칭 수업, 스피드 \"여친 필요 없어, 난 와이프가 필요해\" 발언.\n인스티즈: **'아이쇼스피드가 누구냐' 질문 80여 개** 쏟아지고 \"오늘 하루 만에 K팝 한 바퀴 돌 기세\" 반응, 국내 개인 구독자 1위 유튜버 이야기까지 회자. 다음 일정은 말레이시아(12/28 라이브 예고).\nX 반응: \"이영지와 아이쇼스피드 한강 스피드 데이팅\" 정리 스레드(12/27 07:06), \"양곱창 서빙·김장 배우기 — 하루 동안 얼마나 달리는 거니\"(12/27 03:37), \"한국 라방은 연예인들 총출동한 게 전부 계획된 흐름 같네\"(12/27 03:14).\n미확인 — 라이브 동시 시청자 수·총 조회수, 각 연예인 섭외 방식(기획 여부).",
+     "whyHot": "① **예측 불가 IRL 라이브**에 아이돌이 연달아 등장 — '누가 다음에 나올까'라는 실시간 기대 ② **글로벌 스트리머 팬덤 × K팝 팬덤**의 교차 — 해외 팬도, 국내 팬도 클립을 소비 ③ **'누나'·'식스 세븐'·인도네시아어·중국어** 같은 언어·문화 '밈'이 매 장면에서 생산 ④ 전날 생중계가 **X·틱톡·숏츠 클립으로 2차 확산** ⑤ '한복→시장→한강→찜질방→곱창'이라는 **한국 문화 체험 코스** 자체가 콘텐츠.\n- 숏폼/SNS 기획 응용: **\"외국인 친구 데리고 '진짜 한국 하루 코스' — 한복→시장→한강→곱창\"** 15초 (외국인 시점·자막 2개 언어·장소 5곳 나열형).",
+     "insight": "**\"글로벌 크리에이터 협업은 광고가 아니라 '하루 동행'이다.\"** ①**애플트립·방구석키티**: 외국인이면 더 좋은 '한국/일본 하루 코스' 콘텐츠 ②**비더레인보우**: 외국인 친구에게 액세서리 선물하며 반응 받는 '외국인 반응' 포맷 ③**노틈 고객사**: 글로벌 숏폼 크리에이터 협업은 단편 광고보다 **하루 일정 속 자연 노출** ④ 라이브→클립 재유통을 전제로 **'명장면 5개'를 미리 설계** ⑤ 외국어 자막·번역 자막이 2차 확산의 핵심.",
+     "note": "",
+     "sourceText": "스포츠서울(김도형) / HK01(성의화) / IDN Times(무하마드 비모 아프릴리안토) / 이슈모아 / 풀빵닷컴 / 인스티즈 / X",
+     "sources": [
+      {
+       "label": ".sportsseoul.com",
+       "url": "https://www.sportsseoul.com/news/read/1658834"
+      },
+      {
+       "label": "global.hk01.com",
+       "url": "https://global.hk01.com/%E7%8E%AF%E7%90%83%E8%B6%A3%E9%97%BB/60426116/ishowspeed%E8%AE%BF%E9%9F%A9%E7%9B%B4%E6%92%AD%E6%99%A4kpop%E6%98%8E%E6%98%9F-%E4%B8%8E%E6%B3%B0%E7%B1%8Di-dle-minnie%E8%AF%B4%E4%B8%AD%E6%96%87-%E6%9C%89%E7%89%87"
+      },
+      {
+       "label": ".idntimes.com",
+       "url": "https://www.idntimes.com/hype/entertainment/idol-kpop-yang-ditemui-ishowspeed-saat-asia-tour-part-2-di-korea-00-sd4vv-84457j"
+      },
+      {
+       "label": "issuemoa.co.kr",
+       "url": "https://issuemoa.co.kr/best/daily/2540fb40b7f02859"
+      },
+      {
+       "label": ".pullbbang.com",
+       "url": "https://www.pullbbang.com/board/boardView.pull?code=17566297"
+      },
+      {
+       "label": ".instiz.net",
+       "url": "https://www.instiz.net/issue/2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-trend-3",
+     "no": 3,
+     "category": "trend",
+     "categoryLabel": "국내 화제",
+     "title": "해리포터 드라마 생일 케이크 논쟁 — \"Happee Birthdae\"는 없었다, 하루 최다 화제",
+     "checked": "**Bustle 12/25(현지)** / 인스티즈 이슈 12/26 17:37 / 다음 카페 12/26(**조회 76,755·댓글 208**) / 데일리안 12/26 13:20 / 영화공장 12/26 17:53 / X @instiz 12/26 21:52 KST(\"해리포터 케이크 실화냐고\")·@instiz 12/27 03:51(\"케이크 얘기 계속 나오는 게 이해 안 되는 게\")·@momongmog 12/26 15:20(\"하향 평준화 됐다는 해리포터 케이크\")",
+     "summary": "12/25 쿠팡플레이에서 공개된 HBO '해리 포터와 마법사의 돌' 1·2화에서 해그리드가 해리에게 건넨 생일 케이크의 글자가 **2001년 영화의 'Happee Birthdae Harry'가 아니라 'Happy Birthday Harry'**로 바르게 적혀 있음(Bustle).\n**원작 소설에서는 해그리드가 철자를 바르게 썼고**, 드라마는 원작을 따랐음. 영화(크리스 콜럼버스 감독)의 틀린 철자·분홍빛 케이크는 굿즈·테마파크 장식으로 팔릴 만큼 아이콘이 됨(Bustle).\n커뮤니티 반응 갈림: \"색감이 건조하고 푸석해 보인다\", \"25년 만에 베이킹 실력이 퇴화했다\", \"영화판 분홍 케이크가 그립다\" vs \"해그리드는 요리에 서툴고 폭풍 속에 들고 왔으니 투박한 게 원작 고증\", \"캡처가 누렇게 보정돼 실제 방송보다 나빠 보인다\", \"영화의 틀린 철자를 원작대로 바로잡은 것도 화제\" — 인스티즈 낮 댓글 130+로 연예판 낮 시간 최고 화제, 다음 카페 하루 7만 6천 뷰.\n같은 날 스네이프 캐스팅(파파 에시에두) 평가도 엇갈림: 더 타임스 별 4개·가디언 호평(\"강렬하고 음울\"), /Film \"해리가 흑인 교수를 첫눈에 불신하는 구도 우려\", TVLine \"1·2화 분량 적어 논쟁 끝내기 이르다\"(데일리안 12/26 13:20).\n미확인 — 드라마 제작진의 케이크 변경 의도(원작 고증 외 공식 설명 확인 안 됨).",
+     "whyHot": "① **25년 된 '디테일 하나'로 원작파 vs 영화파가 충돌** — 누구나 아는 장면이라 진입장벽이 낮음 ② **캡처 보정 논쟁**(\"실제론 덜 별로였다\")까지 붙어 2차 토론 ③ **'맛없어 보이는 게 원작에 더 맞다'**는 역전 해석이 웃음 포인트 ④ 신작 드라마의 세밀한 원작 고증 자체가 화제.\n- 숏폼/SNS 기획 응용: **\"원작대로 vs 영화대로 — 25년 만에 바뀐 장면 하나\"** 2분할 비교 15초 (같은 장면의 두 버전을 좌우로, \"당신은 어느 쪽?\" 투표 유도).",
+     "insight": "**\"IP·리메이크는 '팬이 기억하는 단 하나의 디테일'이 화제를 만든다.\"** ①**캐릭터모음집**: 캐릭터 굿즈·디테일 비교 카드뉴스(\"이 장면, 원작과 이렇게 달랐다\") ②**방구석키티**: 헬로키티 등 IP의 '원조 vs 리메이크' 디테일 비교 ③**비더레인보우**: 제품 디테일의 '바꾼 것·지킨 것'을 공개해 댓글 토론 유도 ④ 리메이크·콜라보를 다룰 때 **바뀐 점을 먼저 밝히는 것이 신뢰** ⑤ 커뮤니티 캡처는 보정 여부를 확인하고 인용.",
+     "note": "",
+     "sourceText": "인스티즈 이슈 / 다음 카페 '서브듀드' / 데일리안(류지윤) / 영화공장 / Bustle(제이크 비스와나스) / Pannchoa / X",
+     "sources": [
+      {
+       "label": ".instiz.net",
+       "url": "https://www.instiz.net/issue/2026-12-26/169"
+      },
+      {
+       "label": "m.cafe.daum.net",
+       "url": "https://m.cafe.daum.net/subdued20club/ReHf/5809815/comments"
+      },
+      {
+       "label": ".dailian.co.kr",
+       "url": "https://www.dailian.co.kr/news/view/1732156/"
+      },
+      {
+       "label": "moviefactory.kr",
+       "url": "https://moviefactory.kr/a/261226016"
+      },
+      {
+       "label": ".bustle.com",
+       "url": "https://www.bustle.com/entertainment/harry-potter-hbo-hagrid-birthday-cake"
+      },
+      {
+       "label": ".pannchoa.com",
+       "url": "https://www.pannchoa.com/2026/12/instiz-fck-its-actually-talent-to-take.html"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-marketing-1",
+     "no": 1,
+     "category": "marketing",
+     "categoryLabel": "마케터 뉴스",
+     "title": "X, 장문 '아티클' 전 사용자 개방 — 유료 구독 없이도 쓰고, iOS엔 새 에디터·뷰어",
+     "checked": "**X @singhai 12/25(현지)** / Engadget 12/25 06:02 ET / **The Keyword 12/26 09:40 ET(23:40 KST)** / GSMArena 12/26 / BetaNews 12/26 09:46 UTC / MacObserver 12/26 17:51 EET",
+     "summary": "X 제품 엔지니어링의 **Mridul Singhai**가 12/25 X에 \"**모든 사용자(프리미엄만이 아니라)가 X에 아티클을 게시할 수 있다**\"고 발표. iOS에 완전 네이티브 **아티클 뷰어·에디터**를 새로 출시, **Android는 곧**. 웹 왼쪽 사이드바에서도 작성 가능.\n아티클에는 제목·소제목·굵게/기울임/취소선·번호/불릿 목록, 이미지·동영상·GIF·링크·다른 X 게시물 임베드 가능. 발행 후 프로필의 **Articles 탭**에 모이고 타임라인에도 표시, 수정 가능.\n공식 길이 제한은 **25,000자**(Engadget 테스트에서는 에디터가 약 **100,000자**까지 입력 가능). X 도움말 페이지는 12/26까지도 \"유료 구독자로 제한\"으로 남아 있음.\n**수익화는 유료 구독 필요**: Original Content Rewards 참여 조건 — 유료 요금제, **인증 팔로워 500명**, 최근 90일 홈타임라인 인증 사용자 노출 **50만 회**(답글 제외). 수익은 **프리미엄 구독자 노출만** 집계, 유료·프로모션 노출 제외.\n배경: 2024년 Premium+($40/월 또는 $395/년) 전용으로 시작 → 2026년 1월 모든 Premium으로 확대 → 1월 최고 아티클에 **100만 달러** 상금 제안. 같은 시기 X는 **메인 피드에서 참여 지표(좋아요·리포스트 수)를 숨기기** 시작(12/23 보도).\n미확인 — 무료 계정 아티클의 노출 범위(구독자와 동일한지), 무료 계정 게시 수 제한.\n- 마케터 인사이트: **\"X가 라이트 블로그가 됐다 — 브랜드·1인 사업자도 무료로 장문 '케이스 스터디'를 올릴 수 있다.\"** ①**노틈·비더레인보우·방구석키티**: 인스타 캐러셀에서 잘 터진 주제를 **X 아티클로 길게 풀어 검색·인용 되에 쓰기** ②유료 수익화는 어렵지만 **유입·브랜드 신뢰용**으로는 무료로 쓸 수 있음 ③피드에서 참여 지표가 사라져 **아티클 성과는 직접 열어 확인**해야 함 ④X·스레드·블로그를 묶는 '장문 원고 허브'로 활용 ⑤프리미엄만 쓰는 계정이라면 **iOS 에디터로 초안 작성**이 빨라짐.",
+     "whyHot": "",
+     "insight": "**\"X에 이제 블로그를 쓸 수 있습니다 — 무료로\"** ①구독 없이 아티클 ②iOS 새 에디터 ③길이 2만 5천 자 ④수익은 구독자만 ⑤인스타 캐러셀을 글로 풀어 쓰기. 마케터·1인 사업자 타깃.",
+     "note": "",
+     "sourceText": "The Keyword(콜레 오군디페) / Engadget(마리엘라 문) / GSMArena / BetaNews / MacObserver / X(Mridul Singhai)",
+     "sources": [
+      {
+       "label": ".thekeyword.co",
+       "url": "https://www.thekeyword.co/news/x-articles-free-for-all-users"
+      },
+      {
+       "label": "Engadget",
+       "url": "https://www.engadget.com/2356544/x-free-users-long-form-articles/"
+      },
+      {
+       "label": "m.gsmarena.com",
+       "url": "https://m.gsmarena.com/x_long_form_articles_free_users-amp-76073.php"
+      },
+      {
+       "label": "betanews.com",
+       "url": "https://betanews.com/article/x-article-publishing-all-users/"
+      },
+      {
+       "label": ".macobserver.com",
+       "url": "https://www.macobserver.com/news/x-adds-a-native-iphone-articles-editor-can-free-users-publish/"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/singhai/status/2136260380812779717"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-marketing-2",
+     "no": 2,
+     "category": "marketing",
+     "categoryLabel": "마케터 뉴스",
+     "title": "네이버 블로그 '마켓 예상 매출' 12/31 종료…클립은 12/17 집계분부터 기준 변경",
+     "checked": "**미디어프로 12/26 16:40** / 네이버 블로그 공지 12/7 등록·클립 공지 12/10 등록",
+     "summary": "**블로그**: 크리에이터 어드바이저 > 비즈니스 > **'마켓 예상 매출' 메뉴 12/31 종료**. 실제 정산 기준 매출은 **네이버페이센터**에서 확인. 같은 메뉴의 '마켓 조회수·마켓 순위'는 유지. 대체 메뉴 여부는 공지에 없음. PC 블로그 통계·영상별 통계의 **국가별 데이터 다운로드**도 12/2부터 종료(화면 조회는 유지).\n**클립**: 12/17 집계분부터(12/18 분석 메뉴 반영) ① **노출·클릭**: 일부 화면(노출이 곧 조회로 이어지는 화면) 기록은 빼고, 다른 일부 화면은 새로 포함 → 노출·클릭 수가 평소보다 적게 보일 수 있음 ② **프로필 조회수**: 새로고침·탭/필터 전환 같은 중복 기록 제외 ③ **팔로우 기여**: 프로필이 없는 사용자가 팔로우 버튼을 눌렀지만 실제 팔로우로 이어지지 않은 기록 제외. 클립팀은 \"집계 기준만 바뀐 것이며 실제 노출·조회가 줄어든 것은 아니다\"라고 설명.\n미확인 — '마켓 예상 매출' 종료 후 별도 대체 지표 제공 여부, 클립 기준 변경 전후 수치 보정치.\n- 마케터 인사이트: **\"네이버 지표가 '새 자로' 다시 재진다 — 12/17 이전 숫자와 직접 비교하지 말 것.\"** ①**방구석키티 네이버 블로그·비더레인보우 공동 블로그·클립**: 12월 중순 이후 노출·클릭·프로필 조회수·팔로우 기여가 **낮아 보여도 기준 변경분을 감안** ②주간 리포트에 **\"12/17 새 기준\" 메모**와 기준선 재설정 ③블로그 마켓 매출은 **네이버페이센터 정산 내역**으로 확인 경로 변경 ④국가별 다운로드가 사라진 만큼 외부 시트로 누적 관리 ⑤클립 지표 개선 방향은 '중복 제거→진짜 반응'이므로 **저장·공유·댓글** 등 다른 신호를 함께 본다.",
+     "whyHot": "",
+     "insight": "**\"네이버 지표가 갑자기 반토막 났다면 — 집계 기준이 바뀐 것\"** ①클립 12/17부터 ②중복 프로필 조회 제외 ③노출 화면 일부 제외 ④실제 조회 감소 아님 ⑤마켓 예상 매출 12/31 종료. 네이버 블로그·클립 운영자 타깃.",
+     "note": "",
+     "sourceText": "미디어프로(박상민) / 네이버 공지(블로그·클립 크리에이터)",
+     "sources": [
+      {
+       "label": "mediapro.kr",
+       "url": "https://mediapro.kr/news/82-%EB%84%A4%EC%9D%B4%EB%B2%84-%EB%B8%94%EB%A1%9C%EA%B7%B8-%EB%A7%88%EC%BC%93-%EC%98%88%EC%83%81-%EB%A7%A4%EC%B6%9C-31%EC%9D%BC-%EC%A2%85%EB%A3%8C-%ED%81%B4%EB%A6%BD%EC%9D%80-%EB%85%B8%EC%B6%9C-%ED%94%84%EB%A1%9C%ED%95%84-%EC%A7%80%ED%91%9C-%EA%B8%B0%EC%A4%80-%EB%B3%80%EA%B2%BD"
+      },
+      {
+       "label": "notice.naver.com",
+       "url": "https://notice.naver.com/notices/blog/35845"
+      },
+      {
+       "label": "notice.naver.com",
+       "url": "https://notice.naver.com/notices/clipstudio/36031"
+      },
+      {
+       "label": "notice.naver.com",
+       "url": "https://notice.naver.com/notices/blog/35591"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-marketing-3",
+     "no": 3,
+     "category": "marketing",
+     "categoryLabel": "마케터 뉴스",
+     "title": "한컴 '노마디안' AI 직원 12명 캐럴 — 17트랙 '열두 가지 버전의 메리' 102만 뷰",
+     "checked": "**전자신문 12/26 15:50** / 이데일리 12/26 15:05",
+     "summary": "한컴이 AI 워크포스 플랫폼 **'노마디안'** 공식 유튜브에 크리스마스 캐럴 영상 **'열두 가지 버전의 메리'** 공개. **AI로 만든 노래를 17개 트랙으로 변주**해 한 편에 엮음.\n**12/26 오전 9시 기준 본편+쇼츠 합산 조회수 102만 회**.\n등장인물은 **AI 직원 12명**: 팀장 '아라'가 업무를 나누면 디자인 '노아'·마케터 '미로'·리서처 '솔'·고객 담당 '레미' 등 11명이 일을 처리. '징글벨' 후렴에 \"열두 가지 버전의 나\"를 담음. 라운지 파티, 트랙마다 다른 애드리브, 대형 크리스마스트리 완성. 파티에 **'뮤즈'**(메타 AI 비서와 동명)도 등장.\n12/10부터 하루 한 명씩 AI 직원 캐릭터를 **숏폼 영상**으로 소개. **12/15 미국에서 베타 시작**, 국내 서비스 준비 중.\n미확인 — 캐럴 제작에 쓴 AI 음악·영상 도구, 조회수 시점 이후 추이.\n- 마케터 인사이트: **\"B2B AI 제품도 '기능'이 아니라 'AI 직원 캐릭터'로 판다.\"** ①**노틈 고객사**: AI 도구·서비스를 소개할 때 '기능 3개' 대신 **이름 붙은 캐릭터·하루 일과**로 ②**방구석키티·캐릭터모음집**: AI 캐릭터의 '단체곡'·'파티' 형식은 캐릭터 콘텐츠로 바로 응용 ③**비더레인보우**: 사업 라인업 4개를 캐릭터 4명으로 의인화하고 하루 한 명 숏폼 ④**연말 캐럴**처럼 익숙한 멜로디에 메시지를 얹는 포맷은 제작비 대비 확산이 빠름 ⑤AI 생성물은 **AI 사용 표기**를 함께.",
+     "whyHot": "",
+     "insight": "**\"AI 직원 12명이 징글벨을 불렀다 — 102만 뷰\"** ①17트랙 변주 ②AI 팀장 아라+11명 ③'열두 가지 버전의 나' ④하루 한 명 캐릭터 숏폼 ⑤노래 한 곡으로 팀을 소개. B2B·SaaS·크리에이터 타깃.",
+     "note": "",
+     "sourceText": "전자신문(강성전) / 이데일리(신영빈)",
+     "sources": [
+      {
+       "label": "전자신문",
+       "url": "https://www.etnews.com/20261226000041"
+      },
+      {
+       "label": "이데일리",
+       "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01367766645682456"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-ai-1",
+     "no": 1,
+     "category": "ai",
+     "categoryLabel": "AI 정보",
+     "title": "[★ 추천 주제] AI 도구 웹 방문 1년 새 30.4%↑ — 늘어난 방문 86%를 챗봇 3곳이 가져갔다, 클로드 +508%",
+     "checked": "**OneLittleWeb 'Updated: December 2026'**(데이터 수집 2026-12-04) / **AI타임스 12/26 11:41**",
+     "summary": "**6,054개 AI 도구**의 웹 방문 **1,441.9억 건**(Period 2026: 2025.11~2026.10) vs **1,105.9억 건**(Period 2025) — **+30.4%(+336.1억 건)**. 하루 평균 약 3억 9,500만 건·초당 약 4,600건. 2026년 10월 한 달 **140.2억 건**으로 역대 최고(2025년 11월 109억 건 대비 +28.7%).\n**증가분 336.1억 건 중 86%를 챗GPT·제미나이·클로드가 차지**(3곳 합산 +289.3억 건). 나머지 6,051개 도구 합산 순증은 46.7억 건.\n**챗GPT 515.5억 건(+36.9%)** 1위 — 2~10위 9개 합산(442.6억 건)보다 많고, 전체의 36%. 방문 비중은 38.7%(2025.11)→35.4%(2026.10).\n**제미나이 116.8억 건(+353.4%) 4위→2위**, **캔바 95억 건 3위**, **클로드 70.9억 건(+508.0%) 10위→4위**, 구글 번역, 딥시크 29.6억 건(+40.6%) 7위→6위.\n클로드 월 방문 **1억 5,000만 건(2025.11)→11억 4,000만 건(2026.10), 7.6배**. 같은 달 제미나이 **11억 8,000만 건**과 **4,000만 건** 차. 제미나이+클로드 비중 6.4%→16.6%.\n**상위 10개 66.4%, 상위 100개 88.3%**. 100위 밖 **5,954개**는 11.7%에 그치고 순방문 **-28.7억 건**(197.5억→168.8억 건). 상위 100개 중 69개 증가.\n가장 많이 잃은 곳 **구글 번역 -13.4억 건(-26.0%)**, 딥엘 -25.1%, 미드저니 -25.1%.\n국가: 미국 309.3억 건(국가 확인분의 23.2%) — 인도·브라질·독일 합계(279.1억 건)보다 많음. 챗GPT가 상위 10개국 모두 1위.\n주의: **웹 방문만 집계**(고유 이용자·앱·API 제외). 중국 서비스는 앱 비중·접속 제한으로 실제보다 적게 잡힐 수 있음. 자체 수집 데이터 기반.\n- 실무 활용 포인트: ① **\"AI 도구를 고르는 기준\"이 '챗봇 하나로 대체 가능한가'로 이동** — 번역·이미지·요약은 범용 챗봇이 흡수(번역기·미드저니 -25%) ② **우리 브랜드가 챗봇에 인용되도록** 블로그·리뷰·상세페이지에 브랜드·제품·가격·특징을 사실 위주로 또렷하게(원리틀웹도 \"SEO·PR 실무자는 브랜드가 어떤 AI 어시스턴트에 나타나야 하는지 봐야 한다\"고 명시) ③ **작은 AI 툴 구독 정리**: 상위 100개 밖 5,954개는 방문이 줄고 있음 ④ **캔바(3위)처럼 '글로벌 도구'는 계속 크지만, 기능이 단일한 툴은 챗봇으로 이동** ⑤ 콘텐츠는 '챗봇이 답변에 넣기 쉬운 형태'(질문-답·표·번호 목록)로.",
+     "whyHot": "",
+     "insight": "**\"클로드가 1년 만에 508% — AI 방문은 결국 챗봇 3곳으로 쏠린다\"** ①1,441.9억 건(+30.4%) ②증가분 86%가 챗봇 3곳 ③챗GPT 515억 vs 2~10위 합 442억 ④클로드 70.9억 건·10→4위 ⑤5,954개 툴은 -28.7억 건. 마케터·1인 사업자 타깃. **우리 버전**: \"고객이 이제 챗봇에게 우리 가게를 묻는다\" 15초.",
+     "note": "",
+     "sourceText": "OneLittleWeb '2027 AI Tools Ranking Index'(수잔 사르카르) / AI타임스(임대준)",
+     "sources": [
+      {
+       "label": "onelittleweb.com",
+       "url": "https://onelittleweb.com/data-studies/ai-tools-ranking-index/"
+      },
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218882"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-ai-2",
+     "no": 2,
+     "category": "ai",
+     "categoryLabel": "AI 정보",
+     "title": "MS, 윈도우 11 사진 앱 갤러리를 AI 에이전트로 재개발 — 5주에 1,021커밋, \"한계는 검증 속도\"",
+     "checked": "**MS 개발자 블로그 12/22~23(현지)** / Windows Latest 12/24 07:42 / TechSpot 12/24 21:23 / **AI타임스 12/26 17:38**",
+     "summary": "PC·원드라이브·아이클라우드 사진을 한곳에서 보는 새 **갤러리**가 10월 공개 → **11/16 윈도우 11 기본 사진 앱으로 배포 완료**. 사용자 화면(프런트엔드) 코드 대부분을 **AI 에이전트**가 작성. 기존 데이터 플랫폼은 유지.\n2024년 말 실험 당시엔 엔지니어가 매 단계 지도해야 했고 복잡한 작업은 어려웠음 → 2026년 초 모델·도구 성능 향상 후 **3월 해커톤에서 일주일 만에 작동하는 앱**, **3/18 새 코드베이스 전환**. **5주 만에 1,021건 커밋**(대부분 AI 에이전트).\n초기에는 **클로드 코드**, **5월부터 깃허브 코파일럿으로 이동**(앤트로픽·오픈AI 모델 병용).\n부작용: 스크롤 중 썸네일 로딩 실패, 고친 버그가 다시 발생, 여러 에이전트 작업이 충돌. 몇 주간 일부 기능을 빼고 성능·안정성에 집중해 **한동안 해커톤 때보다 느려짐**. 엔지니어 담당을 개별 화면→앱 전체 시스템으로 재편.\n해법: **약 30개의 재사용 '스킬'**(에이전트가 앱 실행·스크린샷·성능 데이터 확인), PR 전 **6개 전문 검토 에이전트 병렬 검사**(접근성·현지화·디자인 토큰·레이어 경계·프레임 간 메시지·SQL), 에이전트 지침서 첫 줄 **\"에이전트가 볼 수 없는 것은 존재하지 않는다\"**. **약 4만 7,000장 사진으로 스크롤 성능 평가**(프레임 간격뿐 아니라 썸네일 실제 표시·미로딩 타일까지 확인; 작은 차이는 노이즈 이하면 무시).\n6월부터 사람이 승인한 버그·피드백을 에이전트가 가져가 코드 작성·테스트·리뷰 수정까지 수행(수백 건). **작업 선정·최종 승인은 사람**. 디자이너가 직접 코드를 고치는 등 직무 경계도 낮아짐.\n결론(MS): **\"에이전트가 작성하는 코드의 한계는 얼마나 빨리 검증할 수 있느냐에 달려 있다.\"** 8월 검토에서 '출시 준비 완료'였지만 워크·스쿨 계정에서 6개 버그가 남아 있었음(시작 시 SQLite 읽기 전용 오인 → 빈 썸네일).\n참고(Windows Latest): 갤러리는 WebView2 기반 앱(JS 파일 604개, React 아님), 사진 뷰어·편집기는 네이티브 WinUI. MS는 모델 버전·에이전트 작성 비율을 명시하지 않음.\n- 실무 활용 포인트: ① **은빈 님의 AI 업무 분담(피클·뮤즈·클로드·클로드 코드·지피티·제미나이·버드)**도 '역할 분담표'에 **반복 지침(스킬)**과 **검토 체크리스트**를 붙이면 품질이 안정 ② **AI가 만든 초안은 '검증 규격'이 속도** — 발행 전 체크리스트(금지어·표기·비율·출처)를 문서로 ③ **고친 지적이 재발하면 지침서에 한 줄 추가**(\"에이전트가 볼 수 없는 것은 존재하지 않는다\") ④ 여러 AI에 동시에 맡길 때는 **충돌을 줄이는 소유 범위**를 정함 ⑤ **최종 승인은 사람** — AI 비중이 높을수록 '확인한 것'과 '안 한 것'을 분리 보고.",
+     "whyHot": "",
+     "insight": "**\"MS가 사진 앱을 AI로 다시 만들었다 — 5주에 1,021커밋, 그다음에 벌어진 일\"** ①3월 해커톤 일주일 만에 앱 ②5주 1,021커밋 ③고친 버그가 다시 나타남 ④스킬 30개·검토 에이전트 6개 ⑤\"한계는 검증 속도\". AI로 일하는 직장인·마케터 타깃. **우리 버전**: \"AI에게 일 맡기기 전에 꼭 써야 할 '검증 규칙 3줄'\" 15초.",
+     "note": "",
+     "sourceText": "Microsoft Command Line(가이아 카리니·앤드루 콜츠·로저 루더) / AI타임스(박찬) / Windows Latest(마얀크 파마르) / WindowsForum / TechSpot / Chip Dispatch",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218877"
+      },
+      {
+       "label": "commandline.microsoft.com",
+       "url": "https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents/"
+      },
+      {
+       "label": ".windowslatest.com",
+       "url": "https://www.windowslatest.com/2026/12/24/microsoft-used-claude-to-rebuild-a-built-in-windows-11-app-as-a-web-app-not-native-winui-and-part-of-its-code-is-called-vibephotos/"
+      },
+      {
+       "label": "windowsforum.com",
+       "url": "https://windowsforum.com/news/windows-11-photos-gallery-microsoft-details-ai-built-front-end-and-testing-lessons.458141/"
+      },
+      {
+       "label": ".techspot.com",
+       "url": "https://www.techspot.com/news/115109-new-windows-11-photos-app-vibecoded-microsoft.html"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-27-ai-3",
+     "no": 3,
+     "category": "ai",
+     "categoryLabel": "AI 정보",
+     "title": "Kling 4.5 Preview, 음성 포함 AI 영상 두 부문 1위 — 45초를 한 번에 / Seedance 2.6은 9개 플랫폼",
+     "checked": "**Artificial Analysis 12/23 18:13 UTC(12/24 03:13 KST) X 발표**·Kling 12/24 확인 / OrcaRouter 12/24 / BlockBeats 12/24 08:41 UTC / Young Tries AI 12/26 08:00 / Trend Hunter 12/26 21:14",
+     "summary": "**Kling 4.5 Preview**(콰이쇼우, 12/14 23:45 공개)가 Artificial Analysis의 **음성 포함 영상 리더보드 두 개(텍스트→영상 AA-Video-T2V v2.1 / 이미지→영상 AA-Video-I2V v2.1) 모두 1위**.\n**텍스트→영상 Elo 1,269±15**(4,842표) — 2위 **Meta Muse Video 2(720p) 1,262±13**(6,289표)과 **7점 차로 신뢰구간이 겹침**(사실상 공동 1위). Kling 4.0(1,143·16위)보다 **+126점**. API 기준 분당 가격 Kling $14.76 vs Muse $4.80.\n**이미지→영상 Elo 1,246±15**(4,942표) — 2위권과의 격차가 신뢰구간을 벗어남(보도별 2위 표기가 다름: PixVerse V7 1,186 / Seedance 2.6 1,217 → 정확한 2위는 **미확인**), Kling 4.0(1,134·11위)보다 **+112점**.\n사양: **한 번에 3~45초**(4.0은 30초), **480p 드래프트는 무료 요금제에서도 가능**, 1080p, 텍스트·첫/마지막 프레임·참조 이미지 최대 9장, 7개 화면비, 17개 언어 대사·2채널 스테레오 음악. Higgsfield 유료 플랜·Runway·Luma·OpenArt·PixVerse 등에서 제공, Claude의 Higgsfield MCP로도 호출 가능.\n단, Artificial Analysis 평가는 **10초 클립** 기준 — Kling의 최대 강점인 45초 한 번에 만들기의 후반부 일관성은 이 순위로 검증되지 않음. **음성 없는 텍스트→영상 보드에서는 Muse가 1위(1,250)**, Kling은 2위(1,239). 그래서 \"압도적 1위\"보다 \"두 보드 모두 1위권\"으로 읽는 게 정확.\n**Seedance 2.6**(바이트댄스, 12/18): **9개 플랫폼**(Higgsfield·Dreamina·Runway·fal·Picsart·HeyGen·OpenArt·Krea·BytePlus)에서 사용 가능, 4~30초·네이티브 사운드·최대 4K. **10초 720p 클립 약 $2.32(HeyGen)~$6(OpenArt)**(12/23 가격 확인). 9개 중 8곳은 저렴한 **2.6 Flash**도 제공.\n참고: OpenAI 'Sora' 앱·API는 2026-04-26·09-24 종료.\n- 실무 활용 포인트: ① **비더레인보우·노틈 숏폼 시안**: 480p 드래프트로 구도·모션 먼저 확인 → 1080p 본선 ② **45초 한 번에**라 15초 숏폼의 B롤·제품 회전·착용 연출 실험에 유리 ③ **음성 포함**이라 효과음·대사를 따로 얹지 않아도 됨(대사는 17개 언어) ④ **Seedance 2.6은 4K·30초·참조 많음** — 플랫폼별 가격 차가 크니 **Flash로 초안, 풀 모델로 최종** ⑤ 10초 벤치마크 1위를 45초 결과로 오인하지 말고 **긴 컷은 반드시 직접 확인**.",
+     "whyHot": "",
+     "insight": "**\"AI 영상 1위가 바뀌었다 — 45초를 한 번에, 소리까지\"** ①두 보드 1위 ②7점 차 접전(Muse) ③45초·480p 무료 드래프트 ④Seedance 2.6 9개 플랫폼·10초 $2.32부터 ⑤\"10초 1위가 45초를 보장하지 않는다\". 영상 크리에이터·마케터 타깃.",
+     "note": "",
+     "sourceText": "Artificial Analysis 인용 보도(OrcaRouter·SuperMaker AI·BlockBeats·AI tool navigation) / Young Tries AI / Aliteq / Higgsfield / Trend Hunter",
+     "sources": [
+      {
+       "label": ".orcarouter.ai",
+       "url": "https://www.orcarouter.ai/blog/kling-4-5-preview-tops-aa-video-boards"
+      },
+      {
+       "label": "supermaker.ai",
+       "url": "https://supermaker.ai/blog/kling-4-5-preview/"
+      },
+      {
+       "label": "en.theblockbeats.news",
+       "url": "https://en.theblockbeats.news/flash/384564"
+      },
+      {
+       "label": ".youngtriesai.com",
+       "url": "https://www.youngtriesai.com/en/issues/2026-12-26/"
+      },
+      {
+       "label": "aliteq.com",
+       "url": "https://aliteq.com/best-sora-alternatives"
+      },
+      {
+       "label": "higgsfield.ai",
+       "url": "https://higgsfield.ai/blog/kling-ai-alternatives-2026"
+      },
+      {
+       "label": ".trendhunter.com",
+       "url": "https://www.trendhunter.com/trends/single-prompt-video-generators"
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "id": "2026-12-27-extra-1",
+     "title": "2026 KBS 연예대상 40주년 — '말자쇼' 김영희 생애 첫 대상",
+     "body": "12/26 21:20~심야 여의도 KBS홀 생방송(신동엽·성시경·나연 진행, 임하룡 40주년 헌사). 대상 후보 7인(김종민·김숙·신동엽·박서진·성시경·전현무·김영희) 중 **김영희**. 2010년 KBS 25기 공채, '개그콘서트' '소통왕 말자 할매' → 2024-12 파일럿 → '말자쇼' 정규 편성. 여성 예능인 대상은 **2020년 김숙 이후 6년 만**, 개콘 출신 대상은 박준형(2003)·김준호(2013)에 이은 세 번째(나무위키 정리). 소감 \"맥줏집 스탠드업 15분…긴 터널 속에서 누구보다 저를 미워했다\", \"말자 할매는 가장 낮은 곳에서 핀 꽃\"(정범균). **정범균 쇼·버라이어티 우수상**(데뷔 20여 년 만 첫 개인상), **'살림하는 남자들' 시청자 최고 프로그램상 2년 연속**, 닐슨 시청률 1·2부 각 4.5%. X 반응 \"받을 만한 사람이 받았다\"·\"2010 신인상→2014 최우수상→2026 대상\"(12/27 07:46 KST). (연합뉴스 12/27 02:36 / 뉴스1 12/27 01:55 / 이데일리 12/27 03:00 / 티브이데일리 12/27 01:10) · · · → **\"15분 맥줏집 무대→대상\" 서사·눈물 소감은 연말 '1인칭 편집' 숏폼 소재.**",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261227002000005"
+      },
+      {
+       "label": "뉴스1",
+       "url": "https://www.news1.kr/entertain/broadcast-tv/6399213"
+      },
+      {
+       "label": "이데일리",
+       "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01082406645682784"
+      },
+      {
+       "label": ".tvdaily.co.kr",
+       "url": "https://www.tvdaily.co.kr/read.php3?aid=17983014071815052002"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-2",
+     "title": "청담르엘 배달 로봇 도입 부결 후폭풍(진행 중)",
+     "body": "12/22 입주자대표회의에서 로봇배달 안건 **찬성 0표로 부결**(승강기 연동·플랫폼 시스템 미비). 12/26 이슈빨 핫이슈 **22시간째 상위**(댓글 418). 라이더유니온은 강남권 3곳(청담자이·아크로삼성·아크로비스타)에 면담 요청, **12/28 '천룡인 아파트 지도' 공개 예고**. 배민은 청담르엘에 기존 배달료의 약 20~30% 추가 지급 대상으로 파악. 출입 제한 아파트는 전국 **177곳**(서울 119곳 67.2%, 강남·서초·송파 78곳). (연합뉴스 12/23 / 포쓰저널 12/23 / ZDNet 12/24) · · → '천룡인 아파트' 밈·배달 노동 이슈가 연말에 재점화 여지.",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261223164351004"
+      },
+      {
+       "label": ".4th.kr",
+       "url": "https://www.4th.kr/news/articleView.html?idxno=2124800"
+      },
+      {
+       "label": "ZDNet코리아",
+       "url": "https://zdnet.co.kr/view/?no=20261224104025"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-3",
+     "title": "삼성전기, AI 칩 병목이 '후공정'으로 — 브로드컴 유리기판 평가 첫 통과·부산 MLCC 8,000억 투자",
+     "body": "12/26 01:25 구글 트렌드 첫 등장·한국경제 [단독] 01:50 보도 → 01:52 1위 관측(이날 가장 오래 1위 유지, 약 2시간), 헤드라인데이 하루 종합 2위. 머니투데이·한경 '삼성전기 부산 MLCC 공장 8,000억 투자'(12/26 01:50), 다이어리포인트 \"삼성전기 유리기판, TSMC 패키징 거쳐 브로드컴 초기 신뢰성 평가 업계 최초 통과…2028년 양산 목표\"(12/26 07:26), 파이낸셜포스트 \"AI 칩 병목 후공정…삼성전기·LG이노텍 기판 투자 총 9조 7,800억 원, 엔비디아 GPU 기판 면적 호퍼 3,025→루빈 6,691㎟(2.2배)\"(Investing.com 12/25 08:58). · ·",
+     "sources": [
+      {
+       "label": "다이어리포인트",
+       "url": "https://www.diarypoint.com/news/articleView.html?idxno=8663"
+      },
+      {
+       "label": "kr.investing.com",
+       "url": "https://kr.investing.com/news/stock-market-news/article-2219011"
+      },
+      {
+       "label": "rank1.co.kr",
+       "url": "https://rank1.co.kr/news/2026/12/26/article/2612260077"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-4",
+     "title": "이선민 \"모발 이식 5일차\"·구성환 두피 타투 — 검색 1위",
+     "body": "12/25 방송 MBC '나 혼자 산다' 679회에서 이선민이 \"모발 이식한 지 5일 됐는데 자신감이 생기더라\"고 밝히고 구성환은 \"그림만 그렸다(두피 타투)\"고 고백. 기안84 화제. 12/26 00:14 보도 후 구글 트렌드 00:25~ 최고 1위. (OSEN 12/26 00:23 / iMBC 12/26 00:14 / 매일경제 12/26 08:58) · ·",
+     "sources": [
+      {
+       "label": "OSEN",
+       "url": "https://www.osen.co.kr/article/G1112928065"
+      },
+      {
+       "label": "enews.imbc.com",
+       "url": "https://enews.imbc.com/M/Detail/529393"
+      },
+      {
+       "label": "매일경제",
+       "url": "https://www.mk.co.kr/news/culture/12243109"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-5",
+     "title": "김송, 9시간 안면·목 거상 수술 후 '생존신고'→악플 저격 — 검색 4위·🔥5천+",
+     "body": "12/23 수술(원래 5시간인 거상+목주름·이중턱·필러 이물질 제거), 12/26 15:39 \"안면·목거상 1일 차…광선·고압산소 치료\" 공개, \"여자니까 꾸준한 관리와 운동은 필수\"라며 악플에 일침. (스포츠조선 12/26 15:39 / OSEN·미주중앙일보 12/27 07:09 KST / 뉴시스 12/24) ·",
+     "sources": [
+      {
+       "label": ".sportschosun.com",
+       "url": "https://www.sportschosun.com/entertainment/2026-12-26/202612260100149900011285"
+      },
+      {
+       "label": ".koreadaily.com",
+       "url": "https://www.koreadaily.com/article/20261226141015789"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-6",
+     "title": "임혜인(임혁필 딸), 서울예대 수시 합격 — 검색 4위(00:25)",
+     "body": "\"재수하며 맘 고생 많았는데\" 소감. (조선비즈 12/25~26)",
+     "sources": [
+      {
+       "label": "조선닷컴",
+       "url": "https://biz.chosun.com/entertainment/enter_general/2026/12/26/MM3GMNBSGZTDQMTEMZRWIOBUGQ/"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-7",
+     "title": "재난지원금 — 경남 시금치·사과 4,923농가 36억 9,100만 원 연내 지급, 검색 11위·🔥1만+",
+     "body": "시금치 4,462농가(1,073.3ha) 30억 7,600만 원, 사과 461농가(185.7ha) 6억 1,500만 원. 국비 25억 8,300만·도비·시군비 각 5억 5,400만 원(도비는 예비비). (경남도 12/24·연합뉴스 12/24 / 부산일보 12/25 10:47) ·",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261224110700052"
+      },
+      {
+       "label": ".busan.com",
+       "url": "https://www.busan.com/view/busan/view.php?code=2026122510340179762"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-8",
+     "title": "넷플릭스 '천천히 강렬하게' 22부작 완결 후기 — 검색 7위",
+     "body": "12/25 17시 파트3(16~22화) 공개. 공개 2주 차 글로벌 비영어 쇼 2위(시청수 300만·bnt뉴스), 국내 화제성 1위. 결말은 \"서사 회수 호평\"(더쿠·인스티즈 \"결말 만족\")과 \"강렬하게 마무리 짓지 못했다\"(티브이데일리 OTT리뷰)로 갈림. (노컷뉴스 12/25 11:19 / 상도리TV 12/26 05:17 / 뉴스1 12/25 07:15) ·",
+     "sources": [
+      {
+       "label": ".nocutnews.co.kr",
+       "url": "https://www.nocutnews.co.kr/news/6627190"
+      },
+      {
+       "label": ".sangdolee.com",
+       "url": "https://www.sangdolee.com/613?category=295310"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-9",
+     "title": "유튜브 인급동(이거뜸, 12/26 23:30)",
+     "body": "1위 **'The Stars Are Falling'**(MINHUI, 16.5만, 최고 1위·6시간 30분), 2위 [젤다의 전설] 공식 예고편(336.1만), 3위 '마인크래프트 서버에서 모든 권력 빼앗기'(우융, 45.0만), 5위 '3편 예고편'(ChaShot차샷, 13.8만), 6위 [빅보스 12.25] 리니지M 전섭최초 유일검 도전(46.4만), 8위 **'브리저튼: 시즌 5' 공식 티저(넷플릭스 코리아, 8.8만)**, 9위 Brawl Stars(387.4만), 11위 괴물쥐 '죽음의 바론 벨튀 트리오'(47.8만), 12위 USPEER '사랑타령'(27.9만), 19위 혜순채 1인칭 토스트 알바 시뮬레이터(51.8만).",
+     "sources": [
+      {
+       "label": "이거뜸",
+       "url": "https://igeotteum.com/chart/kr/2026-12-26"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-10",
+     "title": "인스타 릴스 순위(에띳)",
+     "body": "12/26 06:12 집계 1위 **@euddeume_ '내 친절에도 단계가 있다, 헬스장 상황극' 1,222만 2,198회·평소의 62.5배·좋아요 16.8만**(12/20 게시), 2위 @nerd_ult '전국 모든 알바생들을 강하게 만들어 주는 그'(40.4배·53.9만), 3위 @psickuniv '고진혁이 말아주는 줴줴이야'(34.1배·214만), 4위 조리 @cookingbird_ 염장 연어 보다코(28.8배·164만), 6위 @heewon_home 겉절이(20.9배), 15위 @tenfoldmarc '두 AI를 나란히 돌려 보니'(9.3배·7.6만). 12/27 07:20 집계에서도 1위 @euddeume_ **1,236만 6,591회·62.8배**(좋아요 16.9만). ·",
+     "sources": [
+      {
+       "label": "editt.dingco.net",
+       "url": "https://editt.dingco.net/ranking/reels/2026-12-26"
+      },
+      {
+       "label": "editt.dingco.net",
+       "url": "https://editt.dingco.net/ranking/reels"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-11",
+     "title": "인스티즈 12/26 연예·드라마·야구·일상",
+     "body": "해리포터 글 120개+, 생일 케이크 댓글 130+, **굿파트너2 OnAir 250건+**(\"10억이면 반포자이 살 수 있어?\"), **야구 드라마 '기프트' 220건+**(엔플라잉 OST·덕천고 야구부), '시청률은 왜 100%가 안 나올까' 댓글 150, **한국은행 지방이전 찬반 댓글 360+**, 아이쇼스피드 질문 80여, SBS 가요대전 반응(샤이니 라이브·언급량 TOP3 코르티스·샤이니·베이비몬스터), **아이유 '너랑나' 역주행 유행+White Blackberry Side B 티저**, 정국 Seven 2020년대 스포티파이 최다 스트리밍 톱10, JYP 신인 오블루 티저, KBO 스토브리그 홍창기(두산)·한현희 옵션.",
+     "sources": [
+      {
+       "label": ".instiz.net",
+       "url": "https://www.instiz.net/issue/2026-12-26"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-12",
+     "title": "구글 트렌드 12/26(헤드라인데이)",
+     "body": "1위 이선민, 2위 삼성전기, 3위 대한민국, 4위 임혜인, 5위 배준호, 6위 뉴욕 대 샌안토니오(웸반야마 41점·스퍼스 93-91), 7위 천천히 강렬하게, 8위 리사, 10위 시가총액, 11위 재난지원금(🔥1만+), 15위 재건축(창동역 1.4만→2만 가구, 🔥2천+), 18위 하정우(🔥2천+), 24위 김송(🔥5천+), 27위 행운버거, 43위 JYP 엔터테인먼트, 44위 애스턴 빌라 대 리즈(🔥5천+). 12/27 07:30 기준 1위 헐 시티 대 리버풀(🔥5천+), 16위 토트넘 대 본머스(00:05, 🔥2만+), 25위 KBS 연예대상. · ·",
+     "sources": [
+      {
+       "label": "headline.day",
+       "url": "https://headline.day/daily/2026-12-26"
+      },
+      {
+       "label": "headline.day",
+       "url": "https://headline.day/daily/2026-12-27"
+      },
+      {
+       "label": ".magicorbtrend.com",
+       "url": "https://www.magicorbtrend.com/day/2026-12-26"
+      }
+     ],
+     "group": "같은 날 함께 뜬 것"
+    },
+    {
+     "id": "2026-12-27-extra-13",
+     "title": "카카오 '톡톡박사' 선톡에 '(광고)' 메시지 등장 — 논란과 해명",
+     "body": "12/22 대화창에 사용자 질문과 무관하게 \"(광고) 크리스마스 나들이 장소 추천\" 메시지가 노출. 출시(12/15) 일주일 만. **톡톡박사 출시 초기 누적 가입자 123만 5,000명**. 카카오: \"광고주용 광고가 아니라 **톡톡박사의 '선톡' 기능 안내**\", \"마케팅 수신에 동의한 사용자만·수신 거부 안내 포함\", \"AI와 주고받은 질문·답변은 광고에 활용하지 않고 **외부 기업 광고 계획은 없다**\". 정부는 '모두의 AI' 광고 허용을 열어둠 — 2027년 예산 총 **2,500억 원**(GPU 임차 등 인프라 1,700억은 이용 실적·성과에 따라 차등). (EBN 12/26 06:01, 네이트 전송본) · → **'AI 비서 채팅창'이 새 광고 지면이 될 수 있는지의 첫 사례** — 수신 동의·표기 규격을 체크.",
+     "sources": [
+      {
+       "label": "news.nate.com",
+       "url": "https://news.nate.com/view/20261226n00837"
+      },
+      {
+       "label": ".ebn.co.kr",
+       "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735165"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-14",
+     "title": "맥도날드 '행운버거' 12/28 출시 — 14년째 시즌 한정·1개당 100원 기부·카리나 포토카드",
+     "body": "'행운버거 골드'·'골드 스페셜'(해시브라운 추가) 2종 + '컬리 후라이'·'골드 맥피즈'. 2013년 12월 시작해 **14년째**. 2024년 말~2025년 1월 **약 4주 만에 180만 개** 판매 후 조기 종료(계획 5주), 2022년 1월까지 누적 **1,700만 개**. 2019년부터 개당 100원 적립(지난해 기부금 10억 2,000만 원은 해피밀·고객 참여 기부 포함). 올해 모델 **에스파 카리나**, '행운버거 골드 스페셜팩'에 **포토카드 3종+기부증**. (한국경제 12/26 12:00 / 이투데이 12/26 08:00 / 연합뉴스 12/24 09:30) · · → **'매년 같은 날 돌아온다'는 희소성+팬덤 포토카드+기부**의 3단 구조.",
+     "sources": [
+      {
+       "label": "한국경제",
+       "url": "https://www.hankyung.com/article/202612241589i"
+      },
+      {
+       "label": ".etoday.co.kr",
+       "url": "https://www.etoday.co.kr/news/view/2665196"
+      },
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261224040500030"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-15",
+     "title": "네이버 '네이버 아레나' 오프라인 실험 — 더 식스(12/25~27)·치지직콘27(2027-02-27)",
+     "body": "인천 영종도 인스파이어 리조트와 명명권 3년(최대 1만 5,000명 수용), 네이버가 마케팅·인스파이어가 시설 운영. 더 식스는 **네이버 멤버십 또는 현대카드 회원만 예매**, 네이버페이 얼굴 인증 '페이스사인' 입장, 치지직 전 경기 생중계. 2/27 치지직콘27(스트리머+외부 아티스트). 12/19 첫 유료 버추얼 콘서트 '더 비기닝' 후 출연진 후원 **최대 6배**, 라임솔트 팔로워 **10%+**. 10월 '넾페스타' 선예매 3,000장 **40분 만에 매진**. **접근성이 과제** — 인근 지하철역 없음·시내버스 2노선·배차 최장 1시간, 더 식스도 개막 전날(12/24)까지 매진 안 됨. (뉴시스 12/26 11:00 / 파이낸셜뉴스 12/26 11:01 / 전자신문 12/23 16:28) ·",
+     "sources": [
+      {
+       "label": "뉴시스",
+       "url": "https://www.newsis.com/view/NISX20261224_0003923479"
+      },
+      {
+       "label": "파이낸셜뉴스",
+       "url": "https://www.fnnews.com/news/202612261101177953"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-16",
+     "title": "오비맥주 '찰랑이길' 을지로 캠페인(~2027-01-11) — 상권 단위 마케팅",
+     "body": "을지로 '산청숯불가든' 플래그십, '키픽' 사진 공간 전시·'찰멩이' 조형물·소원 찰멩이 체험. 찰랑 판매처 **약 2,800곳(10월 말)→약 5,900곳(12/4)**, 용산 플래그십 이후 인근 취급 외식업장 **3→30곳+**. 제주소주 인수(2024) 후 첫 국내 소주 브랜드, 9/28 출시·15도·제로슈거. (디지털데일리 12/26 18:12, 네이트 전송본)",
+     "sources": [
+      {
+       "label": "news.nate.com",
+       "url": "https://news.nate.com/view/20261226n07330"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-17",
+     "title": "아모스, 우기(아이들) 글로벌 브랜드 앰버서더 — 골전도 '뮤직 롤리팝'·선전항공 테마기",
+     "body": "우기 노래 'Radio (Dum-Dum)'를 골전도 기술로 들려주는 공동 브랜드 사탕(출시 일정 추후), 선전항공 기내 수하물칸·헤드레스트·테이블 스티커. (PRNewswire 12/26 01:12 KST)",
+     "sources": [
+      {
+       "label": ".prnewswire.com",
+       "url": "https://www.prnewswire.com/kr/news-releases/uC544uBAA8uC2A4u002Cu002DuC6B0uAE30uB97Cu002DuAE00uB85CuBC8Cu002DuBE0CuB79CuB4DCu002DuC570uBC84uC11CuB354uB85Cu002DuBC1CuD0C1uD558uBA70u002D-302975000.html"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-18",
+     "title": "롯데칠성 '마키키 샴페인 뽀므리 브뤼' — 하정우×세븐일레븐 협업",
+     "body": "아트와인 브랜드 '마키키'(하정우·세븐일레븐, 2024년 7월)와 프랑스 뽀므리 샴페인, 36개월 이상 숙성, 샤르도네·피노 뮈니에·피노 누아 각 33%. (이투데이 12/26 08:00)",
+     "sources": [
+      {
+       "label": ".etoday.co.kr",
+       "url": "https://www.etoday.co.kr/news/view/2665196"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-19",
+     "title": "올리브영×해리포터 캠페인(12/31~1/31) — '신규 고객' 숫자",
+     "body": "50여 브랜드·약 230종, N성수 '호그와트 신년 연회장' 팝업+전국 13개 거점 매장. **무신사 스탠다드 해리포터 컬렉션 구매자의 약 42%가 최근 3년간 구매 이력 없는 고객**(12/17 온라인 출시). 빙그레 끌레도르 '호그와트 기숙사 배정 모자'(4개 기숙사 랜덤 패키지), 공차 기숙사 4종, 오설록 차 6종, 토리든·바이오던스·클리오 27종. (한국경제 12/26 12:00 / 뉴시스 12/25 22:04·12/26 07:04) · → 캠페인 자체는 12/24~25 브리핑에서 다룸, **신규는 '신규 고객 42%'·계약 기간 데이터**.",
+     "sources": [
+      {
+       "label": "한국경제",
+       "url": "https://www.hankyung.com/article/202612262693i"
+      },
+      {
+       "label": "파이낸셜뉴스",
+       "url": "https://www.fnnews.com/news/202612260704077112"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-20",
+     "title": "12/26 신제품 모음(매경 07:00)",
+     "body": "해태 '로슈 저당 한입 연양갱'(17g·당 0.5g), 메가MGC커피 '라 크레페 인페르노'(매운 라면·통소시지·모차렐라), 빙그레 끌레도르 호그와트 배정 모자, 하이트진로 '진로토닉워터' 50주년 에디션(1976), 대상웰라이프 '뉴케어 올프로틴 크런치 단백질바'(26g), 빽다방 시그니처 블렌드 캡슐커피, 맘스터치 '옛날통닭'·'로스트치킨', 공차 '허니 오미자배티', 애슐리퀸즈 '윈터 스페셜 더블 스테이크', 로얄살루트 24년 코냑 캐스크 피니시.",
+     "sources": [
+      {
+       "label": "매일경제",
+       "url": "https://stock.mk.co.kr/news/view/1223714"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-21",
+     "title": "유튜브: 2027년 1월부터 '공동작업(Colab)' 영상이 참여 채널의 동영상·Shorts·라이브 탭에 기본 표시",
+     "body": "원치 않으면 스튜디오 > 맞춤설정 > 프로필 > 공동작업에서 끄기(공동작업자 표시·검색·추천 노출은 유지, 수익·공개 조회수는 업로드 채널 집계). 같은 주 **'유튜브 브랜디드 콘텐츠 정책' 문서 신설**(협찬 미표시 시 자동 라벨·삭제 가능, 동영상·설명·댓글·라이브·쇼츠 적용), **쇼츠 조회수 0·급감 오류 해결** 공지(12/21). (TeamYouTube 12/21 / 어비 블로그 정리 12/27) → **노틈·비더레인보우·요미커플의 협업 콜라보 영상 표시 설정 점검**.",
+     "sources": [
+      {
+       "label": "uhb.kr",
+       "url": "https://uhb.kr/blog/youtube-ai-weekly-2026-12-w4/"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-22",
+     "title": "X, 메인 피드에서 참여 지표(좋아요·리포스트) 표시 제거(12/23)",
+     "body": "아티클 성과를 한눈에 비교하기 어려워짐 — 무료 아티클 개방(①)과 함께 기억.",
+     "sources": [
+      {
+       "label": ".thekeyword.co",
+       "url": "https://www.thekeyword.co/news/x-hides-engagement-metrics-feed"
+      }
+     ],
+     "group": "실무 단신"
+    },
+    {
+     "id": "2026-12-27-extra-23",
+     "title": "",
+     "body": "12/26(토) 00:00 ~ 12/27(일) 08:00 KST 보도·발표된 것 중심.",
+     "sources": [],
+     "group": "참고"
+    },
+    {
+     "id": "2026-12-27-extra-24",
+     "title": "MS '아젠시(Agensh) 1.5' 오픈소스 — 에이전트 16개×6시간이 1개×96시간을 이겼다",
+     "body": "중앙 관리자 없이 여러 코딩 에이전트가 작업을 나눠 맡는 프레임워크(Codex·클로드 코드·깃허브 코파일럿 지원). 에이전트가 작업을 마치면 세션을 끝내고 새 에이전트가 이어받는 방식. ProgrammingBench 최난도 5개 과제에서 **클로드 오퍼스 5.5·GPT-6.1 솔 모두 16개×6시간이 1개×96시간의 테스트 통과율을 상회**(총 가동 시간 동일, 실제 경과 시간 1/16). 클로드 오퍼스 5.5: 통과율 75.0→75.7%, 과제당 비용 $2,542→$2,140(-16%). GPT-6.1 솔: 43.9→53.1%(+9.2%p)지만 비용 $408→$670(+64%). DeepSWE 최난도 20개에서 8개 에이전트 33.3→43.3%. 일부 구간은 단일 에이전트가 더 높았음. (AI타임스 12/26 10:49) · ·",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218878"
+      },
+      {
+       "label": "github.com",
+       "url": "https://github.com/microsoft/Agensh"
+      },
+      {
+       "label": "agens-harness.github.io",
+       "url": "https://agens-harness.github.io/project/v1-5/"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-25",
+     "title": "WSJ: 북한 해커, 미국산 AI 챗봇 4종을 범행 전반에 활용 — 4억 달러 탈취",
+     "body": "FBI 'FaceStealer' 작전, 피해자 1,400명+. 2025.11~2026.11 브라우저 접속 일수 **제미나이 121일·챗GPT 107일·구글 AI 모드 64일·클로드 49일·그록 39일**(일부 유료). 피해자 신원·영상 도용, 악성코드 작성, 훔친 문서에서 금전 가치 탐색, 시만텍 \"심리·관계 분석 AI 도구\"(주장). 바이낸스 임원 2명 포함 직원 5명 컴퓨터 해킹됐으나 10월 60억 달러 해킹과 직접 연결 증거 없음. 앤트로픽·오픈AI는 관련 계정 폐쇄, FBI 차단 후에도 서버는 12/12까지 가동·마지막 주 50명+ 추가 피해. (WSJ 12/25 / AI타임스 12/26 20:12) → 'AI로 해킹' 시대의 계정 보안 알림.",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218889"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-26",
+     "title": "관세청 여행자 휴대품 세관신고 웹, AI 활용 해킹 추정 — 약 86만 명 개인정보 유출",
+     "body": "12/22 비정상 접근 확인·차단, 12/25 보도자료. 이름·생년월일·**여권번호 앞 3자리**(뒤 6자리 마스킹)·일부 신고 내역·동반 가족 수·승무원 여부, 2021년 개설 이후 약 5년 치. 유출 의심자 전원에 알림톡 발송, 국정원·KISA 합동점검 요청. (연합뉴스 12/25 15:24 / 한겨레 12/25 / AI타임스 12/26) · → 해외여행·면세 관련 고객 안내 시 참고.",
+     "sources": [
+      {
+       "label": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261225038052002"
+      },
+      {
+       "label": ".hani.co.kr",
+       "url": "https://www.hani.co.kr/arti/economy/economy_general/1293689.html"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-27",
+     "title": "구글 '안티그래비티' 한국어 포함 30개 언어 지원",
+     "body": "12/25(현지) 공식 X 공고. 실행 시 OS 언어 자동 인식·재시작 없이 변경. 12월 들어 제미나이 헬륨 탑재(12/18), iOS·Android 앱(12/21), **무료 사용자 원격 클라우드 에이전트 개방**(12/22), '지식 업무(Knowledge Work)' 화면(개발자 도구 숨김). **주간 활성 사용자 500만 명**(2월 150만→7월 240만→12/22 500만). (AI타임스 12/26 07:59) · → 코딩 없이 AI 에이전트 쓰기.",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218876"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/antigravity/status/2136339492994711864"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-28",
+     "title": "제미나이 'Gems'→'Skills' 전환, 무료 사용자도 사용",
+     "body": "WIRED 12/26 05:30 ET 정리. 개인 Google 계정은 11월부터 전환·**12/17 Gems 제거**, Workspace 업무 계정 2027-03·교육 계정 2027-06. Skills는 어떤 대화에서도 `/`(곧 `@`)로 호출·문맥 자동 적용·여러 개 스태킹 가능. 파일 100MB 제한, Canvas·Deep Research·동영상/음악 생성 등 일부 도구는 아직 미지원. (WIRED 12/26 / Google 도움말) · → **은빈 님 '클로드 지침' 같은 반복 프롬프트를 제미나이에 '스킬'로 저장**할 수 있음.",
+     "sources": [
+      {
+       "label": ".wired.com",
+       "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/"
+      },
+      {
+       "label": "Google 고객센터",
+       "url": "https://support.google.com/gemini/answer/18560919"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-29",
+     "title": "OpenAI, 크리스마스 ChatGPT·Codex 사용량 리밋 두 번 리셋(12/25·12/26)",
+     "body": "Codex 총괄 Thibault \"Tibo\" Sottiaux가 12/25 X에 \"첫 리셋 대부분 전파됨, 두 번째는 12/26 16:00 PT(=12/27 09:00 KST)까지\", 이어 \"며칠간 매일 리셋해줄까\"라고 언급. 자동·적립 불가, 요금제 한도 자체는 변화 없음(OpenAI 헬프센터). (MacObserver 12/26 17:20 EET / TokenPost 12/26 00:59 KST) ·",
+     "sources": [
+      {
+       "label": ".macobserver.com",
+       "url": "https://www.macobserver.com/news/openai-may-reset-codex-usage-limits-every-day-during-the-holidays/"
+      },
+      {
+       "label": ".tokenpost.com",
+       "url": "https://www.tokenpost.com/news/technology/82417"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-30",
+     "title": "클레이 수학연구소, AI 증명 결과 나온 밀레니엄 난제 3개를 '미해결' 목록서 제외",
+     "body": "12/23(현지) 성명. 오픈AI의 버치-스위너턴-다이어(BSD) 추측 증명 발표를 \"앤트로픽 소속 수학자 레벤트 알푀게의 리만 가설 증명 발표에 필적\"이라 평가. 해결을 공식 인정한 것은 아니며 인간 수학자 검증을 지켜보는 구분. (AI타임스 12/26 19:22) ·",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218886"
+      },
+      {
+       "label": ".claymath.org",
+       "url": "https://www.claymath.org/news/millennium-prize-problems-update-2/"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-31",
+     "title": "앤트로픽, 양자 위상수학 연구 성과를 7,700만 줄 코드로 형식화",
+     "body": "12/23(현지) 블로그. 에든버러대 데이비드 조던 교수와 협력, '클로드 오퍼스 5.5·5.6·페이블 5.2'로 수학 증명 검증 언어 '린(Lean)'에 구현. (AI타임스 12/26 18:38) ·",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218885"
+      },
+      {
+       "label": ".anthropic.com",
+       "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-32",
+     "title": "클로드 오퍼스 5.6, 58년 전 아폴로 8호 사진에서 '중국 핵실험 섬광' 추정 발견",
+     "body": "앤트로픽 연구원 니타르샨 라지쿠마르가 12/22 X에 공개. 1968년 아폴로 8호 연속 사진 3장에서 밝은 점을 찾았고 위치·시점이 당시 핵실험 기록과 부합. 사실이면 우주에서 촬영한 핵폭발 순간의 유일한 공개 사진일 가능성. (AI타임스 12/26 17:53) ·",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218880"
+      },
+      {
+       "label": "X",
+       "url": "https://x.com/nitarshan/status/2135440252584055211"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-33",
+     "title": "젠슨 황 \"네모트론으로 특화 AI 공략, 범용 모델과 차별화\"",
+     "body": "12/22 공개 'No Priors' 인터뷰. 네모트론·코스모스(피지컬 AI)·그루트(휴머노이드)·알파마요(자율주행)·바이오네모(생명과학) 등 5개 도메인 모델. (AI타임스 12/26 20:33)",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218890"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-34",
+     "title": "소프트뱅크, AI 데이터센터 자회사 SB에너지 IPO 보류",
+     "body": "블룸버그 12/25. 상장으로 50억~70억 달러 조달 계획이었으나 차입 부담. 오하이오 '포츠-파이크' 5,000억 달러 캠퍼스(17개 데이터센터), 오픈AI가 8GW·20년 4,300억 달러 임대 계약. 앞으로 6년간 설비투자 약 1,760억 달러(건설비 90% 차입). 오픈AI 11월 말 연환산 매출 500억 달러 두 달째 정체(전망치 약 20% 하회), S&P가 엔비디아 신용등급 AA→AA-(12/22). (AI타임스 12/26 19:46)",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218887"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-35",
+     "title": "텍사스 'AI 책임법(SB 594)' 발의 — AI는 결혼·재산 소유·계약 불가",
+     "body": "앤절라 팩스턴 상원의원(공화), 12/18 발의. AI를 법적 인격체로 인정하지 않고 책임은 개발자·운영자·사용자에게. 2027-01-12 개회 후 심의, 통과 시 2027-09-01 시행 예정. (AI타임스 12/26 20:52) ·",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218891"
+      },
+      {
+       "label": "capitol.texas.gov",
+       "url": "https://capitol.texas.gov/tlodocs/90R/billtext/html/SB00594I.htm"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-36",
+     "title": "교황 레오 14세·찰스 3세 국왕, 성탄 메시지에서 AI 경고",
+     "body": "\"과학·기술 발전은 인간을 발전의 기준으로 삼을 때만 진정한 진보\". (AI타임스 12/26 07:40)",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218875"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-37",
+     "title": "일본 정부, 피지컬 AI 모델 개발에 8,577억 엔(약 7조 원) 편성 — 전년의 2.2배",
+     "body": "2027회계연도 예산안. (AI타임스 12/26)",
+     "sources": [
+      {
+       "label": "AI타임스",
+       "url": "https://www.aitimes.com/news/articleView.html?idxno=218883"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-38",
+     "title": "OpenAI 'Animating worlds' / GPT-Ada — 2분 애니메이션·편집 가능한 3D 씬 시연(12/23 공개)",
+     "body": "2분 오프닝 필름 + 7개 스터디(갤러리 클립 약 42개). GPT-Ada가 코드로 전문 3D 도구를 구동해 캐릭터·배경·카메라·조명·사운드를 만들고 요소별 수정 가능. 스카프 7,488개 시뮬레이션 포인트, 수중 유동 900만 격자, 0.14mm 방울, 1,200만 광선 경로. 공룡 장면은 11개 프롬프트로 \"석양으로\", \"폭풍\", \"기계로\" 순차 수정. 같은 3D 세계를 게임으로도 변환. **Voyager 초대 기업·연구기관 전용, 가격·출시일 없음, 독립 검증·렌더 시간·비용 미공개**. (OpenAI 12/23 / Inven Global 12/23 / OrcaRouter 12/24 / The Generated 12/24) · → 연구·실험용 데모로만 참고.",
+     "sources": [
+      {
+       "label": "openai.com",
+       "url": "https://openai.com/index/animating-worlds"
+      },
+      {
+       "label": ".invenglobal.com",
+       "url": "https://www.invenglobal.com/articles/30422/"
+      }
+     ],
+     "group": "AI 단신"
+    },
+    {
+     "id": "2026-12-27-extra-39",
+     "title": "Meta 스마트 글라스, 네덜란드 판매 중단 명령에 항소",
+     "body": "암스테르담 지방법원 12/24 임시 판결 — 몰래 촬영하기 쉬운 설계·개인정보 처리 법적 근거 미비. 네덜란드 거주자 녹화 영상의 AI 학습도 제한, **1/18부터 일일 10만 7,100달러 과징금**. Meta 항소. (12/24~26 다수 보도)",
+     "sources": [
+      {
+       "label": "latestmodelnews.com",
+       "url": "https://latestmodelnews.com/editions/2026-12-26/"
+      }
+     ],
+     "group": "AI 단신"
+    }
+   ],
+   "ideas": [
+    "**추천(AI·마케팅 데이터):** **\"AI를 쓴다고 다 같은 AI가 아니다 / 늘어난 방문 86%는 챗봇 3곳 몫\"** — 원리틀웹 '2027 AI 도구 순위'(2026-12-04 데이터, 12/26 AI타임스 11:41 정리). 이유: ① **숫자가 6장을 채운다** — 6,054개 도구 1,441.9억 건(+30.4%), 증가분 86%를 챗봇 3곳, 챗GPT 515.5억 건 vs 2~10위 합 442.6억, 클로드 70.9억 건(+508%·10→4위), 제미나이 116.8억 건(+353.4%), 캔바 95억 3위, 상위 10개 66.4%·5,954개 -28.7억 건, 구글 번역 -26%·미드저니 -25.1%. ② **노틈 고객의 질문(\"고객이 어디서 우리를 보나\")에 실행 답**(챗봇이 읽을 사실 기반 글·질문형 소제목·표·출처). ③ **캔바 3위**라는 익숙한 앵커.",
+    "**대안 1(AI 업무·자동화):** **\"MS가 사진 앱을 AI로 다시 만들었다 — 5주에 1,021커밋, 그다음엔 '검증'이 병목\"** (AI타임스 12/26 17:38·MS 12/22~23; 1,021커밋, 스킬 30개, 병렬 검토 6개, 4.7만 장 벤치마크, \"고친 버그가 다시 온다\", \"한계는 검증 속도\").",
+    "**대안 2(AI 영상 툴):** **\"AI 영상 1위가 바뀌었다 — 45초를 한 번에, 소리까지\"** (Artificial Analysis 12/23 18:13 UTC·Kling 12/24; Kling 4.5 Preview T2V 1,269±15·I2V 1,246±15, Muse Video 2와 7점 차, 480p 무료 드래프트, Seedance 2.6 9개 플랫폼·10초 720p $2.32~$6).",
+    "**대안 3(콘텐츠 마케팅):** **\"AI 직원 12명이 징글벨을 불렀다 — 102만 뷰\"** (전자신문·이데일리 12/26 15:05~15:50; 한컴 '노마디안', 17트랙 '열두 가지 버전의 메리', 조회 102만, 12/10부터 하루 한 명 숏폼, 미국 베타 12/15).",
+    "**대안 4(플랫폼):** **\"X에 이제 블로그를 쓸 수 있습니다 — 무료로\"** (X @singhai 12/25·The Keyword 12/26; 전 사용자 아티클 개방, 25,000자, iOS 새 에디터·뷰어, 수익화는 유료 구독·인증 500·노출 50만 요건).",
+    "**대안 5(네이버):** **\"네이버 지표가 갑자기 반토막 났다면 — 집계 기준이 바뀐 것\"** (미디어프로 12/26 16:40; 클립 12/17부터 중복 조회·일부 화면 제외, 블로그 '마켓 예상 매출' 12/31 종료·네이버페이센터 정산).",
+    "**대안 6(IP·커뮤니티):** **\"원작대로 vs 영화대로 — 25년 만에 바뀐 장면 하나\"** (인스티즈 12/26·Bustle 12/25; 해그리드 케이크 'Happee Birthdae'→'Happy Birthday', 다음 카페 조회 7.6만·댓글 208).\n---"
+   ],
+   "caveats": []
+  },
   {
    "date": "2026-12-26",
    "weekday": "토",
@@ -18650,46 +19611,46 @@
   }
  ],
  "todos": {
-  "date": "2026-12-26",
-  "weekday": "토",
-  "generatedAt": "2026-12-26 08:04 KST",
-  "note": "오늘(12/26 토) 연체·출고·회신·정산 마감 확인 항목 기준",
-  "sourceFile": "morning-todos-2026-12-26.json",
+  "date": "2026-12-27",
+  "weekday": "일",
+  "generatedAt": "2026-12-27 08:11 KST",
+  "note": "오늘(12/27 일) 마감 임박 순 — 연체·결제·스토어·협업 회신·연말 마감 확인 항목",
+  "sourceFile": "morning-todos-2026-12-27.json",
   "items": [
    {
-    "id": "janghak-overdue-20261226",
+    "id": "janghak-overdue-20261227",
     "badge": "긴급·연체",
     "tone": "urgent",
-    "title": "한국장학재단 연체 상환 정리",
-    "detail": "2022-1 생활비 27,102원(한 달째) + 기존 4건 약 139,678원 · 앱/웹 가상계좌 직접 상환"
+    "title": "한국장학재단 연체 상환",
+    "detail": "2022-1 생활비 27,102원(기존 4건 약 139,678원 별도) · 앱·웹 가상계좌 직접 상환"
    },
    {
-    "id": "berainbow-ship-20261226",
+    "id": "disney-plus-20261227",
+    "badge": "결제 확인",
+    "tone": "due",
+    "title": "디즈니+ 멤버십 곧 취소 알림",
+    "detail": "12/27 00:07 결제 실패·보류 전환 · 유지 시 결제수단 업데이트 필요"
+   },
+   {
+    "id": "berainbow-ship-20261227",
     "badge": "스토어",
     "tone": "store",
-    "title": "비더레인보우 발송대기 5건 출고 · 크리스마스 배너 CTA 교체",
-    "detail": "12/21 접수분 5일째 미발송 · 운송장 등록 후 시트 기록 · 12/26 문구 교체"
+    "title": "비더레인보우 발송·문구 점검",
+    "detail": "스마트스토어 발송대기 5건 · 배너 CTA 문구 교체 확인"
    },
    {
-    "id": "crudo-link-20261226",
+    "id": "reply-check-20261227",
     "badge": "협업 회신",
     "tone": "reply",
-    "title": "크루도 레더 목걸이 릴스 링크 회신 · 할인코드 수정",
-    "detail": "Kaybe 12/23 메일 미읽음 · 목걸이 릴스 링크 회신 · 팔찌 할인코드 2027-01-10 수정"
+    "title": "크루도 레더·메디큐브·츄파춥스 체크",
+    "detail": "Kaybe 12/23 메일 미읽음(릴스 링크) · 이해인 5일째 · 김하은 4일째 대기"
    },
    {
-    "id": "reply-check-20261226",
-    "badge": "협업 회신",
-    "tone": "reply",
-    "title": "메디큐브·츄파춥스 회신 확인",
-    "detail": "메디큐브 지급일 회신 대기(4일째 · 세전 50만 원) · 츄파춥스 블로그·클립 비공개 여부(3일째)"
-   },
-   {
-    "id": "settle-benefit-20261226",
-    "badge": "정산·혜택",
+    "id": "year-end-deadline-20261227",
+    "badge": "연말 마감",
     "tone": "due",
-    "title": "CJ 냥냥클럽 정산(12/31) · Insta360+ 혜택 마감",
-    "detail": "12/31(목) CJ 냥냥클럽 입금 435,150원 / 순수익 385,150원 · Insta360+ 12/31 23:59 마감"
+    "title": "12/31(목) CJ 정산·혜택 마감",
+    "detail": "CJ 입금 435,150원(순수익 385,150원) · Insta360+ · VIBE(14시 전 백업)"
    }
   ]
  },
