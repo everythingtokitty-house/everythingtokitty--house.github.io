@@ -293,9 +293,9 @@ def parse_file(path):
     text = open(path, encoding="utf-8").read()
     lines = text.split("\n")
     head = lines[0]
-    m = re.search(r"(\d{4})\.(\d{2})\.(\d{2})\((\S)\)", head)
+    m = re.search(r"(\d{4})\.(\d{2})\.(\d{2})\(([^)]+)\)", head)
     date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-    weekday = m.group(4)
+    weekday = m.group(4)[0]
 
     # 헤더의 '  - '(들여쓴) 이어지는 줄은 meta로 잡히지 않는다. 원문 문장·수치를 잃지 않도록
     # headerNotes에 그대로 보존한다(사이트 화면에는 그리지 않고, 검수 대조용으로만 남긴다).
